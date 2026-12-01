@@ -27,6 +27,26 @@ confirmation before submission.
 Build the PDF with `latexmk -pdf -outdir=output/pdf paper.tex`.
 Run the tests with `.venv/bin/pytest -q` in the configured environment.
 
+## Graph-isomorphism measurement investigation
+
+[`gi-pgm-note.md`](gi-pgm-note.md) studies the pretty-good measurement for
+the cross-half order-two hidden subgroups in S_m wreath Z_2, with m vertices
+per graph. Polynomially many coset states suffice information-theoretically,
+but amplifying the direct normalized candidate-projector block requires
+**Ω(√(m!)) polynomial degree** at constant identification success. A related
+restricted obstruction applies to polynomial decision filters of the
+normalized frame. These are **access-model obstructions, not general lower
+bounds for graph isomorphism**.
+
+The useful spectral bulk has bounded condition number at fixed error,
+leaving efficient access to that bulk as a more precise open target.
+The note includes proofs, prior-work attribution, a separate binary
+decision formulation, and numerical checks from
+[`experiments/gi_pgm_probe.py`](experiments/gi_pgm_probe.py), with results in
+[`data/gi_pgm_audit.json`](data/gi_pgm_audit.json). The probe exhausts the
+Fourier blocks of its small instances; it is not an efficient quantum
+implementation. This investigation does not change the QFT paper's claim.
+
 ## Research history
 
 Circuit decompositions of **A-matrices**: the k×k orthogonal matrices A(λ)
