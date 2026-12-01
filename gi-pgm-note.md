@@ -3,6 +3,11 @@
 Research checkpoint, 1 December 2026. This is a separate investigation from
 the full-QFT theorem in `paper.tex`; that manuscript is unchanged.
 
+Follow-up checkpoint: Sections 8–10 give an explicit decision circuit with
+\(O(\sqrt{m!}\log(1/\epsilon))\) ideal candidate-stack calls, without
+a minimum-positive-eigenvalue assumption. They also audit a different,
+missing-harmonic subspace construction. Neither route is polynomial time.
+
 ## Outcome
 
 The pretty-good measurement (PGM) is informative with polynomially many
@@ -551,6 +556,264 @@ this checkpoint. The analytic conclusions have internal independent
 checks, not external human peer review. Exact numerical run details are
 recorded with the generated results.
 
+## 8. A constructive decision circuit without a spectral-gap promise
+
+The direct construction can be turned into a bounded-error decision
+algorithm, although not an efficient one in \(m\). This section closes
+the gap between a restricted lower bound and an achievable upper bound
+for the actual input family. It does **not** claim a new general search
+algorithm or a new graph-isomorphism runtime: the factorial time scale
+matches ordinary search over the \(m!\) candidate matchings.
+
+Let \(U\) expose the candidate stack \(B\) from Section 3. Let \(P\)
+check the entire clean input-ancilla space, leaving the data unrestricted,
+and let \(Q\) check the successful output flags. Thus \(QUP=B\),
+up to the specified input/output embeddings. The two known reflections
+give a Grover iterate
+
+\[
+ -U(2P-I)U^\dagger(2Q-I).
+\]
+
+On a squared singular value \(x\) of \(B\), write
+\(x=\sin^2\theta\). After \(j\) iterations, the good-flag probability
+is \(\sin^2((2j+1)\theta)\). The same statement holds on mixed inputs
+by linearity and the two-projector decomposition. **No reflection about
+an unknown coset state is used.**
+
+### One trial
+
+Set \(a=1/4\), \(J=\lceil2\sqrt N\rceil\). With probability one
+half use the raw circuit; otherwise choose \(j\) uniformly from
+\(\{0,\ldots,J-1\}\) and use \(j\) Grover iterations. The classical
+random choice costs only \(O(\log J)\) bits; it does not require executing
+all choices. Random iteration counts are the standard unknown-amplitude
+search technique of Boyer, Brassard, Høyer, and Tapp [9].
+
+The average in the randomized branch is
+
+\[
+ f_J(x)=\frac12-\frac{\sin(4J\theta)}{4J\sin(2\theta)},
+ \qquad f_J(0)=0,\quad f_J(1)=1.
+\]
+
+For \(x\in[a/N,1/2]\), \(J\sin(2\theta)\ge1\), so
+\(f_J(x)\ge1/4\). For \(x\ge1/2\), the raw half alone contributes
+at least \(1/4\). The mixed trial therefore accepts with probability at
+least \(1/8\) whenever \(A\ge a\). Section 4 bounds the hidden-state
+mass below this threshold by \(a\), giving
+
+\[
+ \Pr[\mathrm{accept}\mid H_s]\ge3/32.
+\]
+
+Every trial's accepting effect vanishes on \(\ker A\) and is at most
+the identity. On the trivial state it therefore satisfies
+
+\[
+ \Pr[\mathrm{accept}\mid H_0]\le\operatorname{rank}A/D\le N/2^t.
+\]
+
+The raw half of the schedule handles large singular values; omitting it
+would leave an unnecessary endpoint issue in the elementary bound.
+
+### Repetition and resources
+
+For target error \(0<\epsilon<1/2\), choose
+
+\[
+ R=\left\lceil\frac{32}{3}\log(1/\epsilon)\right\rceil,
+ \qquad t=\left\lceil\log_2(RN/\epsilon)\right\rceil.
+\]
+
+Run \(R\) trials on **fresh independent** \(t\)-copy blocks. Report
+nontrivial if any trial accepts. Then
+
+\[
+ \Pr[\text{false negative}]\le(1-3/32)^R\le\epsilon,
+ \qquad
+ \Pr[\text{false positive}]\le RN/2^t\le\epsilon.
+\]
+
+This uses at most \(R(2J-1)\) calls to \(U\) or \(U^\dagger\),
+and \(Rt\) coset states. In asymptotic form:
+
+| Resource | Bound for the decision construction |
+|---|---|
+| Ideal candidate-stack calls | \(O(\sqrt{m!}\log(1/\epsilon))\) |
+| Coset states supplied before/during decoding | \(O((m\log m+\log(1/\epsilon))\log(1/\epsilon))\) |
+| Elementary gates, including coherent arithmetic | \(\sqrt{m!}\,\mathrm{poly}(m,\log(1/\epsilon))\) |
+| Live qubits with fresh blocks processed in sequence | \(\mathrm{poly}(m,\log(1/\epsilon))\) |
+
+The ideal error equations must be budgeted separately from finite-gate
+error: for final error \(\epsilon\), use \(\epsilon/2\) in the ideal
+schedule and allocate the remaining \(\epsilon/2\) over all implemented
+operations. Per-call error \(O(\epsilon/(R\sqrt N))\) suffices by a
+hybrid bound. Its logarithm is polynomial in \(m\) and
+\(\log(1/\epsilon)\), so reversible parameter computation and synthesis
+remain polynomial per call. The reference does not compile these gates.
+
+The decoder uses a candidate-label workspace but never needs to output a
+matching. It has polynomial oracle-sample complexity and factorial
+postprocessing time. Direct Grover search can instead query the predicate
+\(f(h_s)=f(e)\) during its \(O(\sqrt N)\) search; the comparison should
+not be misrepresented as a new speedup over ordinary search.
+
+This construction works in the regular group basis. It uses the coherent
+column/flag accounting developed in our QFT investigation, not the faster
+Young-basis QFT itself. It establishes an attainable benchmark for the
+decision-only problem, not a solution to its polynomial-time barrier.
+
+## 9. Testing a different subspace: all missing harmonics
+
+Moore–Russell's missing-harmonic construction [7] suggests a different
+decision observable: project onto subspaces that no nontrivial candidate
+can occupy. In our group, for \(m\ge2\), the missing irreducible
+representations are exactly the two one-dimensional characters
+
+\[
+ \chi_1(a,b,c)=(-1)^c,\qquad
+ \chi_2(a,b,c)=\operatorname{sgn}(a)\operatorname{sgn}(b)(-1)^c.
+\]
+
+Both send \(h_s\) to \(-1\). For each nonempty subset \(I\), put
+\(K_{I,\chi}=g^{-1}\sum_x\overline{\chi(x)}R_I(x)\) and
+\(F_I=K_{I,\chi_1}+K_{I,\chi_2}\). The two character projectors are
+orthogonal, so \(F_I\) is a projector. Because every candidate is fixed
+by \(R_I(h_s)\), \(F_IQ_s=0\). Their combined span therefore lies in
+\(\ker A\), but equality is not guaranteed. This specializes the
+known construction; it is not a new general missing-harmonic algorithm.
+For completeness, an unequal-pair irrep has a positive half-dimensional
+fixed space; an equal-pair sign irrep has fixed-space dimension
+\(d_\lambda(d_\lambda\pm1)/2\). This vanishes only in the minus
+sector with \(d_\lambda=1\), giving precisely the two characters above.
+
+### Cheap, clean individual reflections
+
+For either character, prepare
+\(|u\rangle=g^{-1/2}\sum_x|x\rangle\) and use
+\(V_I=\sum_x|x\rangle\langle x|\otimes R_I(x)\).
+Let \(|\chi\rangle=g^{-1/2}\sum_x\overline{\chi(x)}|x\rangle\);
+our two characters are real. Direct substitution gives
+
+\[
+ V_I^\dagger(I-2|\chi\rangle\langle\chi|\otimes I)V_I
+ (|u\rangle\otimes|\psi\rangle)
+ =|u\rangle\otimes(I-2K_{I,\chi})|\psi\rangle.
+\]
+
+Thus uniform permutation preparation, character phases, controlled group
+multiplication, and uncomputation suffice; no full QFT is necessary.
+Multiply the two commuting reflections to reflect through \(F_I\).
+A controlled reflection with a Hadamard flag measures \(F_I\) cleanly.
+Straightforward reversible array arithmetic gives polynomial gate and
+workspace costs, including the permutation signs and all work cleanup.
+The subset can itself be a coherent bit string of length \(t\).
+
+### Exact moments and the remaining cost
+
+Here is an independent trace audit of that access route. Write
+\(d_0=N^2=g/2\), \(L=2^t-1\), and \(T=\sum_{I\ne\varnothing}F_I\).
+The regular character is zero away from identity. For distinct subsets,
+a register in their symmetric difference forces one summed group element
+to identity, and then nonemptiness forces the other to identity. Hence
+
+\[
+ \frac{\operatorname{Tr}F_I}{D}=\frac1{d_0},\quad
+ \frac{\operatorname{Tr}F_IF_J}{D}=\frac1{d_0^2},\quad
+ \mu=\frac{\operatorname{Tr}T}{D}=\frac L{d_0},\quad
+ \operatorname{Var}_{I/D}(T)=\mu(1-1/d_0).
+\]
+
+Rank/second-moment comparison gives
+\(\operatorname{rank}T/D\ge L/(d_0+L-1)\). Chebyshev also gives
+\(\Pr_{I/D}[T<\mu/2]\le4(1-1/d_0)/\mu\), while every hidden
+candidate has \(T=0\). Therefore an ideal threshold measurement works
+with polynomially many copies. Implementing it is the unresolved step.
+
+Three shortcuts fail within their specified architectures:
+
+* Selecting \(J_0\) original subset projectors captures rank at most
+  \(J_0D/d_0\). Arbitrary positive reweighting cannot enlarge this
+  span. A polynomial-sized selection cannot give constant null detection.
+* A sequence of \(s\) binary subset tests detects the null state with
+  probability at most \(s/d_0\). Along the all-failure branch the
+  sequence is fixed; each first-hit Kraus operator has rank at most
+  \(D/d_0\) and operator norm at most one. This covers adaptive
+  continue-until-hit binary tests, not arbitrary extra data unitaries or
+  measurements revealing all representation labels.
+* The uniform stack \(L^{-1/2}\sum_I|I\rangle F_I\) has null
+  acceptance \(1/d_0\). The Section 3 argument then requires
+  \(\Omega(\sqrt{d_0})=\Omega(m!)\) odd-polynomial amplification for
+  constant detection. The corresponding uniform-incidence walk has useful
+  eigenphase distances of order \(1/\sqrt{d_0}\), so ordinary phase
+  estimation does not remove that cost.
+
+Global rescaling is not free: a tensor product of \(\chi_1\) Fourier
+vectors lies in \(F_I\) exactly for odd \(|I|\), so
+\(\|T\|\ge2^{t-1}\). The useful null bulk near \(\mu=L/d_0\)
+can coexist with very large outlying eigenvalues.
+
+### Small-instance results
+
+The new exhaustive probe includes both missing characters, all subset
+weights, and the regular Fourier multiplicities. For \(m=3,t=3\):
+
+| Allowed subset weights | Fraction of the trivial state detected |
+|---|---:|
+| At most 1 | 0.08103995 |
+| At most 2 | 0.15742884 |
+| All 1–3 | 0.18074846 |
+| Entire \(\ker A\), for comparison | 0.43829304 |
+
+Thus even the full missing-harmonic span captures only about **41.24%**
+of the available kernel in this example. In contrast, it exhausts the
+kernel at \(m=2,t\le4\), where subsets of size at most two suffice.
+That special small case is misleading if extrapolated to general \(m\).
+
+Grouping by subset size is not a simultaneous-diagonalization shortcut.
+For \(T_w=\sum_{|I|=w}F_I\), the four-copy block with all labels
+\(((3),(2,1))\) has a numerically checked commutator entry
+\([T_2,T_3]_{0,85}=-3/8\) and Frobenius norm \(\sqrt{45}/2\).
+Noncommutation alone does not prove a circuit lower bound; it invalidates
+only the proposed common-basis shortcut.
+
+## 10. Current implementation target and validation
+
+The constructive benchmark is now the decision circuit in Section 8.
+To become polynomial time, a different architecture must avoid its
+\(\sqrt{m!}\) access cost. For the alternate kernel test, the target
+is an implicit grouped constraint or a coherent factorization of the
+useful part of \(T\), not a short list of the original subsets. Both
+must account for parameter computation and ancillary cleanup.
+
+Simply measuring the copy-permutation/Schur label is not a substitute:
+the known weak-Schur rank test needs \(\Theta((m!)^2)\) copies here [10].
+This does not rule out retaining and processing the internal group-aware
+spaces coherently. Likewise, the noncommutation witnesses above do not
+rule out a more sophisticated recoupling circuit.
+
+`experiments/gi_decision_amplification.py` and its tests verify the scalar
+schedule, resource/error formulas, mixed-state probabilities, and an
+explicit two-reflection unitary on arbitrary data with clean ancillas.
+`experiments/gi_decision_probe.py` and its tests verify the alternate
+projectors, trace identities, complete-sector ranks, regular-representation
+crosschecks, and a clean character-reflection dilation. These are dense
+or scalar reference calculations, not scalable compiled circuits.
+The accompanying `data/gi_decision_audit.json` records versions, source
+hashes, reproducible commands, numerical tolerances, and results.
+Ten missing-harmonic cases (both characters at \(m=2,3\),
+\(t=1,\ldots,4\), plus the single-character \(m=3,t=3,4\) cases)
+were run twice with exactly matching outputs. The largest trace-moment
+residual was \(1.2\times10^{-16}\), and the largest tested support
+annihilation residual was \(1.2\times10^{-14}\). All 61 new tests pass.
+The final full repository run passed **1,487 tests** in 71.18 seconds;
+the saved result artifact's six source hashes match the committed sources.
+
+The paper remains unchanged. These are internally checked, AI-assisted
+research deductions and small-instance tests, not externally reviewed
+proofs or a publication-priority claim.
+
 ## Sources
 
 1. Beigi and König, *Simplified instantaneous non-local quantum computation
@@ -576,3 +839,9 @@ recorded with the generated results.
 8. Wills, Hsieh, and Strelchuk, *Efficient Algorithms for All Port-Based
    Teleportation Protocols*, PRX Quantum 5, 030354 (2024).
    https://doi.org/10.1103/PRXQuantum.5.030354
+9. Boyer, Brassard, Høyer, and Tapp, *Tight bounds on quantum searching*,
+   randomized iteration counts for unknown success amplitude.
+   https://arxiv.org/abs/quant-ph/9605034
+10. Childs, Harrow, and Wocjan, *Weak Fourier-Schur sampling, the hidden
+    subgroup problem, and the quantum collision problem*, Corollary 4.
+    https://arxiv.org/pdf/quant-ph/0609110

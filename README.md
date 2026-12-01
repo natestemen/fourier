@@ -47,6 +47,18 @@ decision formulation, and numerical checks from
 Fourier blocks of its small instances; it is not an efficient quantum
 implementation. This investigation does not change the QFT paper's claim.
 
+Decision-only follow-up: an explicit randomized two-projector circuit now
+achieves error ε using **O(√(m!) log(1/ε)) candidate-stack calls**, polynomially
+many coset states, and no minimum-positive-eigenvalue promise. This matches
+the ordinary search time scale, not a polynomial-time breakthrough. A second
+probe tests the full missing-harmonic kernel construction: its individual
+reflections need no full QFT, but sparse subset selection and a common basis
+for subset-size sums do not supply an efficient combined test. See
+[`gi-pgm-note.md`, §§8–10](gi-pgm-note.md#8-a-constructive-decision-circuit-without-a-spectral-gap-promise),
+[`experiments/gi_decision_amplification.py`](experiments/gi_decision_amplification.py),
+[`experiments/gi_decision_probe.py`](experiments/gi_decision_probe.py), and
+[`data/gi_decision_audit.json`](data/gi_decision_audit.json).
+
 ## Research history
 
 Circuit decompositions of **A-matrices**: the k×k orthogonal matrices A(λ)
