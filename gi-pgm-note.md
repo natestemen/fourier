@@ -2342,6 +2342,221 @@ across the two checkpoints in this pass. All 11 saved source fingerprints,
 large integer parameters, and exact telescoping products were checked
 separately. The user's unrelated `tmp/` directory was not modified.
 
+## 16. Reducing the converter cost: a sharper bound and two interface barriers
+
+**Status.** The local nonabelian converter still costs \(\Theta(b!)\)
+uses of its cancellation test. This pass does **not** remove that cost or
+establish \(\exp(O(m))\). It does sharpen the overall bound to
+
+\[
+ \boxed{F(m)\le
+ \exp\!\left[\tfrac12m\bigl(\log\log m-\log\log\log m\bigr)
+                  +O(m)\right].}
+ \tag{optimized-subfactorial-decision}
+\]
+
+The input promise and constant-error convention are unchanged from §15.
+Supplied states and retained qubits remain
+\(\exp(O(\log^3m))\). The iterated-log expression is asymptotic;
+small degrees are handled directly. We also identify precisely why two
+natural attempts to accelerate the converter do not work. These are
+restricted-interface results, not lower bounds for general quantum
+algorithms or graph isomorphism.
+
+### 16.1 Reweighting the cancellation subsets cannot remove the local factorial
+
+This is a local-converter version of the normalization issue in §§6–8.
+Allow **any fixed probability distribution** \(w_J\) over nonempty
+subsets, rather than §15's uniform distribution. Its success block is
+
+\[
+ C=\sum_{J\ne\varnothing,z=\pm1}\sqrt{w_J}\,
+                   |J,z\rangle\Pi_{J,z}.
+\]
+
+Every subset projector has the same normalized rank \(1/M\), where
+\(M=(b!)^2/2\) for \(b\ge2\). Therefore
+
+\[
+ \frac1D\operatorname{Tr}(C^\dagger C)=\frac1M.
+ \tag{weighted-stack-normalization}
+\]
+
+This identity holds for every copy count and every choice of weights.
+It is the success probability on the actual maximally mixed \(B\)
+marginal, not a worst-case input estimate.
+
+Suppose the amplified success block is obtained by applying a bounded
+odd polynomial \(p\) of degree \(d\) to the singular values of
+\(C\), with \(|p(x)|\le1\) on \([-1,1]\). Bernstein's
+inequality [5] gives
+
+\[
+ |p(\sigma)|\le d\arcsin\sigma\le\tfrac\pi2d\sigma,
+ \qquad
+ P_{\rm success}\le\frac{\pi^2d^2}{4M}.
+\]
+
+On failure the present converter emits the child null state. Its
+expectation of the observable \(R_A(h_s)\) is zero; on successful
+branches the expectation is at most one. The target child state has
+expectation one. Consequently trace-distance error at most \(\delta\)
+requires \(P_{\rm success}\ge1-2\delta\), and hence
+
+\[
+ d\ge\frac2\pi\sqrt{M(1-2\delta)}=\Omega(b!)
+ \quad\text{for fixed }\delta<\tfrac12.
+ \tag{local-converter-barrier}
+\]
+
+Thus §15's amplification cost is optimal up to a constant **within this
+normalized-stack/scalar-polynomial/failure-to-null architecture**.
+Adding copies, changing fixed subset weights, or optimizing the scalar
+amplification polynomial cannot improve its factorial order. This does
+not cover data-dependent instruments, new access to the combined image,
+or converters that use other correlations on their failure branches.
+
+### 16.2 The discarded registers contain correlations, not a readable shift
+
+Two distinct observations prevent an unjustified decision-to-converter
+shortcut.
+
+First, the entire \(B\)-only marginal on any number of parent inputs
+is maximally mixed, independently of \(s,u\). A procedure confined
+to those registers cannot learn \(u\), even adaptively. This does not
+prevent a converter from transferring correlations into \(A\).
+
+Second, throwing away \(B\) does leave a weak signal in \(A\),
+but it has a factorial sample penalty. There are exactly \(N\)
+fixed basis pairs under \(U_u\): they satisfy \(x=yu^{-1}\).
+Thus \(\operatorname{Tr}U_u=N\), **not zero**, and with
+\(N=b!\), \(d_A=|A\wr\mathbb Z_2|\),
+
+\[
+ \omega_s=\operatorname{Tr}_B\rho_{s,u}
+       =\frac{I+R_A(h_s)/N}{d_A}.
+\]
+
+Since \(R_A(h_s)\) is a traceless involution, its quantum
+chi-squared divergence from the maximally mixed state obeys the exact
+identity
+
+\[
+ \chi^2(\omega_s^{\otimes T}\Vert\tau_A^{\otimes T})
+       =(1+N^{-2})^T-1.
+\]
+
+Cauchy–Schwarz bounds trace distance by half the square root of this
+quantity. Any channel that sees only these weak \(A\) marginals
+and approximates both the hidden and null target outputs to error
+\(\delta<1/4\) must therefore satisfy
+
+\[
+ T\ge\frac{\log[1+(1-4\delta)^2]}{\log(1+N^{-2})}
+       =\Omega((b!)^2).
+ \tag{discarded-correlation-barrier}
+\]
+
+This uses contractivity and the target hidden/null distance \(1/2\).
+If the null output is exact, replace \(1-4\delta\) by
+\(1-2\delta\). The bound applies to arbitrary processing after
+discarding \(B\), not just a particular distillation circuit.
+It does not apply when the original \(A\)–\(B\) correlations
+are retained, as in §15.
+
+### 16.3 Choosing larger discarded factors improves the exponent
+
+The schedule in §15 made every local factorial at most \(\exp(O(m))\).
+That sufficient condition was stronger than necessary: a costly early
+converter has accumulated fewer outer amplification factors. Accounting
+for **prefix** costs permits larger discarded factors.
+
+An exactly specified schedule, needing only integer arithmetic, is
+
+\[
+ k=\lceil\log_2 n\rceil,\qquad h=\lfloor\log_2 k\rfloor,
+ \qquad b=\left\lfloor\frac{nh}{8k}\right\rfloor,
+ \qquad a=n-b \quad(n\ge64).
+\]
+
+Below 64 use the earlier schedule down to degree two. For \(n\ge64\),
+
+\[
+ \frac{n\log\log n}{64\log n}\le b
+       \le\frac{n\log\log n}{4\log n},\qquad b\le n/4.
+ \tag{integer-split-window}
+\]
+
+For completeness, \(\log n/\log2\le k\le
+(7/6)\log n/\log2\), and
+\((\log k)/(2\log2)\le h\le(\log k)/\log2\).
+The unfloored quantity is at least two. Rounding down loses at most a
+factor two, giving the displayed conservative constants.
+
+Write \(u=\log\log m\) and
+\(D_m=u-\log u+1+\log64\). The function
+\(\log\log n-\log\log\log n\) is increasing for
+\(n\ge64\). The binomial estimate
+\(\binom nb\le(en/b)^b\) yields
+
+\[
+ \tfrac12\log\binom nb\le\tfrac12bD_m.
+\]
+
+At a level with residual degree \(x\), preceding discarded factors
+sum to \(m-x\). The logarithm of the term charging this level's
+converter, **including this level's lifting factor**, is at most
+
+\[
+ \tfrac12(m-x+b)D_m+\log(b!)
+ \le\tfrac12mD_m-\tfrac38xD_m+\tfrac14xu
+ \le\tfrac12mD_m.
+\]
+
+The last inequality follows from \(3D_m\ge2u\); indeed
+\(u-3\log u+3+3\log64>0\) for \(u>0\).
+The terminal constant-size tail contributes only a constant. The schedule
+has \(O(\log^2m)\) levels, and the same sample, precision, and gate
+overhead accounting as §15 contributes \(O(\log^3m)=o(m)\)
+to the logarithm. Unrolling the sum of level costs proves
+\((\mathrm{optimized\text{-}subfactorial\text{-}decision})\).
+
+**What can split optimization alone achieve?** Consider only the stripped
+accounting recurrence
+
+\[
+ C(1)=C(2)=1,\qquad
+ C(n)=\min_{1\le b\le n-2}
+ \sqrt{\binom nb}\,[C(n-b)+b!].
+ \tag{optimized-stripped-recurrence}
+\]
+
+For any path let \(B=\max_i b_i\), let \(\ell\le2\) be
+its terminal degree, and let \(c\) be the logarithm of its cost.
+All terms are positive, so
+
+\[
+ c\ge\log(B!),\qquad
+ c\ge\tfrac12\left[\log(m!)-\sum_i\log(b_i!)-\log(\ell!)\right]
+ \ge\tfrac12m[\log(m/B)-1]-O(1).
+\]
+
+If \(c>m\log\log m\) the desired lower estimate is immediate.
+Otherwise \(\log(B!)\ge B(\log B-1)\) implies, for large \(m\),
+\(B\le4m\log\log m/\log m\). For \(B\ge\sqrt m\)
+use \(\log B-1\ge\tfrac14\log m\); the complementary case
+already satisfies this bound. Substitution proves
+
+\[
+ \log C(m)=\tfrac12m(\log\log m-\log\log\log m)+O(m).
+\]
+
+This is a matching upper/lower result for the **specified cost recurrence**.
+It is not a lower bound on quantum running time: it assumes the factorial
+local charge and the multiplicative square-root-index lifting charge.
+It tells us to change one of those operations, rather than continue tuning
+the split schedule in hopes of reaching \(\exp(O(m))\).
+
 ## Sources
 
 1. Beigi and König, *Simplified instantaneous non-local quantum computation
