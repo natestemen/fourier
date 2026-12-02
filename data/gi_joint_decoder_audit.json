@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "test_run": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/pytest -q",
+    "passed": 1730,
+    "new_tests": 74,
+    "elapsed_seconds": 49.81
+  },
+  "base_commit": "3f1b84aa2a4193566c923ee5feccc9771036f2cd",
+  "python": "3.13.5",
+  "numpy": "2.4.2",
+  "scipy": "1.17.0",
+  "source_sha256": {
+    "experiments/gi_joint_decoder_audit.py": "8c7123074f4a3a660379a1cdaa1ceaa1b6cf746a2bf151558f1ea3776e7037db",
+    "experiments/gi_binary_quotient.py": "dd231b8b1b7092e415d090af4c7f9d26fa4fedc460794ee813be88001201b49d",
+    "experiments/gi_product_batch_probe.py": "de0e5937f9577ccd1570a3846ac458a22bfe1cf6eedfa6f6a65f880b4e239aef",
+    "experiments/gi_pgm_probe.py": "f0a10c422cf4e633bdc9179c21d1266f906909fe8bd388ee685aa5c211fd8b8b",
+    "experiments/alternative_qft_probe.py": "9624cfbbca773bef21fbe092176c501b201e76cf450865945d9f5fd382337783",
+    "tests/test_gi_joint_decoder_audit.py": "cb2f597ed0aa0944da9f8dca0d61d03384e231c8aad0c3d604abbc6688cd9a81",
+    "tests/test_gi_binary_quotient.py": "7a30c493f3f5b1a6206b90ec1cda282e1b6f49cb31bc6dd1cdb0928604e47017"
+  },
+  "two_runs_identical": true,
+  "numerical_cases": 16,
+  "binary_conditional_branches": 2113,
+  "exact_parameter_examples": {
+    "quotient_sample_bounds": [
+      {
+        "discarded_factor_order": 2,
+        "trace_distance_error": "0",
+        "required_two_to_input_copies": "3",
+        "minimum_input_copies_lower_bound": 2,
+        "scope": "Necessary for a state-only quotient converter; no gate lower bound or construction."
+      },
+      {
+        "discarded_factor_order": 2,
+        "trace_distance_error": "1/32",
+        "required_two_to_input_copies": "81/32",
+        "minimum_input_copies_lower_bound": 2,
+        "scope": "Necessary for a state-only quotient converter; no gate lower bound or construction."
+      },
+      {
+        "discarded_factor_order": 3628800,
+        "trace_distance_error": "0",
+        "required_two_to_input_copies": "3628801",
+        "minimum_input_copies_lower_bound": 22,
+        "scope": "Necessary for a state-only quotient converter; no gate lower bound or construction."
+      },
+      {
+        "discarded_factor_order": 3628800,
+        "trace_distance_error": "1/32",
+        "required_two_to_input_copies": "2778301",
+        "minimum_input_copies_lower_bound": 22,
+        "scope": "Necessary for a state-only quotient converter; no gate lower bound or construction."
+      },
+      {
+        "discarded_factor_order": 15511210043330985984000000,
+        "trace_distance_error": "0",
+        "required_two_to_input_copies": "15511210043330985984000001",
+        "minimum_input_copies_lower_bound": 84,
+        "scope": "Necessary for a state-only quotient converter; no gate lower bound or construction."
+      },
+      {
+        "discarded_factor_order": 15511210043330985984000000,
+        "trace_distance_error": "1/32",
+        "required_two_to_input_copies": "11875770189425286144000001",
+        "minimum_input_copies_lower_bound": 84,
+        "scope": "Necessary for a state-only quotient converter; no gate lower bound or construction."
+      },
+      {
+        "discarded_factor_order": 30414093201713378043612608166064768844377641568960512000000000000,
+        "trace_distance_error": "0",
+        "required_two_to_input_copies": "30414093201713378043612608166064768844377641568960512000000000001",
+        "minimum_input_copies_lower_bound": 215,
+        "scope": "Necessary for a state-only quotient converter; no gate lower bound or construction."
+      },
+      {
+        "discarded_factor_order": 30414093201713378043612608166064768844377641568960512000000000000,
+        "trace_distance_error": "1/32",
+        "required_two_to_input_copies": "23285790107561805064640903127143338646476631826235392000000000001",
+        "minimum_input_copies_lower_bound": 214,
+        "scope": "Necessary for a state-only quotient converter; no gate lower bound or construction."
+      }
+    ],
+    "syndrome_statistics": [
+      {
+        "candidate_count": 24,
+        "copies": 13,
+        "syndromes": 8192,
+        "hidden_zero_probability": "8215/196608",
+        "hidden_each_nonzero_probability": "23/196608",
+        "null_each_probability": "1/8192",
+        "total_variation": "8191/196608",
+        "classical_sample_scale": "3081/128",
+        "sample_scale_scope": "Theta at constant error for N>=2, q>=2; independent syndrome outputs only, not arbitrary measurements."
+      },
+      {
+        "candidate_count": 3628800,
+        "copies": 30,
+        "syndromes": 1073741824,
+        "hidden_zero_probability": "17101121/61847529062400",
+        "hidden_each_nonzero_probability": "3628799/3896394330931200",
+        "null_each_probability": "1/1073741824",
+        "total_variation": "17043521/61847529062400",
+        "classical_sample_scale": "59655189825/16384",
+        "sample_scale_scope": "Theta at constant error for N>=2, q>=2; independent syndrome outputs only, not arbitrary measurements."
+      },
+      {
+        "candidate_count": 15511210043330985984000000,
+        "copies": 92,
+        "syndromes": 4951760157141521099596496896,
+        "hidden_zero_probability": "331151424478990139038699793/5120519458774652230700071125950682337071700377600000",
+        "hidden_each_nonzero_probability": "15511210043330985983999999/76807791881619783460501066889260235056075505664000000",
+        "null_each_probability": "1/4951760157141521099596496896",
+        "total_variation": "330117343809434739973099793/5120519458774652230700071125950682337071700377600000",
+        "classical_sample_scale": "4379693877958067986843866635559029390625/281474976710656",
+        "sample_scale_scope": "Theta at constant error for N>=2, q>=2; independent syndrome outputs only, not arbitrary measurements."
+      },
+      {
+        "candidate_count": 30414093201713378043612608166064768844377641568960512000000000000,
+        "copies": 223,
+        "syndromes": 13479973333575319897333507543509815336818572211270286240551805124608,
+        "hidden_zero_probability": "13510387426777033275377120151675880105662949852839246752551805124607/409981165323970758915547139452486390082239917960088617353475916782954345598910516049052773288444590163124295949191479296000000000000",
+        "hidden_each_nonzero_probability": "30414093201713378043612608166064768844377641568960511999999999999/409981165323970758915547139452486390082239917960088617353475916782954345598910516049052773288444590163124295949191479296000000000000",
+        "null_each_probability": "1/13479973333575319897333507543509815336818572211270286240551805124608",
+        "total_variation": "13479973333575319897333507543509815336818572211270286240551805124607/409981165323970758915547139452486390082239917960088617353475916782954345598910516049052773288444590163124295949191479296000000000000",
+        "classical_sample_scale": "20745460672031776740736502929073887218563395955168230689009280303481056445047303907790878370910400390625/680564733841876926926749214863536422912",
+        "sample_scale_scope": "Theta at constant error for N>=2, q>=2; independent syndrome outputs only, not arbitrary measurements."
+      }
+    ]
+  },
+  "syndrome_blocks": [
+    {
+      "m_a": 2,
+      "m_b": 2,
+      "labels_a": [
+        0
+      ],
+      "labels_b": [
+        0
+      ],
+      "dimension": 8,
+      "syndromes": 2,
+      "child_a_normalization_error": 0.0,
+      "child_b_normalization_error": 0.0,
+      "max_composition_error": 0.0,
+      "global_normalization_error": 0.0
+    },
+    {
+      "m_a": 2,
+      "m_b": 2,
+      "labels_a": [
+        0,
+        0
+      ],
+      "labels_b": [
+        0,
+        0
+      ],
+      "dimension": 64,
+      "syndromes": 4,
+      "child_a_normalization_error": 0.0,
+      "child_b_normalization_error": 0.0,
+      "max_composition_error": 0.0,
+      "global_normalization_error": 0.0
+    },
+    {
+      "m_a": 3,
+      "m_b": 2,
+      "labels_a": [
+        0
+      ],
+      "labels_b": [
+        0
+      ],
+      "dimension": 16,
+      "syndromes": 2,
+      "child_a_normalization_error": 0.0,
+      "child_b_normalization_error": 0.0,
+      "max_composition_error": 0.0,
+      "global_normalization_error": 0.0
+    },
+    {
+      "m_a": 3,
+      "m_b": 2,
+      "labels_a": [
+        0,
+        0
+      ],
+      "labels_b": [
+        0,
+        0
+      ],
+      "dimension": 256,
+      "syndromes": 4,
+      "child_a_normalization_error": 0.0,
+      "child_b_normalization_error": 0.0,
+      "max_composition_error": 3.700743415417188e-17,
+      "global_normalization_error": 0.0
+    },
+    {
+      "m_a": 3,
+      "m_b": 3,
+      "labels_a": [
+        0
+      ],
+      "labels_b": [
+        0
+      ],
+      "dimension": 32,
+      "syndromes": 2,
+      "child_a_normalization_error": 0.0,
+      "child_b_normalization_error": 0.0,
+      "max_composition_error": 8.722735881576528e-18,
+      "global_normalization_error": 0.0
+    }
+  ],
+  "regular_mixtures": [
+    {
+      "m_a": 1,
+      "m_b": 2,
+      "copies": 1,
+      "dimension": 8,
+      "discarded_factor_order": 2,
+      "chi_squared": 0.5,
+      "chi_squared_formula": 0.5,
+      "chi_squared_error": 0.0,
+      "trace_distance": 0.25,
+      "trace_distance_bound": 0.3535533905932738,
+      "syndrome_law_error": 0.0,
+      "null_syndrome_error": 0.0,
+      "mixture_trace_error": 0.0
+    },
+    {
+      "m_a": 1,
+      "m_b": 2,
+      "copies": 2,
+      "dimension": 64,
+      "discarded_factor_order": 2,
+      "chi_squared": 1.5,
+      "chi_squared_formula": 1.5,
+      "chi_squared_error": 0.0,
+      "trace_distance": 0.5625,
+      "trace_distance_bound": 0.6123724356957945,
+      "syndrome_law_error": 0.0,
+      "null_syndrome_error": 0.0,
+      "mixture_trace_error": 0.0
+    },
+    {
+      "m_a": 1,
+      "m_b": 2,
+      "copies": 3,
+      "dimension": 512,
+      "discarded_factor_order": 2,
+      "chi_squared": 3.5,
+      "chi_squared_formula": 3.5,
+      "chi_squared_error": 0.0,
+      "trace_distance": 0.765625,
+      "trace_distance_bound": 0.9354143466934853,
+      "syndrome_law_error": 0.0,
+      "null_syndrome_error": 0.0,
+      "mixture_trace_error": 0.0
+    },
+    {
+      "m_a": 2,
+      "m_b": 2,
+      "copies": 1,
+      "dimension": 32,
+      "discarded_factor_order": 2,
+      "chi_squared": 0.5,
+      "chi_squared_formula": 0.5,
+      "chi_squared_error": 0.0,
+      "trace_distance": 0.25,
+      "trace_distance_bound": 0.3535533905932738,
+      "syndrome_law_error": 0.0,
+      "null_syndrome_error": 0.0,
+      "mixture_trace_error": 0.0
+    },
+    {
+      "m_a": 1,
+      "m_b": 3,
+      "copies": 1,
+      "dimension": 72,
+      "discarded_factor_order": 6,
+      "chi_squared": 0.16666666666666696,
+      "chi_squared_formula": 0.16666666666666666,
+      "chi_squared_error": 3.0531133177191805e-16,
+      "trace_distance": 0.13888888888888895,
+      "trace_distance_bound": 0.2041241452319315,
+      "syndrome_law_error": 1.1102230246251565e-16,
+      "null_syndrome_error": 0.0,
+      "mixture_trace_error": 2.220446049250313e-16
+    }
+  ],
+  "support_syndrome_witness": {
+    "m": 3,
+    "copies": 3,
+    "wreath_labels": [
+      0,
+      0,
+      0
+    ],
+    "dimension": 64,
+    "each_support_rank": 39,
+    "sum_spectrum_error": 1.1546319456101628e-14,
+    "sum_min_eigenvalue": 2.6666666666666643,
+    "sum_max_eigenvalue": 8.000000000000004,
+    "commutator_operator_norm": 0.3142696805273546,
+    "scope": "One fully specified Fourier block; no claim about all normalized support instruments."
+  },
+  "binary_quotient_cases": [
+    {
+      "m": 1,
+      "binary_bits": 0,
+      "binary_group_order": 1,
+      "child_group_order": 2,
+      "source_group_order": 2,
+      "input_states_per_output": 1,
+      "hidden_parameter_pairs": 1,
+      "syndrome_sequences": 1,
+      "checked_conditional_branches": 1,
+      "accepted_outcome_probability": 1.0,
+      "possible_selected_subset_sizes": [
+        1
+      ],
+      "max_fusions": 0,
+      "binary_transform_orthogonality_error": 0.0,
+      "uniform_outcome_probability_error": 0.0,
+      "conditional_signed_state_error": 0.0,
+      "conditional_null_state_error": 0.0,
+      "all_hidden_output_branches_error": 0.0,
+      "all_null_output_branches_error": 0.0,
+      "disjoint_block_independence_reason": "Every conditional output is the same child state; fresh input blocks and independent processing give product outputs.",
+      "retained_environment_warning": "A Stinespring implementation retains syndrome, unused-input, and fusion-relative records; it is not a clean reflection.",
+      "warning": "Exact-channel algebra checked densely; no general nonabelian-factor decoder or factorial-free S_n algorithm is established."
+    },
+    {
+      "m": 2,
+      "binary_bits": 1,
+      "binary_group_order": 2,
+      "child_group_order": 8,
+      "source_group_order": 32,
+      "input_states_per_output": 2,
+      "hidden_parameter_pairs": 4,
+      "syndrome_sequences": 4,
+      "checked_conditional_branches": 16,
+      "accepted_outcome_probability": 1.0,
+      "possible_selected_subset_sizes": [
+        1,
+        2
+      ],
+      "max_fusions": 1,
+      "binary_transform_orthogonality_error": 4.440892098500626e-16,
+      "uniform_outcome_probability_error": 1.1102230246251565e-16,
+      "conditional_signed_state_error": 0.0,
+      "conditional_null_state_error": 0.0,
+      "all_hidden_output_branches_error": 0.0,
+      "all_null_output_branches_error": 0.0,
+      "disjoint_block_independence_reason": "Every conditional output is the same child state; fresh input blocks and independent processing give product outputs.",
+      "retained_environment_warning": "A Stinespring implementation retains syndrome, unused-input, and fusion-relative records; it is not a clean reflection.",
+      "warning": "Exact-channel algebra checked densely; no general nonabelian-factor decoder or factorial-free S_n algorithm is established."
+    },
+    {
+      "m": 2,
+      "binary_bits": 2,
+      "binary_group_order": 4,
+      "child_group_order": 8,
+      "source_group_order": 128,
+      "input_states_per_output": 3,
+      "hidden_parameter_pairs": 8,
+      "syndrome_sequences": 64,
+      "checked_conditional_branches": 512,
+      "accepted_outcome_probability": 1.0,
+      "possible_selected_subset_sizes": [
+        1,
+        2,
+        3
+      ],
+      "max_fusions": 2,
+      "binary_transform_orthogonality_error": 0.0,
+      "uniform_outcome_probability_error": 0.0,
+      "conditional_signed_state_error": 0.0,
+      "conditional_null_state_error": 0.0,
+      "all_hidden_output_branches_error": 0.0,
+      "all_null_output_branches_error": 0.0,
+      "disjoint_block_independence_reason": "Every conditional output is the same child state; fresh input blocks and independent processing give product outputs.",
+      "retained_environment_warning": "A Stinespring implementation retains syndrome, unused-input, and fusion-relative records; it is not a clean reflection.",
+      "warning": "Exact-channel algebra checked densely; no general nonabelian-factor decoder or factorial-free S_n algorithm is established."
+    },
+    {
+      "m": 3,
+      "binary_bits": 1,
+      "binary_group_order": 2,
+      "child_group_order": 72,
+      "source_group_order": 288,
+      "input_states_per_output": 2,
+      "hidden_parameter_pairs": 12,
+      "syndrome_sequences": 4,
+      "checked_conditional_branches": 48,
+      "accepted_outcome_probability": 1.0,
+      "possible_selected_subset_sizes": [
+        1,
+        2
+      ],
+      "max_fusions": 1,
+      "binary_transform_orthogonality_error": 4.440892098500626e-16,
+      "uniform_outcome_probability_error": 1.6653345369377348e-16,
+      "conditional_signed_state_error": 4.163336342344337e-17,
+      "conditional_null_state_error": 2.943923360032078e-17,
+      "all_hidden_output_branches_error": 2.2898349882893854e-16,
+      "all_null_output_branches_error": 1.619157848017643e-16,
+      "disjoint_block_independence_reason": "Every conditional output is the same child state; fresh input blocks and independent processing give product outputs.",
+      "retained_environment_warning": "A Stinespring implementation retains syndrome, unused-input, and fusion-relative records; it is not a clean reflection.",
+      "warning": "Exact-channel algebra checked densely; no general nonabelian-factor decoder or factorial-free S_n algorithm is established."
+    },
+    {
+      "m": 3,
+      "binary_bits": 2,
+      "binary_group_order": 4,
+      "child_group_order": 72,
+      "source_group_order": 1152,
+      "input_states_per_output": 3,
+      "hidden_parameter_pairs": 24,
+      "syndrome_sequences": 64,
+      "checked_conditional_branches": 1536,
+      "accepted_outcome_probability": 1.0,
+      "possible_selected_subset_sizes": [
+        1,
+        2,
+        3
+      ],
+      "max_fusions": 2,
+      "binary_transform_orthogonality_error": 0.0,
+      "uniform_outcome_probability_error": 5.551115123125783e-17,
+      "conditional_signed_state_error": 4.163336342344337e-17,
+      "conditional_null_state_error": 2.943923360032078e-17,
+      "all_hidden_output_branches_error": 5.828670879282072e-16,
+      "all_null_output_branches_error": 4.1214927040449093e-16,
+      "disjoint_block_independence_reason": "Every conditional output is the same child state; fresh input blocks and independent processing give product outputs.",
+      "retained_environment_warning": "A Stinespring implementation retains syndrome, unused-input, and fusion-relative records; it is not a clean reflection.",
+      "warning": "Exact-channel algebra checked densely; no general nonabelian-factor decoder or factorial-free S_n algorithm is established."
+    }
+  ],
+  "evidence": {
+    "proved_in_note": "Explicit binary quotient specialization; optimal exact copy count; canonical syndrome composition; conditional exp(O(m)) recurrence.",
+    "not_proved": "No exp(O(m)) decoder or quotient converter for balanced general symmetric-group factors; no improved unconditional S_n runtime.",
+    "implementation": "Guarded classical matrix references and exact arithmetic, not a complete finite-gate quantum compiler.",
+    "review": "AI-assisted research with independent internal checks, not external peer review or novelty certification. Main QFT manuscript unchanged."
+  },
+  "primary_source": {
+    "url": "https://doi.org/10.1007/s11128-023-04228-2",
+    "scope": "Section 2.4 subgroup restriction; Lemma 2 central elementary-abelian quotient conversion. Binary construction is an explicit specialization."
+  }
+}

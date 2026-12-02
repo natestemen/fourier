@@ -92,6 +92,16 @@ The target is now a coherent shared-flip product-group decoder, with explicit
 completeness, soundness, sample, gate and workspace requirements. See
 [`data/gi_nonfactorial_audit.json`](data/gi_nonfactorial_audit.json).
 
+Joint-decoder follow-up: [`§14`](gi-pgm-note.md#14-joint-decoding-by-quotient-conversion-an-optimal-binary-step)
+constructs a lossless **binary-factor quotient converter**. For arbitrary A,
+it turns d+1 supplied states over (A × F₂ᵈ) wr Z₂ into one A wr Z₂ state,
+preserves the null hypothesis, and has polynomial coherent cost. A matching
+information bound proves d+1 copies optimal for exact conversion. Extending
+this operation to the balanced nonabelian factor S_b with exp(O(m)) cost
+would give the desired exp(O(m)) recurrence; **that extension remains open**.
+Retaining ordinary child syndromes alone reproduces the original factorial
+normalization. See [`data/gi_joint_decoder_audit.json`](data/gi_joint_decoder_audit.json).
+
 ## Research history
 
 Circuit decompositions of **A-matrices**: the k×k orthogonal matrices A(λ)

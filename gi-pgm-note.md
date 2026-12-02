@@ -1662,6 +1662,310 @@ and a regression test now checks the saved integers. This checkpoint is AI-assis
 research with internal independent checks, not external peer review.
 The main QFT manuscript and its asymptotic claim are unchanged.
 
+## 14. Joint decoding by quotient conversion: an optimal binary step
+
+The balanced target remains open: we have **not** constructed an
+\(\exp(O(m))\) decoder for
+\((S_a\times S_b)\wr\mathbb Z_2\). This pass does establish a
+lossless way to combine correlated states when the factor being removed is
+elementary binary. Unlike the projector compression in §13.3, it succeeds
+deterministically, and its supplied-state count is optimal. The proof also
+identifies a specific extension which would suffice for the desired runtime.
+
+### 14.1 The right interface: remove a factor, but keep its coherence
+
+Put \(G_{A,B}=(A\times B)\wr\mathbb Z_2\) and
+\(G_A=A\wr\mathbb Z_2\). We seek a channel, independent of the
+unknown \(s\in A,u\in B\), with the behavior
+
+\[
+ \rho_{(s,u)}^{\otimes T}\longmapsto\rho_s^A,
+ \qquad \tau_{A,B}^{\otimes T}\longmapsto\tau_A,
+ \quad \tau_J=I/|G_J|.
+ \tag{quotient-interface}
+\]
+
+Both requirements matter: a procedure that always prepares some hidden
+state would not solve the decision problem. The channel must use supplied
+mixed states, not an oracle preparing their unknown purifications. Its
+measurement records and discarded registers may be kept as environment
+when implementing a coherent dilation.
+
+Group-theoretically, this quotients the normal kernel \(B\times B\).
+Ordinary partial trace is not this operation: it generally destroys the
+shared-flip coherence. Known subgroup-state conversions distinguish
+restriction from quotienting; Imran and Ivanyos give a constructive
+zero-sum conversion for a *central elementary-abelian* kernel [17, Lemma 2].
+Our kernel need not be central, and for \(B=S_b\) it is nonabelian.
+Their theorem cannot simply be applied to it.
+
+### 14.2 Exact binary-factor conversion in \(d+1\) copies
+
+**Proposition (explicit binary quotient specialization).** For any finite group \(A\) with
+efficient reversible multiplication and inversion, and
+\(E=\mathbb F_2^d\), there is an exact channel satisfying
+\((\mathrm{quotient\text{-}interface})\) with \(B=E\) and
+\(T=d+1\). Its arithmetic and workspace are polynomial in
+\(d\) and the register size of \(A\), including reversible
+classical processing. It uses no nonabelian QFT.
+
+Although the full kernel \(E\times E\) is not generally central,
+its diagonal subgroup \(\{(u,u):u\in E\}\) **is central**.
+Quotienting that subgroup gives \(G_A\times E\); the surviving
+\(E\) coordinate is an irrelevant uniform spectator. Thus this
+construction is an explicit specialization of the central conversion in
+[17], followed by discarding that spectator, not a solution of the general
+noncentral quotient problem. The diagonal subgroup of \(S_b\times S_b\)
+is not central for \(b\ge3\).
+
+Here is the construction, starting with the elementary operations.
+
+1. **Read a phase label without reading the hidden parameter.** In ordinary
+   wreath coordinates, write the two \(E\) registers as \(v,w\).
+   Because \(u^{-1}=u\), the hidden involution translates both by
+   \(u\), regardless of the flip. Change coordinates to
+   \((v,v+w)\), apply Hadamards to \(v\), and measure its Fourier
+   label \(\ell\in\mathbb F_2^d\). This label is uniform under
+   both hypotheses. After ignoring the other \(E\) register, the
+   remaining state on \(G_A\) is
+   \[
+     \rho_{h_s}^{\varepsilon}
+       =\frac{I+\varepsilon R(h_s)}{|G_A|},
+     \qquad \varepsilon=(-1)^{\ell\cdot u}.
+   \]
+   We know \(\ell\), not \(\varepsilon\). Under the null
+   hypothesis the child is exactly \(\tau_A\), for every label.
+   There is no rejected Fourier outcome.
+
+2. **Find labels whose unknown signs cancel.** From \(d+1\) copies,
+   form the \(d\)-by-\((d+1)\) binary matrix with columns
+   \(\ell_i\). Gaussian elimination finds a nonempty set \(J\)
+   with \(\sum_{i\in J}\ell_i=0\). Consequently
+   \(\prod_{i\in J}\varepsilon_i=1\), for every unknown \(u\).
+
+3. **Multiply signs by fusing states.** For a common nonidentity involution
+   \(h\), apply the reversible coordinate change
+   \[
+     |x,y\rangle\longmapsto|x,yx^{-1}\rangle
+   \]
+   to two signed states and ignore the relative coordinate. Exactly,
+   \[
+     \rho_h^{\varepsilon_1}\otimes\rho_h^{\varepsilon_2}
+       \longmapsto\rho_h^{\varepsilon_1\varepsilon_2}.
+     \tag{signed-fusion}
+   \]
+   To verify this, expand each input in the terms \(I,R(h)\).
+   Tracing the relative coordinate kills terms where only one original
+   register is multiplied by \(h\). The identity term survives, and
+   simultaneous multiplication becomes \(R(h)\) on the retained
+   register. This also proves that a null input in either slot yields a
+   null output. Fuse the states indexed by \(J\), leaving one unsigned
+   \(\rho_s^A\).
+
+Conditioned on all Fourier labels, the child states are a tensor product
+of the indicated signed states. Thus choosing \(J\) from those labels
+does not invalidate the fusion argument. Under the null, every conditional
+child state is null, so the same nonempty fusion gives null. Disjoint input
+blocks produce independent output copies.
+
+**Worked example.** If \(d=2\) and the three labels are
+\((1,0),(0,1),(1,1)\), choose all three. For hidden
+\(u=(1,0)\), the signs are \(-,+,-\); for
+\(u=(1,1)\), they are \(-,-,+\). Their product is \(+\)
+in both cases, and in fact for all four possible \(u\). If a label is
+zero, that one copy already has positive sign. If two labels coincide,
+their pair suffices. Three copies guarantee a choice in every case.
+
+For coherent use, replace reading the labels by storing them, compute
+\(J\) reversibly, and condition the fusion circuit on it. Keep all
+relative coordinates, unused inputs, and elimination records. They are not
+automatically clean ancillas; the complete circuit and its inverse provide
+the dilation needed by §13.2. There are at most \(d\) group fusions,
+\(O(d^2)\) binary Fourier/coordinate operations, and polynomial
+reversible elimination overhead. No factorial-size matrix is compiled.
+
+### 14.3 A sample lower bound, and tightness of the binary construction
+
+**Proposition (quotient sample bound).** Suppose a state-only channel on
+\(T\) inputs approximates both outputs in
+\((\mathrm{quotient\text{-}interface})\) within trace distance
+\(\delta<1/4\), uniformly for all hidden parameters. Then
+
+\[
+  2^T\ \ge\ 1+|B|(1-4\delta)^2.
+  \tag{quotient-samples}
+\]
+
+This is an information bound on this *conversion task*, not a time lower
+bound for HSP. Fix \(s\), average the same unknown \(u\) over
+all copies, and write
+\(\sigma_{s,T}=|B|^{-1}\sum_u\rho_{(s,u)}^{\otimes T}\).
+If \(D=|G_{A,B}|^T\), the regular-state overlaps give
+
+\[
+ D\operatorname{Tr}\sigma_{s,T}^2-1
+   =\frac{2^T-1}{|B|},\qquad
+ \tfrac12\|\sigma_{s,T}-I/D\|_1
+   \le\tfrac12\sqrt{\frac{2^T-1}{|B|}}.
+\]
+
+The second inequality is Cauchy--Schwarz. The desired child hidden state
+and child null state have trace distance exactly \(1/2\).
+Convexity, the two approximation errors, and contractivity of trace distance
+therefore require input distance at least \(1/2-2\delta\).
+Squaring proves the claim. Crucially, this averages *after* tensoring;
+averaging the parameter independently in each copy describes a different input.
+
+For exact conversion of \(E=\mathbb F_2^d\), the bound is
+\(T\ge\lceil\log_2(2^d+1)\rceil=d+1\). Thus §14.2 is
+**copy-optimal among all exact channels with the stated null-preservation
+requirement**, not just among linear-algebra constructions. We make no
+claim of a new general zero-sum method; the specific construction and
+optimality argument here are supplied explicitly for audit.
+
+### 14.4 Why retaining all ordinary child syndromes still costs factorial time
+
+Another attempted joint construction measures child syndromes and retains
+their XOR. It is normalized and implementable, but has an exact cancellation
+of the hoped-for gain. Let \(q=2^t\), let \(Z^x\) apply the phase
+mask \(x\) to the \(t\) flips, and let
+\(F_X=\sum_sQ_s^X\), \(N_X=|X|\). The canonical syndrome POVM is
+
+\[
+ E_X(x)=Z^xF_XZ^x/N_X,\qquad \sum_xE_X(x)=I.
+\]
+
+It can be implemented by choosing a uniform candidate and measuring its
+\(t\) commuting signs. For the flip-copying isometry \(V\) of
+§13.3, retaining the XOR \(y\) of both child outcomes gives exactly
+
+\[
+ \sum_xV^\dagger\bigl(E_A(x)\otimes E_B(x+y)\bigr)V
+       =\frac{Z^yF_{A\times B}Z^y}{N_AN_B}.
+ \tag{syndrome-composition}
+\]
+
+Indeed, compression of each signed candidate pair contributes
+\(Q_{(s,u)}^{x+(x+y)}/q=Q_{(s,u)}^y/q\); the \(q\) choices
+of \(x\) remove that factor but not \(N_AN_B\). We have
+reconstructed the original global normalized measurement, not improved it.
+
+For a full regular hidden input, with \(N=N_AN_B\), its entire
+syndrome distribution is
+
+\[
+ p(y)=\frac1N\mathbf1_{y=0}+\frac{1-1/N}{q};
+ \qquad p_0(y)=\frac1q\quad\text{under the null}.
+\]
+
+Conditioned on a nonzero result the distributions coincide, so only the bit
+\(y=0\) carries decision information. Their total-variation distance
+is \((q-1)/(Nq)\). For \(N,q\ge2\), the squared Hellinger
+distance is \(\Theta(1/(N+N^2/q))\); product affinities give
+\(\Theta(N+N^2/q)\) independent measurement outputs for constant
+error. In particular \(q\ge N\) still needs \(\Theta(N)\)
+outputs. Coherent amplification of the zero outcome is the original
+normalized-frame access of §3, not a new faster primitive. These statements
+concern this instrument with only its syndrome retained, not arbitrary joint
+processing of its quantum remainder or candidate records.
+
+Replacing frames by their supports does not make these outcomes ordinary
+classical membership lists. In a specified three-copy \(S_3\) Fourier
+block, a dense calculation gives commutator norm
+\(\|[P_0,P_{001}]\|\approx0.31426968\), clearly nonzero.
+Their sum over masks is nonscalar, with numerical eigenvalues matching
+\(8/3,32/9,4,16/3,8\). Normalizing them as
+\(S^{-1/2}P_xS^{-1/2}\), \(S=\sum_xP_x\), introduces a further
+coherent operator to implement. This witness does not rule out that approach;
+it rules out assuming a common nondemolition membership basis for free.
+
+### 14.5 The recurrence that would actually give \(\exp(O(m))\)
+
+Here is a sufficient, quantitatively checkable next theorem. Suppose for
+every balanced split \(a=\lceil m/2\rceil,b=m-a\), a uniform
+converter satisfying \((\mathrm{quotient\text{-}interface})\) for
+\(A=S_a,B=S_b\) uses \(\exp(O(m))\) gates and supplied states.
+Suppose it has a coherent dilation, with all retained workspace counted.
+Then subgroup restriction, this converter, and the child decoder imply
+an \(\exp(O(m))\) supplied-state decision algorithm for \(S_m\).
+
+To see the resource accounting, let \(F(m),T(m)\) be the gates and
+supplied states for constant decision error. The balanced index is
+\(L=\binom ma\le2^m\). Boost the child decoder with
+\(k=O(\log L)=O(m)\) independent runs to error
+\(\eta/2\), where \(\eta=\Theta(1/L)\). Produce its
+\(kT(a)\) child states from disjoint converter blocks. Apply §13.2.
+Amplification repeats the coherent batch circuit \(O(\sqrt L)\)
+times, but does **not** consume fresh input states at each invocation.
+Including polynomial coordinate costs yields
+
+\[
+ T(m)\le e^{O(m)}T(a),\qquad
+ F(m)\le e^{O(m)}\bigl(F(a)+T(a)\bigr).
+\]
+
+The sizes along a recursion path sum to \(O(m)\), so both costs
+are \(e^{O(m)}\), not \(e^{O(m\log m)}\). Workspace is at
+most exponential from this accounting; a polynomial bound is not implied.
+
+An approximate converter also suffices if its costs are
+\(e^{O(m)}\operatorname{poly}(\log(1/\delta))\): take
+\(\delta\le\eta/[2kT(a)]\). The product-output error is then at
+most \(\eta/2\), and inductively \(\log(1/\delta)=O(m)\).
+The lifting theorem applies to the actual fixed unitary dilation; it does
+not assume diamond-norm closeness of the channel inside every Grover step.
+Gate-synthesis and inverse-circuit errors still need their own coherent
+budget, with \(e^{-O(m)}\) accuracy sufficient at each level.
+
+The binary theorem supplies this interface only for \(B=\mathbb F_2^d\).
+It does not supply it for \(B=S_b\). Binary batches remove only an
+\(e^{O(m)}\)-sized part of the candidate family, so the best
+unconditional bound established here remains
+\(\sqrt{m!/2^{\lfloor m/2\rfloor}}\operatorname{poly}(m,\log(1/\epsilon))\).
+The next constructive target is therefore **nonabelian quotient conversion**,
+not another independent combination of child support projectors.
+
+A simple exact quotient construction illustrates the remaining cost.
+For a normal subgroup \(N\triangleleft G\), project onto
+\(P_N=|N|^{-1}\sum_{n\in N}R(n)\). If the hidden subgroup is
+\(H\), the normalized successful output is the subgroup state for
+\(HN\), with probability \(|H\cap N|/|N|\). This follows directly
+by multiplying the two subgroup averages. For
+\(N=S_b\times S_b\) and our order-two flip subgroup, that probability
+is \(1/(b!)^2\). Nor does a single invariant projection on a fixed
+\(t\)-copy batch improve this probability:
+
+\[
+ \operatorname{Tr}\!\left[
+    \left(\frac1{|N|}\sum_{n\in N}R(n)^{\otimes t}\right)
+       \rho_H^{\otimes t}\right]
+ =\frac1{|N|}\sum_{n\in N}\mathbf1_H(n)^t
+ =\frac{|H\cap N|}{|N|},\qquad t\ge1.
+\]
+
+This is only a baseline projection calculation; its accepted multicopy
+output has not been claimed to be a single quotient state. It leaves open
+adaptive selection or coherent combination of many subsets. The binary
+algorithm succeeds precisely because it selects a cancelling subset from
+known scalar labels. Nonabelian Fourier labels carry matrix-valued actions,
+and we do not have an equally efficient cancellation procedure. A fast QFT
+by itself does not perform that cancellation.
+
+### 14.6 Verification scope
+
+The binary conversion has an algebraic channel proof, a reversible-circuit
+description, and bounded numerical checks. The separate joint-decoder audit
+checks signed syndrome composition, full regular-space mixture moments,
+large exact sample bounds, and the noncommuting support witness. These
+classical references do not compile a balanced symmetric-group decoder.
+The reproducibility record is `data/gi_joint_decoder_audit.json`.
+Its 16 numerical cases were run twice with identical results, including
+2,113 conditional binary-conversion branches. The full suite passes
+**1,730 tests**, with 74 new checks in this checkpoint. Saved source
+fingerprints and large exact integer resource counts were verified separately.
+This is AI-assisted exploratory research with independent internal checks,
+not external peer review or a novelty certificate. The QFT paper is unchanged.
+
 ## Sources
 
 1. Beigi and König, *Simplified instantaneous non-local quantum computation
