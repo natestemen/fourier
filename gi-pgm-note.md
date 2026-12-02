@@ -1664,6 +1664,10 @@ The main QFT manuscript and its asymptotic claim are unchanged.
 
 ## 14. Joint decoding by quotient conversion: an optimal binary step
 
+*Checkpoint note: §15 subsequently improves the unconditional runtime and
+constructs an approximate nonabelian converter. The binary theorem and exact
+obstructions below remain valid.*
+
 The balanced target remains open: we have **not** constructed an
 \(\exp(O(m))\) decoder for
 \((S_a\times S_b)\wr\mathbb Z_2\). This pass does establish a
@@ -1965,6 +1969,378 @@ Its 16 numerical cases were run twice with identical results, including
 fingerprints and large exact integer resource counts were verified separately.
 This is AI-assisted exploratory research with independent internal checks,
 not external peer review or a novelty certificate. The QFT paper is unchanged.
+
+## 15. Approximate nonabelian conversion gives a subfactorial decision bound
+
+**Main result of this pass.** For the supplied-state decision promise on
+\(S_m\wr\mathbb Z_2\), distinguishing the identity subgroup from
+\(\{e,(s,s^{-1},1)\}\), we derive a uniform coherent algorithm with
+constant error and
+
+\[
+ \boxed{\quad F(m)\le
+   \exp\!\left(\tfrac12m\log\log m+O(m)\right).\quad}
+ \tag{subfactorial-decision}
+\]
+
+It uses \(\exp(O(\log^3 m))\) supplied coset states and at most
+quasipolynomial quantum workspace. Logarithms in this asymptotic formula
+are natural. This improves the previously constructed
+\(\exp(\tfrac12m\log m-O(m))\) bound, but is **not**
+\(\exp(O(m))\), polynomial time, or an algorithm for arbitrary HSP.
+For explicit graph inputs, known classical graph-isomorphism algorithms
+are much faster; our input is the supplied mixed-state family, not an
+adjacency description. The main QFT manuscript remains unchanged.
+
+The change is substantive: we now have an approximate converter for a
+general symmetric factor, not just a conditional converter interface.
+Its cost is still factorial in the *discarded factor's degree*. Using
+small, unbalanced factors in the recursion turns that local cost into the
+subfactorial total bound above. A balanced split alone does not do so.
+
+### 15.1 Keep matrix-valued phases until the final approximate measurement
+
+Let \(A\) be any finite group with efficient reversible arithmetic and
+uniform group-state preparation (as holds for the \(S_a\) used below),
+\(B=S_b\), \(N=|B|\), and \(D_B=N^2\). Swap the two
+\(B\) coordinates conditional on the shared flip, leaving the \(A\)
+coordinates in their ordinary group basis. This active/passive change gives
+
+\[
+ \rho_{s,u}
+ =\frac{I+R_A(h_s)\otimes U_u}{|A\wr\mathbb Z_2|D_B},
+ \qquad U_u|x,y\rangle=|yu^{-1},xu\rangle.
+ \tag{matrix-phase-input}
+\]
+
+The \(A\) factor here includes the shared flip and is already in the
+ordinary group basis used for fusion.
+Every \(U_u\) is a Hermitian involution. The reduced state of the
+\(B\)-pair register is exactly \(I/D_B\), under both hypotheses,
+because \(\operatorname{Tr}R_A(h_s)=0\). For \(t\) independent
+parent states this marginal is \(I/D_B^t\). We do not assume access
+to a purification of the inputs.
+
+For each nonempty subset \(J\subseteq[t]\), define
+\(\Pi_{J,+}\) and \(\Pi_{J,-}\) as the common \(+1\) and
+common \(-1\) eigenspaces, respectively, of all
+\(U_u^{\otimes J}\); these act as identity on unselected registers.
+Let \(\Pi_J=\Pi_{J,+}+\Pi_{J,-}\).
+
+These projectors have efficient circuits, including their complete
+multiplicity spaces. Choose the first selected pair as anchor. For the
+other selected pairs set \(r_i=x_i x_1^{-1}\) and
+\(q_i=y_i y_1^{-1}\). Simultaneous application of \(U_u\) becomes
+
+\[
+ U_u\text{ on the anchor}\ \otimes\ W_J,
+\]
+
+where \(W_J\) swaps the two relative tuples and is independent of
+\(u\). For \(b\ge2\), the anchor's common positive space has
+dimension two: the uniform states on the two parity-product fibers
+\(\operatorname{sgn}(x)\operatorname{sgn}(y)=\pm1\). Its common
+negative space is empty. Thus test that two-dimensional anchor space and
+read the known swap eigenvalue of \(W_J\). The latter is the sign
+label \(z\in\{+1,-1\}\).
+
+Uniform even/odd permutation preparation, reversible group operations,
+and a controlled-swap test implement this in polynomial time in \(b,t\).
+The entire operation is controlled by the subset bits; no list of all
+\(2^t-1\) subsets is compiled. The larger four-dimensional space that
+allows unknown parity-dependent signs is verified in the accompanying
+filter probe, but is not needed for this converter.
+
+### 15.2 The subset frame has exact moments
+
+The products \(U_uU_v\) generate the freely acting group
+
+\[
+ L_B=\{(a,c)\in B^2:[a][c]=e\text{ in }B_{\rm ab}\}.
+\]
+
+The \(B\)-pair representation is \(|B_{\rm ab}|\) copies of
+its regular representation, and \(\Pi_J\) is its diagonal
+\(L_B\)-invariant projector on the selected registers. Put
+
+\[
+ M=|L_B|=\frac{N^2}{|B_{\rm ab}|},\quad
+ q=2^t-1,\quad D=D_B^t,\quad
+ F=\sum_{\varnothing\ne J\subseteq[t]}\Pi_J,\quad
+ \alpha=q/M.
+\]
+
+For \(S_b\), \(|B_{\rm ab}|=2\) when \(b\ge2\), and
+\(M=1\) when \(b=1\). Regular-action orthogonality gives
+
+\[
+ \frac{\operatorname{Tr}\Pi_J}{D}=\frac1M,
+ \qquad
+ \frac{\operatorname{Tr}(\Pi_J\Pi_K)}D=\frac1{M^2}
+ \quad(J\ne K).
+\]
+
+For the second identity, expand the two group averages. A register in the
+symmetric difference forces one averaging element to be the identity;
+any register of the other nonempty subset forces the second to be identity.
+The projectors need not commute. Consequently
+
+\[
+ \frac{\operatorname{Tr}F}D=\alpha,\qquad
+ \frac1D\operatorname{Tr}\left(F/\alpha-I\right)^2
+     =\frac{M-1}{q}=:v.
+ \tag{subset-frame-variance}
+\]
+
+Thus the frame is close to a scalar on the actual maximally mixed marginal
+once \(q\gg M\). This is an average statement, not a uniform
+spectral gap or an assertion that all eigenvalues are close to \(\alpha\).
+
+### 15.3 A formal exact conversion is enough to certify the actual circuit
+
+Consider the comparison map
+
+\[
+ W=\frac1{\sqrt\alpha}
+      \sum_{J\ne\varnothing,z=\pm1}|J,z\rangle\Pi_{J,z}.
+ \tag{formal-converter}
+\]
+
+It is generally **not** a physical isometry: \(W^\dagger W=F/\alpha\).
+We do not implement it or postselect it for free. Nevertheless its output
+has norm one on a mathematical purification of every promised input,
+because the \(B\) marginal is \(I/D\) and
+\(\operatorname{Tr}(F/\alpha)/D=1\).
+
+After its label \((J,z)\), fuse the selected \(A\) registers by
+the group-coordinate procedure of §14, discard the others, and correct a
+negative sign with a phase on the retained flip. This formal transformation
+produces exactly \(\rho_s^A\) under the hidden hypothesis, and
+exactly the child null state under the null hypothesis.
+
+Here is a direct check that does not assume the matrix phases are scalar.
+Expand the parent tensor product in terms indexed by subsets of hidden
+involutions. Tracing unselected \(A\) registers and fusion relatives
+leaves only the identity term and the term using every member of \(J\).
+For a \(B\)-measurement effect \(E\), these terms have coefficients
+\(\operatorname{Tr}E\) and
+\(\operatorname{Tr}(E U_u^{\otimes J})\). When
+\(E=\Pi_{J,z}\), the second is exactly \(z\operatorname{Tr}E\).
+The known sign correction makes the child positive. The same calculation
+with null inputs leaves only the identity term.
+
+This identifies the correction to the earlier exact-selector concern:
+normalizing the frame can rotate an effect out of its exact cancellation
+space, but a sufficiently small *average* rotation is harmless for an
+approximate converter. Exact support preservation is stronger than needed.
+
+### 15.4 An explicit diluted-Grover implementation, with no gap promise
+
+Prepare a uniform nonempty subset, perform its cancellation test, and keep
+its sign label. The success block is
+
+\[
+ B_0=\frac1{\sqrt q}\sum_{J,z}|J,z\rangle\Pi_{J,z},
+ \qquad B_0^\dagger B_0=F/q.
+\]
+
+Uniform nonempty-subset preparation uses polynomially many gates in \(t\);
+it does not enumerate \(q\) possibilities. Source and success flags
+are known ancilla subspaces, so their reflections require no reflection
+about an unknown input state.
+
+Choose
+
+\[
+ j=\lceil\sqrt M\rceil,\quad d=2j+1,\quad
+ c=\sqrt M\sin\frac{\pi}{2d}\le\frac\pi4<1.
+\]
+
+Add a known coin rotation of success amplitude \(c\), and count success
+only when both the original test and this coin succeed. Perform \(j\)
+ordinary two-projector Grover iterations. On a singular value \(\sigma\)
+of \(B_0\), the resulting success amplitude is exactly
+
+\[
+ p(\sigma)=\sin\!\left(d\arcsin(c\sigma)\right),
+ \qquad p(1/\sqrt M)=1.
+\]
+
+This is an explicit circuit, not a call to an unspecified inverse square
+root. Its cost is \(2j+1=O(\sqrt M)\) uses of the test or its
+inverse. The coin compensates for rounding the Grover count to an integer.
+Standard amplitude-amplification ideas underlie the construction [9]; the
+following promised-input error estimate is supplied here.
+
+For an eigenvalue \(x\) of \(F/\alpha\), the corresponding
+\(\sigma=\sqrt{x/M}\). Compare the actual unitary output, including
+its failure space, directly with \(W\)'s output. Its squared difference
+on this eigenvector is
+
+\[
+ 1+x-2\sqrt x\,p(\sqrt{x/M}).
+\]
+
+Let \(\Delta=d\arcsin(c\sqrt{x/M})-\pi/2\).
+Since \(dc\le(\pi/2)\sqrt M\) and \(c\le\pi/4\),
+
+\[
+ |\Delta|\le C_0|\sqrt x-1|,
+ \qquad C_0=\frac{\pi}{2\sqrt{1-\pi^2/16}}.
+\]
+
+Using \(p=\cos\Delta\), \(2(1-\cos\Delta)\le\Delta^2\),
+and \(\sqrt x/(1+\sqrt x)^2\le1/4\), we obtain the global bound
+
+\[
+ 1+x-2\sqrt x\,p
+ \le(1+C_0^2/4)(x-1)^2
+ <3(x-1)^2.
+\]
+
+It includes zero eigenvalues and arbitrarily large outliers. Averaging over
+the actual \(B\) marginal and using
+\((\mathrm{subset\text{-}frame\text{-}variance})\) proves
+
+\[
+ \bigl\|\,|\Psi_{\rm actual}\rangle
+                 -|\Psi_{\rm formal}\rangle\,\bigr\|^2
+ \le\frac{3(M-1)}q.
+\]
+
+Both vectors are normalized on the promised input. Pure-state trace
+distance and partial-trace contractivity then bound the final child error
+by \(\sqrt{3(M-1)/q}\). Apply selected fusion on successful branches;
+on failures output a freshly prepared known null state, retaining the old
+registers as environment. The comparison map has no failure branch.
+No purification oracle is used in this argument.
+
+**Converter theorem.** Taking
+\(2^t-1\ge12(M-1)/\delta^2\), and allowing another \(\delta/2\)
+for gate synthesis, gives a channel with trace-distance error at most
+\(\delta\), using
+
+\[
+ t=O(\log M+\log(1/\delta)),\qquad
+ O(\sqrt M)\operatorname{poly}(b,t,\log(1/\delta))
+\]
+
+coherent gates, plus polynomial-cost arithmetic on the selected \(A\)
+registers. Its unitary dilation retains all input, syndrome, relative,
+failure, and preparation registers, and can be reversed. In the ideal
+arithmetic/rotation model the null output is exactly null; finite-gate
+approximations are covered by the error budget. For \(B=S_b\), the
+leading cost is \(b!/\sqrt2\), not \((b!)^2\). The special
+\(b=1\) case is trivial. Classical evaluation and synthesis of the
+known rotation angles are included at polynomial bit precision.
+
+### 15.5 Unbalanced recursion removes factorial growth from the total bound
+
+Use the established subgroup restriction and approximate lifting theorem
+of §13, now with
+
+\[
+ b=\left\lfloor\frac n{\lceil\log_2 n\rceil}\right\rfloor,
+ \quad a=n-b,\quad L=\binom nb,
+\]
+
+until \(n\le2\). These integer-defined choices avoid numerical
+ambiguity in the recursion schedule. Restrict a candidate batch to
+\((S_a\times S_b)\wr\mathbb Z_2\), convert its \(S_b\)
+factor away, and run the child decision circuit on the resulting \(S_a\)
+states. Wrong batches are null, so the converter's promise is respected.
+
+Let \(T(n)\) and \(F(n)\) denote copies and gates at constant
+decision error. Boost the child decoder with
+\(k=O(\log L)\) independent runs to error \(\eta/2\), with
+\(\eta=\Theta(1/L)\). To produce its \(kT(a)\) child states,
+choose each converter's error at most
+\(\eta/[2kT(a)]\) and use disjoint input blocks. Its input count is
+\(O(b\log b+\log L+\log T(a))\). Therefore
+
+\[
+ T(n)\le\operatorname{poly}(n,\log T(a))\,T(a),\qquad
+ F(n)\le\operatorname{poly}(n,\log T(a))\sqrt L
+       \bigl(F(a)+T(a)b!\bigr).
+ \tag{unbalanced-recurrence}
+\]
+
+The Grover calls inside lifting and conversion reuse the same supplied
+states. They do not multiply the sample count. All discarded registers in
+this description are retained in the controlled circuit and its inverse.
+
+There are \(O(\log^2 m)\) levels. Summing the logarithms of the
+polynomial sample multipliers, or inducting on
+\(T(n)\le\exp(C\log^3(n+2))\), gives
+\(T(m)=\exp(O(\log^3 m))\).
+For the square-root indices, an exact identity is
+
+\[
+ \prod_i\sqrt{\binom{n_i}{b_i}}
+   =\sqrt{\frac{m!}{n_{\rm end}!\prod_i b_i!}}.
+\]
+
+Alternatively the elementary estimate
+\(\log\binom{n_i}{b_i}\le
+b_i[\log\log m+O(1)]\), together with
+\(\sum_i b_i\le m\), bounds every prefix product by
+\(\exp(\tfrac12m\log\log m+O(m))\).
+Each local converter has \(\log(b_i!)\le b_i\log b_i=O(m)\).
+Unrolling \((\mathrm{unbalanced\text{-}recurrence})\) adds only
+\(O(\log^3m)\) to the logarithm from polynomial, sample, and
+depth overheads. Since \(\log^3m=o(m)\), this proves
+\((\mathrm{subfactorial\text{-}decision})\).
+
+The known-source Grover reflections and group arithmetic reuse their work
+registers. Keeping the supplied states, the converted-state environments,
+and the child voting records gives at most
+\(\exp(O(\log^3m))\operatorname{poly}(m)\) qubits, rather than
+a history tape as long as the factorial local running time. Polynomial
+qubits have not been established. Conservative coherent synthesis to
+inverse-total-gate precision needs only polynomially many precision bits
+and does not change these bounds. Final majority voting on fresh executions
+reduces the decision error to \(\epsilon\), adding
+\(O(\log(1/\epsilon))\) repetitions.
+
+### 15.6 What is—and is not—new progress here
+
+| Constructed method | Constant-error coherent gates | Supplied states and retained qubits |
+|---|---|---|
+| Previous commuting batches | \(\exp(\tfrac12m\log m-O(m))\) | polynomial |
+| Subset conversion with unbalanced recursion | \(\exp(\tfrac12m\log\log m+O(m))\) | \(\exp(O(\log^3m))\) |
+| Requested target | \(\exp(O(m))\) | not established |
+
+The conversion implements a useful joint operation even when both factors
+are nonabelian. Its local \(b!\) cost remains the obstacle to the
+fully exponential target. Substituting the new *decision* circuit for this
+converter would be circular: decision does not automatically supply the
+coherent cancellation instrument for arbitrary matrix-valued sign patterns.
+That stronger interface is the next potential improvement.
+
+Efficient individual subset projectors and their difficult combined span
+are close predecessors in Moore and Russell [7, §§5–6]. The elementary
+binary case fits the known central-subgroup framework [17]. The present
+derivation combines an approximate subset instrument, a promised-input
+moment bound, and a concrete coherent amplification circuit. A targeted
+literature check did not locate this converter or this runtime bound;
+that is **not a priority claim or a certificate of novelty**.
+
+The numerical probes verify the individual nonabelian filters, full-space
+or complete Fourier-sector moments, actual child-state errors, and the
+diluted-Grover circuit on bounded instances. Exact integer arithmetic checks
+the converter parameters and telescoping recurrence. The code is a
+classical reference and resource audit, not a full compiled large-instance
+quantum decoder. The new bound is supported by the algebraic and circuit
+proof above, not inferred from a fitted numerical scaling curve. The
+reproducibility record is `data/gi_subfactorial_audit.json`. This remains
+AI-assisted research with independent internal checks; external review is
+needed before presenting the result as a settled new theorem in a paper.
+
+Validation: the 25 recorded numerical cases were run twice with identical
+results. The full suite passes **1,806 tests**, including 76 new checks
+across the two checkpoints in this pass. All 11 saved source fingerprints,
+large integer parameters, and exact telescoping products were checked
+separately. The user's unrelated `tmp/` directory was not modified.
 
 ## Sources
 

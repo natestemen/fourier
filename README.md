@@ -87,7 +87,7 @@ specializes known deterministic subgroup restriction and proves a conditional li
 for approximate batch decoders. Balanced Young subgroups have only a binomial
 outer index, but the naive combination of child measurements has factorially
 small overlap; larger solvable batches cannot fix the leading scale either.
-**No non-factorial coset-state runtime is established in this checkpoint.**
+At that checkpoint, no non-factorial coset-state runtime was established.
 The target is now a coherent shared-flip product-group decoder, with explicit
 completeness, soundness, sample, gate and workspace requirements. See
 [`data/gi_nonfactorial_audit.json`](data/gi_nonfactorial_audit.json).
@@ -101,6 +101,19 @@ this operation to the balanced nonabelian factor S_b with exp(O(m)) cost
 would give the desired exp(O(m)) recurrence; **that extension remains open**.
 Retaining ordinary child syndromes alone reproduces the original factorial
 normalization. See [`data/gi_joint_decoder_audit.json`](data/gi_joint_decoder_audit.json).
+
+**Latest derived bound:** [`§15`](gi-pgm-note.md#15-approximate-nonabelian-conversion-gives-a-subfactorial-decision-bound)
+constructs an approximate quotient converter for a general symmetric factor
+using subset cancellation and explicitly calibrated Grover amplification.
+An unbalanced recursion gives **exp(½m log log m + O(m)) coherent gates**,
+with exp(O(log³m)) supplied states and quasipolynomial retained qubits, at
+constant error. This is for the rigid-GI-related order-two promise in
+S_m wr Z₂, not arbitrary HSP or an improvement over explicit-input classical
+graph-isomorphism algorithms. It improves our previous factorial-scale bound,
+but **exp(O(m)) remains open**. The proof and small-instance reference circuits
+have independent internal checks; a full large-instance gate compiler and
+external theorem/novelty review remain outstanding. See
+[`data/gi_subfactorial_audit.json`](data/gi_subfactorial_audit.json).
 
 ## Research history
 

@@ -1,0 +1,2734 @@
+{
+  "schema_version": 1,
+  "test_run": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/pytest -q",
+    "passed": 1806,
+    "new_tests_this_research_pass": 76,
+    "elapsed_seconds": 54.40
+  },
+  "base_commit": "ebfb4dd0094d25c6aadb71ee498c8a005a263133",
+  "python": "3.13.5",
+  "numpy": "2.4.2",
+  "scipy": "1.17.0",
+  "source_sha256": {
+    "experiments/gi_subfactorial_audit.py": "33ffa4b4e064c0a0c00c6f642bd43048e0aebf053df5b970297aebcc58c6ecae",
+    "experiments/gi_polar_quotient.py": "f67a2aef3d9ab42192ee274c36234bf5c32faed282236330cc6ba26665c84dba",
+    "experiments/gi_nonabelian_quotient.py": "d06ab4bb663b8895ff77ce9e038462ead903d19d48624553acc5cf3adc70febe",
+    "experiments/gi_quotient_resources.py": "ec94045374bf31987c7fc8ceb2b1b013aa39c06ddb817351f6064ef082748e3f",
+    "experiments/gi_pgm_probe.py": "f0a10c422cf4e633bdc9179c21d1266f906909fe8bd388ee685aa5c211fd8b8b",
+    "experiments/gi_product_batch_probe.py": "de0e5937f9577ccd1570a3846ac458a22bfe1cf6eedfa6f6a65f880b4e239aef",
+    "experiments/gi_binary_quotient.py": "dd231b8b1b7092e415d090af4c7f9d26fa4fedc460794ee813be88001201b49d",
+    "experiments/alternative_qft_probe.py": "9624cfbbca773bef21fbe092176c501b201e76cf450865945d9f5fd382337783",
+    "tests/test_gi_polar_quotient.py": "0e636315a5117436d77655c6efe114941f824affe144fb0d0c225d9ea8449cf0",
+    "tests/test_gi_nonabelian_quotient.py": "a9b7355059606e45b46066ee042a1439307d6be56e1f47cdd39470ddcd9d0e06",
+    "tests/test_gi_quotient_resources.py": "5e9b334ec06ced67a19443c290922a062d9c40a054bebe1c44a9cbc5278050f7"
+  },
+  "two_runs_identical": true,
+  "numerical_cases_per_run": 25,
+  "complete_fourier_cases": [
+    {
+      "m": 2,
+      "copies": 1,
+      "pair_dimension": 4,
+      "ambient_dimension": 4,
+      "mass": 2,
+      "subset_count": 1,
+      "mean_frame_eigenvalue": 0.5,
+      "complete_coverage": true,
+      "block_count": 3,
+      "calibration": {
+        "mass": 2,
+        "grover_iterations": 2,
+        "odd_degree": 5,
+        "dilution_coefficient": 0.43701602444882104,
+        "calibration_angle": 0.3141592653589793,
+        "stable_phase_scale": 1.545084971874737,
+        "inverse_mass": 0.5
+      },
+      "relative_gram_variance": 1.0,
+      "relative_gram_variance_formula": 1.0,
+      "frame_trace_formula_error": 0.0,
+      "frame_second_moment_formula_error": 0.0,
+      "polar_squared_purification_distance": 0.5857864376269051,
+      "grover_squared_purification_distance": 0.9098300562505255,
+      "grover_squared_distance_upper_bound": 3.0,
+      "polar_good_probability": 0.5,
+      "grover_good_probability": 0.297117626563683,
+      "grover_trace_error_upper_bound": 1.0,
+      "discarded_positive_frame_weight": 0.0,
+      "spectral_tolerance": 1e-10,
+      "formal_eigenrelation_error": 0.0,
+      "polar_effect_sum_error": 0.0,
+      "grover_effect_sum_error": 0.0,
+      "grover_failure_min_eigenvalue": 0.405764746872634,
+      "pointwise_bound_max_violation": 0.0,
+      "formal_visibility_by_hidden": [
+        1.0,
+        1.0
+      ],
+      "formal_trace_error_by_hidden": [
+        0.0,
+        0.0
+      ],
+      "polar_visibility_by_hidden": [
+        0.5,
+        0.5
+      ],
+      "polar_trace_error_by_hidden": [
+        0.25,
+        0.25
+      ],
+      "grover_visibility_by_hidden": [
+        0.297117626563683,
+        0.297117626563683
+      ],
+      "grover_trace_error_by_hidden": [
+        0.3514411867181585,
+        0.3514411867181585
+      ],
+      "warning": "Dense scalar/matrix audit only; the complete recursive runtime and finite-gate compiler are separate claims."
+    },
+    {
+      "m": 2,
+      "copies": 2,
+      "pair_dimension": 4,
+      "ambient_dimension": 16,
+      "mass": 2,
+      "subset_count": 3,
+      "mean_frame_eigenvalue": 1.5,
+      "complete_coverage": true,
+      "block_count": 6,
+      "calibration": {
+        "mass": 2,
+        "grover_iterations": 2,
+        "odd_degree": 5,
+        "dilution_coefficient": 0.43701602444882104,
+        "calibration_angle": 0.3141592653589793,
+        "stable_phase_scale": 1.545084971874737,
+        "inverse_mass": 0.5
+      },
+      "relative_gram_variance": 0.33333333333333337,
+      "relative_gram_variance_formula": 0.3333333333333333,
+      "frame_trace_formula_error": 0.0,
+      "frame_second_moment_formula_error": 0.0,
+      "polar_squared_purification_distance": 0.06814834742186344,
+      "grover_squared_purification_distance": 0.2832389201391809,
+      "grover_squared_distance_upper_bound": 1.0,
+      "polar_good_probability": 1.0,
+      "grover_good_probability": 0.8349712642945477,
+      "grover_trace_error_upper_bound": 1.0,
+      "discarded_positive_frame_weight": 0.0,
+      "spectral_tolerance": 1e-10,
+      "formal_eigenrelation_error": 4.440892098500626e-16,
+      "polar_effect_sum_error": 2.220446049250313e-16,
+      "grover_effect_sum_error": 4.440892098500626e-16,
+      "grover_failure_min_eigenvalue": 0.08478339864972506,
+      "pointwise_bound_max_violation": 0.0,
+      "formal_visibility_by_hidden": [
+        1.0,
+        1.0
+      ],
+      "formal_trace_error_by_hidden": [
+        0.0,
+        0.0
+      ],
+      "polar_visibility_by_hidden": [
+        1.0,
+        1.0
+      ],
+      "polar_trace_error_by_hidden": [
+        0.0,
+        0.0
+      ],
+      "grover_visibility_by_hidden": [
+        0.8349712642945477,
+        0.8349712642945477
+      ],
+      "grover_trace_error_by_hidden": [
+        0.08251436785272614,
+        0.08251436785272614
+      ],
+      "warning": "Dense scalar/matrix audit only; the complete recursive runtime and finite-gate compiler are separate claims."
+    },
+    {
+      "m": 2,
+      "copies": 3,
+      "pair_dimension": 4,
+      "ambient_dimension": 64,
+      "mass": 2,
+      "subset_count": 7,
+      "mean_frame_eigenvalue": 3.5,
+      "complete_coverage": true,
+      "block_count": 10,
+      "calibration": {
+        "mass": 2,
+        "grover_iterations": 2,
+        "odd_degree": 5,
+        "dilution_coefficient": 0.43701602444882104,
+        "calibration_angle": 0.3141592653589793,
+        "stable_phase_scale": 1.545084971874737,
+        "inverse_mass": 0.5
+      },
+      "relative_gram_variance": 0.14285714285714288,
+      "relative_gram_variance_formula": 0.14285714285714285,
+      "frame_trace_formula_error": 0.0,
+      "frame_second_moment_formula_error": 0.0,
+      "polar_squared_purification_distance": 0.0262614348047612,
+      "grover_squared_purification_distance": 0.11893450471952735,
+      "grover_squared_distance_upper_bound": 0.42857142857142855,
+      "polar_good_probability": 1.0,
+      "grover_good_probability": 0.9367281638363192,
+      "grover_trace_error_upper_bound": 0.6546536707079771,
+      "discarded_positive_frame_weight": 0.0,
+      "spectral_tolerance": 1e-10,
+      "formal_eigenrelation_error": 6.280369834735101e-16,
+      "polar_effect_sum_error": 1.2560739669470201e-15,
+      "grover_effect_sum_error": 9.42055475210265e-16,
+      "grover_failure_min_eigenvalue": 0.014344277490973,
+      "pointwise_bound_max_violation": 0.0,
+      "formal_visibility_by_hidden": [
+        1.0,
+        1.0
+      ],
+      "formal_trace_error_by_hidden": [
+        0.0,
+        0.0
+      ],
+      "polar_visibility_by_hidden": [
+        1.0000000000000002,
+        1.0000000000000002
+      ],
+      "polar_trace_error_by_hidden": [
+        -1.1102230246251565e-16,
+        -1.1102230246251565e-16
+      ],
+      "grover_visibility_by_hidden": [
+        0.9367281638363194,
+        0.9367281638363194
+      ],
+      "grover_trace_error_by_hidden": [
+        0.0316359180818403,
+        0.0316359180818403
+      ],
+      "warning": "Dense scalar/matrix audit only; the complete recursive runtime and finite-gate compiler are separate claims."
+    },
+    {
+      "m": 2,
+      "copies": 4,
+      "pair_dimension": 4,
+      "ambient_dimension": 256,
+      "mass": 2,
+      "subset_count": 15,
+      "mean_frame_eigenvalue": 7.5,
+      "complete_coverage": true,
+      "block_count": 15,
+      "calibration": {
+        "mass": 2,
+        "grover_iterations": 2,
+        "odd_degree": 5,
+        "dilution_coefficient": 0.43701602444882104,
+        "calibration_angle": 0.3141592653589793,
+        "stable_phase_scale": 1.545084971874737,
+        "inverse_mass": 0.5
+      },
+      "relative_gram_variance": 0.06666666666666667,
+      "relative_gram_variance_formula": 0.06666666666666667,
+      "frame_trace_formula_error": 0.0,
+      "frame_second_moment_formula_error": 0.0,
+      "polar_squared_purification_distance": 0.011801211429683305,
+      "grover_squared_purification_distance": 0.055044762805623204,
+      "grover_squared_distance_upper_bound": 0.2,
+      "polar_good_probability": 1.0,
+      "grover_good_probability": 0.9718076435970904,
+      "grover_trace_error_upper_bound": 0.4472135954999579,
+      "discarded_positive_frame_weight": 0.0,
+      "spectral_tolerance": 1e-10,
+      "formal_eigenrelation_error": 8.881784197001252e-16,
+      "polar_effect_sum_error": 8.881784197001252e-16,
+      "grover_effect_sum_error": 1.1102230246251565e-16,
+      "grover_failure_min_eigenvalue": 0.003020863704928156,
+      "pointwise_bound_max_violation": 0.0,
+      "formal_visibility_by_hidden": [
+        1.0,
+        1.0
+      ],
+      "formal_trace_error_by_hidden": [
+        0.0,
+        0.0
+      ],
+      "polar_visibility_by_hidden": [
+        0.9999999999999998,
+        0.9999999999999998
+      ],
+      "polar_trace_error_by_hidden": [
+        1.1102230246251565e-16,
+        1.1102230246251565e-16
+      ],
+      "grover_visibility_by_hidden": [
+        0.9718076435970904,
+        0.9718076435970904
+      ],
+      "grover_trace_error_by_hidden": [
+        0.014096178201454812,
+        0.014096178201454812
+      ],
+      "warning": "Dense scalar/matrix audit only; the complete recursive runtime and finite-gate compiler are separate claims."
+    },
+    {
+      "m": 3,
+      "copies": 1,
+      "pair_dimension": 36,
+      "ambient_dimension": 36,
+      "mass": 18,
+      "subset_count": 1,
+      "mean_frame_eigenvalue": 0.05555555555555555,
+      "complete_coverage": true,
+      "block_count": 7,
+      "calibration": {
+        "mass": 18,
+        "grover_iterations": 5,
+        "odd_degree": 11,
+        "dilution_coefficient": 0.6037907232390404,
+        "calibration_angle": 0.14279966607226333,
+        "stable_phase_scale": 1.5654632210061366,
+        "inverse_mass": 0.05555555555555555
+      },
+      "relative_gram_variance": 17.0,
+      "relative_gram_variance_formula": 17.0,
+      "frame_trace_formula_error": 0.0,
+      "frame_second_moment_formula_error": 0.0,
+      "polar_squared_purification_distance": 1.528595479208968,
+      "grover_squared_purification_distance": 1.6466086712712469,
+      "grover_squared_distance_upper_bound": 51.0,
+      "polar_good_probability": 0.05555555555555555,
+      "grover_good_probability": 0.031221357805168437,
+      "grover_trace_error_upper_bound": 1.0,
+      "discarded_positive_frame_weight": 0.0,
+      "spectral_tolerance": 1e-10,
+      "formal_eigenrelation_error": 0.0,
+      "polar_effect_sum_error": 0.0,
+      "grover_effect_sum_error": 0.0,
+      "grover_failure_min_eigenvalue": 0.43801555950696813,
+      "pointwise_bound_max_violation": 0.0,
+      "formal_visibility_by_hidden": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "formal_trace_error_by_hidden": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "polar_visibility_by_hidden": [
+        0.05555555555555555,
+        0.05555555555555555,
+        0.05555555555555555,
+        0.05555555555555555,
+        0.05555555555555555,
+        0.05555555555555555
+      ],
+      "polar_trace_error_by_hidden": [
+        0.4722222222222222,
+        0.4722222222222222,
+        0.4722222222222222,
+        0.4722222222222222,
+        0.4722222222222222,
+        0.4722222222222222
+      ],
+      "grover_visibility_by_hidden": [
+        0.031221357805168437,
+        0.031221357805168437,
+        0.031221357805168437,
+        0.031221357805168437,
+        0.031221357805168437,
+        0.031221357805168437
+      ],
+      "grover_trace_error_by_hidden": [
+        0.4843893210974158,
+        0.4843893210974158,
+        0.4843893210974158,
+        0.4843893210974158,
+        0.4843893210974158,
+        0.4843893210974158
+      ],
+      "warning": "Dense scalar/matrix audit only; the complete recursive runtime and finite-gate compiler are separate claims."
+    },
+    {
+      "m": 3,
+      "copies": 2,
+      "pair_dimension": 36,
+      "ambient_dimension": 1296,
+      "mass": 18,
+      "subset_count": 3,
+      "mean_frame_eigenvalue": 0.16666666666666666,
+      "complete_coverage": true,
+      "block_count": 28,
+      "calibration": {
+        "mass": 18,
+        "grover_iterations": 5,
+        "odd_degree": 11,
+        "dilution_coefficient": 0.6037907232390404,
+        "calibration_angle": 0.14279966607226333,
+        "stable_phase_scale": 1.5654632210061366,
+        "inverse_mass": 0.05555555555555555
+      },
+      "relative_gram_variance": 5.666666666666665,
+      "relative_gram_variance_formula": 5.666666666666667,
+      "frame_trace_formula_error": 0.0,
+      "frame_second_moment_formula_error": 0.0,
+      "polar_squared_purification_distance": 1.2026752001909797,
+      "grover_squared_purification_distance": 2.520075048638545,
+      "grover_squared_distance_upper_bound": 17.0,
+      "polar_good_probability": 0.16049382716049382,
+      "grover_good_probability": 0.07883927158926017,
+      "grover_trace_error_upper_bound": 1.0,
+      "discarded_positive_frame_weight": 1.2600731071425827e-16,
+      "spectral_tolerance": 1e-10,
+      "formal_eigenrelation_error": 6.013614257001911e-15,
+      "polar_effect_sum_error": 2.2239127899237465e-15,
+      "grover_effect_sum_error": 1.0401862538780009e-15,
+      "grover_failure_min_eigenvalue": 0.43801555950696813,
+      "pointwise_bound_max_violation": 0.0,
+      "formal_visibility_by_hidden": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "formal_trace_error_by_hidden": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "polar_visibility_by_hidden": [
+        0.16049382716049385,
+        0.16049382716049382,
+        0.16049382716049385,
+        0.16049382716049382,
+        0.16049382716049382,
+        0.16049382716049382
+      ],
+      "polar_trace_error_by_hidden": [
+        0.41975308641975306,
+        0.41975308641975306,
+        0.41975308641975306,
+        0.41975308641975306,
+        0.41975308641975306,
+        0.41975308641975306
+      ],
+      "grover_visibility_by_hidden": [
+        0.07883927158926018,
+        0.07883927158926017,
+        0.07883927158926018,
+        0.07883927158926017,
+        0.07883927158926018,
+        0.07883927158926017
+      ],
+      "grover_trace_error_by_hidden": [
+        0.4605803642053699,
+        0.4605803642053699,
+        0.4605803642053699,
+        0.4605803642053699,
+        0.4605803642053699,
+        0.4605803642053699
+      ],
+      "warning": "Dense scalar/matrix audit only; the complete recursive runtime and finite-gate compiler are separate claims."
+    },
+    {
+      "m": 3,
+      "copies": 3,
+      "pair_dimension": 36,
+      "ambient_dimension": 46656,
+      "mass": 18,
+      "subset_count": 7,
+      "mean_frame_eigenvalue": 0.3888888888888889,
+      "complete_coverage": true,
+      "block_count": 84,
+      "calibration": {
+        "mass": 18,
+        "grover_iterations": 5,
+        "odd_degree": 11,
+        "dilution_coefficient": 0.6037907232390404,
+        "calibration_angle": 0.14279966607226333,
+        "stable_phase_scale": 1.5654632210061366,
+        "inverse_mass": 0.05555555555555555
+      },
+      "relative_gram_variance": 2.4285714285714284,
+      "relative_gram_variance_formula": 2.4285714285714284,
+      "frame_trace_formula_error": 0.0,
+      "frame_second_moment_formula_error": 0.0,
+      "polar_squared_purification_distance": 0.8330327567273228,
+      "grover_squared_purification_distance": 1.5145543791949065,
+      "grover_squared_distance_upper_bound": 7.285714285714285,
+      "polar_good_probability": 0.35253772290809327,
+      "grover_good_probability": 0.13873642242598871,
+      "grover_trace_error_upper_bound": 1.0,
+      "discarded_positive_frame_weight": 1.600895835226536e-16,
+      "spectral_tolerance": 1e-10,
+      "formal_eigenrelation_error": 1.2027228514003822e-14,
+      "polar_effect_sum_error": 1.0156835167873687e-13,
+      "grover_effect_sum_error": 3.383296296158264e-14,
+      "grover_failure_min_eigenvalue": 0.044302550098785476,
+      "pointwise_bound_max_violation": 0.0,
+      "formal_visibility_by_hidden": [
+        0.9999999999999992,
+        0.9999999999999992,
+        0.9999999999999992,
+        0.9999999999999992,
+        0.9999999999999992,
+        0.9999999999999992
+      ],
+      "formal_trace_error_by_hidden": [
+        3.885780586188048e-16,
+        3.885780586188048e-16,
+        3.885780586188048e-16,
+        3.885780586188048e-16,
+        3.885780586188048e-16,
+        3.885780586188048e-16
+      ],
+      "polar_visibility_by_hidden": [
+        0.3497403982596747,
+        0.3497403982596747,
+        0.3497403982596747,
+        0.3497403982596747,
+        0.3497403982596747,
+        0.3497403982596747
+      ],
+      "polar_trace_error_by_hidden": [
+        0.32512980087016263,
+        0.32512980087016263,
+        0.32512980087016263,
+        0.32512980087016263,
+        0.32512980087016263,
+        0.32512980087016263
+      ],
+      "grover_visibility_by_hidden": [
+        0.12103934555090569,
+        0.12103934555090569,
+        0.12103934555090569,
+        0.12103934555090569,
+        0.12103934555090569,
+        0.12103934555090569
+      ],
+      "grover_trace_error_by_hidden": [
+        0.43948032722454716,
+        0.43948032722454716,
+        0.43948032722454716,
+        0.43948032722454716,
+        0.43948032722454716,
+        0.43948032722454716
+      ],
+      "warning": "Dense scalar/matrix audit only; the complete recursive runtime and finite-gate compiler are separate claims."
+    },
+    {
+      "m": 3,
+      "copies": 4,
+      "pair_dimension": 36,
+      "ambient_dimension": 1679616,
+      "mass": 18,
+      "subset_count": 15,
+      "mean_frame_eigenvalue": 0.8333333333333334,
+      "complete_coverage": true,
+      "block_count": 210,
+      "calibration": {
+        "mass": 18,
+        "grover_iterations": 5,
+        "odd_degree": 11,
+        "dilution_coefficient": 0.6037907232390404,
+        "calibration_angle": 0.14279966607226333,
+        "stable_phase_scale": 1.5654632210061366,
+        "inverse_mass": 0.05555555555555555
+      },
+      "relative_gram_variance": 1.133333333333333,
+      "relative_gram_variance_formula": 1.1333333333333333,
+      "frame_trace_formula_error": 0.0,
+      "frame_second_moment_formula_error": 2.220446049250313e-16,
+      "polar_squared_purification_distance": 0.4293245966056388,
+      "grover_squared_purification_distance": 0.8000661009966876,
+      "grover_squared_distance_upper_bound": 3.4,
+      "polar_good_probability": 0.6707818930041153,
+      "grover_good_probability": 0.5303888234324716,
+      "grover_trace_error_upper_bound": 1.0,
+      "discarded_positive_frame_weight": 9.273867760482825e-17,
+      "spectral_tolerance": 1e-10,
+      "formal_eigenrelation_error": 2.4054457028007643e-14,
+      "polar_effect_sum_error": 1.5916387813106965e-13,
+      "grover_effect_sum_error": 1.400171893550378e-13,
+      "grover_failure_min_eigenvalue": 0.0012679890026398022,
+      "pointwise_bound_max_violation": 0.0,
+      "formal_visibility_by_hidden": [
+        0.9999999999999996,
+        0.9999999999999994,
+        0.9999999999999996,
+        0.9999999999999994,
+        0.9999999999999994,
+        0.9999999999999994
+      ],
+      "formal_trace_error_by_hidden": [
+        2.220446049250313e-16,
+        2.7755575615628914e-16,
+        2.220446049250313e-16,
+        2.7755575615628914e-16,
+        2.7755575615628914e-16,
+        2.7755575615628914e-16
+      ],
+      "polar_visibility_by_hidden": [
+        0.6505585103165137,
+        0.6505585103165137,
+        0.6505585103165137,
+        0.6505585103165137,
+        0.6505585103165137,
+        0.6505585103165137
+      ],
+      "polar_trace_error_by_hidden": [
+        0.17472074484174316,
+        0.17472074484174316,
+        0.17472074484174316,
+        0.17472074484174316,
+        0.17472074484174316,
+        0.17472074484174316
+      ],
+      "grover_visibility_by_hidden": [
+        0.4916744431671123,
+        0.49167444316711223,
+        0.4916744431671123,
+        0.49167444316711223,
+        0.4916744431671121,
+        0.49167444316711223
+      ],
+      "grover_trace_error_by_hidden": [
+        0.25416277841644386,
+        0.25416277841644386,
+        0.25416277841644386,
+        0.25416277841644386,
+        0.25416277841644397,
+        0.25416277841644386
+      ],
+      "warning": "Dense scalar/matrix audit only; the complete recursive runtime and finite-gate compiler are separate claims."
+    }
+  ],
+  "independent_dense_cases": [
+    {
+      "m": 2,
+      "copies": 1,
+      "pair_dimension": 4,
+      "ambient_dimension": 4,
+      "mass": 2,
+      "subset_count": 1,
+      "mean_frame_eigenvalue": 0.5,
+      "complete_coverage": true,
+      "block_count": 1,
+      "calibration": {
+        "mass": 2,
+        "grover_iterations": 2,
+        "odd_degree": 5,
+        "dilution_coefficient": 0.43701602444882104,
+        "calibration_angle": 0.3141592653589793,
+        "stable_phase_scale": 1.545084971874737,
+        "inverse_mass": 0.5
+      },
+      "relative_gram_variance": 1.0,
+      "relative_gram_variance_formula": 1.0,
+      "frame_trace_formula_error": 0.0,
+      "frame_second_moment_formula_error": 0.0,
+      "polar_squared_purification_distance": 0.5857864376269051,
+      "grover_squared_purification_distance": 0.9098300562505255,
+      "grover_squared_distance_upper_bound": 3.0,
+      "polar_good_probability": 0.5,
+      "grover_good_probability": 0.297117626563683,
+      "grover_trace_error_upper_bound": 1.0,
+      "discarded_positive_frame_weight": 5.551115123125783e-16,
+      "spectral_tolerance": 1e-10,
+      "formal_eigenrelation_error": 0.0,
+      "polar_effect_sum_error": 4.1540741810552243e-16,
+      "grover_effect_sum_error": 1.1102230246251565e-16,
+      "grover_failure_min_eigenvalue": 0.405764746872634,
+      "pointwise_bound_max_violation": 0.0,
+      "formal_visibility_by_hidden": [
+        1.0,
+        1.0
+      ],
+      "formal_trace_error_by_hidden": [
+        0.0,
+        0.0
+      ],
+      "polar_visibility_by_hidden": [
+        0.5000000000000002,
+        0.5000000000000002
+      ],
+      "polar_trace_error_by_hidden": [
+        0.2499999999999999,
+        0.2499999999999999
+      ],
+      "grover_visibility_by_hidden": [
+        0.29711762656368307,
+        0.29711762656368307
+      ],
+      "grover_trace_error_by_hidden": [
+        0.3514411867181585,
+        0.3514411867181585
+      ],
+      "warning": "Dense scalar/matrix audit only; the complete recursive runtime and finite-gate compiler are separate claims."
+    },
+    {
+      "m": 2,
+      "copies": 2,
+      "pair_dimension": 4,
+      "ambient_dimension": 16,
+      "mass": 2,
+      "subset_count": 3,
+      "mean_frame_eigenvalue": 1.5,
+      "complete_coverage": true,
+      "block_count": 1,
+      "calibration": {
+        "mass": 2,
+        "grover_iterations": 2,
+        "odd_degree": 5,
+        "dilution_coefficient": 0.43701602444882104,
+        "calibration_angle": 0.3141592653589793,
+        "stable_phase_scale": 1.545084971874737,
+        "inverse_mass": 0.5
+      },
+      "relative_gram_variance": 0.3333333333333334,
+      "relative_gram_variance_formula": 0.3333333333333333,
+      "frame_trace_formula_error": 0.0,
+      "frame_second_moment_formula_error": 0.0,
+      "polar_squared_purification_distance": 0.06814834742186344,
+      "grover_squared_purification_distance": 0.283238920139181,
+      "grover_squared_distance_upper_bound": 1.0,
+      "polar_good_probability": 1.0,
+      "grover_good_probability": 0.8349712642945477,
+      "grover_trace_error_upper_bound": 1.0,
+      "discarded_positive_frame_weight": 0.0,
+      "spectral_tolerance": 1e-10,
+      "formal_eigenrelation_error": 0.0,
+      "polar_effect_sum_error": 6.907141852925773e-15,
+      "grover_effect_sum_error": 6.1492644217782006e-15,
+      "grover_failure_min_eigenvalue": 0.08478339864972462,
+      "pointwise_bound_max_violation": 0.0,
+      "formal_visibility_by_hidden": [
+        1.0,
+        1.0
+      ],
+      "formal_trace_error_by_hidden": [
+        0.0,
+        0.0
+      ],
+      "polar_visibility_by_hidden": [
+        1.0000000000000004,
+        1.0000000000000002
+      ],
+      "polar_trace_error_by_hidden": [
+        -2.220446049250313e-16,
+        -1.1102230246251565e-16
+      ],
+      "grover_visibility_by_hidden": [
+        0.8349712642945478,
+        0.834971264294548
+      ],
+      "grover_trace_error_by_hidden": [
+        0.08251436785272609,
+        0.08251436785272598
+      ],
+      "warning": "Dense scalar/matrix audit only; the complete recursive runtime and finite-gate compiler are separate claims."
+    },
+    {
+      "m": 3,
+      "copies": 1,
+      "pair_dimension": 36,
+      "ambient_dimension": 36,
+      "mass": 18,
+      "subset_count": 1,
+      "mean_frame_eigenvalue": 0.05555555555555555,
+      "complete_coverage": true,
+      "block_count": 1,
+      "calibration": {
+        "mass": 18,
+        "grover_iterations": 5,
+        "odd_degree": 11,
+        "dilution_coefficient": 0.6037907232390404,
+        "calibration_angle": 0.14279966607226333,
+        "stable_phase_scale": 1.5654632210061366,
+        "inverse_mass": 0.05555555555555555
+      },
+      "relative_gram_variance": 17.000000000000014,
+      "relative_gram_variance_formula": 17.0,
+      "frame_trace_formula_error": 0.0,
+      "frame_second_moment_formula_error": 0.0,
+      "polar_squared_purification_distance": 1.5285954792089684,
+      "grover_squared_purification_distance": 1.6466086712712464,
+      "grover_squared_distance_upper_bound": 51.0,
+      "polar_good_probability": 0.05555555555555555,
+      "grover_good_probability": 0.03122135780516851,
+      "grover_trace_error_upper_bound": 1.0,
+      "discarded_positive_frame_weight": 3.5753246765933537e-16,
+      "spectral_tolerance": 1e-10,
+      "formal_eigenrelation_error": 0.0,
+      "polar_effect_sum_error": 1.2110850433690504e-15,
+      "grover_effect_sum_error": 8.277813115120239e-16,
+      "grover_failure_min_eigenvalue": 0.43801555950696547,
+      "pointwise_bound_max_violation": 0.0,
+      "formal_visibility_by_hidden": [
+        1.0000000000000002,
+        1.0000000000000002,
+        1.0000000000000002,
+        1.0000000000000002,
+        1.0000000000000002,
+        1.0000000000000002
+      ],
+      "formal_trace_error_by_hidden": [
+        -1.1102230246251565e-16,
+        -1.1102230246251565e-16,
+        -1.1102230246251565e-16,
+        -1.1102230246251565e-16,
+        -1.1102230246251565e-16,
+        -1.1102230246251565e-16
+      ],
+      "polar_visibility_by_hidden": [
+        0.05555555555555555,
+        0.05555555555555555,
+        0.05555555555555555,
+        0.05555555555555555,
+        0.055555555555555566,
+        0.05555555555555555
+      ],
+      "polar_trace_error_by_hidden": [
+        0.4722222222222222,
+        0.4722222222222222,
+        0.4722222222222222,
+        0.4722222222222222,
+        0.4722222222222222,
+        0.4722222222222222
+      ],
+      "grover_visibility_by_hidden": [
+        0.031221357805168486,
+        0.03122135780516848,
+        0.03122135780516848,
+        0.031221357805168486,
+        0.03122135780516848,
+        0.031221357805168486
+      ],
+      "grover_trace_error_by_hidden": [
+        0.4843893210974158,
+        0.4843893210974158,
+        0.4843893210974158,
+        0.4843893210974158,
+        0.4843893210974158,
+        0.4843893210974158
+      ],
+      "warning": "Dense scalar/matrix audit only; the complete recursive runtime and finite-gate compiler are separate claims."
+    },
+    {
+      "m": 3,
+      "copies": 2,
+      "pair_dimension": 36,
+      "ambient_dimension": 1296,
+      "mass": 18,
+      "subset_count": 3,
+      "mean_frame_eigenvalue": 0.16666666666666666,
+      "complete_coverage": true,
+      "block_count": 1,
+      "calibration": {
+        "mass": 18,
+        "grover_iterations": 5,
+        "odd_degree": 11,
+        "dilution_coefficient": 0.6037907232390404,
+        "calibration_angle": 0.14279966607226333,
+        "stable_phase_scale": 1.5654632210061366,
+        "inverse_mass": 0.05555555555555555
+      },
+      "relative_gram_variance": 5.666666666666664,
+      "relative_gram_variance_formula": 5.666666666666667,
+      "frame_trace_formula_error": 2.7755575615628914e-17,
+      "frame_second_moment_formula_error": 2.7755575615628914e-17,
+      "polar_squared_purification_distance": 1.202675200190979,
+      "grover_squared_purification_distance": 2.5200750486385446,
+      "grover_squared_distance_upper_bound": 17.0,
+      "polar_good_probability": 0.16049382716049382,
+      "grover_good_probability": 0.07883927158926021,
+      "grover_trace_error_upper_bound": 1.0,
+      "discarded_positive_frame_weight": 3.0527038321703947e-16,
+      "spectral_tolerance": 1e-10,
+      "formal_eigenrelation_error": 0.0,
+      "polar_effect_sum_error": 5.694209958270024e-14,
+      "grover_effect_sum_error": 2.810911672445769e-14,
+      "grover_failure_min_eigenvalue": 0.4380155595069478,
+      "pointwise_bound_max_violation": 0.0,
+      "formal_visibility_by_hidden": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "formal_trace_error_by_hidden": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "polar_visibility_by_hidden": [
+        0.16049382716049393,
+        0.16049382716049393,
+        0.16049382716049393,
+        0.1604938271604939,
+        0.16049382716049393,
+        0.16049382716049393
+      ],
+      "polar_trace_error_by_hidden": [
+        0.41975308641975306,
+        0.41975308641975306,
+        0.41975308641975306,
+        0.41975308641975306,
+        0.41975308641975306,
+        0.41975308641975306
+      ],
+      "grover_visibility_by_hidden": [
+        0.07883927158926024,
+        0.07883927158926024,
+        0.07883927158926024,
+        0.07883927158926024,
+        0.07883927158926024,
+        0.07883927158926024
+      ],
+      "grover_trace_error_by_hidden": [
+        0.46058036420536985,
+        0.46058036420536985,
+        0.46058036420536985,
+        0.46058036420536985,
+        0.46058036420536985,
+        0.46058036420536985
+      ],
+      "warning": "Dense scalar/matrix audit only; the complete recursive runtime and finite-gate compiler are separate claims."
+    }
+  ],
+  "direct_child_channel_cases": [
+    {
+      "copies": 1,
+      "full_parent_dimension": 32,
+      "methods": {
+        "polar": {
+          "child_visibility_formula_error": 0.0,
+          "null_output_error": 0.0,
+          "trace_error": 0.0,
+          "hidden_trace_distances": [
+            0.2499999999999999,
+            0.2499999999999999,
+            0.2499999999999999,
+            0.2499999999999999
+          ],
+          "failure_probability": 0.4999999999999998
+        },
+        "grover": {
+          "child_visibility_formula_error": 1.962615573354719e-17,
+          "null_output_error": 0.0,
+          "trace_error": 0.0,
+          "hidden_trace_distances": [
+            0.3514411867181585,
+            0.3514411867181585,
+            0.3514411867181585,
+            0.3514411867181585
+          ],
+          "failure_probability": 0.702882373436317
+        }
+      }
+    },
+    {
+      "copies": 2,
+      "full_parent_dimension": 1024,
+      "methods": {
+        "polar": {
+          "child_visibility_formula_error": 7.850462293418876e-17,
+          "null_output_error": 7.850462293418876e-17,
+          "trace_error": 2.220446049250313e-16,
+          "hidden_trace_distances": [
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16
+          ],
+          "failure_probability": -4.440892098500626e-16
+        },
+        "grover": {
+          "child_visibility_formula_error": 8.777083671441753e-17,
+          "null_output_error": 3.925231146709438e-17,
+          "trace_error": 1.1102230246251565e-16,
+          "hidden_trace_distances": [
+            0.08251436785272609,
+            0.08251436785272614,
+            0.08251436785272609,
+            0.08251436785272614
+          ],
+          "failure_probability": 0.16502873570545207
+        }
+      }
+    }
+  ],
+  "explicit_two_projector_circuit": {
+    "unitary_error": 1.2621796076679146e-15,
+    "amplified_isometry_error": 4.4875936986208315e-15,
+    "good_amplitude_error": 1.8209011484034673e-15,
+    "grover_iterations": 2,
+    "raw_stack_norm": 0.4370160244488211
+  },
+  "scalar_calibrations": [
+    {
+      "mass": 1,
+      "grover_iterations": 1,
+      "odd_degree": 3,
+      "dilution_coefficient": 0.49999999999999994,
+      "calibration_angle": 0.5235987755982988,
+      "stable_phase_scale": 1.5,
+      "inverse_mass": 1.0,
+      "calibration_error": 0.0,
+      "dilution_bound_slack": 0.28539816339744833,
+      "max_pointwise_bound_violation": 0.0,
+      "checked_points": 1001,
+      "checked_endpoint": 1,
+      "warning": "A numerical scalar check; the global inequality is proved analytically."
+    },
+    {
+      "mass": 2,
+      "grover_iterations": 2,
+      "odd_degree": 5,
+      "dilution_coefficient": 0.43701602444882104,
+      "calibration_angle": 0.3141592653589793,
+      "stable_phase_scale": 1.545084971874737,
+      "inverse_mass": 0.5,
+      "calibration_error": 0.0,
+      "dilution_bound_slack": 0.34838213894862724,
+      "max_pointwise_bound_violation": 0.0,
+      "checked_points": 1001,
+      "checked_endpoint": 2,
+      "warning": "A numerical scalar check; the global inequality is proved analytically."
+    },
+    {
+      "mass": 18,
+      "grover_iterations": 5,
+      "odd_degree": 11,
+      "dilution_coefficient": 0.6037907232390404,
+      "calibration_angle": 0.14279966607226333,
+      "stable_phase_scale": 1.5654632210061366,
+      "inverse_mass": 0.05555555555555555,
+      "calibration_error": 0.0,
+      "dilution_bound_slack": 0.1816074401584079,
+      "max_pointwise_bound_violation": 0.0,
+      "checked_points": 1002,
+      "checked_endpoint": 18,
+      "warning": "A numerical scalar check; the global inequality is proved analytically."
+    },
+    {
+      "mass": 288,
+      "grover_iterations": 17,
+      "odd_degree": 35,
+      "dilution_coefficient": 0.7613814186631951,
+      "calibration_angle": 0.04487989505128276,
+      "stable_phase_scale": 1.5702690622680222,
+      "inverse_mass": 0.003472222222222222,
+      "calibration_error": 0.0,
+      "dilution_bound_slack": 0.024016744734253193,
+      "max_pointwise_bound_violation": 0.0,
+      "checked_points": 1002,
+      "checked_endpoint": 288,
+      "warning": "A numerical scalar check; the global inequality is proved analytically."
+    },
+    {
+      "mass": 462508532641253959506735361617941841174743403710950993853069635509405285358680217221191606570224107651072000000000000000000000000,
+      "grover_iterations": 21506011546571204226731169991470492985294339222603825440923626434,
+      "odd_degree": 43012023093142408453462339982940985970588678445207650881847252869,
+      "dilution_coefficient": 0.7853981633974483,
+      "calibration_angle": 3.6519935911718027e-65,
+      "stable_phase_scale": 1.5707963267948966,
+      "inverse_mass": 2.1621222732676647e-129,
+      "calibration_error": 0.0,
+      "dilution_bound_slack": 0.0,
+      "max_pointwise_bound_violation": 0.0,
+      "checked_points": 1002,
+      "checked_endpoint": 10000,
+      "warning": "A numerical scalar check; the global inequality is proved analytically."
+    },
+    {
+      "mass": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      "grover_iterations": 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      "odd_degree": 200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001,
+      "dilution_coefficient": 0.7853981633974483,
+      "calibration_angle": 0.0,
+      "stable_phase_scale": 1.5707963267948966,
+      "inverse_mass": 0.0,
+      "calibration_error": 0.0,
+      "dilution_bound_slack": 0.0,
+      "max_pointwise_bound_violation": 0.0,
+      "checked_points": 1002,
+      "checked_endpoint": 10000,
+      "warning": "A numerical scalar check; the global inequality is proved analytically."
+    }
+  ],
+  "coordinate_cases": [
+    {
+      "m": 2,
+      "copies": 3,
+      "basis_states": 64,
+      "action_checks": 128,
+      "coordinate_bijection": true,
+      "action_mismatches": 0,
+      "method": "basis indices, no dense full-space matrices"
+    },
+    {
+      "m": 3,
+      "copies": 2,
+      "basis_states": 1296,
+      "action_checks": 7776,
+      "coordinate_bijection": true,
+      "action_mismatches": 0,
+      "method": "basis indices, no dense full-space matrices"
+    }
+  ],
+  "centralizer_cases": [
+    {
+      "m": 3,
+      "group_order": 6,
+      "pair_orbit_sizes": [
+        18,
+        18
+      ],
+      "all_orbits_have_fixed_product_parity": true,
+      "classes": [
+        {
+          "cycle_type": [
+            1,
+            1,
+            1
+          ],
+          "size": 1,
+          "centralizer_order": 6,
+          "within_class_coherence_probability": {
+            "numerator": 1,
+            "denominator": 1,
+            "floating_value": 1.0
+          }
+        },
+        {
+          "cycle_type": [
+            2,
+            1
+          ],
+          "size": 3,
+          "centralizer_order": 2,
+          "within_class_coherence_probability": {
+            "numerator": 1,
+            "denominator": 3,
+            "floating_value": 0.3333333333333333
+          }
+        },
+        {
+          "cycle_type": [
+            3
+          ],
+          "size": 2,
+          "centralizer_order": 3,
+          "within_class_coherence_probability": {
+            "numerator": 1,
+            "denominator": 2,
+            "floating_value": 0.5
+          }
+        }
+      ],
+      "equal_class_probability": {
+        "numerator": 7,
+        "denominator": 18,
+        "floating_value": 0.3888888888888889
+      },
+      "full_relative_measurement_coherence_probability": {
+        "numerator": 1,
+        "denominator": 6,
+        "floating_value": 0.16666666666666666
+      },
+      "conditional_equal_class_coherence_probability": {
+        "numerator": 3,
+        "denominator": 7,
+        "floating_value": 0.42857142857142855
+      },
+      "preserved_pair_count_independent_of_hidden": true,
+      "single_pair_conjugacy_counterexample": {
+        "x": [
+          1,
+          3,
+          2
+        ],
+        "y": [
+          1,
+          3,
+          2
+        ],
+        "hidden": [
+          2,
+          1,
+          3
+        ],
+        "old_product_type": [
+          1,
+          1,
+          1
+        ],
+        "new_product_type": [
+          3
+        ]
+      },
+      "warning": "Only the specified classical-relative measurement is obstructed; coherent cross-copy algorithms are not ruled out."
+    },
+    {
+      "m": 4,
+      "group_order": 24,
+      "pair_orbit_sizes": [
+        288,
+        288
+      ],
+      "all_orbits_have_fixed_product_parity": true,
+      "classes": [
+        {
+          "cycle_type": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "size": 1,
+          "centralizer_order": 24,
+          "within_class_coherence_probability": {
+            "numerator": 1,
+            "denominator": 1,
+            "floating_value": 1.0
+          }
+        },
+        {
+          "cycle_type": [
+            2,
+            1,
+            1
+          ],
+          "size": 6,
+          "centralizer_order": 4,
+          "within_class_coherence_probability": {
+            "numerator": 1,
+            "denominator": 6,
+            "floating_value": 0.16666666666666666
+          }
+        },
+        {
+          "cycle_type": [
+            2,
+            2
+          ],
+          "size": 3,
+          "centralizer_order": 8,
+          "within_class_coherence_probability": {
+            "numerator": 1,
+            "denominator": 3,
+            "floating_value": 0.3333333333333333
+          }
+        },
+        {
+          "cycle_type": [
+            3,
+            1
+          ],
+          "size": 8,
+          "centralizer_order": 3,
+          "within_class_coherence_probability": {
+            "numerator": 1,
+            "denominator": 8,
+            "floating_value": 0.125
+          }
+        },
+        {
+          "cycle_type": [
+            4
+          ],
+          "size": 6,
+          "centralizer_order": 4,
+          "within_class_coherence_probability": {
+            "numerator": 1,
+            "denominator": 6,
+            "floating_value": 0.16666666666666666
+          }
+        }
+      ],
+      "equal_class_probability": {
+        "numerator": 73,
+        "denominator": 288,
+        "floating_value": 0.2534722222222222
+      },
+      "full_relative_measurement_coherence_probability": {
+        "numerator": 1,
+        "denominator": 24,
+        "floating_value": 0.041666666666666664
+      },
+      "conditional_equal_class_coherence_probability": {
+        "numerator": 12,
+        "denominator": 73,
+        "floating_value": 0.1643835616438356
+      },
+      "preserved_pair_count_independent_of_hidden": true,
+      "single_pair_conjugacy_counterexample": {
+        "x": [
+          1,
+          2,
+          4,
+          3
+        ],
+        "y": [
+          1,
+          2,
+          4,
+          3
+        ],
+        "hidden": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "old_product_type": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "new_product_type": [
+          3,
+          1
+        ]
+      },
+      "warning": "Only the specified classical-relative measurement is obstructed; coherent cross-copy algorithms are not ruled out."
+    }
+  ],
+  "exact_converter_parameters": [
+    {
+      "b": 2,
+      "group_order": 2,
+      "effective_group_order": 2,
+      "requested_trace_error": "1/10",
+      "input_copies": 11,
+      "nonempty_subsets": 2047,
+      "grover_iterations": 2,
+      "stack_or_inverse_calls": 5,
+      "ideal_squared_error_bound": "3/2047",
+      "synthesis_operator_error_budget": "1/20",
+      "dilution_amplitude_formula": "sqrt(M)*sin(pi/(4*j+2)), j=ceil(sqrt(M))",
+      "scope": "Counts primitive stack calls, not elementary gates. A stack and selected fusion have polynomial coherent cost."
+    },
+    {
+      "b": 2,
+      "group_order": 2,
+      "effective_group_order": 2,
+      "requested_trace_error": "1/1000000",
+      "input_copies": 44,
+      "nonempty_subsets": 17592186044415,
+      "grover_iterations": 2,
+      "stack_or_inverse_calls": 5,
+      "ideal_squared_error_bound": "1/5864062014805",
+      "synthesis_operator_error_budget": "1/2000000",
+      "dilution_amplitude_formula": "sqrt(M)*sin(pi/(4*j+2)), j=ceil(sqrt(M))",
+      "scope": "Counts primitive stack calls, not elementary gates. A stack and selected fusion have polynomial coherent cost."
+    },
+    {
+      "b": 3,
+      "group_order": 6,
+      "effective_group_order": 18,
+      "requested_trace_error": "1/10",
+      "input_copies": 15,
+      "nonempty_subsets": 32767,
+      "grover_iterations": 5,
+      "stack_or_inverse_calls": 11,
+      "ideal_squared_error_bound": "51/32767",
+      "synthesis_operator_error_budget": "1/20",
+      "dilution_amplitude_formula": "sqrt(M)*sin(pi/(4*j+2)), j=ceil(sqrt(M))",
+      "scope": "Counts primitive stack calls, not elementary gates. A stack and selected fusion have polynomial coherent cost."
+    },
+    {
+      "b": 3,
+      "group_order": 6,
+      "effective_group_order": 18,
+      "requested_trace_error": "1/1000000",
+      "input_copies": 48,
+      "nonempty_subsets": 281474976710655,
+      "grover_iterations": 5,
+      "stack_or_inverse_calls": 11,
+      "ideal_squared_error_bound": "1/5519117190405",
+      "synthesis_operator_error_budget": "1/2000000",
+      "dilution_amplitude_formula": "sqrt(M)*sin(pi/(4*j+2)), j=ceil(sqrt(M))",
+      "scope": "Counts primitive stack calls, not elementary gates. A stack and selected fusion have polynomial coherent cost."
+    },
+    {
+      "b": 10,
+      "group_order": 3628800,
+      "effective_group_order": 6584094720000,
+      "requested_trace_error": "1/10",
+      "input_copies": 53,
+      "nonempty_subsets": 9007199254740991,
+      "grover_iterations": 2565950,
+      "stack_or_inverse_calls": 5131901,
+      "ideal_squared_error_bound": "19752284159997/9007199254740991",
+      "synthesis_operator_error_budget": "1/20",
+      "dilution_amplitude_formula": "sqrt(M)*sin(pi/(4*j+2)), j=ceil(sqrt(M))",
+      "scope": "Counts primitive stack calls, not elementary gates. A stack and selected fusion have polynomial coherent cost."
+    },
+    {
+      "b": 10,
+      "group_order": 3628800,
+      "effective_group_order": 6584094720000,
+      "requested_trace_error": "1/1000000",
+      "input_copies": 87,
+      "nonempty_subsets": 154742504910672534362390527,
+      "grover_iterations": 2565950,
+      "stack_or_inverse_calls": 5131901,
+      "ideal_squared_error_bound": "19752284159997/154742504910672534362390527",
+      "synthesis_operator_error_budget": "1/2000000",
+      "dilution_amplitude_formula": "sqrt(M)*sin(pi/(4*j+2)), j=ceil(sqrt(M))",
+      "scope": "Counts primitive stack calls, not elementary gates. A stack and selected fusion have polynomial coherent cost."
+    },
+    {
+      "b": 50,
+      "group_order": 30414093201713378043612608166064768844377641568960512000000000000,
+      "effective_group_order": 462508532641253959506735361617941841174743403710950993853069635509405285358680217221191606570224107651072000000000000000000000000,
+      "requested_trace_error": "1/10",
+      "input_copies": 438,
+      "nonempty_subsets": 709803441694928604052074031140629428079727891296209043243642772637343054798240159498233447962659731992932150006119314388217384402943,
+      "grover_iterations": 21506011546571204226731169991470492985294339222603825440923626434,
+      "stack_or_inverse_calls": 43012023093142408453462339982940985970588678445207650881847252869,
+      "ideal_squared_error_bound": "462508532641253959506735361617941841174743403710950993853069635509405285358680217221191606570224107651071999999999999999999999999/236601147231642868017358010380209809359909297098736347747880924212447684932746719832744482654219910664310716668706438129405794800981",
+      "synthesis_operator_error_budget": "1/20",
+      "dilution_amplitude_formula": "sqrt(M)*sin(pi/(4*j+2)), j=ceil(sqrt(M))",
+      "scope": "Counts primitive stack calls, not elementary gates. A stack and selected fusion have polynomial coherent cost."
+    },
+    {
+      "b": 50,
+      "group_order": 30414093201713378043612608166064768844377641568960512000000000000,
+      "effective_group_order": 462508532641253959506735361617941841174743403710950993853069635509405285358680217221191606570224107651072000000000000000000000000,
+      "requested_trace_error": "1/1000000",
+      "input_copies": 471,
+      "nonempty_subsets": 6097165137335922326917182089439777940915230747392521779021790936768304177382354726797472857545882756171536974846497310342671827498609932238847,
+      "grover_iterations": 21506011546571204226731169991470492985294339222603825440923626434,
+      "stack_or_inverse_calls": 43012023093142408453462339982940985970588678445207650881847252869,
+      "ideal_squared_error_bound": "1387525597923761878520206084853825523524230211132852981559208906528215856076040651663574819710672322953215999999999999999999999997/6097165137335922326917182089439777940915230747392521779021790936768304177382354726797472857545882756171536974846497310342671827498609932238847",
+      "synthesis_operator_error_budget": "1/2000000",
+      "dilution_amplitude_formula": "sqrt(M)*sin(pi/(4*j+2)), j=ceil(sqrt(M))",
+      "scope": "Counts primitive stack calls, not elementary gates. A stack and selected fusion have polynomial coherent cost."
+    }
+  ],
+  "stripped_resource_recurrences": [
+    {
+      "m": 8,
+      "levels": 3,
+      "leaf": 2,
+      "splits": [
+        {
+          "n": 8,
+          "a": 6,
+          "b": 2
+        },
+        {
+          "n": 6,
+          "a": 4,
+          "b": 2
+        },
+        {
+          "n": 4,
+          "a": 2,
+          "b": 2
+        }
+      ],
+      "log_outer_index_sqrt": 3.9160070902527355,
+      "max_log_converter_factorial": 0.693147180559945,
+      "log_stripped_gate_recurrence": 5.309107013810437,
+      "log_stripped_gate_upper_envelope": 5.995448631932572,
+      "asymptotic_leading_term": 2.928397472345781,
+      "log_previous_primitive_scale": 3.9160070902527346,
+      "scope": "Natural logarithms; stripped combinatorial recurrence only, not a full finite-size gate or qubit count.",
+      "exact_outer_index_product": 2520,
+      "exact_telescoped_index": 2520
+    },
+    {
+      "m": 16,
+      "levels": 6,
+      "leaf": 2,
+      "splits": [
+        {
+          "n": 16,
+          "a": 12,
+          "b": 4
+        },
+        {
+          "n": 12,
+          "a": 9,
+          "b": 3
+        },
+        {
+          "n": 9,
+          "a": 7,
+          "b": 2
+        },
+        {
+          "n": 7,
+          "a": 5,
+          "b": 2
+        },
+        {
+          "n": 5,
+          "a": 4,
+          "b": 1
+        },
+        {
+          "n": 4,
+          "a": 2,
+          "b": 2
+        }
+      ],
+      "log_outer_index_sqrt": 11.464729042132447,
+      "max_log_converter_factorial": 3.1780538303479444,
+      "log_stripped_gate_recurrence": 12.826644597665842,
+      "log_stripped_gate_upper_envelope": 16.588693021535704,
+      "asymptotic_leading_term": 8.15825152430581,
+      "log_previous_primitive_scale": 12.563341330800554,
+      "scope": "Natural logarithms; stripped combinatorial recurrence only, not a full finite-size gate or qubit count.",
+      "exact_outer_index_product": 9081072000,
+      "exact_telescoped_index": 9081072000
+    },
+    {
+      "m": 32,
+      "levels": 10,
+      "leaf": 2,
+      "splits": [
+        {
+          "n": 32,
+          "a": 26,
+          "b": 6
+        },
+        {
+          "n": 26,
+          "a": 21,
+          "b": 5
+        },
+        {
+          "n": 21,
+          "a": 17,
+          "b": 4
+        },
+        {
+          "n": 17,
+          "a": 14,
+          "b": 3
+        },
+        {
+          "n": 14,
+          "a": 11,
+          "b": 3
+        },
+        {
+          "n": 11,
+          "a": 9,
+          "b": 2
+        },
+        {
+          "n": 9,
+          "a": 7,
+          "b": 2
+        },
+        {
+          "n": 7,
+          "a": 5,
+          "b": 2
+        },
+        {
+          "n": 5,
+          "a": 4,
+          "b": 1
+        },
+        {
+          "n": 4,
+          "a": 2,
+          "b": 2
+        }
+      ],
+      "log_outer_index_sqrt": 29.981953914859552,
+      "max_log_converter_factorial": 6.579251212010101,
+      "log_stripped_gate_recurrence": 31.335740235643552,
+      "log_stripped_gate_upper_envelope": 38.959100399668024,
+      "asymptotic_leading_term": 19.886799869638978,
+      "log_previous_primitive_scale": 35.23380228357795,
+      "scope": "Natural logarithms; stripped combinatorial recurrence only, not a full finite-size gate or qubit count.",
+      "exact_outer_index_product": 110152481114137554892800000,
+      "exact_telescoped_index": 110152481114137554892800000
+    },
+    {
+      "m": 64,
+      "levels": 14,
+      "leaf": 2,
+      "splits": [
+        {
+          "n": 64,
+          "a": 54,
+          "b": 10
+        },
+        {
+          "n": 54,
+          "a": 45,
+          "b": 9
+        },
+        {
+          "n": 45,
+          "a": 38,
+          "b": 7
+        },
+        {
+          "n": 38,
+          "a": 32,
+          "b": 6
+        },
+        {
+          "n": 32,
+          "a": 26,
+          "b": 6
+        },
+        {
+          "n": 26,
+          "a": 21,
+          "b": 5
+        },
+        {
+          "n": 21,
+          "a": 17,
+          "b": 4
+        },
+        {
+          "n": 17,
+          "a": 14,
+          "b": 3
+        },
+        {
+          "n": 14,
+          "a": 11,
+          "b": 3
+        },
+        {
+          "n": 11,
+          "a": 9,
+          "b": 2
+        },
+        {
+          "n": 9,
+          "a": 7,
+          "b": 2
+        },
+        {
+          "n": 7,
+          "a": 5,
+          "b": 2
+        },
+        {
+          "n": 5,
+          "a": 4,
+          "b": 1
+        },
+        {
+          "n": 4,
+          "a": 2,
+          "b": 2
+        }
+      ],
+      "log_outer_index_sqrt": 70.2817476150064,
+      "max_log_converter_factorial": 15.104412573075514,
+      "log_stripped_gate_recurrence": 71.63553393580818,
+      "log_stripped_gate_upper_envelope": 88.09421038918411,
+      "asymptotic_leading_term": 45.6078895566845,
+      "log_previous_primitive_scale": 91.49374485236149,
+      "scope": "Natural logarithms; stripped combinatorial recurrence only, not a full finite-size gate or qubit count.",
+      "exact_outer_index_product": 11116046003547485312861777187777696801456092910073282560000000,
+      "exact_telescoped_index": 11116046003547485312861777187777696801456092910073282560000000
+    },
+    {
+      "m": 128,
+      "levels": 18,
+      "leaf": 2,
+      "splits": [
+        {
+          "n": 128,
+          "a": 110,
+          "b": 18
+        },
+        {
+          "n": 110,
+          "a": 95,
+          "b": 15
+        },
+        {
+          "n": 95,
+          "a": 82,
+          "b": 13
+        },
+        {
+          "n": 82,
+          "a": 71,
+          "b": 11
+        },
+        {
+          "n": 71,
+          "a": 61,
+          "b": 10
+        },
+        {
+          "n": 61,
+          "a": 51,
+          "b": 10
+        },
+        {
+          "n": 51,
+          "a": 43,
+          "b": 8
+        },
+        {
+          "n": 43,
+          "a": 36,
+          "b": 7
+        },
+        {
+          "n": 36,
+          "a": 30,
+          "b": 6
+        },
+        {
+          "n": 30,
+          "a": 24,
+          "b": 6
+        },
+        {
+          "n": 24,
+          "a": 20,
+          "b": 4
+        },
+        {
+          "n": 20,
+          "a": 16,
+          "b": 4
+        },
+        {
+          "n": 16,
+          "a": 12,
+          "b": 4
+        },
+        {
+          "n": 12,
+          "a": 9,
+          "b": 3
+        },
+        {
+          "n": 9,
+          "a": 7,
+          "b": 2
+        },
+        {
+          "n": 7,
+          "a": 5,
+          "b": 2
+        },
+        {
+          "n": 5,
+          "a": 4,
+          "b": 1
+        },
+        {
+          "n": 4,
+          "a": 2,
+          "b": 2
+        }
+      ],
+      "log_outer_index_sqrt": 157.7303443399264,
+      "max_log_converter_factorial": 36.39544520803305,
+      "log_stripped_gate_recurrence": 159.09232560670293,
+      "log_stripped_gate_upper_envelope": 197.07022852712592,
+      "asymptotic_leading_term": 101.08142262231353,
+      "log_previous_primitive_scale": 226.02202946569057,
+      "scope": "Natural logarithms; stripped combinatorial recurrence only, not a full finite-size gate or qubit count.",
+      "exact_outer_index_product": 100655231275846779768430479490537396568052203601932324241081962625541362561478150637968548966383087764792106144392410971504640000000000000,
+      "exact_telescoped_index": 100655231275846779768430479490537396568052203601932324241081962625541362561478150637968548966383087764792106144392410971504640000000000000
+    },
+    {
+      "m": 256,
+      "levels": 24,
+      "leaf": 2,
+      "splits": [
+        {
+          "n": 256,
+          "a": 224,
+          "b": 32
+        },
+        {
+          "n": 224,
+          "a": 196,
+          "b": 28
+        },
+        {
+          "n": 196,
+          "a": 172,
+          "b": 24
+        },
+        {
+          "n": 172,
+          "a": 151,
+          "b": 21
+        },
+        {
+          "n": 151,
+          "a": 133,
+          "b": 18
+        },
+        {
+          "n": 133,
+          "a": 117,
+          "b": 16
+        },
+        {
+          "n": 117,
+          "a": 101,
+          "b": 16
+        },
+        {
+          "n": 101,
+          "a": 87,
+          "b": 14
+        },
+        {
+          "n": 87,
+          "a": 75,
+          "b": 12
+        },
+        {
+          "n": 75,
+          "a": 65,
+          "b": 10
+        },
+        {
+          "n": 65,
+          "a": 56,
+          "b": 9
+        },
+        {
+          "n": 56,
+          "a": 47,
+          "b": 9
+        },
+        {
+          "n": 47,
+          "a": 40,
+          "b": 7
+        },
+        {
+          "n": 40,
+          "a": 34,
+          "b": 6
+        },
+        {
+          "n": 34,
+          "a": 29,
+          "b": 5
+        },
+        {
+          "n": 29,
+          "a": 24,
+          "b": 5
+        },
+        {
+          "n": 24,
+          "a": 20,
+          "b": 4
+        },
+        {
+          "n": 20,
+          "a": 16,
+          "b": 4
+        },
+        {
+          "n": 16,
+          "a": 12,
+          "b": 4
+        },
+        {
+          "n": 12,
+          "a": 9,
+          "b": 3
+        },
+        {
+          "n": 9,
+          "a": 7,
+          "b": 2
+        },
+        {
+          "n": 7,
+          "a": 5,
+          "b": 2
+        },
+        {
+          "n": 5,
+          "a": 4,
+          "b": 1
+        },
+        {
+          "n": 4,
+          "a": 2,
+          "b": 2
+        }
+      ],
+      "log_outer_index_sqrt": 347.62056665000483,
+      "max_log_converter_factorial": 81.55795945611503,
+      "log_stripped_gate_recurrence": 348.9825476917855,
+      "log_stripped_gate_upper_envelope": 432.39740193098805,
+      "asymptotic_leading_term": 219.25486350056596,
+      "log_previous_primitive_scale": 539.2672197256036,
+      "scope": "Natural logarithms; stripped combinatorial recurrence only, not a full finite-size gate or qubit count.",
+      "exact_outer_index_product": 86973667619132714594554168834045689843696062564252878703653399803260413597541168453398865583157060722986125301937690453293374051398983904652553906652731060243527179425980148226529414083496255762730841336574222689547528247431020880493326416646808977784891293112272956000172354043904000000000000000000000,
+      "exact_telescoped_index": 86973667619132714594554168834045689843696062564252878703653399803260413597541168453398865583157060722986125301937690453293374051398983904652553906652731060243527179425980148226529414083496255762730841336574222689547528247431020880493326416646808977784891293112272956000172354043904000000000000000000000
+    },
+    {
+      "m": 512,
+      "levels": 30,
+      "leaf": 2,
+      "splits": [
+        {
+          "n": 512,
+          "a": 456,
+          "b": 56
+        },
+        {
+          "n": 456,
+          "a": 406,
+          "b": 50
+        },
+        {
+          "n": 406,
+          "a": 361,
+          "b": 45
+        },
+        {
+          "n": 361,
+          "a": 321,
+          "b": 40
+        },
+        {
+          "n": 321,
+          "a": 286,
+          "b": 35
+        },
+        {
+          "n": 286,
+          "a": 255,
+          "b": 31
+        },
+        {
+          "n": 255,
+          "a": 224,
+          "b": 31
+        },
+        {
+          "n": 224,
+          "a": 196,
+          "b": 28
+        },
+        {
+          "n": 196,
+          "a": 172,
+          "b": 24
+        },
+        {
+          "n": 172,
+          "a": 151,
+          "b": 21
+        },
+        {
+          "n": 151,
+          "a": 133,
+          "b": 18
+        },
+        {
+          "n": 133,
+          "a": 117,
+          "b": 16
+        },
+        {
+          "n": 117,
+          "a": 101,
+          "b": 16
+        },
+        {
+          "n": 101,
+          "a": 87,
+          "b": 14
+        },
+        {
+          "n": 87,
+          "a": 75,
+          "b": 12
+        },
+        {
+          "n": 75,
+          "a": 65,
+          "b": 10
+        },
+        {
+          "n": 65,
+          "a": 56,
+          "b": 9
+        },
+        {
+          "n": 56,
+          "a": 47,
+          "b": 9
+        },
+        {
+          "n": 47,
+          "a": 40,
+          "b": 7
+        },
+        {
+          "n": 40,
+          "a": 34,
+          "b": 6
+        },
+        {
+          "n": 34,
+          "a": 29,
+          "b": 5
+        },
+        {
+          "n": 29,
+          "a": 24,
+          "b": 5
+        },
+        {
+          "n": 24,
+          "a": 20,
+          "b": 4
+        },
+        {
+          "n": 20,
+          "a": 16,
+          "b": 4
+        },
+        {
+          "n": 16,
+          "a": 12,
+          "b": 4
+        },
+        {
+          "n": 12,
+          "a": 9,
+          "b": 3
+        },
+        {
+          "n": 9,
+          "a": 7,
+          "b": 2
+        },
+        {
+          "n": 7,
+          "a": 5,
+          "b": 2
+        },
+        {
+          "n": 5,
+          "a": 4,
+          "b": 1
+        },
+        {
+          "n": 4,
+          "a": 2,
+          "b": 2
+        }
+      ],
+      "log_outer_index_sqrt": 743.5032628322274,
+      "max_log_converter_factorial": 172.35279713916282,
+      "log_stripped_gate_recurrence": 744.865243874008,
+      "log_stripped_gate_upper_envelope": 919.2900471758753,
+      "asymptotic_leading_term": 468.66218412916606,
+      "log_previous_primitive_scale": 1254.3073967015011,
+      "scope": "Natural logarithms; stripped combinatorial recurrence only, not a full finite-size gate or qubit count.",
+      "exact_outer_index_product": 6291129864612644130923266983199459284440504833786692899408493559106105179725064550622226842618437128887823941169386945096006254963857963783864183861668574274827871897693460829973354034015726666652233641887114049501400901811857351231415828731155645503209705955999119406544064562021361345831378627309495404658315419459465456154146608572870094388951490185313417774291610230257910984936795320164881052324488721524634495456899195107609615028009575592014209334186313324443173316813514265893402741721094679895506609408241260370666973946420371948121629767984238592457805041366599675303947908961365525334151445304903264596257669120000000000000000000000000,
+      "exact_telescoped_index": 6291129864612644130923266983199459284440504833786692899408493559106105179725064550622226842618437128887823941169386945096006254963857963783864183861668574274827871897693460829973354034015726666652233641887114049501400901811857351231415828731155645503209705955999119406544064562021361345831378627309495404658315419459465456154146608572870094388951490185313417774291610230257910984936795320164881052324488721524634495456899195107609615028009575592014209334186313324443173316813514265893402741721094679895506609408241260370666973946420371948121629767984238592457805041366599675303947908961365525334151445304903264596257669120000000000000000000000000
+    },
+    {
+      "m": 1024,
+      "levels": 36,
+      "leaf": 2,
+      "splits": [
+        {
+          "n": 1024,
+          "a": 922,
+          "b": 102
+        },
+        {
+          "n": 922,
+          "a": 830,
+          "b": 92
+        },
+        {
+          "n": 830,
+          "a": 747,
+          "b": 83
+        },
+        {
+          "n": 747,
+          "a": 673,
+          "b": 74
+        },
+        {
+          "n": 673,
+          "a": 606,
+          "b": 67
+        },
+        {
+          "n": 606,
+          "a": 546,
+          "b": 60
+        },
+        {
+          "n": 546,
+          "a": 492,
+          "b": 54
+        },
+        {
+          "n": 492,
+          "a": 438,
+          "b": 54
+        },
+        {
+          "n": 438,
+          "a": 390,
+          "b": 48
+        },
+        {
+          "n": 390,
+          "a": 347,
+          "b": 43
+        },
+        {
+          "n": 347,
+          "a": 309,
+          "b": 38
+        },
+        {
+          "n": 309,
+          "a": 275,
+          "b": 34
+        },
+        {
+          "n": 275,
+          "a": 245,
+          "b": 30
+        },
+        {
+          "n": 245,
+          "a": 215,
+          "b": 30
+        },
+        {
+          "n": 215,
+          "a": 189,
+          "b": 26
+        },
+        {
+          "n": 189,
+          "a": 166,
+          "b": 23
+        },
+        {
+          "n": 166,
+          "a": 146,
+          "b": 20
+        },
+        {
+          "n": 146,
+          "a": 128,
+          "b": 18
+        },
+        {
+          "n": 128,
+          "a": 110,
+          "b": 18
+        },
+        {
+          "n": 110,
+          "a": 95,
+          "b": 15
+        },
+        {
+          "n": 95,
+          "a": 82,
+          "b": 13
+        },
+        {
+          "n": 82,
+          "a": 71,
+          "b": 11
+        },
+        {
+          "n": 71,
+          "a": 61,
+          "b": 10
+        },
+        {
+          "n": 61,
+          "a": 51,
+          "b": 10
+        },
+        {
+          "n": 51,
+          "a": 43,
+          "b": 8
+        },
+        {
+          "n": 43,
+          "a": 36,
+          "b": 7
+        },
+        {
+          "n": 36,
+          "a": 30,
+          "b": 6
+        },
+        {
+          "n": 30,
+          "a": 24,
+          "b": 6
+        },
+        {
+          "n": 24,
+          "a": 20,
+          "b": 4
+        },
+        {
+          "n": 20,
+          "a": 16,
+          "b": 4
+        },
+        {
+          "n": 16,
+          "a": 12,
+          "b": 4
+        },
+        {
+          "n": 12,
+          "a": 9,
+          "b": 3
+        },
+        {
+          "n": 9,
+          "a": 7,
+          "b": 2
+        },
+        {
+          "n": 7,
+          "a": 5,
+          "b": 2
+        },
+        {
+          "n": 5,
+          "a": 4,
+          "b": 1
+        },
+        {
+          "n": 4,
+          "a": 2,
+          "b": 2
+        }
+      ],
+      "log_outer_index_sqrt": 1566.4795079409969,
+      "max_log_converter_factorial": 372.97946888568896,
+      "log_stripped_gate_recurrence": 1567.8414892077735,
+      "log_stripped_gate_upper_envelope": 1943.06989473933,
+      "asymptotic_leading_term": 991.2689522751392,
+      "log_previous_primitive_scale": 2861.6602641516793,
+      "scope": "Natural logarithms; stripped combinatorial recurrence only, not a full finite-size gate or qubit count.",
+      "exact_outer_index_product": 42346022758928859603852389044545851028045025335071347858740308107009007274187397075813512447531307499916686158194441047893929323727380958069259450716409645303453702788773433234381828367900436124560472643632771624921198462184267680503397449628395037456744128528333091321204506142137727424237559463228092691227162395019379132046058702519868290776987924457574675621380641859327895266827111980768802076056847118905589650545080301451555448604379769252367673559796843842931061132230730094209222030327447307290275186538820310043965625494820200472860354201616339925646781668196438082851322130566458692196370800444566967632659086608570852891816144457033322007917091117921090933181362511150290580686640568126266100749302629031582123635413424557606385142160377190760215012520887122742021502195548031878850387951517629906251078218254204290006549547926560817853571058075149012809872559391376207749994289704331615059324384995257972004820693123455215061541712258033415207720469529667246932946386633594532374263854000236664556568716325451119489818156666893435952057536116680361131127146887570793934301892174237418163209760052128757228714360251468639081847488578017129571432008322382712576831164661164476807734493600742407869028262512539982749724771081348197529887064377792057193666935434697344335863963804175302669187821925516199392538787840000000000000000000000000000000000000,
+      "exact_telescoped_index": 42346022758928859603852389044545851028045025335071347858740308107009007274187397075813512447531307499916686158194441047893929323727380958069259450716409645303453702788773433234381828367900436124560472643632771624921198462184267680503397449628395037456744128528333091321204506142137727424237559463228092691227162395019379132046058702519868290776987924457574675621380641859327895266827111980768802076056847118905589650545080301451555448604379769252367673559796843842931061132230730094209222030327447307290275186538820310043965625494820200472860354201616339925646781668196438082851322130566458692196370800444566967632659086608570852891816144457033322007917091117921090933181362511150290580686640568126266100749302629031582123635413424557606385142160377190760215012520887122742021502195548031878850387951517629906251078218254204290006549547926560817853571058075149012809872559391376207749994289704331615059324384995257972004820693123455215061541712258033415207720469529667246932946386633594532374263854000236664556568716325451119489818156666893435952057536116680361131127146887570793934301892174237418163209760052128757228714360251468639081847488578017129571432008322382712576831164661164476807734493600742407869028262512539982749724771081348197529887064377792057193666935434697344335863963804175302669187821925516199392538787840000000000000000000000000000000000000
+    },
+    {
+      "m": 10000,
+      "levels": 63,
+      "leaf": 2,
+      "splits": [
+        {
+          "n": 10000,
+          "a": 9286,
+          "b": 714
+        },
+        {
+          "n": 9286,
+          "a": 8623,
+          "b": 663
+        },
+        {
+          "n": 8623,
+          "a": 8008,
+          "b": 615
+        },
+        {
+          "n": 8008,
+          "a": 7392,
+          "b": 616
+        },
+        {
+          "n": 7392,
+          "a": 6824,
+          "b": 568
+        },
+        {
+          "n": 6824,
+          "a": 6300,
+          "b": 524
+        },
+        {
+          "n": 6300,
+          "a": 5816,
+          "b": 484
+        },
+        {
+          "n": 5816,
+          "a": 5369,
+          "b": 447
+        },
+        {
+          "n": 5369,
+          "a": 4956,
+          "b": 413
+        },
+        {
+          "n": 4956,
+          "a": 4575,
+          "b": 381
+        },
+        {
+          "n": 4575,
+          "a": 4224,
+          "b": 351
+        },
+        {
+          "n": 4224,
+          "a": 3900,
+          "b": 324
+        },
+        {
+          "n": 3900,
+          "a": 3575,
+          "b": 325
+        },
+        {
+          "n": 3575,
+          "a": 3278,
+          "b": 297
+        },
+        {
+          "n": 3278,
+          "a": 3005,
+          "b": 273
+        },
+        {
+          "n": 3005,
+          "a": 2755,
+          "b": 250
+        },
+        {
+          "n": 2755,
+          "a": 2526,
+          "b": 229
+        },
+        {
+          "n": 2526,
+          "a": 2316,
+          "b": 210
+        },
+        {
+          "n": 2316,
+          "a": 2123,
+          "b": 193
+        },
+        {
+          "n": 2123,
+          "a": 1947,
+          "b": 176
+        },
+        {
+          "n": 1947,
+          "a": 1770,
+          "b": 177
+        },
+        {
+          "n": 1770,
+          "a": 1610,
+          "b": 160
+        },
+        {
+          "n": 1610,
+          "a": 1464,
+          "b": 146
+        },
+        {
+          "n": 1464,
+          "a": 1331,
+          "b": 133
+        },
+        {
+          "n": 1331,
+          "a": 1210,
+          "b": 121
+        },
+        {
+          "n": 1210,
+          "a": 1100,
+          "b": 110
+        },
+        {
+          "n": 1100,
+          "a": 1000,
+          "b": 100
+        },
+        {
+          "n": 1000,
+          "a": 900,
+          "b": 100
+        },
+        {
+          "n": 900,
+          "a": 810,
+          "b": 90
+        },
+        {
+          "n": 810,
+          "a": 729,
+          "b": 81
+        },
+        {
+          "n": 729,
+          "a": 657,
+          "b": 72
+        },
+        {
+          "n": 657,
+          "a": 592,
+          "b": 65
+        },
+        {
+          "n": 592,
+          "a": 533,
+          "b": 59
+        },
+        {
+          "n": 533,
+          "a": 480,
+          "b": 53
+        },
+        {
+          "n": 480,
+          "a": 427,
+          "b": 53
+        },
+        {
+          "n": 427,
+          "a": 380,
+          "b": 47
+        },
+        {
+          "n": 380,
+          "a": 338,
+          "b": 42
+        },
+        {
+          "n": 338,
+          "a": 301,
+          "b": 37
+        },
+        {
+          "n": 301,
+          "a": 268,
+          "b": 33
+        },
+        {
+          "n": 268,
+          "a": 239,
+          "b": 29
+        },
+        {
+          "n": 239,
+          "a": 210,
+          "b": 29
+        },
+        {
+          "n": 210,
+          "a": 184,
+          "b": 26
+        },
+        {
+          "n": 184,
+          "a": 161,
+          "b": 23
+        },
+        {
+          "n": 161,
+          "a": 141,
+          "b": 20
+        },
+        {
+          "n": 141,
+          "a": 124,
+          "b": 17
+        },
+        {
+          "n": 124,
+          "a": 107,
+          "b": 17
+        },
+        {
+          "n": 107,
+          "a": 92,
+          "b": 15
+        },
+        {
+          "n": 92,
+          "a": 79,
+          "b": 13
+        },
+        {
+          "n": 79,
+          "a": 68,
+          "b": 11
+        },
+        {
+          "n": 68,
+          "a": 59,
+          "b": 9
+        },
+        {
+          "n": 59,
+          "a": 50,
+          "b": 9
+        },
+        {
+          "n": 50,
+          "a": 42,
+          "b": 8
+        },
+        {
+          "n": 42,
+          "a": 35,
+          "b": 7
+        },
+        {
+          "n": 35,
+          "a": 30,
+          "b": 5
+        },
+        {
+          "n": 30,
+          "a": 24,
+          "b": 6
+        },
+        {
+          "n": 24,
+          "a": 20,
+          "b": 4
+        },
+        {
+          "n": 20,
+          "a": 16,
+          "b": 4
+        },
+        {
+          "n": 16,
+          "a": 12,
+          "b": 4
+        },
+        {
+          "n": 12,
+          "a": 9,
+          "b": 3
+        },
+        {
+          "n": 9,
+          "a": 7,
+          "b": 2
+        },
+        {
+          "n": 7,
+          "a": 5,
+          "b": 2
+        },
+        {
+          "n": 5,
+          "a": 4,
+          "b": 1
+        },
+        {
+          "n": 4,
+          "a": 2,
+          "b": 2
+        }
+      ],
+      "log_outer_index_sqrt": 17261.36134352445,
+      "max_log_converter_factorial": 3981.8149318381825,
+      "log_stripped_gate_recurrence": 17262.72332479094,
+      "log_stripped_gate_upper_envelope": 21247.335158445996,
+      "asymptotic_leading_term": 11101.634031839232,
+      "log_previous_primitive_scale": 39321.59596700731,
+      "scope": "Natural logarithms; stripped combinatorial recurrence only, not a full finite-size gate or qubit count."
+    }
+  ],
+  "exact_fixed_subset_dimensions": [
+    {
+      "m": 2,
+      "copies": 3,
+      "group_order": 2,
+      "pair_dimension": 4,
+      "full_dimension": 64,
+      "relative_tuple_dimension": 4,
+      "relative_swap_plus_rank": 10,
+      "relative_swap_minus_rank": 6,
+      "anchor_common_plus_rank": 2,
+      "anchor_common_minus_rank": 0,
+      "full_common_plus_rank": 20,
+      "full_common_minus_rank": 12,
+      "constant_union_rank": 32,
+      "scalar_union_rank": 64,
+      "constant_filter_probability": {
+        "numerator": 1,
+        "denominator": 2,
+        "floating_value": 0.5
+      },
+      "scalar_filter_probability": {
+        "numerator": 1,
+        "denominator": 1,
+        "floating_value": 1.0
+      },
+      "constant_filter_log2_probability": -1.0,
+      "scalar_filter_log2_probability": 0.0
+    },
+    {
+      "m": 3,
+      "copies": 3,
+      "group_order": 6,
+      "pair_dimension": 36,
+      "full_dimension": 46656,
+      "relative_tuple_dimension": 36,
+      "relative_swap_plus_rank": 666,
+      "relative_swap_minus_rank": 630,
+      "anchor_common_plus_rank": 2,
+      "anchor_common_minus_rank": 0,
+      "full_common_plus_rank": 1332,
+      "full_common_minus_rank": 1260,
+      "constant_union_rank": 2592,
+      "scalar_union_rank": 5184,
+      "constant_filter_probability": {
+        "numerator": 1,
+        "denominator": 18,
+        "floating_value": 0.05555555555555555
+      },
+      "scalar_filter_probability": {
+        "numerator": 1,
+        "denominator": 9,
+        "floating_value": 0.1111111111111111
+      },
+      "constant_filter_log2_probability": -4.169925001442312,
+      "scalar_filter_log2_probability": -3.169925001442312
+    },
+    {
+      "m": 10,
+      "copies": 3,
+      "group_order": 3628800,
+      "pair_dimension": 13168189440000,
+      "full_dimension": 2283380023591730815784976384000000000000,
+      "relative_tuple_dimension": 13168189440000,
+      "relative_swap_plus_rank": 86700606563870340894720000,
+      "relative_swap_minus_rank": 86700606563857172705280000,
+      "anchor_common_plus_rank": 2,
+      "anchor_common_minus_rank": 0,
+      "full_common_plus_rank": 173401213127740681789440000,
+      "full_common_minus_rank": 173401213127714345410560000,
+      "constant_union_rank": 346802426255455027200000000,
+      "scalar_union_rank": 693604852510910054400000000,
+      "constant_filter_probability": {
+        "numerator": 1,
+        "denominator": 6584094720000,
+        "floating_value": 1.5188116856253247e-13
+      },
+      "scalar_filter_probability": {
+        "numerator": 1,
+        "denominator": 3292047360000,
+        "floating_value": 3.0376233712506493e-13
+      },
+      "constant_filter_log2_probability": -42.58212222943391,
+      "scalar_filter_log2_probability": -41.58212222943391
+    },
+    {
+      "m": 50,
+      "copies": 3,
+      "group_order": 30414093201713378043612608166064768844377641568960512000000000000,
+      "pair_dimension": 925017065282507919013470723235883682349486807421901987706139271018810570717360434442383213140448215302144000000000000000000000000,
+      "full_dimension": 791496930255188715568632812733867345381175898810573629137970941208293367296150552457091616287234701779810227639807949532779058796619733573376055779757313345834902292201115617281955192740745985121398960974428840031354449584752097631531338977403932221688139343775554805253950535345168834364608287414242209105637801984000000000000000000000000000000000000000000000000000000000000000000000000,
+      "relative_tuple_dimension": 925017065282507919013470723235883682349486807421901987706139271018810570717360434442383213140448215302144000000000000000000000000,
+      "relative_swap_plus_rank": 427828285531931758625003746023745293017199766276487430341284798302196285711361367907118058311391361973851565029828591754223571797281144707787895434538674537738663594112682583696029219690148734960103303964178585221191606570224107651072000000000000000000000000,
+      "relative_swap_minus_rank": 427828285531931758625003746023745293017199766276487430341284798302196285711361367907118058311391361973851565029828591754223571796356127642505387515525203814502779911763195776274127231984009463941292733246818150778808393429775892348928000000000000000000000000,
+      "anchor_common_plus_rank": 2,
+      "anchor_common_minus_rank": 0,
+      "full_common_plus_rank": 855656571063863517250007492047490586034399532552974860682569596604392571422722735814236116622782723947703130059657183508447143594562289415575790869077349075477327188225365167392058439380297469920206607928357170442383213140448215302144000000000000000000000000,
+      "full_common_minus_rank": 855656571063863517250007492047490586034399532552974860682569596604392571422722735814236116622782723947703130059657183508447143592712255285010775031050407629005559823526391552548254463968018927882585466493636301557616786859551784697856000000000000000000000000,
+      "constant_union_rank": 1711313142127727034500014984094981172068799065105949721365139193208785142845445471628472233245565447895406260119314367016894287187274544700586565900127756704482887011751756719940312903348316397802792074421993472000000000000000000000000000000000000000000000000,
+      "scalar_union_rank": 3422626284255454069000029968189962344137598130211899442730278386417570285690890943256944466491130895790812520238628734033788574374549089401173131800255513408965774023503513439880625806696632795605584148843986944000000000000000000000000000000000000000000000000,
+      "constant_filter_probability": {
+        "numerator": 1,
+        "denominator": 462508532641253959506735361617941841174743403710950993853069635509405285358680217221191606570224107651072000000000000000000000000,
+        "floating_value": 2.1621222732676647e-129
+      },
+      "scalar_filter_probability": {
+        "numerator": 1,
+        "denominator": 231254266320626979753367680808970920587371701855475496926534817754702642679340108610595803285112053825536000000000000000000000000,
+        "floating_value": 4.3242445465353295e-129
+      },
+      "constant_filter_log2_probability": -427.41627612718037,
+      "scalar_filter_log2_probability": -426.41627612718037
+    }
+  ],
+  "evidence": {
+    "derived_gate_bound": "exp(0.5*m*ln(ln(m))+O(m)) at constant decision error; proof, not empirical fit.",
+    "derived_copy_and_qubit_bound": "exp(O(log^3 m)), with polynomial factors absorbed; polynomial qubits not established.",
+    "promise": "Supplied mixed coset states over S_m wr Z_2: identity subgroup versus <(s,s^-1,1)>; not arbitrary HSP.",
+    "implementation": "Explicit subset-projector and diluted-Grover circuit descriptions, with bounded classical matrix checks. No full large-instance finite-gate decoder compiler.",
+    "unresolved": "No exp(O(m)) algorithm. The local converter still costs b! times polynomial factors.",
+    "review": "Independent internal algebra/resource/code checks; external theorem review and novelty verification remain outstanding. AI-assisted research."
+  },
+  "primary_context": [
+    {
+      "url": "https://arxiv.org/pdf/quant-ph/0504067",
+      "scope": "Individual subset projectors and unresolved combined measurement; not the converter claimed here."
+    },
+    {
+      "url": "https://doi.org/10.1007/s11128-023-04228-2",
+      "scope": "Known subgroup restriction and central elementary-abelian quotient conversion."
+    },
+    {
+      "url": "https://arxiv.org/abs/quant-ph/9605034",
+      "scope": "Amplitude amplification/search context; the explicit calibration and promised-input bound are derived in the note."
+    }
+  ]
+}
