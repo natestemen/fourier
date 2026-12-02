@@ -8,6 +8,12 @@ Follow-up checkpoint: Sections 8–10 give an explicit decision circuit with
 a minimum-positive-eigenvalue assumption. They also audit a different,
 missing-harmonic subspace construction. Neither route is polynomial time.
 
+Second follow-up, 2 December 2026: Section 11 constructs a polynomial-cost
+anchor-coordinate symmetry reduction and an explicit near-isometry for
+the remaining multiplicity-space test. It proves exact blockwise moment
+identities and tests subgroup-by-subgroup anchor erasure. The combined
+subspace measurement itself remains unimplemented in polynomial time.
+
 ## Outcome
 
 The pretty-good measurement (PGM) is informative with polynomially many
@@ -814,6 +820,276 @@ The paper remains unchanged. These are internally checked, AI-assisted
 research deductions and small-instance tests, not externally reviewed
 proofs or a publication-priority claim.
 
+## 11. Explicit anchor reduction and a structured erasure target
+
+This checkpoint separates an efficiently implementable change of coordinates
+from the unresolved measurement. It also makes the matrix to be compiled
+explicit, so future proposals can be tested against its entries and norms.
+The general principle of measuring multiplicity spaces after a symmetry
+reduction has precedents, including the Heisenberg-group algorithm [11].
+No novelty claim for that general principle is intended.
+
+### 11.1 One anchor QFT replaces a general tensor-product decomposition
+
+Let \(k_s=(s,e,0)\), \(U_s=R(k_s)^{\otimes t}\), and
+\(h_e=(e,e,1)\). Then
+
+\[
+ h_s=k_sh_ek_s^{-1},\quad Q_s=U_sQ_eU_s^\dagger,\quad
+ A=N\,\mathbb E_{s\in S_m}U_sQ_eU_s^\dagger.
+\]
+
+In register \((a_i,b_i,c_i)\), call \(a_i\) active and \(b_i\)
+passive when \(c_i=0\), and exchange those roles when \(c_i=1\).
+Write the active and passive permutations as \(x_i,y_i\). Then
+\(U_s\) changes every \(x_i\) to \(x_i s^{-1}\), leaving
+\(y_i,c_i\) fixed. Define
+
+\[
+ z=x_1,\qquad r_i=x_i x_1^{-1}\ (i\ge2).
+\]
+
+Only the anchor \(z\) changes under \(U_s\); all relative permutations
+\(r_i\) stay fixed. The map is reversible: \(x_1=z\),
+\(x_i=r_i z\), followed by the bit-controlled exchange back to \(a,b\).
+Apply an ordinary \(S_m\) QFT to \(z\). The resulting transform \(W\)
+satisfies
+
+\[
+ WU_sW^\dagger=\bigoplus_{\lambda\vdash m}
+      \rho_\lambda(s)\otimes I_{M_\lambda},\qquad
+ M_\lambda=Dd_\lambda/N.
+\]
+
+With convention \(F|z\rangle=\sum_{\lambda\vdash m}\sqrt{d_\lambda/N}
+\sum_{ij}\rho_\lambda(z)_{ij}|\lambda,i,j\rangle\), the active
+irrep index is \(j\). The untouched index \(i\), relative permutations,
+passive permutations, and bits form a concrete multiplicity encoding.
+There is no need to assume a canonical Clebsch--Gordan transform of
+arbitrary fixed input irreps for this full-regular-representation step.
+
+Straightforward reversible array arithmetic gives the conservative cost
+\(O(tm^2\log m)+C_{\mathrm{QFT}}(m,\eta)\), with polynomial workspace;
+the coordinate maps are exact, and the QFT carries approximation error
+\(\eta\). This is not an optimized bound. Our QFT theorem supplies the
+second term, including its coherent arithmetic. Nothing in this polynomial
+preprocessing cost accounts for the as-yet unknown final measurement.
+
+### 11.2 The remaining operator and exact per-label identities
+
+Let \(\Pi_\lambda\) select the anchor Fourier label, and define
+
+\[
+ X_\lambda=\operatorname{Tr}_{V_\lambda}
+      (\Pi_\lambda WQ_eW^\dagger\Pi_\lambda),\qquad
+ H_\lambda=\frac N{d_\lambda}X_\lambda.
+\]
+
+Schur averaging gives the exact reduction
+
+\[
+ WAW^\dagger=\bigoplus_\lambda I_{d_\lambda}\otimes H_\lambda,
+ \qquad
+ W\Pi_{\operatorname{supp}A}W^\dagger
+ =\bigoplus_\lambda I_{d_\lambda}\otimes
+        \Pi_{\operatorname{supp}H_\lambda}.
+\]
+
+Every label obeys
+
+\[
+ \operatorname{Tr}H_\lambda=rd_\lambda,\quad
+ \operatorname{Tr}H_\lambda^2=r\beta d_\lambda,\quad
+ \operatorname{rank}H_\lambda\le rd_\lambda.
+\]
+
+For a short proof, regular characters give
+\(\operatorname{Tr}(Q_sU_v)=r\,1_{v=e}\) and
+\(\operatorname{Tr}(Q_sQ_uU_v)=1_{v=e}\operatorname{Tr}(Q_sQ_u)\).
+In the two-projector expansion, the term \(h_sh_u\) can lie in
+\(\{(v,e,0)\}\) only when \(s=u\), in which case it is identity.
+Tensoring and character-projecting give the first two identities. The
+rank bound follows by partially tracing a rank-at-most-\(r\) compression
+of \(Q_e\) over a \(d_\lambda\)-dimensional space.
+
+Consequently the anchor label is **exactly uninformative**:
+
+\[
+ \Pr(\lambda\mid H_0)=\Pr(\lambda\mid H_s)=d_\lambda^2/N.
+\]
+
+After measuring it and discarding its active irrep index, the remaining
+states are
+
+\[
+ H_0:\ I_{M_\lambda}/M_\lambda,
+ \qquad H_s:\ \sigma_\lambda=H_\lambda/(rd_\lambda).
+\]
+
+The second state is independent of \(s\), even before averaging over
+candidates: conjugation acts only on the discarded irrep index. This is
+sufficient for the covariant decision test, but deliberately loses
+matching-identification information.
+
+The useful rank-fraction upper bound \(N/q\), conditional mean eigenvalue \(\beta\),
+and raw-stack acceptance \(\beta/N\) hold in **every** anchor label.
+Selecting favorable labels by their occurrence probabilities therefore
+does not remove the known normalization cost. Most importantly, a label
+does not specify the support of the residual matrix.
+
+### 11.3 An explicit near-isometry, not just a partial-trace formula
+
+Let \(J\) embed the \(r=N^{2t}\)-dimensional permutation-pair register
+\(\alpha=((a_1,b_1),\ldots,(a_t,b_t))\) into the range of \(Q_e\)
+by preparing all \(t\) flip bits in \(|+\rangle\). Define
+
+\[
+ S_\lambda=\sqrt{N/d_\lambda}\,
+ \bigl[\langle j|_{V_\lambda}\Pi_\lambda WJ\bigr]_{j=1}^{d_\lambda}.
+\]
+
+This has domain dimension \(rd_\lambda\) and output dimension
+\(M_\lambda\); reorder its concatenated columns as \((\alpha,j)\).
+Put \(w=(r_2,\ldots,r_t,y_1,\ldots,y_t,c)\).
+Given \(\alpha,c\), compute \(z,w\) by the preceding coordinate map.
+The nonzero entries are simply
+
+\[
+ (S_\lambda)_{(i,w),(\alpha,j)}
+       =q^{-1/2}\rho_\lambda(z)_{ij}.
+\]
+
+The QFT's \(\sqrt{d_\lambda/N}\) coefficient has canceled. The matrices
+\(\rho_\lambda(z)\) can be applied by the efficient Young-generator
+machinery; this statement does not require enumerating their entries.
+The exact identities are
+
+\[
+ S_\lambda S_\lambda^\dagger=H_\lambda,\qquad
+ \frac{\|S_\lambda^\dagger S_\lambda-I\|_F^2}{rd_\lambda}
+       =\frac{N-1}{q}.
+\]
+
+Every column has norm one, and every row has squared norm \(N/q\).
+Individual column and normalized row states can be prepared efficiently
+when their source indices are retained as controls. That access does not
+implement the matrix as a coherent map: the source labels must ultimately
+be removed, which is precisely where the normalization issue enters.
+For \(q\ge N/\delta^2\), the root-mean-square Gram defect is at most
+\(\delta\). This is an average/Frobenius statement, **not** a uniform
+operator-norm approximation to an isometry. Nonetheless it gives a
+well-defined, nearly orthogonal family to compile.
+
+Preparing uniform \(c\), computing \((z,w)\), and applying
+\(\rho_\lambda(z)\) gives an efficient tagged circuit. What is missing
+is erasing the anchor \(z\) coherently. Projecting it onto a uniform
+state produces \(S_\lambda/\sqrt N\), reproducing the old cost.
+Erasing a register is not equivalent to discarding it: discarding destroys
+the interference between its different values.
+
+### 11.4 Two shortcuts fail, but a subgroup-chain route remains precise
+
+The absolute-value balanced-overlap construction used elsewhere in this
+repository does not remove the cost for this matrix. Let
+\(|S_\lambda|\) mean entrywise absolute value, and let
+
+\[
+ L_\lambda=\frac1{Nd_\lambda}
+                 \sum_{z,i,j}|\rho_\lambda(z)_{ij}|\ge1.
+\]
+
+Uniform row and column vectors give
+\(\langle u_M|\,|S_\lambda|\,|u_{rd}\rangle
+=\sqrt N L_\lambda\), hence
+\(\||S_\lambda|\|\ge\sqrt N\). The inequality uses only that
+each unit-norm representation column has \(\ell_1\)-norm at least one.
+Thus nonnegative row/column overlap schemes constrained by this
+absolute-value norm still pay at least \(\sqrt{m!}\). A fixed normalized
+anchor-erasure bra also needs this normalization: matching the desired
+coefficient for every anchor forces all its entries to equal \(1/\mu\),
+so \(\mu\ge\sqrt N\). Neither statement rules out a different,
+interference-based circuit.
+
+One concrete way to seek such a circuit is to erase the anchor in stages.
+For \(H\le S_m\), retain its left-coset label \(zH\) (the orbit of
+right multiplication by \(H\)) and erase only
+the within-coset coordinate. The resulting matrix \(S_H\) has
+
+\[
+ \text{column norm}^2=1,\quad
+ \text{row norm}^2=|H|/q,\quad
+ \frac{\|S_H^\dagger S_H-I\|_F^2}{rd_\lambda}
+      =\frac{|H|-1}{q}.
+\]
+
+To verify the last identity, its Gram matrix is \(1/q\) times the sum
+over bit strings \(c\) and \(h\in H\) of selected-coordinate right
+actions tensored with \(\rho_\lambda(h)\). Equal bit strings in the
+squared trace permit inverse pairs of group elements; distinct bit
+strings force both elements to identity. The first moment is one and
+the second is \(1+(|H|-1)/q\).
+
+For the chain \(S_1\subset S_2\subset\cdots\subset S_m\), every
+intermediate map therefore has favorable average conditioning. But an
+additive \(\sum_j\sqrt j\) amplification cost would require independently
+cheap reflections onto the intermediate image spaces. Constructing each
+reflection by running the previous decoder and its inverse makes the
+costs multiply instead. Ordinary Young-tableau validity checks do not
+already recognize these many-copy encoded images. **An explicit
+intermediate-image reflection or structured anchor-erasure circuit is
+the next implementation target.**
+
+### 11.5 Where the decision information survives: a worked example
+
+The numerical probe first measures the local wreath-product labels and
+then the diagonal \(S_m\) label. The latter adds exactly zero decision
+information once the former are known. Indeed, for each local irrep \(R\),
+
+\[
+ \operatorname{Tr}(R(k_s)P_e)=c_R\operatorname{Tr}R(k_s),\qquad
+ c_R=\begin{cases}1/2,&R\text{ unequal-pair},\\
+ (1\pm1/d_\mu)/2,&R=(\mu,\mu,\pm).
+ \end{cases}
+\]
+
+Tensoring this character identity shows that every diagonal isotypic
+sector inside fixed local labels has the same frame mean
+\(N\prod_i c_{R_i}\). Its internal matrix can still be non-scalar.
+
+For \(m=3,t=2\), take two copies of the four-dimensional wreath irrep
+\(((3),(2,1))\). Inside its five-dimensional trivial diagonal sector,
+the frame eigenvalues are
+
+\[
+ 0,\quad 3/2,\quad 3/2,\quad 3/2,\quad 3.
+\]
+
+Their mean \(3/2\) equals the decision threshold \(N/q\). Observing
+the label therefore gives no advantage in that sector: success is 50%.
+Resolving its multiplicity-space eigenvectors gives 60% conditional
+success. The zero and the eigenvalue 3 carry opposite evidence; averaging
+them hides it.
+
+For the complete \(m=3,t=3\) ensemble, the optimal label-only success
+is 0.64460091, unchanged by adding the diagonal label. The full Helstrom
+success is 0.71914652. These are exact-sector numerical calculations,
+not a claim that the optimal multiplicity measurement has been compiled.
+
+The new `gi_relative_coordinates.py` verifies the reversible coordinates,
+anchor transform, conditional moments, explicit factor, and subgroup
+erasure identities. `gi_covariant_probe.py` independently tests the
+isotypic blocks and quantifies the information lost by retaining only
+labels. Both have allocation guards and numerical-reference disclaimers.
+The reproducible checkpoint is `data/gi_covariant_audit.json`.
+It records nine exhaustive local-block comparisons and five dense anchor
+checks, each run twice with identical results, plus nine subgroup-erasure
+checks. The full suite passes **1,529 tests**, including 42 new tests.
+The report separates analytic identities from floating-point checks and
+unimplemented circuit primitives; none is external peer review.
+The overall decision runtime remains
+\(\sqrt{m!}\,\mathrm{poly}(m,\log(1/\epsilon))\) for our current
+constructive route; no polynomial-time combined test has been established.
+
 ## Sources
 
 1. Beigi and König, *Simplified instantaneous non-local quantum computation
@@ -845,3 +1121,6 @@ proofs or a publication-priority claim.
 10. Childs, Harrow, and Wocjan, *Weak Fourier-Schur sampling, the hidden
     subgroup problem, and the quantum collision problem*, Corollary 4.
     https://arxiv.org/pdf/quant-ph/0609110
+11. Bacon, *How a Clebsch-Gordan Transform Helps to Solve the Heisenberg
+    Hidden Subgroup Problem*, symmetry reduction and multiplicity-space
+    measurement, Sections 5 and 7. https://arxiv.org/pdf/quant-ph/0612107

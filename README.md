@@ -59,6 +59,17 @@ for subset-size sums do not supply an efficient combined test. See
 [`experiments/gi_decision_probe.py`](experiments/gi_decision_probe.py), and
 [`data/gi_decision_audit.json`](data/gi_decision_audit.json).
 
+Combined-test follow-up: reversible relative coordinates and **one S_m QFT**
+now give an explicit polynomial-cost symmetry reduction. The remaining
+measurement acts on a known multiplicity-space matrix, with an explicit
+near-isometric factor whose mean-squared Gram defect is **(m!−1)/2^t**.
+Every anchor label retains the same normalization cost. The existing
+absolute-value overlap method cannot improve it, but partial anchor erasure
+along the subgroup chain has favorable exact moments. Efficient reflections
+onto those intermediate image spaces are the concrete missing primitive.
+See [`gi-pgm-note.md`, §11](gi-pgm-note.md#11-explicit-anchor-reduction-and-a-structured-erasure-target)
+and [`data/gi_covariant_audit.json`](data/gi_covariant_audit.json).
+
 ## Research history
 
 Circuit decompositions of **A-matrices**: the k×k orthogonal matrices A(λ)
