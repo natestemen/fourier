@@ -10,8 +10,11 @@ coherent gates, with \(\exp(O(\log^3m))\) supplied states and
 retained qubits, for the specified order-two promise. A state-only
 reduction extends decision to recovery of the hidden permutation.
 The local converter still costs \(b!\); \(\exp(O(m))\) remains
-open. The new bounds and restricted-interface obstructions have internal
-checks, not external peer review or a novelty certificate.
+open. Two fresh-context internal proof audits found no fatal or major
+defect. The proof-presentation corrections and literature comparison are
+recorded in §17. These are AI-assisted checks, not external human peer
+review or a certificate of priority. The sample and space bounds are
+quasipolynomial, not polynomial.
 
 The following summaries record earlier checkpoints, not current best bounds.
 
@@ -124,6 +127,19 @@ identification procedure also decides the promise problem by checking its
 output with the oracle: \(f(h_s)=f(e)\) holds exactly for the correct
 nontrivial candidate, and never holds for any candidate if the hidden
 subgroup is trivial.
+
+That last verification describes the usual oracle formulation only.
+The algorithms in §§13–17 instead receive **independent supplied mixed
+states with the same fixed unknown \(s\)**, or independent null states.
+They have no hiding-function queries, unknown-state preparation unitary,
+preparation inverse, or reflection about an unknown input. Their guarantees
+hold for each fixed \(s\), not only after averaging over the prior.
+The state-only recovery proof is §16.4; it does not use the oracle check.
+All known group operations, ancilla preparations, controlled arithmetic,
+and angle synthesis are charged to a uniform finite-gate implementation.
+No free quantum random-access memory or exponentially precomputed circuit
+table is assumed. Here “exact input model” means this precise access
+promise, not a zero-error algorithm.
 
 Use the right regular representation
 \(R(x)|a\rangle=|a x^{-1}\rangle\). Ignoring the random coset label
@@ -1438,8 +1454,12 @@ partial trace kills every off-diagonal hidden-involution term. This proof
 works for the right-regular convention in §1, including both flip values.
 The null state always maps to the smaller null state.
 
-First conjugating by \(U_g^\dagger\) gives the same reduction for
-membership in \(gH\). On \(t\) independent supplied states the
+For \(q_g=(g,e,0)\), define the known basis permutation
+\(U_g|x\rangle=|q_gxq_g^{-1}\rangle\). Then
+\(U_g^\dagger\rho_s^K U_g=\rho_{g^{-1}s}^K\), since
+\(q_g^{-1}h_s q_g=h_{g^{-1}s}\). Applying this conjugation
+before \(\mathcal R_H\) therefore tests membership in \(gH\).
+On \(t\) independent supplied states the
 channel tensors: no postselection, extra oracle calls, or exponentially
 unlikely sample preparation is needed. During coherent amplification,
 **retain** the spectator labels as environment registers instead of
@@ -1522,6 +1542,17 @@ The costs are \(RT(\eta)\) supplied coset states and
 label-preparation overhead. The Grover iterations reuse the same block
 coherently; they do not consume fresh samples on each invocation.
 No reflection about an unknown input state is used.
+
+The coherent use of an approximate decoder needs no additional
+diamond-norm promise. For each fixed \(g\), let \(V_g\) be its
+**actual** unitary dilation and \(Q\) its final acceptance projector.
+Then \(E_g=\langle0|V_g^\dagger QV_g|0\rangle\). The batch
+label is retained in an orthogonal register, so the controlled stack has
+Gram operator exactly \(L^{-1}\sum_g E_g\), with no cross-label
+terms. The inequalities above analyze this actual operator throughout
+amplification. They never replace a converter by an ideal channel on
+intermediate, potentially unpromised states. Retained environments make
+\(V_g^\dagger\) available even though its reduced channel is irreversible.
 
 A constant-error state-only decoder can reach the required soundness by
 majority vote on \(O(\log(LR/\epsilon))\) fresh training blocks.
@@ -2056,12 +2087,58 @@ negative space is empty. Thus test that two-dimensional anchor space and
 read the known swap eigenvalue of \(W_J\). The latter is the sign
 label \(z\in\{+1,-1\}\).
 
-Uniform even/odd permutation preparation, reversible group operations,
-and a controlled-swap test implement this in polynomial time in \(b,t\).
-The entire operation is controlled by the subset bits; no list of all
-\(2^t-1\) subsets is compiled. The larger four-dimensional space that
-allows unknown parity-dependent signs is verified in the accompanying
-filter probe, but is not needed for this converter.
+Here is a clean implementation of the anchor test. Define
+
+\[
+ |\omega\rangle=N^{-1/2}\sum_{x\in S_b}|x\rangle,
+ \qquad
+ |\chi\rangle=N^{-1/2}\sum_{x\in S_b}\operatorname{sgn}(x)|x\rangle.
+\]
+
+For \(b\ge2\), these vectors are orthogonal, and the anchor projector is
+\[
+ P_{\rm anchor}
+ =|\omega,\omega\rangle\langle\omega,\omega|
+  +|\chi,\chi\rangle\langle\chi,\chi|.
+\]
+For either summand, unprepare its known vector, toggle a flag precisely on
+the known preparation-source basis state (including zero preparation
+workspace), and prepare again. Each such test restores its workspace.
+The two rank-one projectors are orthogonal, so applying their tests to the
+*same* flag implements the sum projector without recording which summand
+occurred. A coherent controlled-swap test supplies the relative sign
+\(z\); it commutes with the anchor test in these coordinates.
+
+No permutation-state preparation oracle is required. Prepare independent
+uniform Fisher--Yates digits \(d_k\in\{0,\ldots,k-1\}\),
+\(2\le k\le b\), convert them reversibly to a one-line permutation,
+and use the inverse bijection to erase the digit registers. Uniform integer
+interval states use polynomially many known rotations and reversible
+operations. This prepares \(|\omega\rangle\) with clean workspace;
+computing inversion parity, applying its sign phase, and uncomputing parity
+prepares \(|\chi\rangle\). All these procedures and their inverses
+have cost polynomial in \(b\) and the chosen angle precision.
+
+All state and trace formulas refer to the valid permutation-encoding
+subspace, not unused binary strings. Reversible validity checks extend each
+group-coordinate bijection by the identity when its participating registers
+are invalid. The rank-one anchor tests above, including their workspace
+checks, project only onto valid prepared vectors and reject invalid anchor
+encodings.
+Thus the ideal complete tests preserve the valid subspace; gate-synthesis
+errors are budgeted below, rather than treating padding states as additional
+group elements.
+
+The first selected pair can be routed reversibly to the anchor position,
+with the corresponding routing of subset bits. Compute the selected
+relative coordinates, perform the two tests, and reverse the coordinate
+and routing circuits. Their scratch space is reusable. The whole test costs
+\(\operatorname{poly}(b,t,p)\) gates and workspace at \(p\)-bit
+rotation precision, including the full relative-coordinate multiplicity
+spaces. No list of all \(2^t-1\) subsets is compiled. The larger
+four-dimensional space that allows unknown parity-dependent signs is
+verified in the accompanying filter probe, but is not needed for this
+converter.
 
 ### 15.2 The subset frame has exact moments
 
@@ -2071,9 +2148,33 @@ The products \(U_uU_v\) generate the freely acting group
  L_B=\{(a,c)\in B^2:[a][c]=e\text{ in }B_{\rm ab}\}.
 \]
 
-The \(B\)-pair representation is \(|B_{\rm ab}|\) copies of
-its regular representation, and \(\Pi_J\) is its diagonal
-\(L_B\)-invariant projector on the selected registers. Put
+To verify the generated group, direct multiplication gives
+\(U_uU_v(x,y)=(xvu^{-1},yv^{-1}u)\). All these translation
+pairs lie in \(L_B\), and taking \(u=e\) supplies every
+\((a,a^{-1})\). Moreover,
+\[
+ (a,a^{-1})(b,b^{-1})((ab)^{-1},ab)
+   =(e,a^{-1}b^{-1}ab).
+\]
+Together with the coordinate-swapped identity, these products generate
+\([B,B]\times[B,B]\). Modulo that subgroup, the pairs
+\((a,a^{-1})\) generate the full anti-diagonal in
+\(B_{\rm ab}^2\), proving the claimed equality. The action is free,
+and its orbits are exactly the fibers of \([x][y]\in B_{\rm ab}\).
+Hence the \(B\)-pair representation is \(|B_{\rm ab}|\) copies
+of the regular action. Each \(U_u\) preserves every orbit, so it acts
+as the identity on their uniform vectors. This also proves the asserted
+anchor common-positive space and absence of an anchor common-negative space.
+
+On selected registers, invariance under all products
+\(U_u^{\otimes J}U_v^{\otimes J}\) is diagonal
+\(L_B\)-invariance. This subspace is preserved by
+\(U_e^{\otimes J}\), which swaps the two coordinates of each
+translation pair. On this invariant subspace all
+\(U_u^{\otimes J}\) coincide with the same involution
+\(U_e^{\otimes J}\); its positive and negative eigenspaces are
+precisely the two common-sign spaces. Therefore \(\Pi_J\) is the
+diagonal \(L_B\)-invariant projector on the selected registers. Put
 
 \[
  M=|L_B|=\frac{N^2}{|B_{\rm ab}|},\quad
@@ -2156,10 +2257,21 @@ its sign label. The success block is
  \qquad B_0^\dagger B_0=F/q.
 \]
 
-Uniform nonempty-subset preparation uses polynomially many gates in \(t\);
-it does not enumerate \(q\) possibilities. Source and success flags
-are known ancilla subspaces, so their reflections require no reflection
-about an unknown input state.
+For \(t\ge1\), a uniform nonempty subset can be prepared bit by bit.
+Keep reversible prefix flags recording whether a one has already appeared.
+After a nonzero prefix, prepare each following bit uniformly. If the prefix
+is still zero and \(r\) bits remain, use a known rotation with
+\[
+ \Pr[1]=\frac{2^{r-1}}{2^r-1},\qquad
+ \Pr[0]=\frac{2^{r-1}-1}{2^r-1}.
+\]
+At \(r=1\) this branch emits one deterministically. The resulting
+amplitudes are equal on exactly the \(2^t-1\) nonzero strings.
+Uncompute the prefix flags after preparing the bits. This uses polynomially
+many gates and polynomial-bit angle evaluation, with no enumeration of the
+\(q\) possibilities. Source and success flags are known ancilla
+subspaces, so their reflections require no reflection about an unknown
+input state.
 
 Choose
 
@@ -2184,8 +2296,11 @@ inverse. The coin compensates for rounding the Grover count to an integer.
 Standard amplitude-amplification ideas underlie the construction [9]; the
 following promised-input error estimate is supplied here.
 
-For an eigenvalue \(x\) of \(F/\alpha\), the corresponding
-\(\sigma=\sqrt{x/M}\). Compare the actual unitary output, including
+Because \(F\) is a sum of \(q\) projectors,
+\(0\le F\le qI\). Thus every eigenvalue \(x\) of
+\(F/\alpha\) lies in \([0,M]\), and the corresponding
+\(\sigma=\sqrt{x/M}\) lies in \([0,1]\).
+Compare the actual unitary output, including
 its failure space, directly with \(W\)'s output. Its squared difference
 on this eigenvector is
 
@@ -2194,7 +2309,11 @@ on this eigenvector is
 \]
 
 Let \(\Delta=d\arcsin(c\sqrt{x/M})-\pi/2\).
-Since \(dc\le(\pi/2)\sqrt M\) and \(c\le\pi/4\),
+On \(0\le\sqrt x\le\sqrt M\), the derivative of
+\(d\arcsin(c\sqrt{x/M})\) with respect to \(\sqrt x\)
+is at most \(dc/(\sqrt M\sqrt{1-c^2})\).
+Since \(dc\le(\pi/2)\sqrt M\), \(c\le\pi/4\), and
+the phase is exactly \(\pi/2\) at \(x=1\),
 
 \[
  |\Delta|\le C_0|\sqrt x-1|,
@@ -2210,7 +2329,8 @@ and \(\sqrt x/(1+\sqrt x)^2\le1/4\), we obtain the global bound
  <3(x-1)^2.
 \]
 
-It includes zero eigenvalues and arbitrarily large outliers. Averaging over
+It includes zero eigenvalues and every outlier in the full physical
+interval \([0,M]\), without a positive-gap assumption. Averaging over
 the actual \(B\) marginal and using
 \((\mathrm{subset\text{-}frame\text{-}variance})\) proves
 
@@ -2241,10 +2361,14 @@ coherent gates, plus polynomial-cost arithmetic on the selected \(A\)
 registers. Its unitary dilation retains all input, syndrome, relative,
 failure, and preparation registers, and can be reversed. In the ideal
 arithmetic/rotation model the null output is exactly null; finite-gate
-approximations are covered by the error budget. For \(B=S_b\), the
-leading cost is \(b!/\sqrt2\), not \((b!)^2\). The special
-\(b=1\) case is trivial. Classical evaluation and synthesis of the
-known rotation angles are included at polynomial bit precision.
+approximations are covered by the error budget. For \(B=S_b\) with
+\(b\ge2\), the leading cost is \(b!/\sqrt2\), not
+\((b!)^2\). For \(b=1\), bypass the construction: the parent
+group already equals \(G_A\), so the identity channel on one supplied
+state is an exact converter. In particular this case does not require, or
+permit an interpretation using, an empty subset register with \(q=0\).
+Classical evaluation and synthesis of the known rotation angles are
+included at polynomial bit precision.
 
 ### 15.5 Unbalanced recursion removes factorial growth from the total bound
 
@@ -2261,6 +2385,21 @@ ambiguity in the recursion schedule. Restrict a candidate batch to
 \((S_a\times S_b)\wr\mathbb Z_2\), convert its \(S_b\)
 factor away, and run the child decision circuit on the resulting \(S_a\)
 states. Wrong batches are null, so the converter's promise is respected.
+
+**Base cases.** For \(n\le2\), there are at most two candidates.
+Fix a constant error target \(\epsilon_0<1/16\). For each candidate
+\(s\), take a fresh block of
+\(\ell=\lceil\log_2(2/\epsilon_0)\rceil\) states and test
+the \(+1\) eigenspace of \(R(h_s)\) on every state, using a
+Hadamard--controlled-\(R(h_s)\)--Hadamard circuit. Accept if any
+candidate passes all its tests. The true candidate passes with certainty.
+On null input each candidate passes with probability \(2^{-\ell}\),
+so false acceptance is at most \(2^{1-\ell}\le\epsilon_0\).
+Retaining the flags gives a reversible constant-size circuit. For
+\(n=1\), this is simply an \(X\)-basis test distinguishing
+\(|+\rangle\langle+|\) from the maximally mixed qubit. These
+base decoders are distinct from the \(b=1\) converter, which passes
+through one supplied state.
 
 Let \(T(n)\) and \(F(n)\) denote copies and gates at constant
 decision error. Boost the child decoder with
@@ -2303,16 +2442,73 @@ Unrolling \((\mathrm{unbalanced\text{-}recurrence})\) adds only
 depth overheads. Since \(\log^3m=o(m)\), this proves
 \((\mathrm{subfactorial\text{-}decision})\).
 
-The known-source Grover reflections and group arithmetic reuse their work
-registers. Keeping the supplied states, the converted-state environments,
-and the child voting records gives at most
-\(\exp(O(\log^3m))\operatorname{poly}(m)\) qubits, rather than
-a history tape as long as the factorial local running time. Polynomial
-qubits have not been established. Conservative coherent synthesis to
-inverse-total-gate precision needs only polynomially many precision bits
-and does not change these bounds. Final majority voting on fresh executions
-reduces the decision error to \(\epsilon\), adding
-\(O(\log(1/\epsilon))\) repetitions.
+**Retained-workspace lemma.** The recursion admits a unitary dilation with
+\(W(m)\le T(m)\operatorname{poly}(m)\) retained qubits at fixed
+error, including all supplied states, environments, and voting records.
+To see the allocation explicitly, let \(R\) be the constant number
+of outer repetitions, \(k_n\) the child repetition count, and
+\(t_n\ge1\) the copies used by one converter. Pad unused registers
+if necessary so that
+
+\[
+ T(n)=Rk_nt_nT(a).
+\]
+
+Let \(B_n=\operatorname{poly}(n,t_n,p)\) bound the registers for
+one converter, its retained input and environment, and the local control
+scratch at \(p\)-bit precision. Allocating \(Rk_n\) child workspaces
+and retaining all \(Rk_nT(a)\) converter environments gives
+
+\[
+ W(n)\le Rk_nW(a)+Rk_nT(a)B_n+B_n,
+ \qquad
+ \frac{W(n)}{T(n)}\le\frac{W(a)}{T(a)}+2B_n.
+ \tag{retained-workspace-recurrence}
+\]
+
+Here \(t_n=\operatorname{poly}(m)\), and the precision choice below
+has \(p=\operatorname{poly}(m)\). Summing over
+\(O(\log^2m)\) levels proves the lemma. Group arithmetic and
+known-source reflections restore their scratch after each use. Randomized
+Grover iteration counts require \(O(\log J)\) retained bits: run a
+fixed loop of length \(J\), controlling each iteration on whether its
+index is below the stored count. Reverse this same loop on uncomputation.
+There is no separate history record for each of the \(J\) or \(b!\)
+iterations. Thus neither amplification factor multiplies \(T\) or
+\(W\). Polynomial total workspace is not established.
+
+**Finite-gate and uniformity lemma.** The same asymptotic bound holds over
+a fixed inverse-closed finite universal gate set (for example, Clifford+T
+with adjoints), including classical circuit generation
+and coherent angle arithmetic. First analyze the ideal controlled circuit
+at a fixed error below \(1/6\). The displayed recurrences give a crude,
+explicit upper envelope \(\overline G=\exp(Cm^2)\) on its elementary
+operation count for a sufficiently large constant \(C\), including
+polynomial-cost arithmetic at \(p=O(m^2)\) bits. This deliberately
+loose envelope avoids defining precision through the as-yet uncompiled
+gate count. Compute every required known angle to error
+\(O(1/\overline G)\); for a coherently computed angle, use reversible
+fixed-point arithmetic and binary-controlled elementary rotations, then
+uncompute the arithmetic scratch. No table indexed by exponentially many
+subsets, permutations, or amplitudes is required.
+
+Compile each resulting constant-arity rotation to operator-norm error
+at most \(1/(12\overline G)\), shrinking the constant also to cover
+angle evaluation. Standard finite-gate synthesis [19] costs a polynomial
+in \(\log\overline G=O(m^2)\) per ideal operation, including
+classical compilation. Use the **exact reversed compiled sequence** for
+each inverse call. The telescoping product inequality bounds the complete
+unitary's error by the sum over at most \(\overline G\) occurrences;
+it therefore changes any final outcome probability by at most \(1/12\).
+The resulting decoder still has constant error below \(1/3\). Controlled
+gates and reversible classical computation are included in this count.
+Even charging the polynomial precision and control overhead at every
+recursive level adds only \(O(\log^3m)=o(m)\) to the logarithm of
+the total cost, preserving both the bound here and its §16 refinement.
+The workspace lemma applies with this polynomial precision.
+Final majority voting on fresh complete executions reduces error to
+\(\epsilon\) using \(O(\log(1/\epsilon))\) repetitions; this
+does not require the unknown-state preparation inverse.
 
 ### 15.6 What is—and is not—new progress here
 
@@ -2334,8 +2530,9 @@ are close predecessors in Moore and Russell [7, §§5–6]. The elementary
 binary case fits the known central-subgroup framework [17]. The present
 derivation combines an approximate subset instrument, a promised-input
 moment bound, and a concrete coherent amplification circuit. A targeted
-literature check did not locate this converter or this runtime bound;
-that is **not a priority claim or a certificate of novelty**.
+literature check did not locate this converter or this runtime bound.
+The later independent review and qualified priority statement are in §17;
+neither check is an exhaustive-search certificate or external peer review.
 
 The numerical probes verify the individual nonabelian filters, full-space
 or complete Fourier-sector moments, actual child-state errors, and the
@@ -2717,6 +2914,134 @@ The record also includes 14 source fingerprints, exact large-integer
 necessary bounds, and finite-size split comparisons. The user's unrelated
 `tmp/` directory was not modified.
 
+## 17. Proof review and qualified priority statement
+
+This review concerns the supplied-state decoder in §§13–16, not an
+independent re-proof of the QFT manuscript. On 2 December 2026, two
+fresh-context AI proof reviews separately rederived the converter and
+recursion from baseline commit `3eb6c72`. They were not shown the earlier
+audit verdicts. Neither identified a fatal or major mathematical defect.
+This is independent internal checking, not external human peer review or
+machine-checked proof.
+
+### 17.1 Corrections made after review
+
+| Review item | Resolution |
+|---|---|
+| Conjugation used in subgroup restriction was implicit | §13.1 defines the known basis permutation \(U_g\) and verifies its action on the hidden shift. |
+| Promised-input conversion might be mistaken for a diamond-norm guarantee | §13.2 analyzes the actual controlled dilation and its Gram operator throughout amplification. |
+| Clean anchor projection and subset preparation were asserted too briefly | §§15.1–15.4 give explicit preparation, shared-flag projection, routing, validity, and nonempty-subset procedures. |
+| Generated-group and common-sign arguments were compressed | §15.2 derives \(L_B\), its free orbits, and the invariant projector. |
+| The derivative estimate lacked its spectral domain | §15.4 proves \(0\le x\le M\) before applying the derivative bound. |
+| A “trivial” degree-one exception could suggest a zero-copy converter | §15.4 specifies the one-copy identity bypass; §15.5 separately supplies constant-degree decision tests. |
+| Reversibility alone does not establish a small memory bound | §15.5 gives a retained-workspace recurrence and an explicit reusable-loop implementation. |
+| Finite-gate precision and classical compilation needed a single budget | §15.5 compiles the complete specified unitary with a noncircular operation-count envelope and exact compiled inverses. |
+
+These changes make the existing construction explicit; they do not remove
+the local \(b!\) cost or improve the leading exponent. The construction
+remains approximate on the promised family. It is not a clean quotient
+unitary on arbitrary superpositions of hidden labels.
+
+### 17.2 Comparable upper bounds and the resource tradeoff
+
+Let \(N=m!\). All rows below concern constant-error decision on the
+same supplied-iid-mixed-state promise. Polynomial overhead also gives
+recovery by §16.4.
+
+| Method | Elementary gates | Supplied copies | Attribution and scope |
+|---|---|---|---|
+| Sequential candidate-support tests | \(N\operatorname{poly}(m)\) | \(\operatorname{poly}(m)\) | Specialization of EHK's tests [20], not a literal runtime formula printed there. |
+| Amplified candidate-support tests | \(\sqrt N\operatorname{poly}(m)\) | \(\operatorname{poly}(m)\) | Derived known-technique benchmark, explicitly constructed in §8; related known-subspace amplification appears in [21]. |
+| This note, optimized recursion | \(\exp[\tfrac12m(\log\log m-\log\log\log m)+O(m)]\) | \(\exp(O(\log^3m))\) | §§15–16, with the same quasipolynomial retained-qubit bound. |
+
+We do not identify the factorial scan as the previous best known algorithm.
+The stronger square-root benchmark is available from established techniques,
+although this review did not locate a publication stating that exact
+specialized formula. The new runtime is \(N^{o(1)}\), but its copy
+and workspace bounds are **quasipolynomial, not polynomial**. It does not
+establish the same runtime when the available supply is restricted to
+\(\operatorname{poly}(m)\) states. A single state register contains
+\(\Theta(m\log m)\) qubits, so the bound is subexponential in
+that encoding length; it is not subexponential in \(m\), nor is it
+\(\exp(O(m))\), polynomial time, or zero error.
+
+### 17.3 Attribution, AMR, and the remaining novelty qualification
+
+The novelty candidate is the **explicit approximate nonabelian converter
+with controlled resources, together with the recursive cost analysis**.
+We do not claim the following ingredients as new: deterministic subgroup
+restriction [17, §2.4], subset projectors and pairwise trace moments [7,
+§§4–5], general amplitude amplification [9,21], or a general
+decision/search equivalence [18]. Public informal notes also describe a
+related supplied-state decision-to-identification reduction, without
+constructing an efficient detector or the runtime claimed here [24].
+
+AMR [15] must be compared using its **journal** fixed-base
+\(2^{O(\sqrt r)}\) statement, rather than attributing the older
+preprint's \(2^{O(\sqrt{r\log r})}\) statement to that version.
+The shared-flip product group embeds efficiently into
+\((S_b\wr\mathbb Z_2)^r\), and the required mixed coset states
+can be supplied by adjoining uniform coset coordinates. Thus lack of
+oracle access is not the reason to exclude this comparison. Dependence on
+the growing base group must be restored: the accessible analysis has
+dimension-dependent probabilities for producing linear constituents.
+The journal abstract and metadata were verified, but the **full journal
+proof remained inaccessible** after publisher, author, and institutional
+retrieval attempts. Its complete growing-base specialization therefore
+remains **unresolved**, not excluded. The exact versions, inspected
+passages, and access log are recorded in
+[`amr-journal-audit.md`](amr-journal-audit.md).
+A fixed-base big-O statement alone is not a uniform growing-base upper
+bound. Conversely, this observation is not a lower bound against every
+possible adaptation of AMR.
+
+The coset-state jointness lower bound [22] counts retained quantum memory.
+Our complete decoder jointly retains and revisits its input block, even
+when an elementary operation acts on few registers. The sieve lower bound
+[23, §3 and Theorem 10] applies to initial weak Fourier sampling followed
+by destructive isotypic combinations and a representation-label transcript.
+Our coherent restrictions, overlapping-subset controls, and reversible
+amplification lie outside that specified architecture. These observations
+reconcile those lower bounds; they are not novelty evidence.
+
+**Qualified claim as of 2 December 2026.** No earlier matching or faster
+uniform finite-gate algorithm was identified in the checked literature for
+the precise supplied-state promise and the stated sample/space resources.
+The converter and recursive bound are therefore plausible new upper bounds.
+This is not a verified “first” or an unqualified best-known claim. The
+search covered a 40-record core corpus, additional targeted primary-source
+checks, and recent StateHSP, hidden-shift, measurement, and sieve work.
+Records were inspected at different depths; this does not mean every page
+of all 40 sources was read. Citation-database failures and some incomplete
+full-text access prevent an exhaustive priority certificate. External
+expert review remains necessary.
+
+This result does not improve the best explicit-input graph-isomorphism
+algorithms [16], solve arbitrary symmetric-group HSP, or prove optimality
+among all quantum decoders. The optimality statements in §16 concern only
+the specified converter interface and stripped split-cost recurrence.
+
+### 17.4 Revision validation
+
+The follow-up review of the revised proof found no new substantive defect.
+The full suite passed **1,935 tests in 85.25 seconds**, including 14 new
+bounded checks in `tests/test_gi_proof_presentation.py`: exact rational
+nonempty-subset probabilities for \(t=1,\ldots,10\), the shared-flag
+anchor projection for \(S_2,S_3\), invalid padding, preservation of
+coherence between anchor sectors, and the degree-one exception. The dense
+reference preparations used in these tests are not an efficient compiler.
+They supplement, rather than prove, the general construction.
+
+Fresh execution of `audit_report()` from
+`experiments/gi_converter_progress_audit.py` reproduced every substantive
+field of the saved `data/gi_converter_progress_audit.json`, including its
+33 numerical cases, exact resource calculations, and 14 source fingerprints.
+Historical checkpoint test counts above and in that JSON are preserved;
+the new test count belongs to this revision. `git diff --check` passed.
+The QFT manuscript `paper.tex` and the user's unrelated `tmp/` directory
+were not modified. The unresolved AMR journal-proof access is documented,
+not counted as a completed proof check.
+
 ## Sources
 
 1. Beigi and König, *Simplified instantaneous non-local quantum computation
@@ -2765,8 +3090,11 @@ necessary bounds, and finite-size split comparisons. The user's unrelated
     Over General Groups*, accessible preprint §§3.1–3.3 and §4,
     https://arxiv.org/pdf/quant-ph/0603251 . Published as *Quantum
     algorithms for Simon's problem over nonabelian groups*,
-    https://doi.org/10.1145/1644015.1644034 ; the published full text was
-    not accessible for this checkpoint's uniform-constant audit.
+    ACM Transactions on Algorithms 6(1), Article 19 (2009),
+    https://doi.org/10.1145/1644015.1644034 . The journal abstract gives
+    the improved fixed-base exponent; its full proof remains inaccessible
+    in the 2 December review. See `amr-journal-audit.md` for the exact
+    version comparison and unresolved growing-base dependence.
 16. Babai, *Graph Isomorphism in Quasipolynomial Time*, explicit graph
     and string-isomorphism input model.
     https://arxiv.org/abs/1512.03547
@@ -2780,3 +3108,23 @@ necessary bounds, and finite-size split comparisons. The user's unrelated
 18. Fenner and Zhang, *The central nature of the Hidden Subgroup problem*,
     Theorem 4.6, stabilizer-chain decision/search reduction with
     hiding-function access. https://arxiv.org/pdf/cs/0610086
+19. Dawson and Nielsen, *The Solovay–Kitaev algorithm*, efficient classical
+    finite-gate compilation with polylogarithmic precision overhead.
+    https://arxiv.org/abs/quant-ph/0505030
+20. Ettinger, Høyer, and Knill, *Hidden Subgroup States are Almost
+    Orthogonal*, Theorem 1 and §2, sequential candidate tests.
+    https://arxiv.org/pdf/quant-ph/9901034
+21. Nagaj, Wocjan, and Zhang, *Fast Amplification of QMA*, §2.3,
+    amplification using known subspace reflections.
+    https://arxiv.org/pdf/0904.1549
+22. Hallgren, Moore, Rötteler, Russell, and Sen, *Limitations of quantum
+    coset states for graph isomorphism*, Definition 1 and Corollary 6.
+    https://www.cse.psu.edu/~sjh26/multireg.pdf
+23. Moore, Russell, and Śniady, *On the impossibility of a quantum sieve
+    algorithm for graph isomorphism: unconditional results*, §3 and
+    Theorem 10. https://arxiv.org/pdf/quant-ph/0612089
+24. `Jaspersands/qsearch`, informal public research notes,
+    `coset_hidden_involution_binary_identification_self_reduction.json`,
+    inspected at commit `cfcbef38aedf4827b773100a189bb2219c96b566`.
+    This is not a peer-reviewed source or an implemented fast detector.
+    https://github.com/Jaspersands/qsearch/blob/cfcbef38aedf4827b773100a189bb2219c96b566/research/representation/coset_hidden_involution_binary_identification_self_reduction.json

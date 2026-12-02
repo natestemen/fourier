@@ -131,6 +131,23 @@ finite-size speedup claim. See
 [`data/gi_converter_progress_audit.json`](data/gi_converter_progress_audit.json)
 for bounded reference checks and resource calculations, not compiled gate counts.
 
+**Proof and priority review, 2 December 2026:** fresh-context internal audits
+found no fatal or major defect in the converter or recursion. The note now
+states the clean projector circuit, spectral domain, state-only access model,
+base cases, coherent composition argument, and finite-gate/retained-workspace
+accounting explicitly. These are AI-assisted checks, not external peer review.
+The appropriate comparison is with the **√(m!) poly(m)** candidate-testing
+benchmark derivable from established techniques, not only a factorial scan.
+The improved runtime uses **quasipolynomial**, not polynomial, copies and
+qubits. The novelty candidate is the resource-controlled approximate
+nonabelian converter and its recursion; subgroup restriction, subset-projector
+moments, generic amplification, and general decision/search reductions are
+not claimed as new. See [the qualified comparison and review record](gi-pgm-note.md#17-proof-review-and-qualified-priority-statement).
+The [AMR journal-version check](amr-journal-audit.md) verifies its improved
+fixed-base statement, but the full journal proof remains inaccessible;
+its complete growing-base specialization is unresolved. We therefore do
+not assert an unqualified first or best-known result.
+
 ## Research history
 
 Circuit decompositions of **A-matrices**: the k×k orthogonal matrices A(λ)
