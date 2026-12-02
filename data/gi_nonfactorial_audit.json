@@ -1,0 +1,808 @@
+{
+  "experiment": "nonfactorial_decoder_target_and_access_obstructions",
+  "audit_date": "2026-12-02",
+  "base_commit": "fe26a58dc1b1d3163ec6c9a402e2b6f434738839",
+  "reproduction_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/python experiments/gi_approximate_batch_lifting.py --audit",
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.4.2",
+    "scipy": "1.17.0",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "source_sha256": {
+    "experiments/gi_approximate_batch_lifting.py": "fee4ecf647d8a2528f5035e7ef0a6be71e77c2bce0860fa3b83008a75033f719",
+    "experiments/gi_product_batch_probe.py": "de0e5937f9577ccd1570a3846ac458a22bfe1cf6eedfa6f6a65f880b4e239aef",
+    "tests/test_gi_approximate_batch_lifting.py": "35c066390815de7b97ddebbab4ee3433eec5d231d6a784d7710abe7c23249db5",
+    "tests/test_gi_product_batch_probe.py": "31ab24b9da05bf1da0c01e8dda3e3dd897da84608daa976d60640b2b020155bf",
+    "experiments/gi_pgm_probe.py": "f0a10c422cf4e633bdc9179c21d1266f906909fe8bd388ee685aa5c211fd8b8b",
+    "experiments/gi_decision_amplification.py": "bf4ac02b8f06e76f3d8c0a874449041356d16b4ca824b138a20d6f15d490abeb",
+    "experiments/alternative_qft_probe.py": "9624cfbbca773bef21fbe092176c501b201e76cf450865945d9f5fd382337783"
+  },
+  "two_runs_identical": true,
+  "test_result": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/pytest -q",
+    "passed": 1656,
+    "new_tests": 49,
+    "elapsed_seconds": 74.39
+  },
+  "conditional_parameters": [
+    {
+      "batches": 1,
+      "target_error": 0.1,
+      "fresh_blocks": 25,
+      "schedule_length": 4,
+      "max_dilation_calls": 175,
+      "required_completeness_error": 0.0625,
+      "required_null_acceptance_exact": "1/20250",
+      "required_null_acceptance_bits": 14.305634287546713,
+      "low_spectral_weight_bound": 0.25,
+      "hidden_trial_acceptance_bound": 0.09375,
+      "false_negative_bound": 0.08534940335526091,
+      "false_positive_bound": 0.06049382716049383,
+      "scope": "Conditional on a state-only decoder with a coherent dilation; its gate, sample and workspace costs are not included."
+    },
+    {
+      "batches": 1,
+      "target_error": 1e-06,
+      "fresh_blocks": 148,
+      "schedule_length": 4,
+      "max_dilation_calls": 1036,
+      "required_completeness_error": 0.0625,
+      "required_null_acceptance_exact": "1/11988000000",
+      "required_null_acceptance_bits": 33.48087193783775,
+      "low_spectral_weight_bound": 0.25,
+      "hidden_trial_acceptance_bound": 0.09375,
+      "false_negative_bound": 4.70659574338218e-07,
+      "false_positive_bound": 6.049382716049383e-07,
+      "scope": "Conditional on a state-only decoder with a coherent dilation; its gate, sample and workspace costs are not included."
+    },
+    {
+      "batches": 6,
+      "target_error": 0.1,
+      "fresh_blocks": 25,
+      "schedule_length": 10,
+      "max_dilation_calls": 475,
+      "required_completeness_error": 0.0625,
+      "required_null_acceptance_exact": "1/121500",
+      "required_null_acceptance_bits": 16.890596788267867,
+      "low_spectral_weight_bound": 0.25,
+      "hidden_trial_acceptance_bound": 0.09375,
+      "false_negative_bound": 0.08534940335526091,
+      "false_positive_bound": 0.0742798353909465,
+      "scope": "Conditional on a state-only decoder with a coherent dilation; its gate, sample and workspace costs are not included."
+    },
+    {
+      "batches": 6,
+      "target_error": 1e-06,
+      "fresh_blocks": 148,
+      "schedule_length": 10,
+      "max_dilation_calls": 2812,
+      "required_completeness_error": 0.0625,
+      "required_null_acceptance_exact": "1/71928000000",
+      "required_null_acceptance_bits": 36.06583443855891,
+      "low_spectral_weight_bound": 0.25,
+      "hidden_trial_acceptance_bound": 0.09375,
+      "false_negative_bound": 4.70659574338218e-07,
+      "false_positive_bound": 7.427983539094651e-07,
+      "scope": "Conditional on a state-only decoder with a coherent dilation; its gate, sample and workspace costs are not included."
+    },
+    {
+      "batches": 252,
+      "target_error": 0.1,
+      "fresh_blocks": 25,
+      "schedule_length": 64,
+      "max_dilation_calls": 3175,
+      "required_completeness_error": 0.0625,
+      "required_null_acceptance_exact": "1/5103000",
+      "required_null_acceptance_bits": 22.28291421104663,
+      "low_spectral_weight_bound": 0.25,
+      "hidden_trial_acceptance_bound": 0.09375,
+      "false_negative_bound": 0.08534940335526091,
+      "false_positive_bound": 0.0790172447579855,
+      "scope": "Conditional on a state-only decoder with a coherent dilation; its gate, sample and workspace costs are not included."
+    },
+    {
+      "batches": 252,
+      "target_error": 1e-06,
+      "fresh_blocks": 148,
+      "schedule_length": 64,
+      "max_dilation_calls": 18796,
+      "required_completeness_error": 0.0625,
+      "required_null_acceptance_exact": "1/3020976000000",
+      "required_null_acceptance_bits": 41.45815186133767,
+      "low_spectral_weight_bound": 0.25,
+      "hidden_trial_acceptance_bound": 0.09375,
+      "false_negative_bound": 4.70659574338218e-07,
+      "false_positive_bound": 7.90172447579855e-07,
+      "scope": "Conditional on a state-only decoder with a coherent dilation; its gate, sample and workspace costs are not included."
+    },
+    {
+      "batches": 184756,
+      "target_error": 0.1,
+      "fresh_blocks": 25,
+      "schedule_length": 1720,
+      "max_dilation_calls": 85975,
+      "required_completeness_error": 0.0625,
+      "required_null_acceptance_exact": "1/3741309000",
+      "required_null_acceptance_bits": 31.800895979019028,
+      "low_spectral_weight_bound": 0.25,
+      "hidden_trial_acceptance_bound": 0.09375,
+      "false_negative_bound": 0.08534940335526091,
+      "false_positive_bound": 0.07902796187109913,
+      "scope": "Conditional on a state-only decoder with a coherent dilation; its gate, sample and workspace costs are not included."
+    },
+    {
+      "batches": 184756,
+      "target_error": 1e-06,
+      "fresh_blocks": 148,
+      "schedule_length": 1720,
+      "max_dilation_calls": 508972,
+      "required_completeness_error": 0.0625,
+      "required_null_acceptance_exact": "1/2214854928000000",
+      "required_null_acceptance_bits": 50.97613362931006,
+      "low_spectral_weight_bound": 0.25,
+      "hidden_trial_acceptance_bound": 0.09375,
+      "false_negative_bound": 4.70659574338218e-07,
+      "false_positive_bound": 7.902796187109912e-07,
+      "scope": "Conditional on a state-only decoder with a coherent dilation; its gate, sample and workspace costs are not included."
+    }
+  ],
+  "leading_scale_comparisons": [
+    {
+      "m": 10,
+      "balanced_block_sizes": [
+        5,
+        5
+      ],
+      "proved_binary_batch_log2_leading_calls": 8.395530557358477,
+      "conditional_balanced_outer_log2_calls": 3.9886399617499584,
+      "conditional_balanced_index": 252,
+      "shared_flip_compression_extra_log2_scale": 3.45344529780426,
+      "solvable_batch_log2_outer_floor": 4.018086806276742,
+      "warning": "Leading scales only. Balanced outer factor omits the UNRESOLVED decoder; compression entry is a restricted asymptotic lower-bound scale, not a precise minimum query count."
+    },
+    {
+      "m": 20,
+      "balanced_block_sizes": [
+        10,
+        10
+      ],
+      "proved_binary_batch_log2_leading_calls": 25.53869196045311,
+      "conditional_balanced_outer_log2_calls": 8.747630845736158,
+      "conditional_balanced_index": 184756,
+      "shared_flip_compression_extra_log2_scale": 10.895530557358477,
+      "solvable_batch_log2_outer_floor": 16.01964404150278,
+      "warning": "Leading scales only. Balanced outer factor omits the UNRESOLVED decoder; compression entry is a restricted asymptotic lower-bound scale, not a precise minimum query count."
+    },
+    {
+      "m": 50,
+      "balanced_block_sizes": [
+        25,
+        25
+      ],
+      "proved_binary_batch_log2_leading_calls": 94.6040690317951,
+      "conditional_balanced_outer_log2_calls": 23.422555422919913,
+      "conditional_balanced_index": 126410606437752,
+      "shared_flip_compression_extra_log2_scale": 41.84075680443758,
+      "solvable_batch_log2_outer_floor": 69.66020860923899,
+      "warning": "Leading scales only. Balanced outer factor omits the UNRESOLVED decoder; compression entry is a restricted asymptotic lower-bound scale, not a precise minimum query count."
+    },
+    {
+      "m": 100,
+      "balanced_block_sizes": [
+        50,
+        50
+      ],
+      "proved_binary_batch_log2_leading_calls": 237.38249664502985,
+      "conditional_balanced_outer_log2_calls": 48.17435858143967,
+      "conditional_balanced_index": 100891344545564193334812497256,
+      "shared_flip_compression_extra_log2_scale": 107.1040690317951,
+      "solvable_batch_log2_outer_floor": 186.73061538313075,
+      "warning": "Leading scales only. Balanced outer factor omits the UNRESOLVED decoder; compression entry is a restricted asymptotic lower-bound scale, not a precise minimum query count."
+    }
+  ],
+  "product_compressions": [
+    {
+      "m_a": 1,
+      "m_b": 2,
+      "copies": 1,
+      "candidate_count": 2,
+      "ambient_dimension": 8,
+      "complete_fourier_coverage": true,
+      "covered_dimension_fraction": 1.0,
+      "joint_label_multisets": 3,
+      "frame_rank": 6,
+      "compression_rank": 6,
+      "support_fraction": 0.75,
+      "raw_compression_acceptance": 0.49999999999999983,
+      "profile_acceptance_formula": 0.4999999999999999,
+      "profile_formula_error": 5.551115123125783e-17,
+      "acceptance_lower_bound": 0.5,
+      "acceptance_rank_upper_bound": 0.5,
+      "acceptance_group_order_upper_bound": 0.5,
+      "compression_min_positive_eigenvalue": 0.4999999999999998,
+      "proposed_loewner_bound_min_eigenvalue": 0.0,
+      "first_loewner_counterexample": null,
+      "local_a": {
+        "acceptance_by_flip_mask": [
+          0.9999999999999998,
+          0.0
+        ],
+        "frame_rank": 1,
+        "candidate_rank": 1,
+        "rank_over_candidate_rank": 1.0,
+        "min_positive_frame_eigenvalue": 1.0,
+        "profile_sum_error": 2.220446049250313e-16
+      },
+      "local_b": {
+        "acceptance_by_flip_mask": [
+          1.0,
+          0.5
+        ],
+        "frame_rank": 6,
+        "candidate_rank": 4,
+        "rank_over_candidate_rank": 1.5,
+        "min_positive_frame_eigenvalue": 1.0,
+        "profile_sum_error": 0.0
+      },
+      "max_support_error": 0.0,
+      "max_frame_compression_error": 0.0,
+      "max_candidate_acceptance_trace_spread": 0.0,
+      "max_compression_projector_defect": 0.5,
+      "compression_max_eigenvalue": 0.4999999999999999,
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense audit of a particular normalized compression; no general efficient product-batch reflection or impossibility result."
+    },
+    {
+      "m_a": 2,
+      "m_b": 2,
+      "copies": 1,
+      "candidate_count": 4,
+      "ambient_dimension": 32,
+      "complete_fourier_coverage": true,
+      "covered_dimension_fraction": 1.0,
+      "joint_label_multisets": 9,
+      "frame_rank": 28,
+      "compression_rank": 28,
+      "support_fraction": 0.875,
+      "raw_compression_acceptance": 0.625,
+      "profile_acceptance_formula": 0.625,
+      "profile_formula_error": 0.0,
+      "acceptance_lower_bound": 0.5,
+      "acceptance_rank_upper_bound": 0.75,
+      "acceptance_group_order_upper_bound": 1.0,
+      "compression_min_positive_eigenvalue": 0.4999999999999998,
+      "proposed_loewner_bound_min_eigenvalue": 0.0,
+      "first_loewner_counterexample": null,
+      "local_a": {
+        "acceptance_by_flip_mask": [
+          1.0,
+          0.5
+        ],
+        "frame_rank": 6,
+        "candidate_rank": 4,
+        "rank_over_candidate_rank": 1.5,
+        "min_positive_frame_eigenvalue": 1.0,
+        "profile_sum_error": 0.0
+      },
+      "local_b": {
+        "acceptance_by_flip_mask": [
+          1.0,
+          0.5
+        ],
+        "frame_rank": 6,
+        "candidate_rank": 4,
+        "rank_over_candidate_rank": 1.5,
+        "min_positive_frame_eigenvalue": 1.0,
+        "profile_sum_error": 0.0
+      },
+      "max_support_error": 0.0,
+      "max_frame_compression_error": 0.0,
+      "max_candidate_acceptance_trace_spread": 0.0,
+      "max_compression_projector_defect": 0.5,
+      "compression_max_eigenvalue": 1.0,
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense audit of a particular normalized compression; no general efficient product-batch reflection or impossibility result."
+    },
+    {
+      "m_a": 2,
+      "m_b": 2,
+      "copies": 2,
+      "candidate_count": 4,
+      "ambient_dimension": 1024,
+      "complete_fourier_coverage": true,
+      "covered_dimension_fraction": 1.0,
+      "joint_label_multisets": 45,
+      "frame_rank": 688,
+      "compression_rank": 688,
+      "support_fraction": 0.671875,
+      "raw_compression_acceptance": 0.296875,
+      "profile_acceptance_formula": 0.296875,
+      "profile_formula_error": 0.0,
+      "acceptance_lower_bound": 0.25,
+      "acceptance_rank_upper_bound": 0.4375,
+      "acceptance_group_order_upper_bound": 0.5,
+      "compression_min_positive_eigenvalue": 0.2499999999999999,
+      "proposed_loewner_bound_min_eigenvalue": -2.556594533555939e-16,
+      "first_loewner_counterexample": null,
+      "local_a": {
+        "acceptance_by_flip_mask": [
+          1.0,
+          0.25,
+          0.25,
+          0.25000000000000006
+        ],
+        "frame_rank": 28,
+        "candidate_rank": 16,
+        "rank_over_candidate_rank": 1.75,
+        "min_positive_frame_eigenvalue": 1.0,
+        "profile_sum_error": 0.0
+      },
+      "local_b": {
+        "acceptance_by_flip_mask": [
+          1.0,
+          0.25,
+          0.25,
+          0.25000000000000006
+        ],
+        "frame_rank": 28,
+        "candidate_rank": 16,
+        "rank_over_candidate_rank": 1.75,
+        "min_positive_frame_eigenvalue": 1.0,
+        "profile_sum_error": 0.0
+      },
+      "max_support_error": 9.758286388223091e-15,
+      "max_frame_compression_error": 0.0,
+      "max_candidate_acceptance_trace_spread": 0.0,
+      "max_compression_projector_defect": 1.4142135623730951,
+      "compression_max_eigenvalue": 0.5000000000000004,
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense audit of a particular normalized compression; no general efficient product-batch reflection or impossibility result."
+    },
+    {
+      "m_a": 2,
+      "m_b": 2,
+      "copies": 3,
+      "candidate_count": 4,
+      "ambient_dimension": 32768,
+      "complete_fourier_coverage": true,
+      "covered_dimension_fraction": 1.0,
+      "joint_label_multisets": 165,
+      "frame_rank": 13504,
+      "compression_rank": 13504,
+      "support_fraction": 0.412109375,
+      "raw_compression_acceptance": 0.138671875,
+      "profile_acceptance_formula": 0.138671875,
+      "profile_formula_error": 0.0,
+      "acceptance_lower_bound": 0.125,
+      "acceptance_rank_upper_bound": 0.234375,
+      "acceptance_group_order_upper_bound": 0.25,
+      "compression_min_positive_eigenvalue": 0.12499999999999957,
+      "proposed_loewner_bound_min_eigenvalue": -4.755810916927197e-16,
+      "first_loewner_counterexample": null,
+      "local_a": {
+        "acceptance_by_flip_mask": [
+          1.0,
+          0.12499999999999997,
+          0.12499999999999997,
+          0.125,
+          0.125,
+          0.12499999999999999,
+          0.125,
+          0.125
+        ],
+        "frame_rank": 120,
+        "candidate_rank": 64,
+        "rank_over_candidate_rank": 1.875,
+        "min_positive_frame_eigenvalue": 0.9999999999999962,
+        "profile_sum_error": 0.0
+      },
+      "local_b": {
+        "acceptance_by_flip_mask": [
+          1.0,
+          0.12499999999999997,
+          0.12499999999999997,
+          0.125,
+          0.125,
+          0.12499999999999999,
+          0.125,
+          0.125
+        ],
+        "frame_rank": 120,
+        "candidate_rank": 64,
+        "rank_over_candidate_rank": 1.875,
+        "min_positive_frame_eigenvalue": 0.9999999999999962,
+        "profile_sum_error": 0.0
+      },
+      "max_support_error": 8.580522233420878e-14,
+      "max_frame_compression_error": 0.0,
+      "max_candidate_acceptance_trace_spread": 1.7763568394002505e-15,
+      "max_compression_projector_defect": 2.121320343559643,
+      "compression_max_eigenvalue": 0.25000000000000117,
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense audit of a particular normalized compression; no general efficient product-batch reflection or impossibility result."
+    },
+    {
+      "m_a": 3,
+      "m_b": 2,
+      "copies": 1,
+      "candidate_count": 12,
+      "ambient_dimension": 288,
+      "complete_fourier_coverage": true,
+      "covered_dimension_fraction": 1.0,
+      "joint_label_multisets": 21,
+      "frame_rank": 284,
+      "compression_rank": 284,
+      "support_fraction": 0.9861111111111112,
+      "raw_compression_acceptance": 0.7361111111111112,
+      "profile_acceptance_formula": 0.7361111111111112,
+      "profile_formula_error": 0.0,
+      "acceptance_lower_bound": 0.5,
+      "acceptance_rank_upper_bound": 0.75,
+      "acceptance_group_order_upper_bound": 1.0,
+      "compression_min_positive_eigenvalue": 0.4999999999999998,
+      "proposed_loewner_bound_min_eigenvalue": 0.0,
+      "first_loewner_counterexample": null,
+      "local_a": {
+        "acceptance_by_flip_mask": [
+          1.0,
+          0.9444444444444444
+        ],
+        "frame_rank": 70,
+        "candidate_rank": 36,
+        "rank_over_candidate_rank": 1.9444444444444444,
+        "min_positive_frame_eigenvalue": 1.5,
+        "profile_sum_error": 0.0
+      },
+      "local_b": {
+        "acceptance_by_flip_mask": [
+          1.0,
+          0.5
+        ],
+        "frame_rank": 6,
+        "candidate_rank": 4,
+        "rank_over_candidate_rank": 1.5,
+        "min_positive_frame_eigenvalue": 1.0,
+        "profile_sum_error": 0.0
+      },
+      "max_support_error": 5.143863020732502e-16,
+      "max_frame_compression_error": 2.220446049250313e-16,
+      "max_candidate_acceptance_trace_spread": 2.220446049250313e-16,
+      "max_compression_projector_defect": 0.7071067811865476,
+      "compression_max_eigenvalue": 1.0000000000000002,
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense audit of a particular normalized compression; no general efficient product-batch reflection or impossibility result."
+    },
+    {
+      "m_a": 3,
+      "m_b": 2,
+      "copies": 2,
+      "candidate_count": 12,
+      "ambient_dimension": 82944,
+      "complete_fourier_coverage": true,
+      "covered_dimension_fraction": 1.0,
+      "joint_label_multisets": 231,
+      "frame_rank": 77616,
+      "compression_rank": 77616,
+      "support_fraction": 0.9357638888888888,
+      "raw_compression_acceptance": 0.3940972222222222,
+      "profile_acceptance_formula": 0.39409722222222227,
+      "profile_formula_error": 5.551115123125783e-17,
+      "acceptance_lower_bound": 0.25,
+      "acceptance_rank_upper_bound": 0.4375,
+      "acceptance_group_order_upper_bound": 0.5,
+      "compression_min_positive_eigenvalue": 0.24999999999999517,
+      "proposed_loewner_bound_min_eigenvalue": -0.12500000000000291,
+      "first_loewner_counterexample": {
+        "labels_a": [
+          0,
+          0
+        ],
+        "labels_b": [
+          0,
+          0
+        ],
+        "dimension": 256,
+        "rank": 240,
+        "compression_rank": 240,
+        "support_error": 2.4033440993937327e-13,
+        "frame_compression_error": 4.440892098500626e-16,
+        "compression_projector_defect": 3.872983346207417,
+        "compression_min_positive": 0.4999999999999968,
+        "compression_max_eigenvalue": 0.5000000000000029,
+        "raw_acceptance_trace": 384.00000000000006,
+        "candidate_acceptance_trace_spread": 0.0,
+        "proposed_loewner_bound_min_eigenvalue": -0.12500000000000205
+      },
+      "local_a": {
+        "acceptance_by_flip_mask": [
+          1.0000000000000002,
+          0.7685185185185186,
+          0.7685185185185186,
+          0.7685185185185184
+        ],
+        "frame_rank": 4284,
+        "candidate_rank": 1296,
+        "rank_over_candidate_rank": 3.3055555555555554,
+        "min_positive_frame_eigenvalue": 0.7499999999999964,
+        "profile_sum_error": 0.0
+      },
+      "local_b": {
+        "acceptance_by_flip_mask": [
+          1.0,
+          0.25,
+          0.25,
+          0.25000000000000006
+        ],
+        "frame_rank": 28,
+        "candidate_rank": 16,
+        "rank_over_candidate_rank": 1.75,
+        "min_positive_frame_eigenvalue": 1.0,
+        "profile_sum_error": 0.0
+      },
+      "max_support_error": 4.509544659182071e-13,
+      "max_frame_compression_error": 6.843874359417885e-16,
+      "max_candidate_acceptance_trace_spread": 2.4868995751603507e-14,
+      "max_compression_projector_defect": 3.872983346207417,
+      "compression_max_eigenvalue": 0.5000000000000048,
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense audit of a particular normalized compression; no general efficient product-batch reflection or impossibility result."
+    }
+  ],
+  "independent_regular_checks": [
+    {
+      "frame_rank": 6,
+      "compression_rank": 6,
+      "raw_compression_acceptance": 0.49999999999999983,
+      "support_error": 1.5372438365677952e-15,
+      "frame_compression_error": 0.0
+    },
+    {
+      "frame_rank": 28,
+      "compression_rank": 28,
+      "raw_compression_acceptance": 0.6249999999999998,
+      "support_error": 7.212003629789468e-15,
+      "frame_compression_error": 0.0
+    },
+    {
+      "frame_rank": 284,
+      "compression_rank": 284,
+      "raw_compression_acceptance": 0.7361111111111109,
+      "support_error": 1.4420797812612207e-13,
+      "frame_compression_error": 0.0
+    }
+  ],
+  "noncommuting_witness": {
+    "dimension": 256,
+    "rank": 240,
+    "compression_rank": 240,
+    "support_error": 2.4033440993937327e-13,
+    "frame_compression_error": 4.440892098500626e-16,
+    "compression_projector_defect": 3.872983346207417,
+    "compression_min_positive": 0.4999999999999968,
+    "compression_max_eigenvalue": 0.5000000000000029,
+    "raw_acceptance_trace": 384.00000000000006,
+    "candidate_acceptance_trace_spread": 0.0,
+    "proposed_loewner_bound_min_eigenvalue": -0.12500000000000205,
+    "m_a": 3,
+    "m_b": 2,
+    "labels_a": [
+      0,
+      0
+    ],
+    "labels_b": [
+      0,
+      0
+    ],
+    "wreath_labels_a": [
+      0,
+      0
+    ],
+    "wreath_labels_b": [
+      0,
+      0
+    ],
+    "local_a_min_positive_eigenvalue": 0.7499999999999964,
+    "local_b_min_positive_eigenvalue": 1.0
+  },
+  "subgroup_restrictions": [
+    {
+      "m": 1,
+      "subgroup_degree": 1,
+      "source_dimension": 2,
+      "target_dimension": 2,
+      "coset_pair_dimension": 1,
+      "tested_representatives": 1,
+      "inside_cases": 1,
+      "outside_cases": 0,
+      "coordinate_orthogonality_error": 0.0,
+      "inside_coset_state_error": 0.0,
+      "outside_maximally_mixed_error": 0.0,
+      "inside_spectator_factorization_error": 0.0,
+      "trace_error": 0.0,
+      "warning": "Discarding spectator coset labels is a channel, not a coherent image reflection."
+    },
+    {
+      "m": 2,
+      "subgroup_degree": 1,
+      "source_dimension": 8,
+      "target_dimension": 2,
+      "coset_pair_dimension": 4,
+      "tested_representatives": 2,
+      "inside_cases": 2,
+      "outside_cases": 2,
+      "coordinate_orthogonality_error": 0.0,
+      "inside_coset_state_error": 0.0,
+      "outside_maximally_mixed_error": 0.0,
+      "inside_spectator_factorization_error": 0.0,
+      "trace_error": 0.0,
+      "warning": "Discarding spectator coset labels is a channel, not a coherent image reflection."
+    },
+    {
+      "m": 2,
+      "subgroup_degree": 2,
+      "source_dimension": 8,
+      "target_dimension": 8,
+      "coset_pair_dimension": 1,
+      "tested_representatives": 1,
+      "inside_cases": 2,
+      "outside_cases": 0,
+      "coordinate_orthogonality_error": 0.0,
+      "inside_coset_state_error": 0.0,
+      "outside_maximally_mixed_error": 0.0,
+      "inside_spectator_factorization_error": 0.0,
+      "trace_error": 0.0,
+      "warning": "Discarding spectator coset labels is a channel, not a coherent image reflection."
+    },
+    {
+      "m": 3,
+      "subgroup_degree": 2,
+      "source_dimension": 72,
+      "target_dimension": 8,
+      "coset_pair_dimension": 9,
+      "tested_representatives": 3,
+      "inside_cases": 6,
+      "outside_cases": 12,
+      "coordinate_orthogonality_error": 0.0,
+      "inside_coset_state_error": 1.1102230246251565e-16,
+      "outside_maximally_mixed_error": 7.850462293418876e-17,
+      "inside_spectator_factorization_error": 0.0,
+      "trace_error": 2.220446049250313e-16,
+      "warning": "Discarding spectator coset labels is a channel, not a coherent image reflection."
+    }
+  ],
+  "generic_effect_dilations": [
+    {
+      "batches": 2,
+      "data_dimension": 4,
+      "completeness_error": 0.016000000000000014,
+      "low_weight": 0.0,
+      "low_weight_bound": 0.14174555320336762,
+      "hidden_trial_acceptance": 0.4998848031446719,
+      "null_trial_acceptance": 0.39944197436928824,
+      "null_amplification_bound": 1.0,
+      "dilation_unitarity_error": 4.081605306313559e-15,
+      "raw_effect_error": 1.2760975376097063e-15,
+      "max_amplification_effect_error": 1.2445904476853077e-14,
+      "warning": "Generic-effect verification only; no new subgroup decoder is supplied."
+    },
+    {
+      "batches": 2,
+      "data_dimension": 4,
+      "completeness_error": 0.016000000000000236,
+      "low_weight": 0.0002487182190379757,
+      "low_weight_bound": 0.1417455532033683,
+      "hidden_trial_acceptance": 0.5008108335699295,
+      "null_trial_acceptance": 0.39228990498729166,
+      "null_amplification_bound": 1.0,
+      "dilation_unitarity_error": 3.972732544076973e-15,
+      "raw_effect_error": 6.409263320589126e-16,
+      "max_amplification_effect_error": 6.344226228142418e-15,
+      "warning": "Generic-effect verification only; no new subgroup decoder is supplied."
+    },
+    {
+      "batches": 2,
+      "data_dimension": 4,
+      "completeness_error": 0.01599999999999968,
+      "low_weight": 0.00022885890727797163,
+      "low_weight_bound": 0.14174555320336663,
+      "hidden_trial_acceptance": 0.5003362017069326,
+      "null_trial_acceptance": 0.38131862493704954,
+      "null_amplification_bound": 1.0,
+      "dilation_unitarity_error": 3.590306949117529e-15,
+      "raw_effect_error": 7.928590130905716e-16,
+      "max_amplification_effect_error": 5.834264227589104e-15,
+      "warning": "Generic-effect verification only; no new subgroup decoder is supplied."
+    },
+    {
+      "batches": 2,
+      "data_dimension": 4,
+      "completeness_error": 0.015999999999999792,
+      "low_weight": 0.00035500897452615116,
+      "low_weight_bound": 0.14174555320336696,
+      "hidden_trial_acceptance": 0.5001228757043157,
+      "null_trial_acceptance": 0.381618229376426,
+      "null_amplification_bound": 1.0,
+      "dilation_unitarity_error": 5.211049466363352e-15,
+      "raw_effect_error": 6.666057273113419e-16,
+      "max_amplification_effect_error": 8.842477562247099e-15,
+      "warning": "Generic-effect verification only; no new subgroup decoder is supplied."
+    },
+    {
+      "batches": 2,
+      "data_dimension": 4,
+      "completeness_error": 0.016000000000000347,
+      "low_weight": 0.0003916246376384266,
+      "low_weight_bound": 0.14174555320336862,
+      "hidden_trial_acceptance": 0.49993504780074893,
+      "null_trial_acceptance": 0.39652435234847405,
+      "null_amplification_bound": 1.0,
+      "dilation_unitarity_error": 3.5354770974162105e-15,
+      "raw_effect_error": 3.567968179846848e-16,
+      "max_amplification_effect_error": 5.197184638271205e-15,
+      "warning": "Generic-effect verification only; no new subgroup decoder is supplied."
+    },
+    {
+      "batches": 2,
+      "data_dimension": 4,
+      "completeness_error": 0.015999999999999792,
+      "low_weight": 0.0,
+      "low_weight_bound": 0.14174555320336696,
+      "hidden_trial_acceptance": 0.5003129719598058,
+      "null_trial_acceptance": 0.4020531685976366,
+      "null_amplification_bound": 1.0,
+      "dilation_unitarity_error": 3.7175994589366214e-15,
+      "raw_effect_error": 1.0384040816942805e-15,
+      "max_amplification_effect_error": 7.577241165798445e-15,
+      "warning": "Generic-effect verification only; no new subgroup decoder is supplied."
+    },
+    {
+      "batches": 2,
+      "data_dimension": 4,
+      "completeness_error": 0.016000000000000014,
+      "low_weight": 0.00012030882210704451,
+      "low_weight_bound": 0.14174555320336762,
+      "hidden_trial_acceptance": 0.5012581052975325,
+      "null_trial_acceptance": 0.3985618991912653,
+      "null_amplification_bound": 1.0,
+      "dilation_unitarity_error": 3.601532628762675e-15,
+      "raw_effect_error": 8.240648629755666e-16,
+      "max_amplification_effect_error": 8.906606877652028e-15,
+      "warning": "Generic-effect verification only; no new subgroup decoder is supplied."
+    },
+    {
+      "batches": 2,
+      "data_dimension": 4,
+      "completeness_error": 0.015999999999999792,
+      "low_weight": 0.0003672665437347139,
+      "low_weight_bound": 0.14174555320336696,
+      "hidden_trial_acceptance": 0.5005879742053999,
+      "null_trial_acceptance": 0.3841761172331231,
+      "null_amplification_bound": 1.0,
+      "dilation_unitarity_error": 4.356193611287957e-15,
+      "raw_effect_error": 1.644225563569925e-15,
+      "max_amplification_effect_error": 1.1150861874790602e-14,
+      "warning": "Generic-effect verification only; no new subgroup decoder is supplied."
+    }
+  ],
+  "evidence": {
+    "proved_in_note": "Exact subgroup channel; approximate-effect lifting; shared-flip compression's small actual-input acceptance; Section 13.",
+    "not_proved": "No exp(O(m)) or polynomial coset-state decoder, no additive product decoder, no uniform growing-base AMR cost bound.",
+    "implementation": "Guarded classical dense references and parameter arithmetic only; no missing subgroup decoder or full gate compiler.",
+    "scope": "Internal AI-assisted checks, not external peer review or a general HSP lower bound. Existing QFT paper unchanged."
+  },
+  "primary_sources": [
+    {
+      "url": "https://doi.org/10.1017/S1446788700004353",
+      "verified_scope": "Dixon Theorem 3: solvable permutation subgroup order at most 24^((m-1)/3)."
+    },
+    {
+      "url": "https://arxiv.org/pdf/quant-ph/0603251",
+      "verified_scope": "Accessible AMR preprint sections 3.1-3.3; fixed-base matching and dimension-sensitive progress. Published full-text constants not verified."
+    },
+    {
+      "url": "https://arxiv.org/abs/1512.03547",
+      "verified_scope": "Babai's quasipolynomial explicit graph/string-isomorphism algorithm, not a supplied-coset-state decoder."
+    }
+  ]
+}

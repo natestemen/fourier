@@ -21,6 +21,13 @@ The new decision bound is
 This improves our previous construction but remains factorial-time; the
 full nonabelian image reflection and polynomial-time decision remain open.
 
+Fourth follow-up, 2 December 2026: Section 13 targets removal of the
+factorial scale. It proves deterministic subgroup restriction and a
+conditional lifting theorem for approximate, nonprojective batch decoders.
+It also identifies a quantitative obstruction to the naive balanced-product
+construction. **No non-factorial coset-state decoder has been established
+in this checkpoint; the proved runtime remains that of Section 12.**
+
 ## Outcome
 
 The pretty-good measurement (PGM) is informative with polynomially many
@@ -1373,6 +1380,282 @@ not polynomial quantum implementations. These are AI-assisted derivations
 and internal checks, not external peer review or a novelty certificate.
 The QFT manuscript is unchanged.
 
+## 13. Removing factorial growth: a sharper decoder target
+
+The target here is an algorithm on the **supplied mixed coset states**,
+including all classical computation performed coherently. The current
+\(\exp(\tfrac12m\log m-O(m))\) bound has not been replaced by
+\(\exp(O(m))\), let alone polynomial time. For explicit graph inputs,
+non-factorial algorithms are already known: Babai's bound is
+\(\exp((\log m)^{O(1)})\) [16]. That is not an implementation of
+the measurement studied here. Arbitrary hiding-function labels and coset
+states do not provide the adjacency data his algorithm uses.
+
+This checkpoint establishes an access reduction and a conditional algorithm
+that make the missing step smaller and more precise. It also checks three
+tempting ways to supply that step. None currently gives the desired bound.
+
+### 13.1 Subgroup restriction is deterministic, not a rare projection
+
+Let \(H\le K=S_m\) have efficient left-coset coordinates. In every
+register split
+\(a=k(A)u,b=k(B)v\), with \(u,v\in H\), and trace out only the
+coset labels \(A,B\), keeping \(u,v,c\). Call this channel
+\(\mathcal R_H\). Then exactly
+
+\[
+ \mathcal R_H(\rho_s^K)=
+ \begin{cases}
+   \rho_s^H,&s\in H,\\
+   I/|H\wr\mathbb Z_2|,&s\notin H.
+ \end{cases}
+ \tag{subgroup-restriction}
+\]
+
+Indeed, the identity part becomes the correctly normalized smaller identity.
+If \(s\in H\), right multiplication by \(h_s\) preserves both
+coset labels and acts as the same hidden involution on the internal
+coordinates. If \(s\notin H\), it changes the coset labels, so the
+partial trace kills every off-diagonal hidden-involution term. This proof
+works for the right-regular convention in §1, including both flip values.
+The null state always maps to the smaller null state.
+
+First conjugating by \(U_g^\dagger\) gives the same reduction for
+membership in \(gH\). On \(t\) independent supplied states the
+channel tensors: no postselection, extra oracle calls, or exponentially
+unlikely sample preparation is needed. During coherent amplification,
+**retain** the spectator labels as environment registers instead of
+physically discarding them; reverse the coordinate circuit on uncomputation.
+Its reduced acceptance effect is the same channel-based test.
+
+For a balanced Young subgroup
+\(H=S_a\times S_b\), \(a=\lfloor m/2\rfloor,b=m-a\),
+sort the images within the first \(a\) and last \(b\) positions.
+The coset label is the \(a\)-element image set, and
+
+\[
+ L=[S_m:H]=\binom ma\le2^m.
+\]
+
+Uniform coset labels can be prepared coherently in polynomial time, by
+splitting a uniform permutation into its coset and independent uniform
+internal permutations, then unpreparing the latter. Thus **a sufficiently
+efficient decoder on the shared-flip product group** would remove the
+factorial outer search. Restriction itself is not the bottleneck.
+
+### 13.2 Approximate decision circuits suffice: a conditional lifting theorem
+
+Exact support projectors are stronger than necessary. Suppose an \(H\)
+coset-state decoder uses \(T\) supplied states and has a uniform coherent
+unitary implementation with cost \(C\), retaining all measurement records,
+random choices, and discarded work. Its acceptance effect after restriction
+to coset \(gH\) is some \(0\le E_g\le I\), not necessarily a
+projector. Assume
+
+\[
+ \operatorname{Tr}(\rho_{s,T}E_{g_*})\ge1-\delta
+ \quad(s\in g_*H),\qquad
+ \operatorname{Tr}(\rho_{0,T}E_g)\le\eta\quad\text{for every }g.
+\]
+
+Prepare a uniform batch label and run these circuits controlled on it.
+The success block has squared singular-value operator
+\(M=L^{-1}\sum_gE_g\).
+Let \(Z=1_{[0,a/L)}(M)\). Because \(E_{g_*}\le LM\),
+\(\|Z\sqrt{E_{g_*}}\|\le\sqrt a\). On a purification
+\(|\psi\rangle\) of the actual input,
+
+\[
+ \|Z|\psi\rangle\|
+ \le\|Z\sqrt{E_{g_*}}|\psi\rangle\|
+    +\|(I-\sqrt{E_{g_*}})|\psi\rangle\|
+ \le\sqrt a+\sqrt\delta.
+\]
+
+The last step uses \((I-\sqrt E)^2\le I-E\), so
+
+\[
+ \Pr_{\rho_{s,T}}[M<a/L]\le(\sqrt a+\sqrt\delta)^2.
+ \tag{approximate-bulk}
+\]
+
+This is a state-specific completeness argument; it does not assert an
+operator inequality \(\rho\le E\) or a uniform spectral gap.
+Take \(a=\delta=1/16\) and \(J=\lceil4\sqrt L\rceil\).
+The randomized amplification schedule has response at least \(1/8\)
+on \(M\ge1/(16L)\), hence true-input acceptance at least \(3/32\).
+For the null state, the exact scalar inequality
+
+\[
+ \sin^2((2j+1)\theta)\le(2j+1)^2\sin^2\theta
+\]
+
+instead gives acceptance at most
+\((2J-1)^2\eta\le81L\eta\). Set
+
+\[
+ R=\lceil(32/3)\ln(1/\epsilon)\rceil,\qquad
+ \eta=\frac{\epsilon}{81RL}.
+\]
+
+Repeating on \(R\) fresh blocks bounds both errors by \(\epsilon\).
+The costs are \(RT(\eta)\) supplied coset states and
+\(O(R\sqrt L\,C(\eta))\) coherent gates, plus the coordinate and
+label-preparation overhead. The Grover iterations reuse the same block
+coherently; they do not consume fresh samples on each invocation.
+No reflection about an unknown input state is used.
+
+A constant-error state-only decoder can reach the required soundness by
+majority vote on \(O(\log(LR/\epsilon))\) fresh training blocks.
+Purifying those votes makes this a valid controlled unitary, but can retain
+a transcript as large as the full computation. **Polynomial workspace does
+not follow merely from a small register count in the measured algorithm.**
+Synthesis errors must also be budgeted across all invocations as in §12.
+
+For balanced \(H\), this theorem would give \(\exp(O(m))\) gates
+if both its supplied-state count and uniform coherent decoder cost, at
+the required accuracy, were \(\exp(O(m))\). This also bounds the
+polynomial-per-sample coordinate overhead. The proof supplies the lifting,
+not that decoder.
+In particular, it does not justify substituting two independent smaller
+decoders for a product-group decoder.
+
+### 13.3 Why copying the shared flip and combining child projectors fails
+
+Let \(H=A\times B\), with \(N_A=|A|,N_B=|B|\), and use
+\(t\) copies, \(q=2^t\). The \(H\)-wreath register has one flip
+bit per copy, shared by both factors. Let \(V\) copy that computational
+flip into two registers, producing the equality-code subspace of
+\((A\wr\mathbb Z_2)^t\otimes(B\wr\mathbb Z_2)^t\).
+This is an isometry, not a procedure for producing independent child coset
+states. In fact
+
+\[
+ V^\dagger(Q_s^A\otimes Q_u^B)V=q^{-1}Q_{(s,u)}^{A\times B}.
+\]
+
+Write \(A_A=\sum_sQ_s^A,A_B=\sum_uQ_u^B\), and let \(P_A,P_B\)
+be their support projectors. The compressed operator
+
+\[
+ C=V^\dagger(P_A\otimes P_B)V
+\]
+
+has the desired product-batch support: the kernels of
+\(V^\dagger(A_A\otimes A_B)V\) and \(C\) agree. But \(C\)
+is usually **not** that support projector. Under the embedded actual
+coset state, both entire local marginals are maximally mixed. Tracing the
+other copy of each flip destroys its off-diagonal coherence. Therefore
+
+\[
+ \operatorname{Tr}(\rho_{(s,u),t}C)
+ \le\min\left\{\frac{\operatorname{rank}P_A}{D_A},
+                 \frac{\operatorname{rank}P_B}{D_B}\right\}
+ \le\frac{\min(N_A,N_B)}q.
+ \tag{product-compression}
+\]
+
+The last bound uses \(\operatorname{rank}P_A\le N_A D_A/q\),
+and similarly for \(B\). It concerns complete regular representations,
+not arbitrary individual Fourier blocks with their own conditional weights.
+
+Combining this with the bounded-odd-polynomial amplification inequality
+from §3 shows that degree \(d\) succeeds with probability at most
+\((\pi^2/4)d^2\min(N_A,N_B)/q\). Thus constant success requires
+\(d=\Omega(\sqrt{q/\min(N_A,N_B)})\). Even at
+\(q\ge N_A N_B\), balanced symmetric-group factors leave a cost
+\(\Omega(\sqrt{\max(a!,b!)})\): factorial scale persists, **even
+granting free child reflections**. This is an obstruction to this specific
+compression/amplification construction, not all recursive decoders.
+
+An independent full-space check for \(A=B=S_2\) gives the exact
+raw acceptance
+\(q^{-1}+q^{-2}-q^{-3}\). At \(t=3\) this is \(71/512\),
+although §12 directly solves the same binary joint subgroup efficiently.
+So the obstruction is an access choice, not intrinsic difficulty of that
+group. In a noncommuting \(S_3\times S_2\) two-copy block, the
+compressed operator is \(\tfrac12\) times its support projector.
+
+One appealing but incorrect stronger argument would assume
+\(P_A\le A_A\), as in the commuting case. Noncommuting frames can
+have positive eigenvalues below one. A tested \(S_3\), two-copy block
+has eigenvalue \(3/4\); in a product block,
+\(\lambda_{\min}(A_{A\times B}/q-C)=-1/8\). We explicitly reject
+that unjustified domination. The maximally-mixed-marginal argument above
+does not require it.
+
+### 13.4 Why two other enlargements do not yet remove the factorial
+
+**Larger solvable batches.** Dixon's Theorem 3 gives
+\(|H|\le24^{(m-1)/3}\) for every solvable subgroup of \(S_m\)
+[14]. Hence the outer square-root search factor for such batches is still
+at least \(\sqrt{m!}/24^{(m-1)/6}
+=\exp(\tfrac12m\log m-O(m))\), even if their tests were free.
+This rules out eliminating the factorial merely by replacing disjoint
+swaps with larger abelian or solvable subgroups in this architecture.
+
+**Growing-block sieves.** Under a missing-harmonic promise on the hidden
+involution, known algorithms for order-two HSP on \(K^b\) are
+subexponential in \(b\) for *fixed* base group \(K\) [15].
+Their decision procedures process coset states; the sample-access restriction
+is not the issue here. The promise holds for \(K=S_k\wr\mathbb Z_2\)
+with conjugates of the swap involution and the one-dimensional flip character.
+It is tempting to choose \(H=(S_k)^b\),
+\(bk=m\), and enlarge \(k\) until the outer index becomes small.
+Its shared-flip wreath group embeds in \((S_k\wr\mathbb Z_2)^b\).
+Adding a uniformly mixed left-coset label and multiplying it into the group
+register turns a subgroup coset state into the corresponding full-product
+coset state; the extra coset labels are only \(b-1\) flip bits. This
+supplies the decision sieve's input without assuming new oracle access.
+The suppressed base-group constants must be restored first.
+
+In the accessible preprint's null-state analysis, pairing
+\(\rho\) with \(\rho^*\otimes\chi\) produces a specified
+linear constituent with probability exactly \(1/d_\rho^2\).
+Write \(D_J=\max_{\rho\in\widehat J}d_\rho\) for any finite group
+\(J\). For \(K=S_k\wr\mathbb Z_2\), \(k\ge2\), there are four linear
+characters, and
+
+\[
+ D_K\ge D_{S_k}^2\ge k!/p(k),
+\]
+
+where \(p(k)\) is the number of partitions of \(k\). Thus the
+worst matched irrep's probability of *any* linear constituent is at most
+\(4/D_K^2\), not a base-independent constant. The first inequality
+uses equal-pair wreath irreps; the second follows from
+\(\sum_{\lambda\vdash k}d_\lambda^2=k!\).
+The preprint's progress constants depend on this small probability.
+Its fixed-base runtime cannot simply be rewritten as
+\(|K|^{O(\sqrt b)}\) and applied to growing \(k\).
+The later published abstract improves the fixed-base exponent, but its
+full proof was not accessible for a uniform-constant audit. We claim no
+lower bound against all sieves from this observation, and no improved
+runtime from the unverified growing-base extrapolation.
+
+### 13.5 Precise next deliverable and verification status
+
+The remaining target is a **uniform state-only decoder for the shared-flip
+group \((S_a\times S_b)\wr\mathbb Z_2\)** with controlled gate,
+sample, workspace and accuracy bounds. It may be approximate and may
+retain garbage that uncomputes; it need not implement a perfect support
+reflection. An additive combination of smaller decoders would be useful,
+but must preserve the cross-factor coherence that the naive split loses.
+
+The new product-batch probe checks full regular-representation statistics
+by exhausting Fourier sectors, explicit shared-flip compressions, and
+subgroup-restriction channels. The approximate-lifting probe checks general
+noncommuting effects and their actual unitary dilations. These numerical
+checks are not a construction of the missing decoder. The reproducibility
+record is `data/gi_nonfactorial_audit.json`. Its 22 numerical cases were
+run twice with identical results; the full suite passes **1,656 tests**,
+including 49 new checks. The previous image-reflection audit was also
+regenerated to preserve exact large integer counts: its earlier serialization
+rounded some \(m=50\) resource values. The formulas and bounds are unchanged,
+and a regression test now checks the saved integers. This checkpoint is AI-assisted
+research with internal independent checks, not external peer review.
+The main QFT manuscript and its asymptotic claim are unchanged.
+
 ## Sources
 
 1. Beigi and König, *Simplified instantaneous non-local quantum computation
@@ -1414,3 +1697,19 @@ The QFT manuscript is unchanged.
 13. Bacon, Childs, and van Dam, *Optimal measurements for the dihedral
     hidden subgroup problem*, §8, coherent uniform subset-sum fibers.
     https://arxiv.org/pdf/quant-ph/0501044
+14. Dixon, *The Fitting subgroup of a linear solvable group*, Theorem 3,
+    maximal orders of solvable permutation groups.
+    https://doi.org/10.1017/S1446788700004353
+15. Alagic, Moore, and Russell, *Quantum Algorithms for Simon's Problem
+    Over General Groups*, accessible preprint §§3.1–3.3 and §4,
+    https://arxiv.org/pdf/quant-ph/0603251 . Published as *Quantum
+    algorithms for Simon's problem over nonabelian groups*,
+    https://doi.org/10.1145/1644015.1644034 ; the published full text was
+    not accessible for this checkpoint's uniform-constant audit.
+16. Babai, *Graph Isomorphism in Quasipolynomial Time*, explicit graph
+    and string-isomorphism input model.
+    https://arxiv.org/abs/1512.03547
+    See also the author's corrected May 2017 manuscript:
+    https://people.cs.uchicago.edu/~laci/17groups/version2.1.pdf .
+    Its abstract and the author's correction announcement were verified;
+    the full corrected proof was not reviewed in this checkpoint.
