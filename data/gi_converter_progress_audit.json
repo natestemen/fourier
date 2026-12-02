@@ -1,0 +1,5822 @@
+{
+  "full_pytest_passed": 1921,
+  "test_provenance": "Observed full-suite result: 1921 passed in 86.23s; supplied by the caller, not invoked by this audit script.",
+  "client_date": "2026-12-02",
+  "baseline_commit": "9e58297",
+  "status": "AI-assisted derivations with independent internal checks; not external peer review or a novelty certificate.",
+  "main_result": "exp(0.5*m*(ln ln m-ln ln ln m)+O(m)) constant-error gates on the supplied order-two S_m-wreath promise",
+  "sample_and_retained_qubit_bound": "exp(O(log^3(m)))",
+  "local_converter_status": "b! cost not reduced; exp(O(m)) total target remains open",
+  "lower_bound_scopes": [
+    "Fixed weighted cancellation stack, bounded odd-polynomial response, and failure-to-null output only.",
+    "Stripped square-root-binomial/factorial-converter recurrence only.",
+    "Weak A marginals after B correlations have been discarded only."
+  ],
+  "reference_scope": "Bounded dense/Fourier matrices, ideal membership-search reduction, and stripped resource counts; no large-instance decoder compiled.",
+  "repeat_identical": true,
+  "numerical": {
+    "weighted_fourier": [
+      {
+        "m": 2,
+        "copies": 1,
+        "method": "ordered_fourier",
+        "mass": 2,
+        "ambient_dimension": 4,
+        "complete_coverage": true,
+        "blocks": 3,
+        "weights": [
+          1.0
+        ],
+        "dilution": 1.0,
+        "raw_good_probability": 0.5,
+        "raw_good_probability_formula": 0.5,
+        "raw_trace_error": 0.0,
+        "second_moment": 0.5,
+        "second_moment_formula": 0.5,
+        "second_moment_error": 0.0,
+        "amplified": [
+          {
+            "degree": 1,
+            "good_probability": 0.5,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.5,
+              0.5
+            ],
+            "trace_error_by_hidden": [
+              0.25,
+              0.25
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 0.0,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 3,
+            "good_probability": 0.5,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.5,
+              0.5
+            ],
+            "trace_error_by_hidden": [
+              0.25,
+              0.25
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 0.0,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 7,
+            "good_probability": 0.5,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.5,
+              0.5
+            ],
+            "trace_error_by_hidden": [
+              0.25,
+              0.25
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 0.0,
+            "pointwise_bound_violation": 0.0
+          }
+        ],
+        "warning": "Floating-point bounded-instance audit, not a universal converter lower bound or efficient circuit compiler."
+      },
+      {
+        "m": 2,
+        "copies": 3,
+        "method": "ordered_fourier",
+        "mass": 2,
+        "ambient_dimension": 64,
+        "complete_coverage": true,
+        "blocks": 27,
+        "weights": [
+          0.1,
+          0.2,
+          0.0,
+          0.3,
+          0.0,
+          0.0,
+          0.4
+        ],
+        "dilution": 1.0,
+        "raw_good_probability": 0.5,
+        "raw_good_probability_formula": 0.5,
+        "raw_trace_error": 0.0,
+        "second_moment": 0.325,
+        "second_moment_formula": 0.325,
+        "second_moment_error": 0.0,
+        "amplified": [
+          {
+            "degree": 1,
+            "good_probability": 0.5,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.5,
+              0.5
+            ],
+            "trace_error_by_hidden": [
+              0.25,
+              0.25
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 2.220446049250313e-16,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 3,
+            "good_probability": 0.5720000000000001,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.5720000000000001,
+              0.5720000000000001
+            ],
+            "trace_error_by_hidden": [
+              0.21399999999999997,
+              0.21399999999999997
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 3.1401849173675503e-16,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 7,
+            "good_probability": 0.39086719999999986,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.39086719999999986,
+              0.39086719999999986
+            ],
+            "trace_error_by_hidden": [
+              0.30456640000000007,
+              0.30456640000000007
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 1.5700924586837752e-16,
+            "pointwise_bound_violation": 0.0
+          }
+        ],
+        "warning": "Floating-point bounded-instance audit, not a universal converter lower bound or efficient circuit compiler."
+      },
+      {
+        "m": 3,
+        "copies": 2,
+        "method": "ordered_fourier",
+        "mass": 18,
+        "ambient_dimension": 1296,
+        "complete_coverage": true,
+        "blocks": 49,
+        "weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "dilution": 1.0,
+        "raw_good_probability": 0.05555555555555555,
+        "raw_good_probability_formula": 0.05555555555555555,
+        "raw_trace_error": 0.0,
+        "second_moment": 0.020576131687242795,
+        "second_moment_formula": 0.0205761316872428,
+        "second_moment_error": 3.469446951953614e-18,
+        "amplified": [
+          {
+            "degree": 1,
+            "good_probability": 0.055555555555555566,
+            "success_upper_bound": 0.13707783890401887,
+            "visibility_by_hidden": [
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555
+            ],
+            "trace_error_by_hidden": [
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 5.3692197711391855e-16,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 3,
+            "good_probability": 0.14883401920438968,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.14883401920438963,
+              0.14883401920438963,
+              0.14883401920438963,
+              0.14883401920438963,
+              0.14883401920438963,
+              0.14883401920438963
+            ],
+            "trace_error_by_hidden": [
+              0.42558299039780517,
+              0.42558299039780517,
+              0.42558299039780517,
+              0.42558299039780517,
+              0.42558299039780517,
+              0.42558299039780517
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 3.2625946685961814e-15,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 7,
+            "good_probability": 0.1361665735236841,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.13616657352368366,
+              0.13616657352368366,
+              0.13616657352368366,
+              0.13616657352368366,
+              0.13616657352368366,
+              0.13616657352368366
+            ],
+            "trace_error_by_hidden": [
+              0.43191671323815817,
+              0.43191671323815817,
+              0.43191671323815817,
+              0.43191671323815817,
+              0.43191671323815817,
+              0.43191671323815817
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 1.7494033181684123e-14,
+            "pointwise_bound_violation": 0.0
+          }
+        ],
+        "warning": "Floating-point bounded-instance audit, not a universal converter lower bound or efficient circuit compiler."
+      },
+      {
+        "m": 3,
+        "copies": 2,
+        "method": "ordered_fourier",
+        "mass": 18,
+        "ambient_dimension": 1296,
+        "complete_coverage": true,
+        "blocks": 49,
+        "weights": [
+          0.05,
+          0.15,
+          0.8
+        ],
+        "dilution": 1.0,
+        "raw_good_probability": 0.05555555555555555,
+        "raw_good_probability_formula": 0.05555555555555555,
+        "raw_trace_error": 0.0,
+        "second_moment": 0.03797839506172842,
+        "second_moment_formula": 0.037978395061728405,
+        "second_moment_error": 1.3877787807814457e-17,
+        "amplified": [
+          {
+            "degree": 1,
+            "good_probability": 0.05555555555555555,
+            "success_upper_bound": 0.13707783890401887,
+            "visibility_by_hidden": [
+              0.055555555555555566,
+              0.05555555555555555,
+              0.055555555555555566,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555
+            ],
+            "trace_error_by_hidden": [
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222
+            ],
+            "visibility_success_bound_violation": 1.3877787807814457e-17,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 1.6001765934288892e-15,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 3,
+            "good_probability": 0.07066666666666684,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.07066666666666664,
+              0.07066666666666664,
+              0.07066666666666664,
+              0.07066666666666664,
+              0.07066666666666664,
+              0.07066666666666664
+            ],
+            "trace_error_by_hidden": [
+              0.4646666666666667,
+              0.4646666666666667,
+              0.4646666666666667,
+              0.4646666666666667,
+              0.4646666666666667,
+              0.4646666666666667
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 8.069939183857548e-15,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 7,
+            "good_probability": 0.11388847407407499,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.11388847407407403,
+              0.11388847407407403,
+              0.11388847407407403,
+              0.11388847407407403,
+              0.11388847407407403,
+              0.11388847407407403
+            ],
+            "trace_error_by_hidden": [
+              0.443055762962963,
+              0.443055762962963,
+              0.443055762962963,
+              0.443055762962963,
+              0.443055762962963,
+              0.443055762962963
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 4.405349236208112e-14,
+            "pointwise_bound_violation": 0.0
+          }
+        ],
+        "warning": "Floating-point bounded-instance audit, not a universal converter lower bound or efficient circuit compiler."
+      },
+      {
+        "m": 3,
+        "copies": 2,
+        "method": "ordered_fourier",
+        "mass": 18,
+        "ambient_dimension": 1296,
+        "complete_coverage": true,
+        "blocks": 49,
+        "weights": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "dilution": 1.0,
+        "raw_good_probability": 0.05555555555555555,
+        "raw_good_probability_formula": 0.05555555555555555,
+        "raw_trace_error": 0.0,
+        "second_moment": 0.05555555555555555,
+        "second_moment_formula": 0.05555555555555555,
+        "second_moment_error": 0.0,
+        "amplified": [
+          {
+            "degree": 1,
+            "good_probability": 0.05555555555555555,
+            "success_upper_bound": 0.13707783890401887,
+            "visibility_by_hidden": [
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555
+            ],
+            "trace_error_by_hidden": [
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 0.0,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 3,
+            "good_probability": 0.05555555555555555,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555
+            ],
+            "trace_error_by_hidden": [
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 0.0,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 7,
+            "good_probability": 0.05555555555555555,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555
+            ],
+            "trace_error_by_hidden": [
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 0.0,
+            "pointwise_bound_violation": 0.0
+          }
+        ],
+        "warning": "Floating-point bounded-instance audit, not a universal converter lower bound or efficient circuit compiler."
+      },
+      {
+        "m": 3,
+        "copies": 3,
+        "method": "ordered_fourier",
+        "mass": 18,
+        "ambient_dimension": 46656,
+        "complete_coverage": true,
+        "blocks": 343,
+        "weights": [
+          0.1,
+          0.2,
+          0.0,
+          0.3,
+          0.0,
+          0.0,
+          0.4
+        ],
+        "dilution": 1.0,
+        "raw_good_probability": 0.055555555555555546,
+        "raw_good_probability_formula": 0.05555555555555555,
+        "raw_trace_error": 6.938893903907228e-18,
+        "second_moment": 0.018827160493827166,
+        "second_moment_formula": 0.018827160493827162,
+        "second_moment_error": 3.469446951953614e-18,
+        "amplified": [
+          {
+            "degree": 1,
+            "good_probability": 0.05555555555555554,
+            "success_upper_bound": 0.13707783890401887,
+            "visibility_by_hidden": [
+              0.055555555555555546,
+              0.05555555555555554,
+              0.055555555555555546,
+              0.05555555555555554,
+              0.05555555555555554,
+              0.05555555555555554
+            ],
+            "trace_error_by_hidden": [
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222
+            ],
+            "visibility_success_bound_violation": 6.938893903907228e-18,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 3.640947785078624e-15,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 3,
+            "good_probability": 0.16916872427983534,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.16916872427983534,
+              0.16916872427983534,
+              0.16916872427983534,
+              0.16916872427983534,
+              0.16916872427983534,
+              0.16916872427983534
+            ],
+            "trace_error_by_hidden": [
+              0.41541563786008234,
+              0.41541563786008234,
+              0.41541563786008234,
+              0.41541563786008234,
+              0.41541563786008234,
+              0.41541563786008234
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 1.0804047718502419e-14,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 7,
+            "good_probability": 0.11067909794238726,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.11067909794238684,
+              0.11067909794238684,
+              0.11067909794238684,
+              0.11067909794238684,
+              0.11067909794238684,
+              0.11067909794238684
+            ],
+            "trace_error_by_hidden": [
+              0.4446604510288066,
+              0.4446604510288066,
+              0.4446604510288066,
+              0.4446604510288066,
+              0.4446604510288066,
+              0.4446604510288066
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 4.65956695759467e-14,
+            "pointwise_bound_violation": 0.0
+          }
+        ],
+        "warning": "Floating-point bounded-instance audit, not a universal converter lower bound or efficient circuit compiler."
+      }
+    ],
+    "independent_dense": [
+      {
+        "m": 2,
+        "copies": 3,
+        "method": "dense_coordinates",
+        "mass": 2,
+        "ambient_dimension": 64,
+        "complete_coverage": true,
+        "blocks": 1,
+        "weights": [
+          0.1,
+          0.2,
+          0.0,
+          0.3,
+          0.0,
+          0.0,
+          0.4
+        ],
+        "dilution": 1.0,
+        "raw_good_probability": 0.5,
+        "raw_good_probability_formula": 0.5,
+        "raw_trace_error": 0.0,
+        "second_moment": 0.32499999999999996,
+        "second_moment_formula": 0.325,
+        "second_moment_error": 5.551115123125783e-17,
+        "amplified": [
+          {
+            "degree": 1,
+            "good_probability": 0.4999999999999998,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.5000000000000001,
+              0.5000000000000001
+            ],
+            "trace_error_by_hidden": [
+              0.24999999999999994,
+              0.24999999999999994
+            ],
+            "visibility_success_bound_violation": 3.3306690738754696e-16,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 1.2258177860899669e-14,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 3,
+            "good_probability": 0.5719999999999991,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.5719999999999993,
+              0.5719999999999993
+            ],
+            "trace_error_by_hidden": [
+              0.21400000000000036,
+              0.21400000000000036
+            ],
+            "visibility_success_bound_violation": 2.220446049250313e-16,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 1.9355856155301277e-14,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 7,
+            "good_probability": 0.390867199999994,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.3908671999999941,
+              0.3908671999999941
+            ],
+            "trace_error_by_hidden": [
+              0.30456640000000296,
+              0.30456640000000296
+            ],
+            "visibility_success_bound_violation": 1.1102230246251565e-16,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 1.2072215108018716e-14,
+            "pointwise_bound_violation": 0.0
+          }
+        ],
+        "warning": "Floating-point bounded-instance audit, not a universal converter lower bound or efficient circuit compiler."
+      },
+      {
+        "m": 3,
+        "copies": 1,
+        "method": "dense_coordinates",
+        "mass": 18,
+        "ambient_dimension": 36,
+        "complete_coverage": true,
+        "blocks": 1,
+        "weights": [
+          1.0
+        ],
+        "dilution": 1.0,
+        "raw_good_probability": 0.05555555555555555,
+        "raw_good_probability_formula": 0.05555555555555555,
+        "raw_trace_error": 0.0,
+        "second_moment": 0.05555555555555555,
+        "second_moment_formula": 0.05555555555555555,
+        "second_moment_error": 0.0,
+        "amplified": [
+          {
+            "degree": 1,
+            "good_probability": 0.055555555555555566,
+            "success_upper_bound": 0.13707783890401887,
+            "visibility_by_hidden": [
+              0.05555555555555555,
+              0.055555555555555546,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.055555555555555546,
+              0.05555555555555555
+            ],
+            "trace_error_by_hidden": [
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 7.831376386065595e-16,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 3,
+            "good_probability": 0.05555555555555568,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.05555555555555548,
+              0.05555555555555548,
+              0.05555555555555549,
+              0.05555555555555548,
+              0.055555555555555476,
+              0.05555555555555548
+            ],
+            "trace_error_by_hidden": [
+              0.47222222222222227,
+              0.47222222222222227,
+              0.47222222222222227,
+              0.47222222222222227,
+              0.47222222222222227,
+              0.47222222222222227
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 3.3252795908293823e-15,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 7,
+            "good_probability": 0.05555555555555622,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.05555555555555525,
+              0.05555555555555525,
+              0.05555555555555525,
+              0.05555555555555525,
+              0.05555555555555525,
+              0.05555555555555525
+            ],
+            "trace_error_by_hidden": [
+              0.4722222222222224,
+              0.4722222222222224,
+              0.4722222222222224,
+              0.4722222222222224,
+              0.4722222222222224,
+              0.4722222222222224
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 1.4444134497447552e-14,
+            "pointwise_bound_violation": 0.0
+          }
+        ],
+        "warning": "Floating-point bounded-instance audit, not a universal converter lower bound or efficient circuit compiler."
+      },
+      {
+        "m": 3,
+        "copies": 2,
+        "method": "dense_coordinates",
+        "mass": 18,
+        "ambient_dimension": 1296,
+        "complete_coverage": true,
+        "blocks": 1,
+        "weights": [
+          0.05,
+          0.15,
+          0.8
+        ],
+        "dilution": 1.0,
+        "raw_good_probability": 0.05555555555555553,
+        "raw_good_probability_formula": 0.05555555555555555,
+        "raw_trace_error": 2.0816681711721685e-17,
+        "second_moment": 0.03797839506172837,
+        "second_moment_formula": 0.037978395061728405,
+        "second_moment_error": 3.469446951953614e-17,
+        "amplified": [
+          {
+            "degree": 1,
+            "good_probability": 0.05555555555555559,
+            "success_upper_bound": 0.13707783890401887,
+            "visibility_by_hidden": [
+              0.05555555555555555,
+              0.05555555555555555,
+              0.05555555555555555,
+              0.055555555555555546,
+              0.05555555555555555,
+              0.05555555555555555
+            ],
+            "trace_error_by_hidden": [
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222,
+              0.4722222222222222
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 9.679875588610985e-14,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 3,
+            "good_probability": 0.07066666666666716,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.07066666666666664,
+              0.07066666666666664,
+              0.07066666666666664,
+              0.07066666666666664,
+              0.07066666666666664,
+              0.07066666666666664
+            ],
+            "trace_error_by_hidden": [
+              0.4646666666666667,
+              0.4646666666666667,
+              0.4646666666666667,
+              0.4646666666666667,
+              0.4646666666666667,
+              0.4646666666666667
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 2.2593132740547556e-13,
+            "pointwise_bound_violation": 0.0
+          },
+          {
+            "degree": 7,
+            "good_probability": 0.1138884740740768,
+            "success_upper_bound": 1.0,
+            "visibility_by_hidden": [
+              0.1138884740740741,
+              0.11388847407407411,
+              0.11388847407407411,
+              0.1138884740740741,
+              0.1138884740740741,
+              0.11388847407407411
+            ],
+            "trace_error_by_hidden": [
+              0.44305576296296295,
+              0.44305576296296295,
+              0.44305576296296295,
+              0.44305576296296295,
+              0.44305576296296295,
+              0.44305576296296295
+            ],
+            "visibility_success_bound_violation": 0.0,
+            "success_bound_violation": 0.0,
+            "effect_sum_error": 7.613931023476451e-13,
+            "pointwise_bound_violation": 0.0
+          }
+        ],
+        "warning": "Floating-point bounded-instance audit, not a universal converter lower bound or efficient circuit compiler."
+      }
+    ],
+    "signed_walsh": [
+      {
+        "m": 2,
+        "results": [
+          {
+            "hidden": [
+              1,
+              2
+            ],
+            "oracle_projector_error": 0.0,
+            "linear_identity_error": 0.0,
+            "coherent_walsh_stack_error": 4.463374267214425e-16,
+            "linear_correlation": 0.5,
+            "squared_coefficient_error": 0.0,
+            "branch_probability": 0.25,
+            "squared_coefficient_correlation": 0.0,
+            "child_null_error": 0.0,
+            "child_trace_error": 0.5,
+            "pair_only_trace": 2.0,
+            "pair_only_conditional_visibility": 0.5,
+            "pair_child_probability": 0.25,
+            "pair_child_visibility": 0.5,
+            "pair_child_formula_error": 0.0,
+            "pair_signed_operator_traces": [
+              1.5,
+              0.5
+            ],
+            "pair_sign_probabilities": [
+              0.75,
+              0.25
+            ]
+          },
+          {
+            "hidden": [
+              2,
+              1
+            ],
+            "oracle_projector_error": 0.0,
+            "linear_identity_error": 0.0,
+            "coherent_walsh_stack_error": 4.463374267214424e-16,
+            "linear_correlation": 0.5,
+            "squared_coefficient_error": 0.0,
+            "branch_probability": 0.25,
+            "squared_coefficient_correlation": 0.0,
+            "child_null_error": 0.0,
+            "child_trace_error": 0.5,
+            "pair_only_trace": 2.0,
+            "pair_only_conditional_visibility": 0.5,
+            "pair_child_probability": 0.25,
+            "pair_child_visibility": 0.5,
+            "pair_child_formula_error": 0.0,
+            "pair_signed_operator_traces": [
+              1.5,
+              0.5
+            ],
+            "pair_sign_probabilities": [
+              0.75,
+              0.25
+            ]
+          }
+        ],
+        "warning": "Known-u signed-oracle counterexample; wreath U is traceless, pair-only U is not."
+      },
+      {
+        "m": 3,
+        "results": [
+          {
+            "hidden": [
+              1,
+              2,
+              3
+            ],
+            "oracle_projector_error": 0.0,
+            "linear_identity_error": 0.0,
+            "coherent_walsh_stack_error": 1.3390122801643274e-15,
+            "linear_correlation": 0.5,
+            "squared_coefficient_error": 0.0,
+            "branch_probability": 0.24999999999999958,
+            "squared_coefficient_correlation": 0.0,
+            "child_null_error": 0.0,
+            "child_trace_error": 0.5,
+            "pair_only_trace": 6.0,
+            "pair_only_conditional_visibility": 0.16666666666666666,
+            "pair_child_probability": 0.25000000000000006,
+            "pair_child_visibility": 0.16666666666666666,
+            "pair_child_formula_error": 0.0,
+            "pair_signed_operator_traces": [
+              1.1666666666666667,
+              0.8333333333333334
+            ],
+            "pair_sign_probabilities": [
+              0.5833333333333334,
+              0.4166666666666667
+            ]
+          },
+          {
+            "hidden": [
+              1,
+              3,
+              2
+            ],
+            "oracle_projector_error": 0.0,
+            "linear_identity_error": 0.0,
+            "coherent_walsh_stack_error": 1.3390122801643274e-15,
+            "linear_correlation": 0.5,
+            "squared_coefficient_error": 0.0,
+            "branch_probability": 0.24999999999999958,
+            "squared_coefficient_correlation": 0.0,
+            "child_null_error": 0.0,
+            "child_trace_error": 0.5,
+            "pair_only_trace": 6.0,
+            "pair_only_conditional_visibility": 0.16666666666666666,
+            "pair_child_probability": 0.25000000000000006,
+            "pair_child_visibility": 0.16666666666666666,
+            "pair_child_formula_error": 0.0,
+            "pair_signed_operator_traces": [
+              1.1666666666666667,
+              0.8333333333333334
+            ],
+            "pair_sign_probabilities": [
+              0.5833333333333334,
+              0.4166666666666667
+            ]
+          },
+          {
+            "hidden": [
+              2,
+              1,
+              3
+            ],
+            "oracle_projector_error": 0.0,
+            "linear_identity_error": 0.0,
+            "coherent_walsh_stack_error": 1.3390122801643274e-15,
+            "linear_correlation": 0.5,
+            "squared_coefficient_error": 0.0,
+            "branch_probability": 0.24999999999999958,
+            "squared_coefficient_correlation": 0.0,
+            "child_null_error": 0.0,
+            "child_trace_error": 0.5,
+            "pair_only_trace": 6.0,
+            "pair_only_conditional_visibility": 0.16666666666666666,
+            "pair_child_probability": 0.25000000000000006,
+            "pair_child_visibility": 0.16666666666666666,
+            "pair_child_formula_error": 0.0,
+            "pair_signed_operator_traces": [
+              1.1666666666666667,
+              0.8333333333333334
+            ],
+            "pair_sign_probabilities": [
+              0.5833333333333334,
+              0.4166666666666667
+            ]
+          },
+          {
+            "hidden": [
+              2,
+              3,
+              1
+            ],
+            "oracle_projector_error": 0.0,
+            "linear_identity_error": 0.0,
+            "coherent_walsh_stack_error": 1.3390122801643274e-15,
+            "linear_correlation": 0.5,
+            "squared_coefficient_error": 0.0,
+            "branch_probability": 0.24999999999999958,
+            "squared_coefficient_correlation": 0.0,
+            "child_null_error": 0.0,
+            "child_trace_error": 0.5,
+            "pair_only_trace": 6.0,
+            "pair_only_conditional_visibility": 0.16666666666666666,
+            "pair_child_probability": 0.25000000000000006,
+            "pair_child_visibility": 0.16666666666666666,
+            "pair_child_formula_error": 0.0,
+            "pair_signed_operator_traces": [
+              1.1666666666666667,
+              0.8333333333333334
+            ],
+            "pair_sign_probabilities": [
+              0.5833333333333334,
+              0.4166666666666667
+            ]
+          },
+          {
+            "hidden": [
+              3,
+              1,
+              2
+            ],
+            "oracle_projector_error": 0.0,
+            "linear_identity_error": 0.0,
+            "coherent_walsh_stack_error": 1.3390122801643274e-15,
+            "linear_correlation": 0.5,
+            "squared_coefficient_error": 0.0,
+            "branch_probability": 0.24999999999999958,
+            "squared_coefficient_correlation": 0.0,
+            "child_null_error": 0.0,
+            "child_trace_error": 0.5,
+            "pair_only_trace": 6.0,
+            "pair_only_conditional_visibility": 0.16666666666666666,
+            "pair_child_probability": 0.25000000000000006,
+            "pair_child_visibility": 0.16666666666666666,
+            "pair_child_formula_error": 0.0,
+            "pair_signed_operator_traces": [
+              1.1666666666666667,
+              0.8333333333333334
+            ],
+            "pair_sign_probabilities": [
+              0.5833333333333334,
+              0.4166666666666667
+            ]
+          },
+          {
+            "hidden": [
+              3,
+              2,
+              1
+            ],
+            "oracle_projector_error": 0.0,
+            "linear_identity_error": 0.0,
+            "coherent_walsh_stack_error": 1.3390122801643274e-15,
+            "linear_correlation": 0.5,
+            "squared_coefficient_error": 0.0,
+            "branch_probability": 0.24999999999999958,
+            "squared_coefficient_correlation": 0.0,
+            "child_null_error": 0.0,
+            "child_trace_error": 0.5,
+            "pair_only_trace": 6.0,
+            "pair_only_conditional_visibility": 0.16666666666666666,
+            "pair_child_probability": 0.25000000000000006,
+            "pair_child_visibility": 0.16666666666666666,
+            "pair_child_formula_error": 0.0,
+            "pair_signed_operator_traces": [
+              1.1666666666666667,
+              0.8333333333333334
+            ],
+            "pair_sign_probabilities": [
+              0.5833333333333334,
+              0.4166666666666667
+            ]
+          }
+        ],
+        "warning": "Known-u signed-oracle counterexample; wreath U is traceless, pair-only U is not."
+      }
+    ],
+    "unknown_sign_parity_game": [
+      {
+        "m": 2,
+        "copies": 1,
+        "instrument": "known_candidate",
+        "pair_tensor_dimension": 4,
+        "outcome_count": 2,
+        "distinct_subsets": 1,
+        "prior_sign_patterns": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "prior_probabilities": [
+          0.75,
+          0.25
+        ],
+        "prior_normalization_error": 0.0,
+        "effect_sum_error": 0.0,
+        "null_child_error": 0.0,
+        "null_game_mistake_probability": 0.5,
+        "hidden_results": [
+          {
+            "hidden": [
+              1,
+              2
+            ],
+            "game_mistake_probability": 0.0,
+            "coefficient_visibility": 1.0,
+            "actual_child_trace_error": 0.0,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 1.1102230246251565e-16,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              2,
+              1
+            ],
+            "game_mistake_probability": 0.5,
+            "coefficient_visibility": 0.0,
+            "actual_child_trace_error": 0.5,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 1.1102230246251565e-16,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          }
+        ],
+        "warning": "Exact interface with bounded floating-point verification; it does not supply an efficient parity-prediction instrument."
+      },
+      {
+        "m": 2,
+        "copies": 1,
+        "instrument": "basis_adaptive",
+        "pair_tensor_dimension": 4,
+        "outcome_count": 2,
+        "distinct_subsets": 1,
+        "prior_sign_patterns": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "prior_probabilities": [
+          0.75,
+          0.25
+        ],
+        "prior_normalization_error": 0.0,
+        "effect_sum_error": 0.0,
+        "null_child_error": 0.0,
+        "null_game_mistake_probability": 0.5,
+        "hidden_results": [
+          {
+            "hidden": [
+              1,
+              2
+            ],
+            "game_mistake_probability": 0.75,
+            "coefficient_visibility": -0.5,
+            "actual_child_trace_error": 0.75,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              2,
+              1
+            ],
+            "game_mistake_probability": 0.25,
+            "coefficient_visibility": 0.5,
+            "actual_child_trace_error": 0.25,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 1.1102230246251565e-16,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          }
+        ],
+        "warning": "Exact interface with bounded floating-point verification; it does not supply an efficient parity-prediction instrument."
+      },
+      {
+        "m": 2,
+        "copies": 1,
+        "instrument": "weighted_cancellation",
+        "pair_tensor_dimension": 4,
+        "outcome_count": 3,
+        "distinct_subsets": 1,
+        "prior_sign_patterns": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "prior_probabilities": [
+          0.75,
+          0.25
+        ],
+        "prior_normalization_error": 0.0,
+        "effect_sum_error": 0.0,
+        "null_child_error": 0.0,
+        "null_game_mistake_probability": 0.5,
+        "hidden_results": [
+          {
+            "hidden": [
+              1,
+              2
+            ],
+            "game_mistake_probability": 0.25,
+            "coefficient_visibility": 0.5,
+            "actual_child_trace_error": 0.25,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              2,
+              1
+            ],
+            "game_mistake_probability": 0.25,
+            "coefficient_visibility": 0.5,
+            "actual_child_trace_error": 0.25,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 1.1102230246251565e-16,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          }
+        ],
+        "warning": "Exact interface with bounded floating-point verification; it does not supply an efficient parity-prediction instrument."
+      },
+      {
+        "m": 2,
+        "copies": 2,
+        "instrument": "known_candidate",
+        "pair_tensor_dimension": 16,
+        "outcome_count": 2,
+        "distinct_subsets": 1,
+        "prior_sign_patterns": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "prior_probabilities": [
+          0.5625,
+          0.1875,
+          0.1875,
+          0.0625
+        ],
+        "prior_normalization_error": 0.0,
+        "effect_sum_error": 0.0,
+        "null_child_error": 0.0,
+        "null_game_mistake_probability": 0.5,
+        "hidden_results": [
+          {
+            "hidden": [
+              1,
+              2
+            ],
+            "game_mistake_probability": -2.6020852139652106e-18,
+            "coefficient_visibility": 1.0,
+            "actual_child_trace_error": 0.0,
+            "game_trace_error_discrepancy": 2.6020852139652106e-18,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": -2.6020852139652106e-18
+          },
+          {
+            "hidden": [
+              2,
+              1
+            ],
+            "game_mistake_probability": 0.5,
+            "coefficient_visibility": 0.0,
+            "actual_child_trace_error": 0.5,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          }
+        ],
+        "warning": "Exact interface with bounded floating-point verification; it does not supply an efficient parity-prediction instrument."
+      },
+      {
+        "m": 2,
+        "copies": 2,
+        "instrument": "basis_adaptive",
+        "pair_tensor_dimension": 16,
+        "outcome_count": 6,
+        "distinct_subsets": 3,
+        "prior_sign_patterns": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "prior_probabilities": [
+          0.5625,
+          0.1875,
+          0.1875,
+          0.0625
+        ],
+        "prior_normalization_error": 0.0,
+        "effect_sum_error": 0.0,
+        "null_child_error": 0.0,
+        "null_game_mistake_probability": 0.5,
+        "hidden_results": [
+          {
+            "hidden": [
+              1,
+              2
+            ],
+            "game_mistake_probability": 0.53125,
+            "coefficient_visibility": -0.0625,
+            "actual_child_trace_error": 0.53125,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              2,
+              1
+            ],
+            "game_mistake_probability": 0.40625,
+            "coefficient_visibility": 0.1875,
+            "actual_child_trace_error": 0.40625,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          }
+        ],
+        "warning": "Exact interface with bounded floating-point verification; it does not supply an efficient parity-prediction instrument."
+      },
+      {
+        "m": 2,
+        "copies": 2,
+        "instrument": "weighted_cancellation",
+        "pair_tensor_dimension": 16,
+        "outcome_count": 6,
+        "distinct_subsets": 3,
+        "prior_sign_patterns": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "prior_probabilities": [
+          0.5625,
+          0.1875,
+          0.1875,
+          0.0625
+        ],
+        "prior_normalization_error": 0.0,
+        "effect_sum_error": 0.0,
+        "null_child_error": 0.0,
+        "null_game_mistake_probability": 0.5,
+        "hidden_results": [
+          {
+            "hidden": [
+              1,
+              2
+            ],
+            "game_mistake_probability": 0.24999999999999997,
+            "coefficient_visibility": 0.5,
+            "actual_child_trace_error": 0.25,
+            "game_trace_error_discrepancy": 2.7755575615628914e-17,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              2,
+              1
+            ],
+            "game_mistake_probability": 0.24999999999999997,
+            "coefficient_visibility": 0.5,
+            "actual_child_trace_error": 0.25,
+            "game_trace_error_discrepancy": 2.7755575615628914e-17,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          }
+        ],
+        "warning": "Exact interface with bounded floating-point verification; it does not supply an efficient parity-prediction instrument."
+      },
+      {
+        "m": 3,
+        "copies": 1,
+        "instrument": "known_candidate",
+        "pair_tensor_dimension": 36,
+        "outcome_count": 2,
+        "distinct_subsets": 1,
+        "prior_sign_patterns": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "prior_probabilities": [
+          0.5833333333333334,
+          0.4166666666666667
+        ],
+        "prior_normalization_error": 0.0,
+        "effect_sum_error": 0.0,
+        "null_child_error": 0.0,
+        "null_game_mistake_probability": 0.5,
+        "hidden_results": [
+          {
+            "hidden": [
+              1,
+              2,
+              3
+            ],
+            "game_mistake_probability": 0.0,
+            "coefficient_visibility": 1.0,
+            "actual_child_trace_error": 0.0,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              1,
+              3,
+              2
+            ],
+            "game_mistake_probability": 0.5,
+            "coefficient_visibility": 0.0,
+            "actual_child_trace_error": 0.5,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.16666666666666669
+          },
+          {
+            "hidden": [
+              2,
+              1,
+              3
+            ],
+            "game_mistake_probability": 0.5,
+            "coefficient_visibility": 0.0,
+            "actual_child_trace_error": 0.5,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.16666666666666669
+          },
+          {
+            "hidden": [
+              2,
+              3,
+              1
+            ],
+            "game_mistake_probability": 0.5,
+            "coefficient_visibility": 0.0,
+            "actual_child_trace_error": 0.5,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.16666666666666669
+          },
+          {
+            "hidden": [
+              3,
+              1,
+              2
+            ],
+            "game_mistake_probability": 0.5,
+            "coefficient_visibility": 0.0,
+            "actual_child_trace_error": 0.5,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.16666666666666669
+          },
+          {
+            "hidden": [
+              3,
+              2,
+              1
+            ],
+            "game_mistake_probability": 0.5,
+            "coefficient_visibility": 0.0,
+            "actual_child_trace_error": 0.5,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.16666666666666669
+          }
+        ],
+        "warning": "Exact interface with bounded floating-point verification; it does not supply an efficient parity-prediction instrument."
+      },
+      {
+        "m": 3,
+        "copies": 1,
+        "instrument": "basis_adaptive",
+        "pair_tensor_dimension": 36,
+        "outcome_count": 2,
+        "distinct_subsets": 1,
+        "prior_sign_patterns": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "prior_probabilities": [
+          0.5833333333333334,
+          0.4166666666666667
+        ],
+        "prior_normalization_error": 0.0,
+        "effect_sum_error": 0.0,
+        "null_child_error": 0.0,
+        "null_game_mistake_probability": 0.5,
+        "hidden_results": [
+          {
+            "hidden": [
+              1,
+              2,
+              3
+            ],
+            "game_mistake_probability": 0.4722222222222223,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 1.1102230246251565e-16,
+            "game_visibility_discrepancy": 1.942890293094024e-16,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 2.220446049250313e-16,
+            "minimum_joint_probability": 0.13888888888888892
+          },
+          {
+            "hidden": [
+              1,
+              3,
+              2
+            ],
+            "game_mistake_probability": 0.4722222222222223,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 1.1102230246251565e-16,
+            "game_visibility_discrepancy": 1.942890293094024e-16,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 2.220446049250313e-16,
+            "minimum_joint_probability": 0.13888888888888892
+          },
+          {
+            "hidden": [
+              2,
+              1,
+              3
+            ],
+            "game_mistake_probability": 0.4722222222222223,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 1.1102230246251565e-16,
+            "game_visibility_discrepancy": 1.942890293094024e-16,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 2.220446049250313e-16,
+            "minimum_joint_probability": 0.13888888888888892
+          },
+          {
+            "hidden": [
+              2,
+              3,
+              1
+            ],
+            "game_mistake_probability": 0.4722222222222223,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 1.1102230246251565e-16,
+            "game_visibility_discrepancy": 1.942890293094024e-16,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 2.220446049250313e-16,
+            "minimum_joint_probability": 0.13888888888888892
+          },
+          {
+            "hidden": [
+              3,
+              1,
+              2
+            ],
+            "game_mistake_probability": 0.4722222222222223,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 1.1102230246251565e-16,
+            "game_visibility_discrepancy": 1.942890293094024e-16,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 2.220446049250313e-16,
+            "minimum_joint_probability": 0.13888888888888892
+          },
+          {
+            "hidden": [
+              3,
+              2,
+              1
+            ],
+            "game_mistake_probability": 0.4722222222222223,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 1.1102230246251565e-16,
+            "game_visibility_discrepancy": 1.942890293094024e-16,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 2.220446049250313e-16,
+            "minimum_joint_probability": 0.13888888888888892
+          }
+        ],
+        "warning": "Exact interface with bounded floating-point verification; it does not supply an efficient parity-prediction instrument."
+      },
+      {
+        "m": 3,
+        "copies": 1,
+        "instrument": "weighted_cancellation",
+        "pair_tensor_dimension": 36,
+        "outcome_count": 3,
+        "distinct_subsets": 1,
+        "prior_sign_patterns": [
+          [
+            1
+          ],
+          [
+            -1
+          ]
+        ],
+        "prior_probabilities": [
+          0.5833333333333334,
+          0.4166666666666667
+        ],
+        "prior_normalization_error": 0.0,
+        "effect_sum_error": 0.0,
+        "null_child_error": 1.5700924586837752e-16,
+        "null_game_mistake_probability": 0.4999999999999999,
+        "hidden_results": [
+          {
+            "hidden": [
+              1,
+              2,
+              3
+            ],
+            "game_mistake_probability": 0.4722222222222222,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 2.7755575615628914e-17,
+            "child_formula_error": 1.5700924586837752e-16,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              1,
+              3,
+              2
+            ],
+            "game_mistake_probability": 0.4722222222222222,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 2.7755575615628914e-17,
+            "child_formula_error": 1.5700924586837752e-16,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              2,
+              1,
+              3
+            ],
+            "game_mistake_probability": 0.4722222222222222,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 2.7755575615628914e-17,
+            "child_formula_error": 1.5700924586837752e-16,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              2,
+              3,
+              1
+            ],
+            "game_mistake_probability": 0.4722222222222222,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 2.7755575615628914e-17,
+            "child_formula_error": 1.5700924586837752e-16,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 1.1102230246251565e-16,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              3,
+              1,
+              2
+            ],
+            "game_mistake_probability": 0.4722222222222222,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 2.7755575615628914e-17,
+            "child_formula_error": 1.5700924586837752e-16,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              3,
+              2,
+              1
+            ],
+            "game_mistake_probability": 0.4722222222222222,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 2.7755575615628914e-17,
+            "child_formula_error": 1.5700924586837752e-16,
+            "conditional_state_normalization_error": 0.0,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          }
+        ],
+        "warning": "Exact interface with bounded floating-point verification; it does not supply an efficient parity-prediction instrument."
+      },
+      {
+        "m": 3,
+        "copies": 2,
+        "instrument": "known_candidate",
+        "pair_tensor_dimension": 1296,
+        "outcome_count": 2,
+        "distinct_subsets": 1,
+        "prior_sign_patterns": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "prior_probabilities": [
+          0.34027777777777785,
+          0.24305555555555558,
+          0.24305555555555558,
+          0.17361111111111113
+        ],
+        "prior_normalization_error": 2.220446049250313e-16,
+        "effect_sum_error": 0.0,
+        "null_child_error": 0.0,
+        "null_game_mistake_probability": 0.5,
+        "hidden_results": [
+          {
+            "hidden": [
+              1,
+              2,
+              3
+            ],
+            "game_mistake_probability": 0.0,
+            "coefficient_visibility": 1.0,
+            "actual_child_trace_error": 0.0,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              1,
+              3,
+              2
+            ],
+            "game_mistake_probability": 0.5,
+            "coefficient_visibility": 0.0,
+            "actual_child_trace_error": 0.5,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.08333333333333333
+          },
+          {
+            "hidden": [
+              2,
+              1,
+              3
+            ],
+            "game_mistake_probability": 0.5,
+            "coefficient_visibility": 0.0,
+            "actual_child_trace_error": 0.5,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.08333333333333333
+          },
+          {
+            "hidden": [
+              2,
+              3,
+              1
+            ],
+            "game_mistake_probability": 0.5,
+            "coefficient_visibility": 0.0,
+            "actual_child_trace_error": 0.5,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 3.3306690738754696e-16,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.08333333333333333
+          },
+          {
+            "hidden": [
+              3,
+              1,
+              2
+            ],
+            "game_mistake_probability": 0.49999999999999994,
+            "coefficient_visibility": 0.0,
+            "actual_child_trace_error": 0.5,
+            "game_trace_error_discrepancy": 5.551115123125783e-17,
+            "game_visibility_discrepancy": 1.1102230246251565e-16,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.08333333333333333
+          },
+          {
+            "hidden": [
+              3,
+              2,
+              1
+            ],
+            "game_mistake_probability": 0.5,
+            "coefficient_visibility": 0.0,
+            "actual_child_trace_error": 0.5,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 0.0,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.08333333333333333
+          }
+        ],
+        "warning": "Exact interface with bounded floating-point verification; it does not supply an efficient parity-prediction instrument."
+      },
+      {
+        "m": 3,
+        "copies": 2,
+        "instrument": "basis_adaptive",
+        "pair_tensor_dimension": 1296,
+        "outcome_count": 6,
+        "distinct_subsets": 3,
+        "prior_sign_patterns": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "prior_probabilities": [
+          0.34027777777777785,
+          0.24305555555555558,
+          0.24305555555555558,
+          0.17361111111111113
+        ],
+        "prior_normalization_error": 2.220446049250313e-16,
+        "effect_sum_error": 0.0,
+        "null_child_error": 0.0,
+        "null_game_mistake_probability": 0.5,
+        "hidden_results": [
+          {
+            "hidden": [
+              1,
+              2,
+              3
+            ],
+            "game_mistake_probability": 0.47800925925925924,
+            "coefficient_visibility": 0.04398148148148148,
+            "actual_child_trace_error": 0.47800925925925924,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 2.7755575615628914e-17,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 2.220446049250313e-16,
+            "minimum_joint_probability": 0.014467592592592594
+          },
+          {
+            "hidden": [
+              1,
+              3,
+              2
+            ],
+            "game_mistake_probability": 0.4780092592592593,
+            "coefficient_visibility": 0.04398148148148148,
+            "actual_child_trace_error": 0.47800925925925924,
+            "game_trace_error_discrepancy": 5.551115123125783e-17,
+            "game_visibility_discrepancy": 8.326672684688674e-17,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 2.220446049250313e-16,
+            "minimum_joint_probability": 0.014467592592592591
+          },
+          {
+            "hidden": [
+              2,
+              1,
+              3
+            ],
+            "game_mistake_probability": 0.4780092592592593,
+            "coefficient_visibility": 0.04398148148148148,
+            "actual_child_trace_error": 0.47800925925925924,
+            "game_trace_error_discrepancy": 5.551115123125783e-17,
+            "game_visibility_discrepancy": 8.326672684688674e-17,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 2.220446049250313e-16,
+            "minimum_joint_probability": 0.014467592592592591
+          },
+          {
+            "hidden": [
+              2,
+              3,
+              1
+            ],
+            "game_mistake_probability": 0.4780092592592592,
+            "coefficient_visibility": 0.04398148148148148,
+            "actual_child_trace_error": 0.47800925925925924,
+            "game_trace_error_discrepancy": 5.551115123125783e-17,
+            "game_visibility_discrepancy": 1.3877787807814457e-16,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 3.3306690738754696e-16,
+            "outcome_normalization_error": 2.220446049250313e-16,
+            "minimum_joint_probability": 0.014467592592592591
+          },
+          {
+            "hidden": [
+              3,
+              1,
+              2
+            ],
+            "game_mistake_probability": 0.47800925925925924,
+            "coefficient_visibility": 0.04398148148148148,
+            "actual_child_trace_error": 0.47800925925925924,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 2.7755575615628914e-17,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 2.220446049250313e-16,
+            "minimum_joint_probability": 0.014467592592592594
+          },
+          {
+            "hidden": [
+              3,
+              2,
+              1
+            ],
+            "game_mistake_probability": 0.47800925925925924,
+            "coefficient_visibility": 0.04398148148148148,
+            "actual_child_trace_error": 0.47800925925925924,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 2.7755575615628914e-17,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 2.220446049250313e-16,
+            "minimum_joint_probability": 0.014467592592592594
+          }
+        ],
+        "warning": "Exact interface with bounded floating-point verification; it does not supply an efficient parity-prediction instrument."
+      },
+      {
+        "m": 3,
+        "copies": 2,
+        "instrument": "weighted_cancellation",
+        "pair_tensor_dimension": 1296,
+        "outcome_count": 6,
+        "distinct_subsets": 3,
+        "prior_sign_patterns": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "prior_probabilities": [
+          0.34027777777777785,
+          0.24305555555555558,
+          0.24305555555555558,
+          0.17361111111111113
+        ],
+        "prior_normalization_error": 2.220446049250313e-16,
+        "effect_sum_error": 0.0,
+        "null_child_error": 0.0,
+        "null_game_mistake_probability": 0.5,
+        "hidden_results": [
+          {
+            "hidden": [
+              1,
+              2,
+              3
+            ],
+            "game_mistake_probability": 0.47222222222222227,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 5.551115123125783e-17,
+            "game_visibility_discrepancy": 8.326672684688674e-17,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              1,
+              3,
+              2
+            ],
+            "game_mistake_probability": 0.47222222222222227,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 5.551115123125783e-17,
+            "game_visibility_discrepancy": 8.326672684688674e-17,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              2,
+              1,
+              3
+            ],
+            "game_mistake_probability": 0.4722222222222222,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 2.7755575615628914e-17,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              2,
+              3,
+              1
+            ],
+            "game_mistake_probability": 0.47222222222222227,
+            "coefficient_visibility": 0.055555555555555566,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 5.551115123125783e-17,
+            "game_visibility_discrepancy": 9.71445146547012e-17,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 3.3306690738754696e-16,
+            "outcome_normalization_error": 2.220446049250313e-16,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              3,
+              1,
+              2
+            ],
+            "game_mistake_probability": 0.4722222222222222,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 0.0,
+            "game_visibility_discrepancy": 2.7755575615628914e-17,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 2.220446049250313e-16,
+            "minimum_joint_probability": 0.0
+          },
+          {
+            "hidden": [
+              3,
+              2,
+              1
+            ],
+            "game_mistake_probability": 0.47222222222222215,
+            "coefficient_visibility": 0.05555555555555555,
+            "actual_child_trace_error": 0.4722222222222222,
+            "game_trace_error_discrepancy": 5.551115123125783e-17,
+            "game_visibility_discrepancy": 1.3877787807814457e-16,
+            "child_formula_error": 0.0,
+            "conditional_state_normalization_error": 2.220446049250313e-16,
+            "outcome_normalization_error": 0.0,
+            "minimum_joint_probability": 0.0
+          }
+        ],
+        "warning": "Exact interface with bounded floating-point verification; it does not supply an efficient parity-prediction instrument."
+      }
+    ],
+    "state_search_and_untwisting": {
+      "point_search": [
+        {
+          "degree": 2,
+          "hidden_permutations": 2,
+          "reconstruction_failures": 0,
+          "nonunique_hidden_stages": 0,
+          "total_ideal_membership_tests": 4,
+          "null_recovered": null,
+          "null_membership_tests": 2,
+          "quantum_cost_scope": "Ideal predicate audit only. Actual tests retain the unknown A factor."
+        },
+        {
+          "degree": 3,
+          "hidden_permutations": 6,
+          "reconstruction_failures": 0,
+          "nonunique_hidden_stages": 0,
+          "total_ideal_membership_tests": 30,
+          "null_recovered": null,
+          "null_membership_tests": 3,
+          "quantum_cost_scope": "Ideal predicate audit only. Actual tests retain the unknown A factor."
+        },
+        {
+          "degree": 4,
+          "hidden_permutations": 24,
+          "reconstruction_failures": 0,
+          "nonunique_hidden_stages": 0,
+          "total_ideal_membership_tests": 216,
+          "null_recovered": null,
+          "null_membership_tests": 4,
+          "quantum_cost_scope": "Ideal predicate audit only. Actual tests retain the unknown A factor."
+        },
+        {
+          "degree": 5,
+          "hidden_permutations": 120,
+          "reconstruction_failures": 0,
+          "nonunique_hidden_stages": 0,
+          "total_ideal_membership_tests": 1680,
+          "null_recovered": null,
+          "null_membership_tests": 5,
+          "quantum_cost_scope": "Ideal predicate audit only. Actual tests retain the unknown A factor."
+        }
+      ],
+      "state_restriction": {
+        "m": 3,
+        "subgroup_degree": 2,
+        "source_dimension": 72,
+        "target_dimension": 8,
+        "coset_pair_dimension": 9,
+        "tested_representatives": 3,
+        "inside_cases": 6,
+        "outside_cases": 12,
+        "coordinate_orthogonality_error": 0.0,
+        "inside_coset_state_error": 1.1102230246251565e-16,
+        "outside_maximally_mixed_error": 7.850462293418876e-17,
+        "inside_spectator_factorization_error": 0.0,
+        "trace_error": 2.220446049250313e-16,
+        "warning": "Discarding spectator coset labels is a channel, not a coherent image reflection.",
+        "null_input_error": 7.850462293418876e-17
+      },
+      "guessed_untwist": [
+        {
+          "m_a": 2,
+          "m_b": 2,
+          "source_dimension": 32,
+          "target_dimension": 8,
+          "correct_cases": 4,
+          "wrong_cases": 4,
+          "correct_guess_error": 0.0,
+          "wrong_guess_null_error": 0.0,
+          "null_input_error": 0.0,
+          "scope": "The hidden B parameter is supplied as a test guess, not learned by this circuit."
+        },
+        {
+          "m_a": 1,
+          "m_b": 3,
+          "source_dimension": 72,
+          "target_dimension": 2,
+          "correct_cases": 6,
+          "wrong_cases": 30,
+          "correct_guess_error": 2.220446049250313e-16,
+          "wrong_guess_null_error": 1.5700924586837752e-16,
+          "null_input_error": 1.5700924586837752e-16,
+          "scope": "The hidden B parameter is supplied as a test guess, not learned by this circuit."
+        }
+      ],
+      "weak_marginals": [
+        {
+          "m_a": 2,
+          "m_b": 2,
+          "copies": 1,
+          "source_dimension": 32,
+          "tensor_dimension": 8,
+          "visibility": "1/2",
+          "active_marginal_error": 0.0,
+          "chi_squared": 0.25,
+          "chi_squared_exact": "1/4",
+          "chi_squared_error": 0.0,
+          "trace_distance": 0.25,
+          "trace_distance_bound": 0.25,
+          "scope": "Only the post-discard weak A marginal is used in this information bound."
+        },
+        {
+          "m_a": 2,
+          "m_b": 2,
+          "copies": 2,
+          "source_dimension": 32,
+          "tensor_dimension": 64,
+          "visibility": "1/2",
+          "active_marginal_error": 0.0,
+          "chi_squared": 0.5625,
+          "chi_squared_exact": "9/16",
+          "chi_squared_error": 0.0,
+          "trace_distance": 0.3125,
+          "trace_distance_bound": 0.375,
+          "scope": "Only the post-discard weak A marginal is used in this information bound."
+        },
+        {
+          "m_a": 2,
+          "m_b": 2,
+          "copies": 3,
+          "source_dimension": 32,
+          "tensor_dimension": 512,
+          "visibility": "1/2",
+          "active_marginal_error": 0.0,
+          "chi_squared": 0.953125,
+          "chi_squared_exact": "61/64",
+          "chi_squared_error": 0.0,
+          "trace_distance": 0.34375000000000006,
+          "trace_distance_bound": 0.4881406047441659,
+          "scope": "Only the post-discard weak A marginal is used in this information bound."
+        }
+      ]
+    }
+  },
+  "exact_degree_bounds": [
+    {
+      "mass": 2,
+      "trace_error": "1/10",
+      "required_visibility": "4/5",
+      "squared_degree_strict_lower_bound": "392/605",
+      "integer_degree_lower_bound": 1,
+      "odd_degree_lower_bound": 1,
+      "exact_relation": "d^2 >= 4*M*(1-2*delta)/pi^2 > 49*M*(1-2*delta)/121",
+      "scope": "Necessary only for bounded odd-polynomial amplification of this normalized cancellation stack."
+    },
+    {
+      "mass": 18,
+      "trace_error": "1/10",
+      "required_visibility": "4/5",
+      "squared_degree_strict_lower_bound": "3528/605",
+      "integer_degree_lower_bound": 3,
+      "odd_degree_lower_bound": 3,
+      "exact_relation": "d^2 >= 4*M*(1-2*delta)/pi^2 > 49*M*(1-2*delta)/121",
+      "scope": "Necessary only for bounded odd-polynomial amplification of this normalized cancellation stack."
+    },
+    {
+      "mass": 288,
+      "trace_error": "1/10",
+      "required_visibility": "4/5",
+      "squared_degree_strict_lower_bound": "56448/605",
+      "integer_degree_lower_bound": 10,
+      "odd_degree_lower_bound": 11,
+      "exact_relation": "d^2 >= 4*M*(1-2*delta)/pi^2 > 49*M*(1-2*delta)/121",
+      "scope": "Necessary only for bounded odd-polynomial amplification of this normalized cancellation stack."
+    },
+    {
+      "mass": 4354891244544740039708295080972242932784860321970420067107966268121689998173291662938983548166377460322345190381109803738182144705717960095286980338753940697303744952665864879006716496493592382303687944717156741691483400757578140427081345883097868746586726801759797248000000000000000000000000000000000000000000000000,
+      "trace_error": "1/10",
+      "required_visibility": "4/5",
+      "squared_degree_strict_lower_bound": "1410840799885568674021199728711668784836086980340830302732498162895621883705727547001720289984479309459801086470574415756501984069951603601117765531232681614333114067309933084769118071591312573440533615148037555986001233964438538055715609575350714503026443724206479769600000000000000000000000000000000000000000000000",
+      "integer_degree_lower_bound": 37561160789911281361669438673847778545859928305670334611630835736932403486333937962927249713731524424966623876823882983418164389158530048740632159649595075881,
+      "odd_degree_lower_bound": 37561160789911281361669438673847778545859928305670334611630835736932403486333937962927249713731524424966623876823882983418164389158530048740632159649595075881,
+      "exact_relation": "d^2 >= 4*M*(1-2*delta)/pi^2 > 49*M*(1-2*delta)/121",
+      "scope": "Necessary only for bounded odd-polynomial amplification of this normalized cancellation stack."
+    },
+    {
+      "mass": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      "trace_error": "1/10",
+      "required_visibility": "4/5",
+      "squared_degree_strict_lower_bound": "392000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/121",
+      "integer_degree_lower_bound": 56918093972721919544960784294977940538488467335566109345077384428631441743507761076003275849641730635587480847474241761926446814804107334709470984911760614407517989863066015129741587335485378167504546652556082678163723504534176185798563737358839156903238553214896806607580986481568590423597987635400393099234089529057450288213432443109233229966371603547739196111611935412547272152631311683777473642558830282136333477261730385468861621769835620541428160525089969595102995929228066270785085125062717453,
+      "odd_degree_lower_bound": 56918093972721919544960784294977940538488467335566109345077384428631441743507761076003275849641730635587480847474241761926446814804107334709470984911760614407517989863066015129741587335485378167504546652556082678163723504534176185798563737358839156903238553214896806607580986481568590423597987635400393099234089529057450288213432443109233229966371603547739196111611935412547272152631311683777473642558830282136333477261730385468861621769835620541428160525089969595102995929228066270785085125062717453,
+      "exact_relation": "d^2 >= 4*M*(1-2*delta)/pi^2 > 49*M*(1-2*delta)/121",
+      "scope": "Necessary only for bounded odd-polynomial amplification of this normalized cancellation stack."
+    }
+  ],
+  "exact_weak_copy_bounds": [
+    {
+      "discarded_factor_order": 2,
+      "trace_distance_error": "1/10",
+      "necessary_power_base": "5/4",
+      "necessary_power_threshold": "34/25",
+      "rational_copy_lower_bound": "72/59",
+      "integer_copy_lower_bound": 2,
+      "scope": "Necessary for channels receiving only weak A marginals; not a lower bound on converters retaining B."
+    },
+    {
+      "discarded_factor_order": 6,
+      "trace_distance_error": "1/10",
+      "necessary_power_base": "37/36",
+      "necessary_power_threshold": "34/25",
+      "rational_copy_lower_bound": "648/59",
+      "integer_copy_lower_bound": 11,
+      "scope": "Necessary for channels receiving only weak A marginals; not a lower bound on converters retaining B."
+    },
+    {
+      "discarded_factor_order": 93326215443944152681699238856266700490715968264381621468592963895217599993229915608941463976156518286253697920827223758251185210916864000000000000000000000000,
+      "trace_distance_error": "1/10",
+      "necessary_power_base": "8709782489089480079416590161944485865569720643940840134215932536243379996346583325877967096332754920644690380762219607476364289411435920190573960677507881394607489905331729758013432992987184764607375889434313483382966801515156280854162691766195737493173453603519594496000000000000000000000000000000000000000000000001/8709782489089480079416590161944485865569720643940840134215932536243379996346583325877967096332754920644690380762219607476364289411435920190573960677507881394607489905331729758013432992987184764607375889434313483382966801515156280854162691766195737493173453603519594496000000000000000000000000000000000000000000000000",
+      "necessary_power_threshold": "34/25",
+      "rational_copy_lower_bound": "2657221776332383753042349540932216026783982569337883430777742129701370168376923726539040809050670992739058082266439880247026393379760111244581886308392235001744657937219849756682064302945242809541233322200299028828701736055471407718219126301551241947069867201073774592000000000000000000000000000000000000000000000000",
+      "integer_copy_lower_bound": 2657221776332383753042349540932216026783982569337883430777742129701370168376923726539040809050670992739058082266439880247026393379760111244581886308392235001744657937219849756682064302945242809541233322200299028828701736055471407718219126301551241947069867201073774592000000000000000000000000000000000000000000000000,
+      "scope": "Necessary for channels receiving only weak A marginals; not a lower bound on converters retaining B."
+    },
+    {
+      "discarded_factor_order": 3273390607896141870013189696827599152216642046043064789483291368096133796404674554883270092325904157150886684127560071009217256545885393053328527589376,
+      "trace_distance_error": "1/10",
+      "necessary_power_base": "10715086071862673209484250490600018105614048117055336074437503883703510511249361224931983788156958581275946729175531468251871452856923140435984577574698574803934567774824230985421074605062371141877954182153046474983581941267398767559165543946077062914571196477686542167660429831652624386837205668069377/10715086071862673209484250490600018105614048117055336074437503883703510511249361224931983788156958581275946729175531468251871452856923140435984577574698574803934567774824230985421074605062371141877954182153046474983581941267398767559165543946077062914571196477686542167660429831652624386837205668069376",
+      "necessary_power_threshold": "34/25",
+      "rational_copy_lower_bound": "192871549293528117770716508830800325901052866106996049339875069906663189202488502048775708186825254462967041125159566428533686151424616527847722396344574346470822219946836157737579342891122680553803175278754836549704474942813177816064979791029387132462281536598357759017887736969747238963069702025248768/59",
+      "integer_copy_lower_bound": 3269009310059798606283330658149158066119540103508407615930085930621409986482855966928401833675004312931644764833212990314130273752959602166910549090586005872386817287234511148094565133747842043284799580995844687283126693945986064679067454085243849702750534518616233203693012491012665067170672915682183,
+      "scope": "Necessary for channels receiving only weak A marginals; not a lower bound on converters retaining B."
+    }
+  ],
+  "split_resources": [
+    {
+      "m": 64,
+      "scope": "Natural-log costs of stripped recurrences only; not finite-size quantum gate counts.",
+      "arithmetic": "Exact integer schedules and telescoping; floating-point logarithmic costs and DP minima.",
+      "proved_architecture_optimum": "0.5*m*(ln ln m-ln ln ln m)+O(m)",
+      "lower_bound_scope": "Only this sqrt-binomial lifting / factorial-converter recurrence, not all algorithms.",
+      "finite_size_caution": "The conservative improved schedule may be slower at bounded degrees; the asymptotic theorem is not a finite-size speedup claim.",
+      "asymptotic_comparison_term": 34.26885546551882,
+      "optimized_integer_schedule": {
+        "levels": 14,
+        "leaf": 2,
+        "largest_block": 10,
+        "log_additive_cost": 72.04919754784568,
+        "log_minimax_cost": 71.38035990367452,
+        "log_outer_index_sqrt": 70.68721272311457,
+        "largest_log_local_factorial": 15.104412573075514,
+        "log_additive_upper_from_minimax": 74.08841010477673,
+        "architecture_lower_from_max_block": 27.054962101420045,
+        "splits": [
+          {
+            "n": 64,
+            "a": 62,
+            "b": 2
+          },
+          {
+            "n": 62,
+            "a": 52,
+            "b": 10
+          },
+          {
+            "n": 52,
+            "a": 44,
+            "b": 8
+          },
+          {
+            "n": 44,
+            "a": 37,
+            "b": 7
+          },
+          {
+            "n": 37,
+            "a": 31,
+            "b": 6
+          },
+          {
+            "n": 31,
+            "a": 25,
+            "b": 6
+          },
+          {
+            "n": 25,
+            "a": 20,
+            "b": 5
+          },
+          {
+            "n": 20,
+            "a": 16,
+            "b": 4
+          },
+          {
+            "n": 16,
+            "a": 12,
+            "b": 4
+          },
+          {
+            "n": 12,
+            "a": 9,
+            "b": 3
+          },
+          {
+            "n": 9,
+            "a": 7,
+            "b": 2
+          },
+          {
+            "n": 7,
+            "a": 5,
+            "b": 2
+          },
+          {
+            "n": 5,
+            "a": 4,
+            "b": 1
+          },
+          {
+            "n": 4,
+            "a": 2,
+            "b": 2
+          }
+        ],
+        "exact_telescoping_verified": true,
+        "exact_outer_index_bit_length": 204
+      },
+      "previous_schedule": {
+        "levels": 14,
+        "leaf": 2,
+        "largest_block": 10,
+        "log_additive_cost": 71.6355339358082,
+        "log_minimax_cost": 70.97489479556634,
+        "log_outer_index_sqrt": 70.2817476150064,
+        "largest_log_local_factorial": 15.104412573075514,
+        "log_additive_upper_from_minimax": 73.68294499666855,
+        "architecture_lower_from_max_block": 27.054962101420045,
+        "splits": [
+          {
+            "n": 64,
+            "a": 54,
+            "b": 10
+          },
+          {
+            "n": 54,
+            "a": 45,
+            "b": 9
+          },
+          {
+            "n": 45,
+            "a": 38,
+            "b": 7
+          },
+          {
+            "n": 38,
+            "a": 32,
+            "b": 6
+          },
+          {
+            "n": 32,
+            "a": 26,
+            "b": 6
+          },
+          {
+            "n": 26,
+            "a": 21,
+            "b": 5
+          },
+          {
+            "n": 21,
+            "a": 17,
+            "b": 4
+          },
+          {
+            "n": 17,
+            "a": 14,
+            "b": 3
+          },
+          {
+            "n": 14,
+            "a": 11,
+            "b": 3
+          },
+          {
+            "n": 11,
+            "a": 9,
+            "b": 2
+          },
+          {
+            "n": 9,
+            "a": 7,
+            "b": 2
+          },
+          {
+            "n": 7,
+            "a": 5,
+            "b": 2
+          },
+          {
+            "n": 5,
+            "a": 4,
+            "b": 1
+          },
+          {
+            "n": 4,
+            "a": 2,
+            "b": 2
+          }
+        ],
+        "exact_telescoping_verified": true,
+        "exact_outer_index_bit_length": 203
+      },
+      "best_complete_schedule": {
+        "name": "previous_schedule",
+        "log_additive_cost": 71.6355339358082,
+        "selection_scope": "Choose between two complete schedules; do not mix their per-level choices."
+      },
+      "bounded_dynamic_program": {
+        "maximum_degree": 64,
+        "log_optimal_additive_cost": 57.52352585863511,
+        "log_optimal_minimax_cost": 56.203008000615895,
+        "additive_first_block": 18,
+        "minimax_first_block": 18
+      }
+    },
+    {
+      "m": 128,
+      "scope": "Natural-log costs of stripped recurrences only; not finite-size quantum gate counts.",
+      "arithmetic": "Exact integer schedules and telescoping; floating-point logarithmic costs and DP minima.",
+      "proved_architecture_optimum": "0.5*m*(ln ln m-ln ln ln m)+O(m)",
+      "lower_bound_scope": "Only this sqrt-binomial lifting / factorial-converter recurrence, not all algorithms.",
+      "finite_size_caution": "The conservative improved schedule may be slower at bounded degrees; the asymptotic theorem is not a finite-size speedup claim.",
+      "asymptotic_comparison_term": 71.83065313221283,
+      "optimized_integer_schedule": {
+        "levels": 37,
+        "leaf": 2,
+        "largest_block": 10,
+        "log_additive_cost": 199.22557122684864,
+        "log_minimax_cost": 198.56493208660677,
+        "log_outer_index_sqrt": 197.87178490604683,
+        "largest_log_local_factorial": 15.104412573075514,
+        "log_additive_upper_from_minimax": 202.20251824633317,
+        "architecture_lower_from_max_block": 98.81791734895657,
+        "splits": [
+          {
+            "n": 128,
+            "a": 124,
+            "b": 4
+          },
+          {
+            "n": 124,
+            "a": 120,
+            "b": 4
+          },
+          {
+            "n": 120,
+            "a": 116,
+            "b": 4
+          },
+          {
+            "n": 116,
+            "a": 112,
+            "b": 4
+          },
+          {
+            "n": 112,
+            "a": 108,
+            "b": 4
+          },
+          {
+            "n": 108,
+            "a": 105,
+            "b": 3
+          },
+          {
+            "n": 105,
+            "a": 102,
+            "b": 3
+          },
+          {
+            "n": 102,
+            "a": 99,
+            "b": 3
+          },
+          {
+            "n": 99,
+            "a": 96,
+            "b": 3
+          },
+          {
+            "n": 96,
+            "a": 93,
+            "b": 3
+          },
+          {
+            "n": 93,
+            "a": 90,
+            "b": 3
+          },
+          {
+            "n": 90,
+            "a": 87,
+            "b": 3
+          },
+          {
+            "n": 87,
+            "a": 84,
+            "b": 3
+          },
+          {
+            "n": 84,
+            "a": 81,
+            "b": 3
+          },
+          {
+            "n": 81,
+            "a": 79,
+            "b": 2
+          },
+          {
+            "n": 79,
+            "a": 77,
+            "b": 2
+          },
+          {
+            "n": 77,
+            "a": 75,
+            "b": 2
+          },
+          {
+            "n": 75,
+            "a": 73,
+            "b": 2
+          },
+          {
+            "n": 73,
+            "a": 71,
+            "b": 2
+          },
+          {
+            "n": 71,
+            "a": 69,
+            "b": 2
+          },
+          {
+            "n": 69,
+            "a": 67,
+            "b": 2
+          },
+          {
+            "n": 67,
+            "a": 65,
+            "b": 2
+          },
+          {
+            "n": 65,
+            "a": 63,
+            "b": 2
+          },
+          {
+            "n": 63,
+            "a": 53,
+            "b": 10
+          },
+          {
+            "n": 53,
+            "a": 45,
+            "b": 8
+          },
+          {
+            "n": 45,
+            "a": 38,
+            "b": 7
+          },
+          {
+            "n": 38,
+            "a": 32,
+            "b": 6
+          },
+          {
+            "n": 32,
+            "a": 26,
+            "b": 6
+          },
+          {
+            "n": 26,
+            "a": 21,
+            "b": 5
+          },
+          {
+            "n": 21,
+            "a": 17,
+            "b": 4
+          },
+          {
+            "n": 17,
+            "a": 14,
+            "b": 3
+          },
+          {
+            "n": 14,
+            "a": 11,
+            "b": 3
+          },
+          {
+            "n": 11,
+            "a": 9,
+            "b": 2
+          },
+          {
+            "n": 9,
+            "a": 7,
+            "b": 2
+          },
+          {
+            "n": 7,
+            "a": 5,
+            "b": 2
+          },
+          {
+            "n": 5,
+            "a": 4,
+            "b": 1
+          },
+          {
+            "n": 4,
+            "a": 2,
+            "b": 2
+          }
+        ],
+        "exact_telescoping_verified": true,
+        "exact_outer_index_bit_length": 571
+      },
+      "previous_schedule": {
+        "levels": 18,
+        "leaf": 2,
+        "largest_block": 18,
+        "log_additive_cost": 159.0923256067029,
+        "log_minimax_cost": 158.42349152048638,
+        "log_outer_index_sqrt": 157.73034433992643,
+        "largest_log_local_factorial": 36.39544520803305,
+        "log_additive_upper_from_minimax": 161.36793049965283,
+        "architecture_lower_from_max_block": 61.19957079522098,
+        "splits": [
+          {
+            "n": 128,
+            "a": 110,
+            "b": 18
+          },
+          {
+            "n": 110,
+            "a": 95,
+            "b": 15
+          },
+          {
+            "n": 95,
+            "a": 82,
+            "b": 13
+          },
+          {
+            "n": 82,
+            "a": 71,
+            "b": 11
+          },
+          {
+            "n": 71,
+            "a": 61,
+            "b": 10
+          },
+          {
+            "n": 61,
+            "a": 51,
+            "b": 10
+          },
+          {
+            "n": 51,
+            "a": 43,
+            "b": 8
+          },
+          {
+            "n": 43,
+            "a": 36,
+            "b": 7
+          },
+          {
+            "n": 36,
+            "a": 30,
+            "b": 6
+          },
+          {
+            "n": 30,
+            "a": 24,
+            "b": 6
+          },
+          {
+            "n": 24,
+            "a": 20,
+            "b": 4
+          },
+          {
+            "n": 20,
+            "a": 16,
+            "b": 4
+          },
+          {
+            "n": 16,
+            "a": 12,
+            "b": 4
+          },
+          {
+            "n": 12,
+            "a": 9,
+            "b": 3
+          },
+          {
+            "n": 9,
+            "a": 7,
+            "b": 2
+          },
+          {
+            "n": 7,
+            "a": 5,
+            "b": 2
+          },
+          {
+            "n": 5,
+            "a": 4,
+            "b": 1
+          },
+          {
+            "n": 4,
+            "a": 2,
+            "b": 2
+          }
+        ],
+        "exact_telescoping_verified": true,
+        "exact_outer_index_bit_length": 456
+      },
+      "best_complete_schedule": {
+        "name": "previous_schedule",
+        "log_additive_cost": 159.0923256067029,
+        "selection_scope": "Choose between two complete schedules; do not mix their per-level choices."
+      },
+      "bounded_dynamic_program": {
+        "maximum_degree": 128,
+        "log_optimal_additive_cost": 124.86509215794595,
+        "log_optimal_minimax_cost": 123.25626065079425,
+        "additive_first_block": 33,
+        "minimax_first_block": 33
+      }
+    },
+    {
+      "m": 256,
+      "scope": "Natural-log costs of stripped recurrences only; not finite-size quantum gate counts.",
+      "arithmetic": "Exact integer schedules and telescoping; floating-point logarithmic costs and DP minima.",
+      "proved_architecture_optimum": "0.5*m*(ln ln m-ln ln ln m)+O(m)",
+      "lower_bound_scope": "Only this sqrt-binomial lifting / factorial-converter recurrence, not all algorithms.",
+      "finite_size_caution": "The conservative improved schedule may be slower at bounded degrees; the asymptotic theorem is not a finite-size speedup claim.",
+      "asymptotic_comparison_term": 150.36468116080704,
+      "optimized_integer_schedule": {
+        "levels": 52,
+        "leaf": 2,
+        "largest_block": 12,
+        "log_additive_cost": 445.95278717089417,
+        "log_minimax_cost": 445.283949526723,
+        "log_outer_index_sqrt": 444.59080234616306,
+        "largest_log_local_factorial": 19.987214495661885,
+        "log_additive_upper_from_minimax": 449.2542414402751,
+        "architecture_lower_from_max_block": 263.36808813024,
+        "splits": [
+          {
+            "n": 256,
+            "a": 244,
+            "b": 12
+          },
+          {
+            "n": 244,
+            "a": 233,
+            "b": 11
+          },
+          {
+            "n": 233,
+            "a": 223,
+            "b": 10
+          },
+          {
+            "n": 223,
+            "a": 213,
+            "b": 10
+          },
+          {
+            "n": 213,
+            "a": 204,
+            "b": 9
+          },
+          {
+            "n": 204,
+            "a": 195,
+            "b": 9
+          },
+          {
+            "n": 195,
+            "a": 186,
+            "b": 9
+          },
+          {
+            "n": 186,
+            "a": 178,
+            "b": 8
+          },
+          {
+            "n": 178,
+            "a": 170,
+            "b": 8
+          },
+          {
+            "n": 170,
+            "a": 163,
+            "b": 7
+          },
+          {
+            "n": 163,
+            "a": 156,
+            "b": 7
+          },
+          {
+            "n": 156,
+            "a": 149,
+            "b": 7
+          },
+          {
+            "n": 149,
+            "a": 143,
+            "b": 6
+          },
+          {
+            "n": 143,
+            "a": 137,
+            "b": 6
+          },
+          {
+            "n": 137,
+            "a": 131,
+            "b": 6
+          },
+          {
+            "n": 131,
+            "a": 125,
+            "b": 6
+          },
+          {
+            "n": 125,
+            "a": 121,
+            "b": 4
+          },
+          {
+            "n": 121,
+            "a": 117,
+            "b": 4
+          },
+          {
+            "n": 117,
+            "a": 113,
+            "b": 4
+          },
+          {
+            "n": 113,
+            "a": 109,
+            "b": 4
+          },
+          {
+            "n": 109,
+            "a": 106,
+            "b": 3
+          },
+          {
+            "n": 106,
+            "a": 103,
+            "b": 3
+          },
+          {
+            "n": 103,
+            "a": 100,
+            "b": 3
+          },
+          {
+            "n": 100,
+            "a": 97,
+            "b": 3
+          },
+          {
+            "n": 97,
+            "a": 94,
+            "b": 3
+          },
+          {
+            "n": 94,
+            "a": 91,
+            "b": 3
+          },
+          {
+            "n": 91,
+            "a": 88,
+            "b": 3
+          },
+          {
+            "n": 88,
+            "a": 85,
+            "b": 3
+          },
+          {
+            "n": 85,
+            "a": 82,
+            "b": 3
+          },
+          {
+            "n": 82,
+            "a": 80,
+            "b": 2
+          },
+          {
+            "n": 80,
+            "a": 78,
+            "b": 2
+          },
+          {
+            "n": 78,
+            "a": 76,
+            "b": 2
+          },
+          {
+            "n": 76,
+            "a": 74,
+            "b": 2
+          },
+          {
+            "n": 74,
+            "a": 72,
+            "b": 2
+          },
+          {
+            "n": 72,
+            "a": 70,
+            "b": 2
+          },
+          {
+            "n": 70,
+            "a": 68,
+            "b": 2
+          },
+          {
+            "n": 68,
+            "a": 66,
+            "b": 2
+          },
+          {
+            "n": 66,
+            "a": 64,
+            "b": 2
+          },
+          {
+            "n": 64,
+            "a": 62,
+            "b": 2
+          },
+          {
+            "n": 62,
+            "a": 52,
+            "b": 10
+          },
+          {
+            "n": 52,
+            "a": 44,
+            "b": 8
+          },
+          {
+            "n": 44,
+            "a": 37,
+            "b": 7
+          },
+          {
+            "n": 37,
+            "a": 31,
+            "b": 6
+          },
+          {
+            "n": 31,
+            "a": 25,
+            "b": 6
+          },
+          {
+            "n": 25,
+            "a": 20,
+            "b": 5
+          },
+          {
+            "n": 20,
+            "a": 16,
+            "b": 4
+          },
+          {
+            "n": 16,
+            "a": 12,
+            "b": 4
+          },
+          {
+            "n": 12,
+            "a": 9,
+            "b": 3
+          },
+          {
+            "n": 9,
+            "a": 7,
+            "b": 2
+          },
+          {
+            "n": 7,
+            "a": 5,
+            "b": 2
+          },
+          {
+            "n": 5,
+            "a": 4,
+            "b": 1
+          },
+          {
+            "n": 4,
+            "a": 2,
+            "b": 2
+          }
+        ],
+        "exact_telescoping_verified": true,
+        "exact_outer_index_bit_length": 1283
+      },
+      "previous_schedule": {
+        "levels": 24,
+        "leaf": 2,
+        "largest_block": 32,
+        "log_additive_cost": 348.9825476917855,
+        "log_minimax_cost": 348.31371383056484,
+        "log_outer_index_sqrt": 347.6205666500049,
+        "largest_log_local_factorial": 81.55795945611503,
+        "log_additive_upper_from_minimax": 351.532589655433,
+        "architecture_lower_from_max_block": 137.821943744739,
+        "splits": [
+          {
+            "n": 256,
+            "a": 224,
+            "b": 32
+          },
+          {
+            "n": 224,
+            "a": 196,
+            "b": 28
+          },
+          {
+            "n": 196,
+            "a": 172,
+            "b": 24
+          },
+          {
+            "n": 172,
+            "a": 151,
+            "b": 21
+          },
+          {
+            "n": 151,
+            "a": 133,
+            "b": 18
+          },
+          {
+            "n": 133,
+            "a": 117,
+            "b": 16
+          },
+          {
+            "n": 117,
+            "a": 101,
+            "b": 16
+          },
+          {
+            "n": 101,
+            "a": 87,
+            "b": 14
+          },
+          {
+            "n": 87,
+            "a": 75,
+            "b": 12
+          },
+          {
+            "n": 75,
+            "a": 65,
+            "b": 10
+          },
+          {
+            "n": 65,
+            "a": 56,
+            "b": 9
+          },
+          {
+            "n": 56,
+            "a": 47,
+            "b": 9
+          },
+          {
+            "n": 47,
+            "a": 40,
+            "b": 7
+          },
+          {
+            "n": 40,
+            "a": 34,
+            "b": 6
+          },
+          {
+            "n": 34,
+            "a": 29,
+            "b": 5
+          },
+          {
+            "n": 29,
+            "a": 24,
+            "b": 5
+          },
+          {
+            "n": 24,
+            "a": 20,
+            "b": 4
+          },
+          {
+            "n": 20,
+            "a": 16,
+            "b": 4
+          },
+          {
+            "n": 16,
+            "a": 12,
+            "b": 4
+          },
+          {
+            "n": 12,
+            "a": 9,
+            "b": 3
+          },
+          {
+            "n": 9,
+            "a": 7,
+            "b": 2
+          },
+          {
+            "n": 7,
+            "a": 5,
+            "b": 2
+          },
+          {
+            "n": 5,
+            "a": 4,
+            "b": 1
+          },
+          {
+            "n": 4,
+            "a": 2,
+            "b": 2
+          }
+        ],
+        "exact_telescoping_verified": true,
+        "exact_outer_index_bit_length": 1004
+      },
+      "best_complete_schedule": {
+        "name": "previous_schedule",
+        "log_additive_cost": 348.9825476917855,
+        "selection_scope": "Choose between two complete schedules; do not mix their per-level choices."
+      },
+      "bounded_dynamic_program": {
+        "maximum_degree": 256,
+        "log_optimal_additive_cost": 267.2301016812071,
+        "log_optimal_minimax_cost": 265.59510504008523,
+        "additive_first_block": 61,
+        "minimax_first_block": 61
+      }
+    },
+    {
+      "m": 512,
+      "scope": "Natural-log costs of stripped recurrences only; not finite-size quantum gate counts.",
+      "arithmetic": "Exact integer schedules and telescoping; floating-point logarithmic costs and DP minima.",
+      "proved_architecture_optimum": "0.5*m*(ln ln m-ln ln ln m)+O(m)",
+      "lower_bound_scope": "Only this sqrt-binomial lifting / factorial-converter recurrence, not all algorithms.",
+      "finite_size_caution": "The conservative improved schedule may be slower at bounded degrees; the asymptotic theorem is not a finite-size speedup claim.",
+      "asymptotic_comparison_term": 313.85776179823887,
+      "optimized_integer_schedule": {
+        "levels": 69,
+        "leaf": 2,
+        "largest_block": 21,
+        "log_additive_cost": 963.3803285084512,
+        "log_minimax_cost": 962.7196893682093,
+        "log_outer_index_sqrt": 962.0265421876494,
+        "largest_log_local_factorial": 45.38013889847691,
+        "log_additive_upper_from_minimax": 966.9681846102586,
+        "architecture_lower_from_max_block": 561.2667863626377,
+        "splits": [
+          {
+            "n": 512,
+            "a": 491,
+            "b": 21
+          },
+          {
+            "n": 491,
+            "a": 471,
+            "b": 20
+          },
+          {
+            "n": 471,
+            "a": 452,
+            "b": 19
+          },
+          {
+            "n": 452,
+            "a": 434,
+            "b": 18
+          },
+          {
+            "n": 434,
+            "a": 416,
+            "b": 18
+          },
+          {
+            "n": 416,
+            "a": 399,
+            "b": 17
+          },
+          {
+            "n": 399,
+            "a": 383,
+            "b": 16
+          },
+          {
+            "n": 383,
+            "a": 368,
+            "b": 15
+          },
+          {
+            "n": 368,
+            "a": 353,
+            "b": 15
+          },
+          {
+            "n": 353,
+            "a": 339,
+            "b": 14
+          },
+          {
+            "n": 339,
+            "a": 325,
+            "b": 14
+          },
+          {
+            "n": 325,
+            "a": 312,
+            "b": 13
+          },
+          {
+            "n": 312,
+            "a": 299,
+            "b": 13
+          },
+          {
+            "n": 299,
+            "a": 287,
+            "b": 12
+          },
+          {
+            "n": 287,
+            "a": 276,
+            "b": 11
+          },
+          {
+            "n": 276,
+            "a": 265,
+            "b": 11
+          },
+          {
+            "n": 265,
+            "a": 254,
+            "b": 11
+          },
+          {
+            "n": 254,
+            "a": 243,
+            "b": 11
+          },
+          {
+            "n": 243,
+            "a": 232,
+            "b": 11
+          },
+          {
+            "n": 232,
+            "a": 222,
+            "b": 10
+          },
+          {
+            "n": 222,
+            "a": 212,
+            "b": 10
+          },
+          {
+            "n": 212,
+            "a": 203,
+            "b": 9
+          },
+          {
+            "n": 203,
+            "a": 194,
+            "b": 9
+          },
+          {
+            "n": 194,
+            "a": 185,
+            "b": 9
+          },
+          {
+            "n": 185,
+            "a": 177,
+            "b": 8
+          },
+          {
+            "n": 177,
+            "a": 169,
+            "b": 8
+          },
+          {
+            "n": 169,
+            "a": 162,
+            "b": 7
+          },
+          {
+            "n": 162,
+            "a": 155,
+            "b": 7
+          },
+          {
+            "n": 155,
+            "a": 148,
+            "b": 7
+          },
+          {
+            "n": 148,
+            "a": 142,
+            "b": 6
+          },
+          {
+            "n": 142,
+            "a": 136,
+            "b": 6
+          },
+          {
+            "n": 136,
+            "a": 130,
+            "b": 6
+          },
+          {
+            "n": 130,
+            "a": 124,
+            "b": 6
+          },
+          {
+            "n": 124,
+            "a": 120,
+            "b": 4
+          },
+          {
+            "n": 120,
+            "a": 116,
+            "b": 4
+          },
+          {
+            "n": 116,
+            "a": 112,
+            "b": 4
+          },
+          {
+            "n": 112,
+            "a": 108,
+            "b": 4
+          },
+          {
+            "n": 108,
+            "a": 105,
+            "b": 3
+          },
+          {
+            "n": 105,
+            "a": 102,
+            "b": 3
+          },
+          {
+            "n": 102,
+            "a": 99,
+            "b": 3
+          },
+          {
+            "n": 99,
+            "a": 96,
+            "b": 3
+          },
+          {
+            "n": 96,
+            "a": 93,
+            "b": 3
+          },
+          {
+            "n": 93,
+            "a": 90,
+            "b": 3
+          },
+          {
+            "n": 90,
+            "a": 87,
+            "b": 3
+          },
+          {
+            "n": 87,
+            "a": 84,
+            "b": 3
+          },
+          {
+            "n": 84,
+            "a": 81,
+            "b": 3
+          },
+          {
+            "n": 81,
+            "a": 79,
+            "b": 2
+          },
+          {
+            "n": 79,
+            "a": 77,
+            "b": 2
+          },
+          {
+            "n": 77,
+            "a": 75,
+            "b": 2
+          },
+          {
+            "n": 75,
+            "a": 73,
+            "b": 2
+          },
+          {
+            "n": 73,
+            "a": 71,
+            "b": 2
+          },
+          {
+            "n": 71,
+            "a": 69,
+            "b": 2
+          },
+          {
+            "n": 69,
+            "a": 67,
+            "b": 2
+          },
+          {
+            "n": 67,
+            "a": 65,
+            "b": 2
+          },
+          {
+            "n": 65,
+            "a": 63,
+            "b": 2
+          },
+          {
+            "n": 63,
+            "a": 53,
+            "b": 10
+          },
+          {
+            "n": 53,
+            "a": 45,
+            "b": 8
+          },
+          {
+            "n": 45,
+            "a": 38,
+            "b": 7
+          },
+          {
+            "n": 38,
+            "a": 32,
+            "b": 6
+          },
+          {
+            "n": 32,
+            "a": 26,
+            "b": 6
+          },
+          {
+            "n": 26,
+            "a": 21,
+            "b": 5
+          },
+          {
+            "n": 21,
+            "a": 17,
+            "b": 4
+          },
+          {
+            "n": 17,
+            "a": 14,
+            "b": 3
+          },
+          {
+            "n": 14,
+            "a": 11,
+            "b": 3
+          },
+          {
+            "n": 11,
+            "a": 9,
+            "b": 2
+          },
+          {
+            "n": 9,
+            "a": 7,
+            "b": 2
+          },
+          {
+            "n": 7,
+            "a": 5,
+            "b": 2
+          },
+          {
+            "n": 5,
+            "a": 4,
+            "b": 1
+          },
+          {
+            "n": 4,
+            "a": 2,
+            "b": 2
+          }
+        ],
+        "exact_telescoping_verified": true,
+        "exact_outer_index_bit_length": 2776
+      },
+      "previous_schedule": {
+        "levels": 30,
+        "leaf": 2,
+        "largest_block": 56,
+        "log_additive_cost": 744.865243874008,
+        "log_minimax_cost": 744.1964100127873,
+        "log_outer_index_sqrt": 743.5032628322274,
+        "largest_log_local_factorial": 172.35279713916282,
+        "log_additive_upper_from_minimax": 747.6303972172724,
+        "architecture_lower_from_max_block": 310.1744975916357,
+        "splits": [
+          {
+            "n": 512,
+            "a": 456,
+            "b": 56
+          },
+          {
+            "n": 456,
+            "a": 406,
+            "b": 50
+          },
+          {
+            "n": 406,
+            "a": 361,
+            "b": 45
+          },
+          {
+            "n": 361,
+            "a": 321,
+            "b": 40
+          },
+          {
+            "n": 321,
+            "a": 286,
+            "b": 35
+          },
+          {
+            "n": 286,
+            "a": 255,
+            "b": 31
+          },
+          {
+            "n": 255,
+            "a": 224,
+            "b": 31
+          },
+          {
+            "n": 224,
+            "a": 196,
+            "b": 28
+          },
+          {
+            "n": 196,
+            "a": 172,
+            "b": 24
+          },
+          {
+            "n": 172,
+            "a": 151,
+            "b": 21
+          },
+          {
+            "n": 151,
+            "a": 133,
+            "b": 18
+          },
+          {
+            "n": 133,
+            "a": 117,
+            "b": 16
+          },
+          {
+            "n": 117,
+            "a": 101,
+            "b": 16
+          },
+          {
+            "n": 101,
+            "a": 87,
+            "b": 14
+          },
+          {
+            "n": 87,
+            "a": 75,
+            "b": 12
+          },
+          {
+            "n": 75,
+            "a": 65,
+            "b": 10
+          },
+          {
+            "n": 65,
+            "a": 56,
+            "b": 9
+          },
+          {
+            "n": 56,
+            "a": 47,
+            "b": 9
+          },
+          {
+            "n": 47,
+            "a": 40,
+            "b": 7
+          },
+          {
+            "n": 40,
+            "a": 34,
+            "b": 6
+          },
+          {
+            "n": 34,
+            "a": 29,
+            "b": 5
+          },
+          {
+            "n": 29,
+            "a": 24,
+            "b": 5
+          },
+          {
+            "n": 24,
+            "a": 20,
+            "b": 4
+          },
+          {
+            "n": 20,
+            "a": 16,
+            "b": 4
+          },
+          {
+            "n": 16,
+            "a": 12,
+            "b": 4
+          },
+          {
+            "n": 12,
+            "a": 9,
+            "b": 3
+          },
+          {
+            "n": 9,
+            "a": 7,
+            "b": 2
+          },
+          {
+            "n": 7,
+            "a": 5,
+            "b": 2
+          },
+          {
+            "n": 5,
+            "a": 4,
+            "b": 1
+          },
+          {
+            "n": 4,
+            "a": 2,
+            "b": 2
+          }
+        ],
+        "exact_telescoping_verified": true,
+        "exact_outer_index_bit_length": 2146
+      },
+      "best_complete_schedule": {
+        "name": "previous_schedule",
+        "log_additive_cost": 744.865243874008,
+        "selection_scope": "Choose between two complete schedules; do not mix their per-level choices."
+      },
+      "bounded_dynamic_program": {
+        "maximum_degree": 512,
+        "log_optimal_additive_cost": 565.2987121779729,
+        "log_optimal_minimax_cost": 563.4670224881354,
+        "additive_first_block": 114,
+        "minimax_first_block": 114
+      }
+    },
+    {
+      "m": 1024,
+      "scope": "Natural-log costs of stripped recurrences only; not finite-size quantum gate counts.",
+      "arithmetic": "Exact integer schedules and telescoping; floating-point logarithmic costs and DP minima.",
+      "proved_architecture_optimum": "0.5*m*(ln ln m-ln ln ln m)+O(m)",
+      "lower_bound_scope": "Only this sqrt-binomial lifting / factorial-converter recurrence, not all algorithms.",
+      "finite_size_caution": "The conservative improved schedule may be slower at bounded degrees; the asymptotic theorem is not a finite-size speedup claim.",
+      "asymptotic_comparison_term": 653.0103834184802,
+      "optimized_integer_schedule": {
+        "levels": 88,
+        "leaf": 2,
+        "largest_block": 38,
+        "log_additive_cost": 2036.52718960233,
+        "log_minimax_cost": 2035.866550462088,
+        "log_outer_index_sqrt": 2035.1734032815284,
+        "largest_log_local_factorial": 102.96819861451381,
+        "log_additive_upper_from_minimax": 2040.3551868318202,
+        "architecture_lower_from_max_block": 1174.1228770967305,
+        "splits": [
+          {
+            "n": 1024,
+            "a": 986,
+            "b": 38
+          },
+          {
+            "n": 986,
+            "a": 950,
+            "b": 36
+          },
+          {
+            "n": 950,
+            "a": 915,
+            "b": 35
+          },
+          {
+            "n": 915,
+            "a": 881,
+            "b": 34
+          },
+          {
+            "n": 881,
+            "a": 848,
+            "b": 33
+          },
+          {
+            "n": 848,
+            "a": 817,
+            "b": 31
+          },
+          {
+            "n": 817,
+            "a": 787,
+            "b": 30
+          },
+          {
+            "n": 787,
+            "a": 758,
+            "b": 29
+          },
+          {
+            "n": 758,
+            "a": 730,
+            "b": 28
+          },
+          {
+            "n": 730,
+            "a": 703,
+            "b": 27
+          },
+          {
+            "n": 703,
+            "a": 677,
+            "b": 26
+          },
+          {
+            "n": 677,
+            "a": 652,
+            "b": 25
+          },
+          {
+            "n": 652,
+            "a": 628,
+            "b": 24
+          },
+          {
+            "n": 628,
+            "a": 605,
+            "b": 23
+          },
+          {
+            "n": 605,
+            "a": 583,
+            "b": 22
+          },
+          {
+            "n": 583,
+            "a": 562,
+            "b": 21
+          },
+          {
+            "n": 562,
+            "a": 541,
+            "b": 21
+          },
+          {
+            "n": 541,
+            "a": 521,
+            "b": 20
+          },
+          {
+            "n": 521,
+            "a": 502,
+            "b": 19
+          },
+          {
+            "n": 502,
+            "a": 482,
+            "b": 20
+          },
+          {
+            "n": 482,
+            "a": 462,
+            "b": 20
+          },
+          {
+            "n": 462,
+            "a": 443,
+            "b": 19
+          },
+          {
+            "n": 443,
+            "a": 425,
+            "b": 18
+          },
+          {
+            "n": 425,
+            "a": 408,
+            "b": 17
+          },
+          {
+            "n": 408,
+            "a": 391,
+            "b": 17
+          },
+          {
+            "n": 391,
+            "a": 375,
+            "b": 16
+          },
+          {
+            "n": 375,
+            "a": 360,
+            "b": 15
+          },
+          {
+            "n": 360,
+            "a": 345,
+            "b": 15
+          },
+          {
+            "n": 345,
+            "a": 331,
+            "b": 14
+          },
+          {
+            "n": 331,
+            "a": 318,
+            "b": 13
+          },
+          {
+            "n": 318,
+            "a": 305,
+            "b": 13
+          },
+          {
+            "n": 305,
+            "a": 293,
+            "b": 12
+          },
+          {
+            "n": 293,
+            "a": 281,
+            "b": 12
+          },
+          {
+            "n": 281,
+            "a": 270,
+            "b": 11
+          },
+          {
+            "n": 270,
+            "a": 259,
+            "b": 11
+          },
+          {
+            "n": 259,
+            "a": 249,
+            "b": 10
+          },
+          {
+            "n": 249,
+            "a": 238,
+            "b": 11
+          },
+          {
+            "n": 238,
+            "a": 227,
+            "b": 11
+          },
+          {
+            "n": 227,
+            "a": 217,
+            "b": 10
+          },
+          {
+            "n": 217,
+            "a": 207,
+            "b": 10
+          },
+          {
+            "n": 207,
+            "a": 198,
+            "b": 9
+          },
+          {
+            "n": 198,
+            "a": 189,
+            "b": 9
+          },
+          {
+            "n": 189,
+            "a": 181,
+            "b": 8
+          },
+          {
+            "n": 181,
+            "a": 173,
+            "b": 8
+          },
+          {
+            "n": 173,
+            "a": 165,
+            "b": 8
+          },
+          {
+            "n": 165,
+            "a": 158,
+            "b": 7
+          },
+          {
+            "n": 158,
+            "a": 151,
+            "b": 7
+          },
+          {
+            "n": 151,
+            "a": 144,
+            "b": 7
+          },
+          {
+            "n": 144,
+            "a": 138,
+            "b": 6
+          },
+          {
+            "n": 138,
+            "a": 132,
+            "b": 6
+          },
+          {
+            "n": 132,
+            "a": 126,
+            "b": 6
+          },
+          {
+            "n": 126,
+            "a": 122,
+            "b": 4
+          },
+          {
+            "n": 122,
+            "a": 118,
+            "b": 4
+          },
+          {
+            "n": 118,
+            "a": 114,
+            "b": 4
+          },
+          {
+            "n": 114,
+            "a": 110,
+            "b": 4
+          },
+          {
+            "n": 110,
+            "a": 107,
+            "b": 3
+          },
+          {
+            "n": 107,
+            "a": 104,
+            "b": 3
+          },
+          {
+            "n": 104,
+            "a": 101,
+            "b": 3
+          },
+          {
+            "n": 101,
+            "a": 98,
+            "b": 3
+          },
+          {
+            "n": 98,
+            "a": 95,
+            "b": 3
+          },
+          {
+            "n": 95,
+            "a": 92,
+            "b": 3
+          },
+          {
+            "n": 92,
+            "a": 89,
+            "b": 3
+          },
+          {
+            "n": 89,
+            "a": 86,
+            "b": 3
+          },
+          {
+            "n": 86,
+            "a": 83,
+            "b": 3
+          },
+          {
+            "n": 83,
+            "a": 81,
+            "b": 2
+          },
+          {
+            "n": 81,
+            "a": 79,
+            "b": 2
+          },
+          {
+            "n": 79,
+            "a": 77,
+            "b": 2
+          },
+          {
+            "n": 77,
+            "a": 75,
+            "b": 2
+          },
+          {
+            "n": 75,
+            "a": 73,
+            "b": 2
+          },
+          {
+            "n": 73,
+            "a": 71,
+            "b": 2
+          },
+          {
+            "n": 71,
+            "a": 69,
+            "b": 2
+          },
+          {
+            "n": 69,
+            "a": 67,
+            "b": 2
+          },
+          {
+            "n": 67,
+            "a": 65,
+            "b": 2
+          },
+          {
+            "n": 65,
+            "a": 63,
+            "b": 2
+          },
+          {
+            "n": 63,
+            "a": 53,
+            "b": 10
+          },
+          {
+            "n": 53,
+            "a": 45,
+            "b": 8
+          },
+          {
+            "n": 45,
+            "a": 38,
+            "b": 7
+          },
+          {
+            "n": 38,
+            "a": 32,
+            "b": 6
+          },
+          {
+            "n": 32,
+            "a": 26,
+            "b": 6
+          },
+          {
+            "n": 26,
+            "a": 21,
+            "b": 5
+          },
+          {
+            "n": 21,
+            "a": 17,
+            "b": 4
+          },
+          {
+            "n": 17,
+            "a": 14,
+            "b": 3
+          },
+          {
+            "n": 14,
+            "a": 11,
+            "b": 3
+          },
+          {
+            "n": 11,
+            "a": 9,
+            "b": 2
+          },
+          {
+            "n": 9,
+            "a": 7,
+            "b": 2
+          },
+          {
+            "n": 7,
+            "a": 5,
+            "b": 2
+          },
+          {
+            "n": 5,
+            "a": 4,
+            "b": 1
+          },
+          {
+            "n": 4,
+            "a": 2,
+            "b": 2
+          }
+        ],
+        "exact_telescoping_verified": true,
+        "exact_outer_index_bit_length": 5873
+      },
+      "previous_schedule": {
+        "levels": 36,
+        "leaf": 2,
+        "largest_block": 102,
+        "log_additive_cost": 1567.8414892077735,
+        "log_minimax_cost": 1567.172655121557,
+        "log_outer_index_sqrt": 1566.4795079409969,
+        "largest_log_local_factorial": 372.97946888568896,
+        "log_additive_upper_from_minimax": 1570.7835730342013,
+        "architecture_lower_from_max_block": 668.5809104750934,
+        "splits": [
+          {
+            "n": 1024,
+            "a": 922,
+            "b": 102
+          },
+          {
+            "n": 922,
+            "a": 830,
+            "b": 92
+          },
+          {
+            "n": 830,
+            "a": 747,
+            "b": 83
+          },
+          {
+            "n": 747,
+            "a": 673,
+            "b": 74
+          },
+          {
+            "n": 673,
+            "a": 606,
+            "b": 67
+          },
+          {
+            "n": 606,
+            "a": 546,
+            "b": 60
+          },
+          {
+            "n": 546,
+            "a": 492,
+            "b": 54
+          },
+          {
+            "n": 492,
+            "a": 438,
+            "b": 54
+          },
+          {
+            "n": 438,
+            "a": 390,
+            "b": 48
+          },
+          {
+            "n": 390,
+            "a": 347,
+            "b": 43
+          },
+          {
+            "n": 347,
+            "a": 309,
+            "b": 38
+          },
+          {
+            "n": 309,
+            "a": 275,
+            "b": 34
+          },
+          {
+            "n": 275,
+            "a": 245,
+            "b": 30
+          },
+          {
+            "n": 245,
+            "a": 215,
+            "b": 30
+          },
+          {
+            "n": 215,
+            "a": 189,
+            "b": 26
+          },
+          {
+            "n": 189,
+            "a": 166,
+            "b": 23
+          },
+          {
+            "n": 166,
+            "a": 146,
+            "b": 20
+          },
+          {
+            "n": 146,
+            "a": 128,
+            "b": 18
+          },
+          {
+            "n": 128,
+            "a": 110,
+            "b": 18
+          },
+          {
+            "n": 110,
+            "a": 95,
+            "b": 15
+          },
+          {
+            "n": 95,
+            "a": 82,
+            "b": 13
+          },
+          {
+            "n": 82,
+            "a": 71,
+            "b": 11
+          },
+          {
+            "n": 71,
+            "a": 61,
+            "b": 10
+          },
+          {
+            "n": 61,
+            "a": 51,
+            "b": 10
+          },
+          {
+            "n": 51,
+            "a": 43,
+            "b": 8
+          },
+          {
+            "n": 43,
+            "a": 36,
+            "b": 7
+          },
+          {
+            "n": 36,
+            "a": 30,
+            "b": 6
+          },
+          {
+            "n": 30,
+            "a": 24,
+            "b": 6
+          },
+          {
+            "n": 24,
+            "a": 20,
+            "b": 4
+          },
+          {
+            "n": 20,
+            "a": 16,
+            "b": 4
+          },
+          {
+            "n": 16,
+            "a": 12,
+            "b": 4
+          },
+          {
+            "n": 12,
+            "a": 9,
+            "b": 3
+          },
+          {
+            "n": 9,
+            "a": 7,
+            "b": 2
+          },
+          {
+            "n": 7,
+            "a": 5,
+            "b": 2
+          },
+          {
+            "n": 5,
+            "a": 4,
+            "b": 1
+          },
+          {
+            "n": 4,
+            "a": 2,
+            "b": 2
+          }
+        ],
+        "exact_telescoping_verified": true,
+        "exact_outer_index_bit_length": 4520
+      },
+      "best_complete_schedule": {
+        "name": "previous_schedule",
+        "log_additive_cost": 1567.8414892077735,
+        "selection_scope": "Choose between two complete schedules; do not mix their per-level choices."
+      },
+      "bounded_dynamic_program": {
+        "maximum_degree": 512,
+        "log_optimal_additive_cost": 565.2987121779729,
+        "log_optimal_minimax_cost": 563.4670224881354,
+        "additive_first_block": 114,
+        "minimax_first_block": 114
+      }
+    },
+    {
+      "m": 10000,
+      "scope": "Natural-log costs of stripped recurrences only; not finite-size quantum gate counts.",
+      "arithmetic": "Exact integer schedules and telescoping; floating-point logarithmic costs and DP minima.",
+      "proved_architecture_optimum": "0.5*m*(ln ln m-ln ln ln m)+O(m)",
+      "lower_bound_scope": "Only this sqrt-binomial lifting / factorial-converter recurrence, not all algorithms.",
+      "finite_size_caution": "The conservative improved schedule may be slower at bounded degrees; the asymptotic theorem is not a finite-size speedup claim.",
+      "asymptotic_comparison_term": 7113.362056211959,
+      "optimized_integer_schedule": {
+        "levels": 161,
+        "leaf": 2,
+        "largest_block": 267,
+        "log_additive_cost": 22182.6617813549,
+        "log_minimax_cost": 22182.001142214656,
+        "log_outer_index_sqrt": 22181.307995034098,
+        "largest_log_local_factorial": 1228.5082667649883,
+        "log_additive_upper_from_minimax": 22187.08873854989,
+        "architecture_lower_from_max_block": 13115.11199428939,
+        "splits": [
+          {
+            "n": 10000,
+            "a": 9733,
+            "b": 267
+          },
+          {
+            "n": 9733,
+            "a": 9473,
+            "b": 260
+          },
+          {
+            "n": 9473,
+            "a": 9220,
+            "b": 253
+          },
+          {
+            "n": 9220,
+            "a": 8974,
+            "b": 246
+          },
+          {
+            "n": 8974,
+            "a": 8734,
+            "b": 240
+          },
+          {
+            "n": 8734,
+            "a": 8501,
+            "b": 233
+          },
+          {
+            "n": 8501,
+            "a": 8274,
+            "b": 227
+          },
+          {
+            "n": 8274,
+            "a": 8053,
+            "b": 221
+          },
+          {
+            "n": 8053,
+            "a": 7821,
+            "b": 232
+          },
+          {
+            "n": 7821,
+            "a": 7596,
+            "b": 225
+          },
+          {
+            "n": 7596,
+            "a": 7377,
+            "b": 219
+          },
+          {
+            "n": 7377,
+            "a": 7165,
+            "b": 212
+          },
+          {
+            "n": 7165,
+            "a": 6959,
+            "b": 206
+          },
+          {
+            "n": 6959,
+            "a": 6759,
+            "b": 200
+          },
+          {
+            "n": 6759,
+            "a": 6565,
+            "b": 194
+          },
+          {
+            "n": 6565,
+            "a": 6376,
+            "b": 189
+          },
+          {
+            "n": 6376,
+            "a": 6193,
+            "b": 183
+          },
+          {
+            "n": 6193,
+            "a": 6015,
+            "b": 178
+          },
+          {
+            "n": 6015,
+            "a": 5842,
+            "b": 173
+          },
+          {
+            "n": 5842,
+            "a": 5674,
+            "b": 168
+          },
+          {
+            "n": 5674,
+            "a": 5511,
+            "b": 163
+          },
+          {
+            "n": 5511,
+            "a": 5353,
+            "b": 158
+          },
+          {
+            "n": 5353,
+            "a": 5199,
+            "b": 154
+          },
+          {
+            "n": 5199,
+            "a": 5050,
+            "b": 149
+          },
+          {
+            "n": 5050,
+            "a": 4905,
+            "b": 145
+          },
+          {
+            "n": 4905,
+            "a": 4764,
+            "b": 141
+          },
+          {
+            "n": 4764,
+            "a": 4627,
+            "b": 137
+          },
+          {
+            "n": 4627,
+            "a": 4494,
+            "b": 133
+          },
+          {
+            "n": 4494,
+            "a": 4365,
+            "b": 129
+          },
+          {
+            "n": 4365,
+            "a": 4240,
+            "b": 125
+          },
+          {
+            "n": 4240,
+            "a": 4118,
+            "b": 122
+          },
+          {
+            "n": 4118,
+            "a": 4000,
+            "b": 118
+          },
+          {
+            "n": 4000,
+            "a": 3875,
+            "b": 125
+          },
+          {
+            "n": 3875,
+            "a": 3754,
+            "b": 121
+          },
+          {
+            "n": 3754,
+            "a": 3637,
+            "b": 117
+          },
+          {
+            "n": 3637,
+            "a": 3524,
+            "b": 113
+          },
+          {
+            "n": 3524,
+            "a": 3414,
+            "b": 110
+          },
+          {
+            "n": 3414,
+            "a": 3308,
+            "b": 106
+          },
+          {
+            "n": 3308,
+            "a": 3205,
+            "b": 103
+          },
+          {
+            "n": 3205,
+            "a": 3105,
+            "b": 100
+          },
+          {
+            "n": 3105,
+            "a": 3008,
+            "b": 97
+          },
+          {
+            "n": 3008,
+            "a": 2914,
+            "b": 94
+          },
+          {
+            "n": 2914,
+            "a": 2823,
+            "b": 91
+          },
+          {
+            "n": 2823,
+            "a": 2735,
+            "b": 88
+          },
+          {
+            "n": 2735,
+            "a": 2650,
+            "b": 85
+          },
+          {
+            "n": 2650,
+            "a": 2568,
+            "b": 82
+          },
+          {
+            "n": 2568,
+            "a": 2488,
+            "b": 80
+          },
+          {
+            "n": 2488,
+            "a": 2411,
+            "b": 77
+          },
+          {
+            "n": 2411,
+            "a": 2336,
+            "b": 75
+          },
+          {
+            "n": 2336,
+            "a": 2263,
+            "b": 73
+          },
+          {
+            "n": 2263,
+            "a": 2193,
+            "b": 70
+          },
+          {
+            "n": 2193,
+            "a": 2125,
+            "b": 68
+          },
+          {
+            "n": 2125,
+            "a": 2059,
+            "b": 66
+          },
+          {
+            "n": 2059,
+            "a": 1995,
+            "b": 64
+          },
+          {
+            "n": 1995,
+            "a": 1927,
+            "b": 68
+          },
+          {
+            "n": 1927,
+            "a": 1862,
+            "b": 65
+          },
+          {
+            "n": 1862,
+            "a": 1799,
+            "b": 63
+          },
+          {
+            "n": 1799,
+            "a": 1738,
+            "b": 61
+          },
+          {
+            "n": 1738,
+            "a": 1679,
+            "b": 59
+          },
+          {
+            "n": 1679,
+            "a": 1622,
+            "b": 57
+          },
+          {
+            "n": 1622,
+            "a": 1567,
+            "b": 55
+          },
+          {
+            "n": 1567,
+            "a": 1514,
+            "b": 53
+          },
+          {
+            "n": 1514,
+            "a": 1463,
+            "b": 51
+          },
+          {
+            "n": 1463,
+            "a": 1414,
+            "b": 49
+          },
+          {
+            "n": 1414,
+            "a": 1366,
+            "b": 48
+          },
+          {
+            "n": 1366,
+            "a": 1320,
+            "b": 46
+          },
+          {
+            "n": 1320,
+            "a": 1275,
+            "b": 45
+          },
+          {
+            "n": 1275,
+            "a": 1232,
+            "b": 43
+          },
+          {
+            "n": 1232,
+            "a": 1190,
+            "b": 42
+          },
+          {
+            "n": 1190,
+            "a": 1150,
+            "b": 40
+          },
+          {
+            "n": 1150,
+            "a": 1111,
+            "b": 39
+          },
+          {
+            "n": 1111,
+            "a": 1074,
+            "b": 37
+          },
+          {
+            "n": 1074,
+            "a": 1038,
+            "b": 36
+          },
+          {
+            "n": 1038,
+            "a": 1003,
+            "b": 35
+          },
+          {
+            "n": 1003,
+            "a": 966,
+            "b": 37
+          },
+          {
+            "n": 966,
+            "a": 930,
+            "b": 36
+          },
+          {
+            "n": 930,
+            "a": 896,
+            "b": 34
+          },
+          {
+            "n": 896,
+            "a": 863,
+            "b": 33
+          },
+          {
+            "n": 863,
+            "a": 831,
+            "b": 32
+          },
+          {
+            "n": 831,
+            "a": 800,
+            "b": 31
+          },
+          {
+            "n": 800,
+            "a": 770,
+            "b": 30
+          },
+          {
+            "n": 770,
+            "a": 742,
+            "b": 28
+          },
+          {
+            "n": 742,
+            "a": 715,
+            "b": 27
+          },
+          {
+            "n": 715,
+            "a": 689,
+            "b": 26
+          },
+          {
+            "n": 689,
+            "a": 664,
+            "b": 25
+          },
+          {
+            "n": 664,
+            "a": 640,
+            "b": 24
+          },
+          {
+            "n": 640,
+            "a": 616,
+            "b": 24
+          },
+          {
+            "n": 616,
+            "a": 593,
+            "b": 23
+          },
+          {
+            "n": 593,
+            "a": 571,
+            "b": 22
+          },
+          {
+            "n": 571,
+            "a": 550,
+            "b": 21
+          },
+          {
+            "n": 550,
+            "a": 530,
+            "b": 20
+          },
+          {
+            "n": 530,
+            "a": 511,
+            "b": 19
+          },
+          {
+            "n": 511,
+            "a": 490,
+            "b": 21
+          },
+          {
+            "n": 490,
+            "a": 470,
+            "b": 20
+          },
+          {
+            "n": 470,
+            "a": 451,
+            "b": 19
+          },
+          {
+            "n": 451,
+            "a": 433,
+            "b": 18
+          },
+          {
+            "n": 433,
+            "a": 415,
+            "b": 18
+          },
+          {
+            "n": 415,
+            "a": 398,
+            "b": 17
+          },
+          {
+            "n": 398,
+            "a": 382,
+            "b": 16
+          },
+          {
+            "n": 382,
+            "a": 367,
+            "b": 15
+          },
+          {
+            "n": 367,
+            "a": 352,
+            "b": 15
+          },
+          {
+            "n": 352,
+            "a": 338,
+            "b": 14
+          },
+          {
+            "n": 338,
+            "a": 324,
+            "b": 14
+          },
+          {
+            "n": 324,
+            "a": 311,
+            "b": 13
+          },
+          {
+            "n": 311,
+            "a": 299,
+            "b": 12
+          },
+          {
+            "n": 299,
+            "a": 287,
+            "b": 12
+          },
+          {
+            "n": 287,
+            "a": 276,
+            "b": 11
+          },
+          {
+            "n": 276,
+            "a": 265,
+            "b": 11
+          },
+          {
+            "n": 265,
+            "a": 254,
+            "b": 11
+          },
+          {
+            "n": 254,
+            "a": 243,
+            "b": 11
+          },
+          {
+            "n": 243,
+            "a": 232,
+            "b": 11
+          },
+          {
+            "n": 232,
+            "a": 222,
+            "b": 10
+          },
+          {
+            "n": 222,
+            "a": 212,
+            "b": 10
+          },
+          {
+            "n": 212,
+            "a": 203,
+            "b": 9
+          },
+          {
+            "n": 203,
+            "a": 194,
+            "b": 9
+          },
+          {
+            "n": 194,
+            "a": 185,
+            "b": 9
+          },
+          {
+            "n": 185,
+            "a": 177,
+            "b": 8
+          },
+          {
+            "n": 177,
+            "a": 169,
+            "b": 8
+          },
+          {
+            "n": 169,
+            "a": 162,
+            "b": 7
+          },
+          {
+            "n": 162,
+            "a": 155,
+            "b": 7
+          },
+          {
+            "n": 155,
+            "a": 148,
+            "b": 7
+          },
+          {
+            "n": 148,
+            "a": 142,
+            "b": 6
+          },
+          {
+            "n": 142,
+            "a": 136,
+            "b": 6
+          },
+          {
+            "n": 136,
+            "a": 130,
+            "b": 6
+          },
+          {
+            "n": 130,
+            "a": 124,
+            "b": 6
+          },
+          {
+            "n": 124,
+            "a": 120,
+            "b": 4
+          },
+          {
+            "n": 120,
+            "a": 116,
+            "b": 4
+          },
+          {
+            "n": 116,
+            "a": 112,
+            "b": 4
+          },
+          {
+            "n": 112,
+            "a": 108,
+            "b": 4
+          },
+          {
+            "n": 108,
+            "a": 105,
+            "b": 3
+          },
+          {
+            "n": 105,
+            "a": 102,
+            "b": 3
+          },
+          {
+            "n": 102,
+            "a": 99,
+            "b": 3
+          },
+          {
+            "n": 99,
+            "a": 96,
+            "b": 3
+          },
+          {
+            "n": 96,
+            "a": 93,
+            "b": 3
+          },
+          {
+            "n": 93,
+            "a": 90,
+            "b": 3
+          },
+          {
+            "n": 90,
+            "a": 87,
+            "b": 3
+          },
+          {
+            "n": 87,
+            "a": 84,
+            "b": 3
+          },
+          {
+            "n": 84,
+            "a": 81,
+            "b": 3
+          },
+          {
+            "n": 81,
+            "a": 79,
+            "b": 2
+          },
+          {
+            "n": 79,
+            "a": 77,
+            "b": 2
+          },
+          {
+            "n": 77,
+            "a": 75,
+            "b": 2
+          },
+          {
+            "n": 75,
+            "a": 73,
+            "b": 2
+          },
+          {
+            "n": 73,
+            "a": 71,
+            "b": 2
+          },
+          {
+            "n": 71,
+            "a": 69,
+            "b": 2
+          },
+          {
+            "n": 69,
+            "a": 67,
+            "b": 2
+          },
+          {
+            "n": 67,
+            "a": 65,
+            "b": 2
+          },
+          {
+            "n": 65,
+            "a": 63,
+            "b": 2
+          },
+          {
+            "n": 63,
+            "a": 53,
+            "b": 10
+          },
+          {
+            "n": 53,
+            "a": 45,
+            "b": 8
+          },
+          {
+            "n": 45,
+            "a": 38,
+            "b": 7
+          },
+          {
+            "n": 38,
+            "a": 32,
+            "b": 6
+          },
+          {
+            "n": 32,
+            "a": 26,
+            "b": 6
+          },
+          {
+            "n": 26,
+            "a": 21,
+            "b": 5
+          },
+          {
+            "n": 21,
+            "a": 17,
+            "b": 4
+          },
+          {
+            "n": 17,
+            "a": 14,
+            "b": 3
+          },
+          {
+            "n": 14,
+            "a": 11,
+            "b": 3
+          },
+          {
+            "n": 11,
+            "a": 9,
+            "b": 2
+          },
+          {
+            "n": 9,
+            "a": 7,
+            "b": 2
+          },
+          {
+            "n": 7,
+            "a": 5,
+            "b": 2
+          },
+          {
+            "n": 5,
+            "a": 4,
+            "b": 1
+          },
+          {
+            "n": 4,
+            "a": 2,
+            "b": 2
+          }
+        ]
+      },
+      "previous_schedule": {
+        "levels": 63,
+        "leaf": 2,
+        "largest_block": 714,
+        "log_additive_cost": 17262.72332479094,
+        "log_minimax_cost": 17262.054490705013,
+        "log_outer_index_sqrt": 17261.36134352445,
+        "largest_log_local_factorial": 3981.8149318381825,
+        "log_additive_upper_from_minimax": 17266.213373788374,
+        "architecture_lower_from_max_block": 8196.940474592717,
+        "splits": [
+          {
+            "n": 10000,
+            "a": 9286,
+            "b": 714
+          },
+          {
+            "n": 9286,
+            "a": 8623,
+            "b": 663
+          },
+          {
+            "n": 8623,
+            "a": 8008,
+            "b": 615
+          },
+          {
+            "n": 8008,
+            "a": 7392,
+            "b": 616
+          },
+          {
+            "n": 7392,
+            "a": 6824,
+            "b": 568
+          },
+          {
+            "n": 6824,
+            "a": 6300,
+            "b": 524
+          },
+          {
+            "n": 6300,
+            "a": 5816,
+            "b": 484
+          },
+          {
+            "n": 5816,
+            "a": 5369,
+            "b": 447
+          },
+          {
+            "n": 5369,
+            "a": 4956,
+            "b": 413
+          },
+          {
+            "n": 4956,
+            "a": 4575,
+            "b": 381
+          },
+          {
+            "n": 4575,
+            "a": 4224,
+            "b": 351
+          },
+          {
+            "n": 4224,
+            "a": 3900,
+            "b": 324
+          },
+          {
+            "n": 3900,
+            "a": 3575,
+            "b": 325
+          },
+          {
+            "n": 3575,
+            "a": 3278,
+            "b": 297
+          },
+          {
+            "n": 3278,
+            "a": 3005,
+            "b": 273
+          },
+          {
+            "n": 3005,
+            "a": 2755,
+            "b": 250
+          },
+          {
+            "n": 2755,
+            "a": 2526,
+            "b": 229
+          },
+          {
+            "n": 2526,
+            "a": 2316,
+            "b": 210
+          },
+          {
+            "n": 2316,
+            "a": 2123,
+            "b": 193
+          },
+          {
+            "n": 2123,
+            "a": 1947,
+            "b": 176
+          },
+          {
+            "n": 1947,
+            "a": 1770,
+            "b": 177
+          },
+          {
+            "n": 1770,
+            "a": 1610,
+            "b": 160
+          },
+          {
+            "n": 1610,
+            "a": 1464,
+            "b": 146
+          },
+          {
+            "n": 1464,
+            "a": 1331,
+            "b": 133
+          },
+          {
+            "n": 1331,
+            "a": 1210,
+            "b": 121
+          },
+          {
+            "n": 1210,
+            "a": 1100,
+            "b": 110
+          },
+          {
+            "n": 1100,
+            "a": 1000,
+            "b": 100
+          },
+          {
+            "n": 1000,
+            "a": 900,
+            "b": 100
+          },
+          {
+            "n": 900,
+            "a": 810,
+            "b": 90
+          },
+          {
+            "n": 810,
+            "a": 729,
+            "b": 81
+          },
+          {
+            "n": 729,
+            "a": 657,
+            "b": 72
+          },
+          {
+            "n": 657,
+            "a": 592,
+            "b": 65
+          },
+          {
+            "n": 592,
+            "a": 533,
+            "b": 59
+          },
+          {
+            "n": 533,
+            "a": 480,
+            "b": 53
+          },
+          {
+            "n": 480,
+            "a": 427,
+            "b": 53
+          },
+          {
+            "n": 427,
+            "a": 380,
+            "b": 47
+          },
+          {
+            "n": 380,
+            "a": 338,
+            "b": 42
+          },
+          {
+            "n": 338,
+            "a": 301,
+            "b": 37
+          },
+          {
+            "n": 301,
+            "a": 268,
+            "b": 33
+          },
+          {
+            "n": 268,
+            "a": 239,
+            "b": 29
+          },
+          {
+            "n": 239,
+            "a": 210,
+            "b": 29
+          },
+          {
+            "n": 210,
+            "a": 184,
+            "b": 26
+          },
+          {
+            "n": 184,
+            "a": 161,
+            "b": 23
+          },
+          {
+            "n": 161,
+            "a": 141,
+            "b": 20
+          },
+          {
+            "n": 141,
+            "a": 124,
+            "b": 17
+          },
+          {
+            "n": 124,
+            "a": 107,
+            "b": 17
+          },
+          {
+            "n": 107,
+            "a": 92,
+            "b": 15
+          },
+          {
+            "n": 92,
+            "a": 79,
+            "b": 13
+          },
+          {
+            "n": 79,
+            "a": 68,
+            "b": 11
+          },
+          {
+            "n": 68,
+            "a": 59,
+            "b": 9
+          },
+          {
+            "n": 59,
+            "a": 50,
+            "b": 9
+          },
+          {
+            "n": 50,
+            "a": 42,
+            "b": 8
+          },
+          {
+            "n": 42,
+            "a": 35,
+            "b": 7
+          },
+          {
+            "n": 35,
+            "a": 30,
+            "b": 5
+          },
+          {
+            "n": 30,
+            "a": 24,
+            "b": 6
+          },
+          {
+            "n": 24,
+            "a": 20,
+            "b": 4
+          },
+          {
+            "n": 20,
+            "a": 16,
+            "b": 4
+          },
+          {
+            "n": 16,
+            "a": 12,
+            "b": 4
+          },
+          {
+            "n": 12,
+            "a": 9,
+            "b": 3
+          },
+          {
+            "n": 9,
+            "a": 7,
+            "b": 2
+          },
+          {
+            "n": 7,
+            "a": 5,
+            "b": 2
+          },
+          {
+            "n": 5,
+            "a": 4,
+            "b": 1
+          },
+          {
+            "n": 4,
+            "a": 2,
+            "b": 2
+          }
+        ]
+      },
+      "best_complete_schedule": {
+        "name": "previous_schedule",
+        "log_additive_cost": 17262.72332479094,
+        "selection_scope": "Choose between two complete schedules; do not mix their per-level choices."
+      },
+      "bounded_dynamic_program": {
+        "maximum_degree": 512,
+        "log_optimal_additive_cost": 565.2987121779729,
+        "log_optimal_minimax_cost": 563.4670224881354,
+        "additive_first_block": 114,
+        "minimax_first_block": 114
+      }
+    }
+  ],
+  "source_sha256": {
+    "experiments/gi_converter_progress_audit.py": "2c8e9320bd43bfdece737b678065d51a787cf4280903cae4a192e07b49473ff3",
+    "experiments/gi_converter_barrier.py": "efe6ac06759e620c5a66059ec49baa707d9e3dc2e07de827310e2f04bf5ef188",
+    "experiments/gi_decision_search.py": "977c98f125e5e556bd9495f89173fac21ecb430ddeffb2a9231d3d7a5e87e9eb",
+    "experiments/gi_split_optimization.py": "319a4e7e17b189eb82c821b907ed3f5ef43db342345c8034297ede63841e4883",
+    "experiments/gi_quotient_resources.py": "ec94045374bf31987c7fc8ceb2b1b013aa39c06ddb817351f6064ef082748e3f",
+    "experiments/gi_polar_quotient.py": "f67a2aef3d9ab42192ee274c36234bf5c32faed282236330cc6ba26665c84dba",
+    "experiments/gi_nonabelian_quotient.py": "d06ab4bb663b8895ff77ce9e038462ead903d19d48624553acc5cf3adc70febe",
+    "experiments/gi_product_batch_probe.py": "de0e5937f9577ccd1570a3846ac458a22bfe1cf6eedfa6f6a65f880b4e239aef",
+    "experiments/gi_pgm_probe.py": "f0a10c422cf4e633bdc9179c21d1266f906909fe8bd388ee685aa5c211fd8b8b",
+    "experiments/gi_binary_quotient.py": "dd231b8b1b7092e415d090af4c7f9d26fa4fedc460794ee813be88001201b49d",
+    "experiments/alternative_qft_probe.py": "9624cfbbca773bef21fbe092176c501b201e76cf450865945d9f5fd382337783",
+    "tests/test_gi_converter_barrier.py": "329d7ea8b910f3a1212b4c859d983a127bb9a93e535dcd9f963bea0ed49ebd4c",
+    "tests/test_gi_decision_search.py": "cee14ba5488337eb8869559063adfa3947602410d5d8154f8d53cedb1db29026",
+    "tests/test_gi_split_optimization.py": "b672dd736a34454d7abe8a958abf42f2ba54e279085d0f2c144216894f5f0b34"
+  }
+}

@@ -102,7 +102,7 @@ would give the desired exp(O(m)) recurrence; **that extension remains open**.
 Retaining ordinary child syndromes alone reproduces the original factorial
 normalization. See [`data/gi_joint_decoder_audit.json`](data/gi_joint_decoder_audit.json).
 
-**Latest derived bound:** [`§15`](gi-pgm-note.md#15-approximate-nonabelian-conversion-gives-a-subfactorial-decision-bound)
+**Nonabelian-converter construction:** [`§15`](gi-pgm-note.md#15-approximate-nonabelian-conversion-gives-a-subfactorial-decision-bound)
 constructs an approximate quotient converter for a general symmetric factor
 using subset cancellation and explicitly calibrated Grover amplification.
 An unbalanced recursion gives **exp(½m log log m + O(m)) coherent gates**,
@@ -114,6 +114,22 @@ but **exp(O(m)) remains open**. The proof and small-instance reference circuits
 have independent internal checks; a full large-instance gate compiler and
 external theorem/novelty review remain outstanding. See
 [`data/gi_subfactorial_audit.json`](data/gi_subfactorial_audit.json).
+
+**Latest refinement:** [`§16`](gi-pgm-note.md#16-a-sharper-global-bound-and-converter-cost-barriers)
+sharpens the gate bound to
+**exp(½m(log log m − log log log m) + O(m))**, with the same
+exp(O(log³m)) sample and retained-qubit bounds. A state-only stabilizer-chain
+reduction extends the bound from decision to recovery of the hidden
+permutation. The converter's local b! cost is **not** reduced: it is optimal
+within the tested normalized-subset-stack amplification interface, and the
+refined exponent is optimal up to O(m) in the specified split-cost recurrence.
+Neither statement is a general quantum lower bound. A faster converter needs
+a stronger operation: predict a nonempty parity of unknown signs from the
+correlated nonabelian registers. That interface is now stated exactly;
+**exp(O(m)) remains open**. The conservative asymptotic schedule is not a
+finite-size speedup claim. See
+[`data/gi_converter_progress_audit.json`](data/gi_converter_progress_audit.json)
+for bounded reference checks and resource calculations, not compiled gate counts.
 
 ## Research history
 

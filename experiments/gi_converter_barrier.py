@@ -28,7 +28,7 @@ from math import factorial, isqrt, pi, prod
 import numpy as np
 from scipy.linalg import eigh
 
-from gi_pgm_probe import hidden_involutions, regular_matrix
+from gi_pgm_probe import hidden_involutions, regular_matrix, tensor_product
 from gi_polar_quotient import FourierProjectors, _full_terms, _subsets
 from gi_product_batch_probe import pair_blocks, pair_involution
 
@@ -270,6 +270,165 @@ def signed_walsh_reference(m: int = 2, *, max_dimension=128) -> dict:
                             pair_signed_operator_traces=[1 + pair_trace_fraction, 1 - pair_trace_fraction],
                             pair_sign_probabilities=[(1 + pair_trace_fraction) / 2, (1 - pair_trace_fraction) / 2]))
     return dict(m=m, results=results, warning="Known-u signed-oracle counterexample; wreath U is traceless, pair-only U is not.")
+
+
+def _fuse_qubit_density(state, copies, registers):
+    """Explicit XOR-relative-coordinate unitary, followed by partial trace.
+
+    Z2 is a sufficient test A: its nonidentity regular involution is X.
+    Keeping one selected coordinate and XORing it into the other selected
+    coordinates implements the general group-coordinate fusion in this case.
+    """
+    anchor = registers[0]
+    others = tuple(i for i in range(copies) if i != anchor)
+    mapped = []
+    for bits in product((0, 1), repeat=copies):
+        output = (bits[anchor],) + tuple(bits[i] ^ bits[anchor] if i in registers else bits[i] for i in others)
+        mapped.append(sum(bit << (copies - i - 1) for i, bit in enumerate(output)))
+    inverse = np.argsort(mapped)
+    changed = state[np.ix_(inverse, inverse)].reshape(2, 2 ** (copies - 1), 2, 2 ** (copies - 1))
+    return np.trace(changed, axis1=1, axis2=3)
+
+
+def _parity_effects(m, copies, instrument, known_local):
+    """Complete candidate-independent POVMs, all labels having nonempty J."""
+    size = factorial(m) ** (2 * copies)
+    identity = np.eye(size)
+    if instrument == "known_candidate":
+        # The fixed known candidate is the identity permutation, not hidden u.
+        registers = tuple(range(copies))
+        action = tensor_product(known_local for _ in registers)
+        return [(registers, sign, (identity + sign * action) / 2) for sign in (1, -1)]
+    if instrument == "basis_adaptive":
+        # A computational-basis measurement chooses BOTH J and z from B.
+        # This deliberately breaks register-permutation symmetry.
+        assignments = {}
+        local_size = factorial(m) ** 2
+        for index, digits in enumerate(product(range(local_size), repeat=copies)):
+            registers = tuple(i for i, digit in enumerate(digits) if digit % 2)
+            if not registers:
+                registers = (0,)
+            sign = 1 if sum((i + 1) * digit for i, digit in enumerate(digits)) % 3 else -1
+            assignments.setdefault((registers, sign), []).append(index)
+        effects = []
+        for (registers, sign), indices in sorted(assignments.items()):
+            diagonal = np.zeros(size)
+            diagonal[indices] = 1
+            effects.append((registers, sign, np.diag(diagonal)))
+        return effects
+    if instrument == "weighted_cancellation":
+        subsets = _subsets(copies)
+        raw_weights = np.arange(1, len(subsets) + 1, dtype=float)
+        weights = dict(zip(subsets, raw_weights / np.sum(raw_weights)))
+        effects = [(registers, sign, weights[registers] * (basis @ basis.T))
+                   for registers, sign, basis in _full_terms(m, copies)]
+        # F_w<=I because it is a convex sum of projectors.  Split the
+        # failure effect into an unbiased sign on a fixed NONEMPTY subset.
+        failure = identity - sum(effect for _, _, effect in effects)
+        effects.extend([((0,), sign, failure / 2) for sign in (1, -1)])
+        return effects
+    raise ValueError("unknown parity-game instrument")
+
+
+def parity_game_reference(m: int, copies: int, instrument="known_candidate", *, max_dimension=1600) -> dict:
+    """Exact parity-prediction interface, checked with biased sign priors.
+
+    For any traceless A involution R and pair involution U_u, the parent
+    (I+R tensor U_u)/(d_A*N^2) is a classical mixture of A-sign states
+    (I+epsilon*R)/d_A and normalized B states
+    sigma_u^epsilon=(I+epsilon*U_u)/(N^2+epsilon*N), with prior
+    (1+epsilon/N)/2.  The identity prior*sigma=(I+epsilon*U_u)/(2*N^2)
+    gives E[z prod_(i in J) epsilon_i]=sum_(J,z)z Tr(E_(J,z)U_u^J)/D.
+    After selected fusion and known sign correction, the child trace error
+    is exactly the game mistake probability, even when J depends on B.
+    Under null the signs are fair and independent of B, so output is null.
+
+    This bounded reference checks the game by normalized density matrices,
+    independently contracts the full parent expansion into actual A density
+    matrices, and implements fusion by an explicit basis permutation.  It
+    uses the abstract child group A=Z2, not a purported efficient general
+    measurement.  All three sample POVMs are complete and positive by their
+    projector/convex-complement constructions.  No branch is postselected.
+    """
+    _integer(m, "m", 2)
+    _integer(copies, "copies")
+    _integer(max_dimension, "max_dimension")
+    if m > 5 or copies > 2:
+        raise ValueError("parity-game enumeration exceeds guard")
+    order, local_size = factorial(m), factorial(m) ** 2
+    size = local_size ** copies
+    if size > max_dimension:
+        raise ValueError("parity-game density matrices exceed dimension guard")
+    hidden = hidden_involutions(m)
+    known_local = pair_involution(m, hidden[0][0])
+    effects = _parity_effects(m, copies, instrument, known_local)
+    effect_sum_error = float(np.linalg.norm(sum(effect for _, _, effect in effects) - np.eye(size), "fro"))
+    subsets = ((),) + _subsets(copies)
+    signs = tuple(product((1, -1), repeat=copies))
+    priors = [prod((1 + sign / order) / 2 for sign in epsilon) for epsilon in signs]
+    flip = np.array([[0., 1.], [1., 0.]])
+    correction = np.diag([1., -1.])
+    a_size = 2 ** copies
+    a_actions = {registers: tensor_product(flip if i in registers else np.eye(2) for i in range(copies))
+                 for registers in subsets}
+    indices = np.array(np.unravel_index(np.arange(size), (local_size,) * copies))
+    rows = np.arange(size)
+    null_child = np.zeros((2, 2))
+    null_game_error = 0.
+    for registers, sign, effect in effects:
+        probability = float(np.trace(effect)) / size
+        null_state = _fuse_qubit_density(probability * np.eye(a_size) / a_size, copies, registers)
+        null_child += null_state if sign == 1 else correction @ null_state @ correction
+        null_game_error += probability * sum(sign != prod(epsilon[i] for i in registers) for epsilon in signs) / len(signs)
+    results = []
+    for h in hidden:
+        local = pair_involution(m, h[0])
+        local_permutation = np.argmax(local, axis=0)
+        permutations = {}
+        for registers in subsets:
+            changed = indices.copy()
+            for i in registers:
+                changed[i] = local_permutation[changed[i]]
+            permutations[registers] = np.ravel_multi_index(changed, (local_size,) * copies)
+        coefficients = [[float(np.sum(effect[rows, permutations[registers]])) / size for registers in subsets]
+                        for _, _, effect in effects]
+        child = np.zeros((2, 2))
+        visibility_formula = 0.
+        for (registers, sign, _), values in zip(effects, coefficients):
+            branch = sum(value * a_actions[subset] for subset, value in zip(subsets, values)) / a_size
+            fused = _fuse_qubit_density(branch, copies, registers)
+            child += fused if sign == 1 else correction @ fused @ correction
+            visibility_formula += sign * values[subsets.index(registers)]
+        mistake, total_probability, normalization_error, min_probability = 0., 0., 0., 1.
+        for epsilon, prior in zip(signs, priors):
+            state = tensor_product((np.eye(local_size) + sign * local) / (local_size + sign * order)
+                                   for sign in epsilon)
+            normalization_error = max(normalization_error, abs(float(np.trace(state)) - 1))
+            for registers, sign, effect in effects:
+                conditional = float(np.sum(effect * state.T))
+                probability = prior * conditional
+                min_probability = min(min_probability, probability)
+                total_probability += probability
+                if sign != prod(epsilon[i] for i in registers):
+                    mistake += probability
+        target = (np.eye(2) + flip) / 2
+        trace_error = float(np.sum(np.abs(np.linalg.eigvalsh(child - target))) / 2)
+        results.append(dict(hidden=list(h[0]), game_mistake_probability=mistake,
+                            coefficient_visibility=visibility_formula,
+                            actual_child_trace_error=trace_error,
+                            game_trace_error_discrepancy=abs(mistake - trace_error),
+                            game_visibility_discrepancy=abs(1 - 2 * mistake - visibility_formula),
+                            child_formula_error=float(np.linalg.norm(child - (np.eye(2) + visibility_formula * flip) / 2, "fro")),
+                            conditional_state_normalization_error=normalization_error,
+                            outcome_normalization_error=abs(total_probability - 1),
+                            minimum_joint_probability=min_probability))
+    return dict(m=m, copies=copies, instrument=instrument, pair_tensor_dimension=size,
+                outcome_count=len(effects), distinct_subsets=len({registers for registers, _, _ in effects}),
+                prior_sign_patterns=[list(epsilon) for epsilon in signs], prior_probabilities=priors,
+                prior_normalization_error=abs(sum(priors) - 1), effect_sum_error=effect_sum_error,
+                null_child_error=float(np.linalg.norm(null_child - np.eye(2) / 2, "fro")),
+                null_game_mistake_probability=null_game_error, hidden_results=results,
+                warning="Exact interface with bounded floating-point verification; it does not supply an efficient parity-prediction instrument.")
 
 
 def main():

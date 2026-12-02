@@ -10,7 +10,8 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
-from gi_converter_barrier import (analyze, dense_reference, degree_lower_bound, signed_walsh_reference)  # noqa: E402
+from gi_converter_barrier import (analyze, dense_reference, degree_lower_bound,
+                                  parity_game_reference, signed_walsh_reference)  # noqa: E402
 
 
 @pytest.mark.parametrize("m,copies,weights", [
@@ -118,3 +119,40 @@ def test_invalid_weights_and_early_guards():
     for delta in (-0.1, 0.5, float("inf"), True):
         with pytest.raises(ValueError):
             degree_lower_bound(18, delta)
+
+
+@pytest.mark.parametrize("m,copies", [(2, 1), (2, 2), (3, 1), (3, 2)])
+@pytest.mark.parametrize("instrument", ["known_candidate", "basis_adaptive", "weighted_cancellation"])
+def test_biased_sign_game_equals_actual_converter_error(m, copies, instrument):
+    result = parity_game_reference(m, copies, instrument)
+    json.dumps(result, allow_nan=False)
+    assert result["prior_normalization_error"] < 3e-14
+    assert result["effect_sum_error"] < 3e-13
+    assert result["null_child_error"] < 3e-13
+    assert result["null_game_mistake_probability"] == pytest.approx(0.5)
+    order = factorial(m)
+    assert result["prior_probabilities"][0] == pytest.approx(((1 + 1 / order) / 2) ** copies)
+    assert result["prior_probabilities"][0] != pytest.approx(1 / 2 ** copies)
+    if instrument == "basis_adaptive" and copies == 2:
+        assert result["distinct_subsets"] == 3
+    for hidden in result["hidden_results"]:
+        assert hidden["conditional_state_normalization_error"] < 3e-13
+        assert hidden["outcome_normalization_error"] < 3e-13
+        assert hidden["minimum_joint_probability"] > -3e-13
+        assert hidden["game_trace_error_discrepancy"] < 3e-13
+        assert hidden["game_visibility_discrepancy"] < 3e-13
+        assert hidden["child_formula_error"] < 3e-13
+        if instrument == "weighted_cancellation":
+            assert hidden["coefficient_visibility"] == pytest.approx(2 / order ** 2)
+        if instrument == "known_candidate" and hidden["hidden"] == list(range(1, m + 1)):
+            assert hidden["actual_child_trace_error"] < 3e-13
+
+
+def test_parity_game_early_guards_and_invalid_instrument():
+    for m, copies in ((1, 1), (True, 1), (1000000, 1), (2, 1000000), (3, 0)):
+        with pytest.raises(ValueError):
+            parity_game_reference(m, copies)
+    with pytest.raises(ValueError, match="guard"):
+        parity_game_reference(3, 2, max_dimension=100)
+    with pytest.raises(ValueError, match="instrument"):
+        parity_game_reference(2, 1, "unknown")

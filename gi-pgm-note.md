@@ -3,6 +3,18 @@
 Research checkpoint, 1 December 2026. This is a separate investigation from
 the full-QFT theorem in `paper.tex`; that manuscript is unchanged.
 
+**Current status, 2 December 2026 (§§15–16).** The strongest derived
+constant-error bound is
+\(\exp[\tfrac12m(\log\log m-\log\log\log m)+O(m)]\)
+coherent gates, with \(\exp(O(\log^3m))\) supplied states and
+retained qubits, for the specified order-two promise. A state-only
+reduction extends decision to recovery of the hidden permutation.
+The local converter still costs \(b!\); \(\exp(O(m))\) remains
+open. The new bounds and restricted-interface obstructions have internal
+checks, not external peer review or a novelty certificate.
+
+The following summaries record earlier checkpoints, not current best bounds.
+
 Follow-up checkpoint: Sections 8–10 give an explicit decision circuit with
 \(O(\sqrt{m!}\log(1/\epsilon))\) ideal candidate-stack calls, without
 a minimum-positive-eigenvalue assumption. They also audit a different,
@@ -28,7 +40,7 @@ It also identifies a quantitative obstruction to the naive balanced-product
 construction. **No non-factorial coset-state decoder has been established
 in this checkpoint; the proved runtime remains that of Section 12.**
 
-## Outcome
+## Original PGM outcome
 
 The pretty-good measurement (PGM) is informative with polynomially many
 mixed coset states. However, the direct candidate-projector construction
@@ -2342,7 +2354,7 @@ across the two checkpoints in this pass. All 11 saved source fingerprints,
 large integer parameters, and exact telescoping products were checked
 separately. The user's unrelated `tmp/` directory was not modified.
 
-## 16. Reducing the converter cost: a sharper bound and two interface barriers
+## 16. A sharper global bound and converter-cost barriers
 
 **Status.** The local nonabelian converter still costs \(\Theta(b!)\)
 uses of its cancellation test. This pass does **not** remove that cost or
@@ -2557,6 +2569,154 @@ local charge and the multiplicative square-root-index lifting charge.
 It tells us to change one of those operations, rather than continue tuning
 the split schedule in hopes of reaching \(\exp(O(m))\).
 
+The conservative integer schedule is a proof witness, not necessarily the
+best finite-size choice. For example, at \(m=64\), the natural logarithms
+of the stripped additive costs are approximately 71.64 for the old schedule,
+72.05 for this witness, and 57.52 for a dynamic program optimizing all split
+choices. These omit polynomial and implementation costs; they are **not
+elementary gate estimates**. One can choose the cheaper of two complete
+schedules without affecting the asymptotic upper bound.
+
+### 16.4 Decision can recover the shift, but not at a spectator-independent cost
+
+There is a useful positive reduction. For the **bare** \(S_m\) promise,
+the current decision algorithm also recovers \(s\) with polynomial
+overhead. At degree \(j\), use the \(j\) left cosets of the point
+stabilizer \(S_{j-1}\). For each representative \(t\), the known
+conjugation changes \(h_s\) to \(h_{t^{-1}s}\); the restriction
+channel of §13 gives a hidden \(S_{j-1}\) state exactly when
+\(t^{-1}s\in S_{j-1}\), and a null state otherwise.
+
+Exactly one test is positive under the hidden promise. Retain its
+representative and continue down the stabilizer chain, applying the known
+accumulated conjugations to fresh original input blocks. Reconstruct the
+permutation from those representatives. There are \(O(m^2)\) tests;
+boosting their individual errors to \(O(\epsilon/m^2)\) controls the
+total failure probability. The null case is detected when no coset accepts.
+Fresh inputs, branch records, and discarded restriction labels can all be
+retained in a reversible dilation. Thus the new asymptotic gate and
+quasipolynomial sample bounds apply to recovering \(s\), not only
+to decision.
+
+The analogous decision/search reduction for hiding-function access is
+known: Fenner and Zhang [18, Theorem 4.6] use a stabilizer chain. Here the
+additional justification is that §13 supplies the needed restriction from
+the **given mixed states**, without querying a hiding function. We are
+not claiming a new general decision/search equivalence.
+
+For a quotient converter, however, the same procedure must test cosets of
+\(A\times S_{j-1}\). The unknown \(A\) factor remains present.
+With \(A=S_a\), one may embed this subgroup into
+\(S_{a+j-1}\), append fresh uniformly mixed coset coordinates, and
+run the larger decision algorithm. Embedding a subgroup coset state this
+way gives the corresponding ambient-group coset state; it is the reverse
+of restriction on the in-subgroup promise.
+
+Recovering \(u\) therefore gives a valid converter of cost at most
+\(\operatorname{poly}(a,b,\log(1/\epsilon))F(a+b-1)\), using a
+polynomial factor times the corresponding supplied-state count. Once a
+guess for \(u\) has been obtained from training states, untwist it on
+one **fresh** parent and trace the ordinary \(B\) coordinates. A correct
+guess produces \(\rho_s^A\); a wrong guess produces \(\tau_A\);
+null inputs remain null for every guess. Recovery error therefore bounds
+conversion error. This is an actual reduction, but it calls a nearly
+full-size decision problem, not a local \(S_b\) problem. Substituting
+it for the \(b!\) term would not establish a faster closed recurrence.
+
+### 16.5 A concrete stronger interface: predict an unknown sign parity
+
+The needed operation can be stated without referring to a combined-span
+inverse or a PGM. This equivalence applies to **B-only instruments followed
+by selected A fusion and a known sign correction**; more general converters
+may use other operations.
+
+Take \(b\ge2\); the factor \(S_1\) needs no conversion.
+Mathematically diagonalize the unknown involution \(R_A(h_s)\). We
+do not assume the circuit can perform this diagonalization. In one parent
+state its eigen-sign \(\varepsilon\in\{\pm1\}\) has probability
+and conditional \(B\) state
+
+\[
+ \Pr(\varepsilon)=\frac{1+\varepsilon/N}{2},\qquad
+ \sigma_u^\varepsilon=
+       \frac{I+\varepsilon U_u}{N^2+\varepsilon N}.
+ \tag{signed-parity-input}
+\]
+
+The signs of independent parents are independent with these probabilities.
+The denominator and the small sign bias matter: the pair operator \(U_u\)
+has trace \(N\), whereas the full wreath involution is traceless.
+
+Give a \(B\)-only instrument these \(t\) signed states, without
+revealing \(u\) or the signs. Ask it to return a nonempty subset
+\(J\) and a sign \(z\) predicting
+\(\prod_{i\in J}\varepsilon_i\). Conditional \(A\) states
+are the normalized signed coset states
+\((I+\varepsilon_iR_A(h_s))/d_A\). Selected fusion multiplies
+their signs. Consequently the final child visibility is
+
+\[
+ v=\mathbb E\!\left[z\prod_{i\in J}\varepsilon_i\right],
+ \qquad
+ D_{\rm tr}(\rho_{\rm output},\rho_s^A)
+       =\frac{1-v}{2}
+       =\Pr\!\left[z\ne\prod_{i\in J}\varepsilon_i\right].
+ \tag{parity-conversion-equivalence}
+\]
+
+This identity permits an adaptive, data-dependent choice of \(J\).
+On null inputs the signs are unbiased and independent of every \(B\)
+outcome, so any such nonempty-parity instrument preserves null exactly.
+Failures can be made part of this interface by returning a fixed nonempty
+subset and a fresh unbiased correction sign; this also outputs null.
+
+Ordinary decision on the bare \(B\wr\mathbb Z_2\) family receives
+the shared flip register as well. In the active coordinates its
+\(X\)-basis outcome reveals the sign used in
+\((\mathrm{signed\text{-}parity\text{-}input})\). A successful
+distinguisher with that sign register does not automatically give parity
+readout **without** it. Likewise, Fourier-transforming a decision circuit's
+sign control does not justify replacing a linear Fourier coefficient by a
+measurement effect. For a traceless involution \(V\), the ideal effects
+\(E_\pm=(I\pm V)/2\) have Walsh coefficient \(K_1=V/2\),
+so \(\operatorname{Tr}(K_1V)/d=1/2\). Measuring that coefficient's
+branch instead gives \(K_1^\dagger K_1=I/4\), whose correlation
+with \(V\) is zero. This counterexample invalidates that particular
+shortcut, not every interference-based reduction.
+
+**Next algorithmic target.** Implement this unknown-sign parity instrument
+for \(B=S_b\) with \(\exp(O(b))\operatorname{poly}(\log(1/\delta))\)
+gates and a controlled sample count. With polynomially many input states
+in \(b,\log(1/\delta)\), the balanced recursion of §13 would give
+\(\exp(O(m))\). Even an \(\exp(O(b))\) sample bound may be
+compatible with that gate target, but must be included in the recurrence
+and workspace accounting. No such instrument is constructed here.
+
+### 16.6 Validation and limits of this checkpoint
+
+The new reference programs independently compare weighted cancellation
+stacks in complete Fourier blocks with full coordinate-space projectors;
+verify actual signed-state probabilities and the linear-versus-quadratic
+Walsh counterexample; exhaust point-stabilizer recovery on bounded degrees;
+check correct and incorrect untwisting on dense parent states; and verify
+the weak-marginal information identity. The split optimizer checks exact
+telescoping products and compares its dynamic program against exhaustive
+small split paths.
+
+These are bounded classical checks of the algebra and resource accounting,
+not a compiled large-instance converter or decision circuit. The new
+asymptotic theorem and restricted obstructions have independent internal
+proof checks; external review and a broader novelty review remain necessary.
+This is AI-assisted exploratory research. The QFT manuscript is unchanged.
+
+The reproducibility record is `data/gi_converter_progress_audit.json`,
+generated by `experiments/gi_converter_progress_audit.py`. Its 33 numerical
+cases were run twice with identical results. The full suite passes
+**1,921 tests**, including 115 new tests across this pass's two checkpoints.
+The record also includes 14 source fingerprints, exact large-integer
+necessary bounds, and finite-size split comparisons. The user's unrelated
+`tmp/` directory was not modified.
+
 ## Sources
 
 1. Beigi and König, *Simplified instantaneous non-local quantum computation
@@ -2617,3 +2777,6 @@ the split schedule in hopes of reaching \(\exp(O(m))\).
 17. Imran and Ivanyos, *Zero sum subsequences and hidden subgroups*,
     Quantum Information Processing 23, 14 (2024), §2.4 and Lemma 2.
     https://doi.org/10.1007/s11128-023-04228-2
+18. Fenner and Zhang, *The central nature of the Hidden Subgroup problem*,
+    Theorem 4.6, stabilizer-chain decision/search reduction with
+    hiding-function access. https://arxiv.org/pdf/cs/0610086
