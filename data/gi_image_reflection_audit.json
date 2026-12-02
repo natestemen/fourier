@@ -1,0 +1,1731 @@
+{
+  "experiment": "intermediate_image_reflections_and_commuting_batches",
+  "audit_date": "2026-12-02",
+  "base_commit": "668630d7350375ccd5e066f50c43226f97deaa7c",
+  "reproduction_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/python experiments/gi_binary_fiber_reflection.py --audit",
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.4.2",
+    "scipy": "1.17.0",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "source_sha256": {
+    "experiments/gi_binary_fiber_reflection.py": "ac3d3831ee8a517a3b3db41c2e3689329f15f61c91cc3086bb007d318c0f6c46",
+    "experiments/gi_image_reflection_probe.py": "b23bfe578907e71f8dd34c1b2d492904817c9d91e3e6eadc85c52961448b9aae",
+    "experiments/gi_relative_coordinates.py": "826963390ceddb39708cd98ca1f2bce916ab8f25de4a793a9f3f9aff5abba608",
+    "experiments/gi_decision_amplification.py": "bf4ac02b8f06e76f3d8c0a874449041356d16b4ca824b138a20d6f15d490abeb",
+    "experiments/gi_pgm_probe.py": "f0a10c422cf4e633bdc9179c21d1266f906909fe8bd388ee685aa5c211fd8b8b",
+    "experiments/alternative_qft_probe.py": "9624cfbbca773bef21fbe092176c501b201e76cf450865945d9f5fd382337783",
+    "tests/test_gi_binary_fiber_reflection.py": "db04faf0c2c2b59000b75277bfeebe7c710d91bd99244ee8f1c5aedb3480e3b5",
+    "tests/test_gi_image_reflection_probe.py": "e5d418342b186b36b214b90669345d3f2b96f6790cca9e01cb1e82601644bd05"
+  },
+  "two_runs_identical": true,
+  "parameters": [
+    {
+      "m": 3,
+      "candidate_count": 6,
+      "target_error_per_hypothesis": 0.1,
+      "fresh_blocks": 25,
+      "copies_per_block": 11,
+      "total_coset_states": 275,
+      "random_schedule_length": 4,
+      "max_stack_unitary_calls": 175,
+      "nontrivial_trial_acceptance_lower_bound": 0.09375,
+      "false_negative_upper_bound": 0.08534940335526091,
+      "false_positive_upper_bound": 0.0732421875,
+      "interpretation": "Polynomial-cost batch primitives, not single-candidate calls; still factorial-time overall.",
+      "subgroup_order": 2,
+      "candidate_batches": 3,
+      "ideal_leading_call_reduction": 1.4142135623730951
+    },
+    {
+      "m": 3,
+      "candidate_count": 6,
+      "target_error_per_hypothesis": 0.000001,
+      "fresh_blocks": 148,
+      "copies_per_block": 30,
+      "total_coset_states": 4440,
+      "random_schedule_length": 4,
+      "max_stack_unitary_calls": 1036,
+      "nontrivial_trial_acceptance_lower_bound": 0.09375,
+      "false_negative_upper_bound": 4.70659574338218e-7,
+      "false_positive_upper_bound": 8.270144462585449e-7,
+      "interpretation": "Polynomial-cost batch primitives, not single-candidate calls; still factorial-time overall.",
+      "subgroup_order": 2,
+      "candidate_batches": 3,
+      "ideal_leading_call_reduction": 1.4142135623730951
+    },
+    {
+      "m": 10,
+      "candidate_count": 3628800,
+      "target_error_per_hypothesis": 0.1,
+      "fresh_blocks": 25,
+      "copies_per_block": 30,
+      "total_coset_states": 750,
+      "random_schedule_length": 674,
+      "max_stack_unitary_calls": 33675,
+      "nontrivial_trial_acceptance_lower_bound": 0.09375,
+      "false_negative_upper_bound": 0.08534940335526091,
+      "false_positive_upper_bound": 0.08448958396911621,
+      "interpretation": "Polynomial-cost batch primitives, not single-candidate calls; still factorial-time overall.",
+      "subgroup_order": 32,
+      "candidate_batches": 113400,
+      "ideal_leading_call_reduction": 5.656854249492381
+    },
+    {
+      "m": 10,
+      "candidate_count": 3628800,
+      "target_error_per_hypothesis": 0.000001,
+      "fresh_blocks": 148,
+      "copies_per_block": 49,
+      "total_coset_states": 7252,
+      "random_schedule_length": 674,
+      "max_stack_unitary_calls": 199356,
+      "nontrivial_trial_acceptance_lower_bound": 0.09375,
+      "false_negative_upper_bound": 4.70659574338218e-7,
+      "false_positive_upper_bound": 9.54014467424713e-7,
+      "interpretation": "Polynomial-cost batch primitives, not single-candidate calls; still factorial-time overall.",
+      "subgroup_order": 32,
+      "candidate_batches": 113400,
+      "ideal_leading_call_reduction": 5.656854249492381
+    },
+    {
+      "m": 20,
+      "candidate_count": 2432902008176640000,
+      "target_error_per_hypothesis": 0.1,
+      "fresh_blocks": 25,
+      "copies_per_block": 70,
+      "total_coset_states": 1750,
+      "random_schedule_length": 97486017,
+      "max_stack_unitary_calls": 4874300825,
+      "nontrivial_trial_acceptance_lower_bound": 0.09375,
+      "false_negative_upper_bound": 0.08534940335526091,
+      "false_positive_upper_bound": 0.05151870395916913,
+      "interpretation": "Polynomial-cost batch primitives, not single-candidate calls; still factorial-time overall.",
+      "subgroup_order": 1024,
+      "candidate_batches": 2375880867360000,
+      "ideal_leading_call_reduction": 32
+    },
+    {
+      "m": 20,
+      "candidate_count": 2432902008176640000,
+      "target_error_per_hypothesis": 0.000001,
+      "fresh_blocks": 148,
+      "copies_per_block": 89,
+      "total_coset_states": 13172,
+      "random_schedule_length": 97486017,
+      "max_stack_unitary_calls": 28855860884,
+      "nontrivial_trial_acceptance_lower_bound": 0.09375,
+      "false_negative_upper_bound": 4.70659574338218e-7,
+      "false_positive_upper_bound": 5.817236469998956e-7,
+      "interpretation": "Polynomial-cost batch primitives, not single-candidate calls; still factorial-time overall.",
+      "subgroup_order": 1024,
+      "candidate_batches": 2375880867360000,
+      "ideal_leading_call_reduction": 32
+    },
+    {
+      "m": 50,
+      "candidate_count": 3.0414093201713376e+64,
+      "target_error_per_hypothesis": 0.1,
+      "fresh_blocks": 25,
+      "copies_per_block": 223,
+      "total_coset_states": 5575,
+      "random_schedule_length": 6.021330785555214e+28,
+      "max_stack_unitary_calls": 3.010665392777607e+30,
+      "nontrivial_trial_acceptance_lower_bound": 0.09375,
+      "false_negative_upper_bound": 0.08534940335526091,
+      "false_positive_upper_bound": 0.05640607078568788,
+      "interpretation": "Polynomial-cost batch primitives, not single-candidate calls; still factorial-time overall.",
+      "subgroup_order": 33554432,
+      "candidate_batches": 9.064106107268743e+56,
+      "ideal_leading_call_reduction": 5792.618751480198
+    },
+    {
+      "m": 50,
+      "candidate_count": 3.0414093201713376e+64,
+      "target_error_per_hypothesis": 0.000001,
+      "fresh_blocks": 148,
+      "copies_per_block": 242,
+      "total_coset_states": 35816,
+      "random_schedule_length": 6.021330785555214e+28,
+      "max_stack_unitary_calls": 1.7823139125243434e+31,
+      "nontrivial_trial_acceptance_lower_bound": 0.09375,
+      "false_negative_upper_bound": 4.70659574338218e-7,
+      "false_positive_upper_bound": 6.369093686128086e-7,
+      "interpretation": "Polynomial-cost batch primitives, not single-candidate calls; still factorial-time overall.",
+      "subgroup_order": 33554432,
+      "candidate_batches": 9.064106107268743e+56,
+      "ideal_leading_call_reduction": 5792.618751480198
+    }
+  ],
+  "binary_images": [
+    {
+      "bits": 1,
+      "copies": 1,
+      "character": 0,
+      "domain_dimension": 4,
+      "output_dimension": 4,
+      "image_rank": 3,
+      "rank_from_spectrum": 3,
+      "fiber_projector_error": 5.269345079992236e-16,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 6.661338147750939e-16,
+      "smallest_positive_eigenvalue": 1,
+      "gram_defect": 0.4999999999999998,
+      "gram_defect_formula": 0.5,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 1,
+      "copies": 1,
+      "character": 1,
+      "domain_dimension": 4,
+      "output_dimension": 4,
+      "image_rank": 3,
+      "rank_from_spectrum": 3,
+      "fiber_projector_error": 5.269345079992236e-16,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 6.661338147750939e-16,
+      "smallest_positive_eigenvalue": 1,
+      "gram_defect": 0.4999999999999998,
+      "gram_defect_formula": 0.5,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 1,
+      "copies": 2,
+      "character": 0,
+      "domain_dimension": 16,
+      "output_dimension": 32,
+      "image_rank": 14,
+      "rank_from_spectrum": 14,
+      "fiber_projector_error": 3.2702105141084182e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 8.881784197001252e-16,
+      "smallest_positive_eigenvalue": 1,
+      "gram_defect": 0.25,
+      "gram_defect_formula": 0.25,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 1,
+      "copies": 2,
+      "character": 1,
+      "domain_dimension": 16,
+      "output_dimension": 32,
+      "image_rank": 14,
+      "rank_from_spectrum": 14,
+      "fiber_projector_error": 3.327825441424686e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 8.881784197001252e-16,
+      "smallest_positive_eigenvalue": 1,
+      "gram_defect": 0.25,
+      "gram_defect_formula": 0.25,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 1,
+      "copies": 3,
+      "character": 0,
+      "domain_dimension": 64,
+      "output_dimension": 256,
+      "image_rank": 60,
+      "rank_from_spectrum": 60,
+      "fiber_projector_error": 9.703826334307185e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 1.2212453270876722e-15,
+      "smallest_positive_eigenvalue": 1,
+      "gram_defect": 0.12499999999999994,
+      "gram_defect_formula": 0.125,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 1,
+      "copies": 3,
+      "character": 1,
+      "domain_dimension": 64,
+      "output_dimension": 256,
+      "image_rank": 60,
+      "rank_from_spectrum": 60,
+      "fiber_projector_error": 9.703826334307185e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 1.2212453270876722e-15,
+      "smallest_positive_eigenvalue": 1,
+      "gram_defect": 0.12499999999999994,
+      "gram_defect_formula": 0.125,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 2,
+      "copies": 1,
+      "character": 0,
+      "domain_dimension": 16,
+      "output_dimension": 8,
+      "image_rank": 7,
+      "rank_from_spectrum": 7,
+      "fiber_projector_error": 1.1372590971952031e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 1.9984014443252818e-15,
+      "smallest_positive_eigenvalue": 2,
+      "gram_defect": 1.4999999999999996,
+      "gram_defect_formula": 1.5,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 2,
+      "copies": 1,
+      "character": 1,
+      "domain_dimension": 16,
+      "output_dimension": 8,
+      "image_rank": 7,
+      "rank_from_spectrum": 7,
+      "fiber_projector_error": 1.1372590971952031e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 1.9984014443252818e-15,
+      "smallest_positive_eigenvalue": 2,
+      "gram_defect": 1.4999999999999996,
+      "gram_defect_formula": 1.5,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 2,
+      "copies": 1,
+      "character": 2,
+      "domain_dimension": 16,
+      "output_dimension": 8,
+      "image_rank": 7,
+      "rank_from_spectrum": 7,
+      "fiber_projector_error": 1.1372590971952031e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 1.9984014443252818e-15,
+      "smallest_positive_eigenvalue": 2,
+      "gram_defect": 1.4999999999999996,
+      "gram_defect_formula": 1.5,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 2,
+      "copies": 1,
+      "character": 3,
+      "domain_dimension": 16,
+      "output_dimension": 8,
+      "image_rank": 7,
+      "rank_from_spectrum": 7,
+      "fiber_projector_error": 1.1372590971952031e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 1.9984014443252818e-15,
+      "smallest_positive_eigenvalue": 2,
+      "gram_defect": 1.4999999999999996,
+      "gram_defect_formula": 1.5,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 2,
+      "copies": 2,
+      "character": 0,
+      "domain_dimension": 256,
+      "output_dimension": 256,
+      "image_rank": 172,
+      "rank_from_spectrum": 172,
+      "fiber_projector_error": 2.5084814434873496e-14,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 2.220446049250313e-15,
+      "smallest_positive_eigenvalue": 1,
+      "gram_defect": 0.75,
+      "gram_defect_formula": 0.75,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 2,
+      "copies": 2,
+      "character": 1,
+      "domain_dimension": 256,
+      "output_dimension": 256,
+      "image_rank": 172,
+      "rank_from_spectrum": 172,
+      "fiber_projector_error": 2.5084814434873496e-14,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 2.220446049250313e-15,
+      "smallest_positive_eigenvalue": 1,
+      "gram_defect": 0.75,
+      "gram_defect_formula": 0.75,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 2,
+      "copies": 2,
+      "character": 2,
+      "domain_dimension": 256,
+      "output_dimension": 256,
+      "image_rank": 172,
+      "rank_from_spectrum": 172,
+      "fiber_projector_error": 2.5084814434873496e-14,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 2.220446049250313e-15,
+      "smallest_positive_eigenvalue": 1,
+      "gram_defect": 0.75,
+      "gram_defect_formula": 0.75,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 2,
+      "copies": 2,
+      "character": 3,
+      "domain_dimension": 256,
+      "output_dimension": 256,
+      "image_rank": 172,
+      "rank_from_spectrum": 172,
+      "fiber_projector_error": 2.5084814434873496e-14,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 2.220446049250313e-15,
+      "smallest_positive_eigenvalue": 1,
+      "gram_defect": 0.75,
+      "gram_defect_formula": 0.75,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 3,
+      "copies": 1,
+      "character": 0,
+      "domain_dimension": 64,
+      "output_dimension": 16,
+      "image_rank": 15,
+      "rank_from_spectrum": 15,
+      "fiber_projector_error": 2.1702948582603538e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 4.440892098500626e-15,
+      "smallest_positive_eigenvalue": 4,
+      "gram_defect": 3.4999999999999987,
+      "gram_defect_formula": 3.5,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 3,
+      "copies": 1,
+      "character": 1,
+      "domain_dimension": 64,
+      "output_dimension": 16,
+      "image_rank": 15,
+      "rank_from_spectrum": 15,
+      "fiber_projector_error": 2.1702948582603534e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 4.440892098500626e-15,
+      "smallest_positive_eigenvalue": 4,
+      "gram_defect": 3.4999999999999987,
+      "gram_defect_formula": 3.5,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 3,
+      "copies": 1,
+      "character": 2,
+      "domain_dimension": 64,
+      "output_dimension": 16,
+      "image_rank": 15,
+      "rank_from_spectrum": 15,
+      "fiber_projector_error": 2.1702948582603538e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 4.440892098500626e-15,
+      "smallest_positive_eigenvalue": 4,
+      "gram_defect": 3.4999999999999987,
+      "gram_defect_formula": 3.5,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 3,
+      "copies": 1,
+      "character": 3,
+      "domain_dimension": 64,
+      "output_dimension": 16,
+      "image_rank": 15,
+      "rank_from_spectrum": 15,
+      "fiber_projector_error": 2.1702948582603538e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 4.440892098500626e-15,
+      "smallest_positive_eigenvalue": 4,
+      "gram_defect": 3.4999999999999987,
+      "gram_defect_formula": 3.5,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 3,
+      "copies": 1,
+      "character": 4,
+      "domain_dimension": 64,
+      "output_dimension": 16,
+      "image_rank": 15,
+      "rank_from_spectrum": 15,
+      "fiber_projector_error": 2.1702948582603538e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 4.440892098500626e-15,
+      "smallest_positive_eigenvalue": 4,
+      "gram_defect": 3.4999999999999987,
+      "gram_defect_formula": 3.5,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 3,
+      "copies": 1,
+      "character": 5,
+      "domain_dimension": 64,
+      "output_dimension": 16,
+      "image_rank": 15,
+      "rank_from_spectrum": 15,
+      "fiber_projector_error": 2.1702948582603538e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 4.440892098500626e-15,
+      "smallest_positive_eigenvalue": 4,
+      "gram_defect": 3.4999999999999987,
+      "gram_defect_formula": 3.5,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 3,
+      "copies": 1,
+      "character": 6,
+      "domain_dimension": 64,
+      "output_dimension": 16,
+      "image_rank": 15,
+      "rank_from_spectrum": 15,
+      "fiber_projector_error": 2.1702948582603534e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 4.440892098500626e-15,
+      "smallest_positive_eigenvalue": 4,
+      "gram_defect": 3.4999999999999987,
+      "gram_defect_formula": 3.5,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    },
+    {
+      "bits": 3,
+      "copies": 1,
+      "character": 7,
+      "domain_dimension": 64,
+      "output_dimension": 16,
+      "image_rank": 15,
+      "rank_from_spectrum": 15,
+      "fiber_projector_error": 2.1702948582603534e-15,
+      "reflection_square_error": 0,
+      "positive_spectrum_error": 4.440892098500626e-15,
+      "smallest_positive_eigenvalue": 4,
+      "gram_defect": 3.4999999999999987,
+      "gram_defect_formula": 3.5,
+      "warning": "Dense verifier; affine-fiber circuit specified analytically, not compiled here."
+    }
+  ],
+  "batches": [
+    {
+      "m": 1,
+      "copies": 2,
+      "ambient_dimension": 4,
+      "subgroup_order": 1,
+      "candidate_batches": 1,
+      "binary_support_projector_error": 4.440892098500626e-16,
+      "batch_conjugacy_error": 4.440892098500626e-16,
+      "batch_rank": 1,
+      "original_rank": 1,
+      "frame_minus_batches_min_eigenvalue": -3.758354474310532e-32,
+      "normalized_trace_defect": 4.440892098500626e-16,
+      "trace_defect_upper_bound": 0,
+      "low_spectral_hidden_weight": 2.5422275265911513e-32,
+      "low_weight_upper_bound": 0.25,
+      "null_acceptance": 0.24999999999999967,
+      "hidden_acceptance_min": 0.9999999999999983,
+      "hidden_acceptance_max": 0.9999999999999983,
+      "support_fraction": 0.25,
+      "warning": "Dense small-case check, no improved general GI complexity or novelty claim."
+    },
+    {
+      "m": 2,
+      "copies": 1,
+      "ambient_dimension": 8,
+      "subgroup_order": 2,
+      "candidate_batches": 1,
+      "binary_support_projector_error": 8.710576373958407e-16,
+      "batch_conjugacy_error": 8.710576373958407e-16,
+      "batch_rank": 6,
+      "original_rank": 6,
+      "frame_minus_batches_min_eigenvalue": -1.3092099253118693e-16,
+      "normalized_trace_defect": 0.2500000000000001,
+      "trace_defect_upper_bound": 0.25,
+      "low_spectral_hidden_weight": 6.532050654039382e-18,
+      "low_weight_upper_bound": 0.25,
+      "null_acceptance": 0.7499999999999992,
+      "hidden_acceptance_min": 0.9999999999999987,
+      "hidden_acceptance_max": 0.9999999999999989,
+      "support_fraction": 0.75,
+      "warning": "Dense small-case check, no improved general GI complexity or novelty claim."
+    },
+    {
+      "m": 2,
+      "copies": 2,
+      "ambient_dimension": 64,
+      "subgroup_order": 2,
+      "candidate_batches": 1,
+      "binary_support_projector_error": 5.1803540565248886e-15,
+      "batch_conjugacy_error": 5.1803540565248886e-15,
+      "batch_rank": 28,
+      "original_rank": 28,
+      "frame_minus_batches_min_eigenvalue": -3.339592203192146e-16,
+      "normalized_trace_defect": 0.1250000000000001,
+      "trace_defect_upper_bound": 0.125,
+      "low_spectral_hidden_weight": -6.42743589510482e-20,
+      "low_weight_upper_bound": 0.25,
+      "null_acceptance": 0.43749999999999944,
+      "hidden_acceptance_min": 0.9999999999999983,
+      "hidden_acceptance_max": 0.9999999999999987,
+      "support_fraction": 0.4375,
+      "warning": "Dense small-case check, no improved general GI complexity or novelty claim."
+    },
+    {
+      "m": 2,
+      "copies": 3,
+      "ambient_dimension": 512,
+      "subgroup_order": 2,
+      "candidate_batches": 1,
+      "binary_support_projector_error": 1.463194812268576e-14,
+      "batch_conjugacy_error": 1.463194812268576e-14,
+      "batch_rank": 120,
+      "original_rank": 120,
+      "frame_minus_batches_min_eigenvalue": -5.41854214398738e-16,
+      "normalized_trace_defect": 0.06250000000000011,
+      "trace_defect_upper_bound": 0.0625,
+      "low_spectral_hidden_weight": -3.482235999459487e-19,
+      "low_weight_upper_bound": 0.25,
+      "null_acceptance": 0.23437499999999983,
+      "hidden_acceptance_min": 0.9999999999999994,
+      "hidden_acceptance_max": 0.9999999999999996,
+      "support_fraction": 0.234375,
+      "warning": "Dense small-case check, no improved general GI complexity or novelty claim."
+    },
+    {
+      "m": 3,
+      "copies": 1,
+      "ambient_dimension": 72,
+      "subgroup_order": 2,
+      "candidate_batches": 3,
+      "binary_support_projector_error": 7.680937221571227e-15,
+      "batch_conjugacy_error": 8.878668316302968e-15,
+      "batch_rank": 70,
+      "original_rank": 70,
+      "frame_minus_batches_min_eigenvalue": -7.908430092123887e-16,
+      "normalized_trace_defect": 0.2500000000000001,
+      "trace_defect_upper_bound": 0.25,
+      "low_spectral_hidden_weight": 1.908309463740095e-19,
+      "low_weight_upper_bound": 0.25,
+      "null_acceptance": 0.7291666666666642,
+      "hidden_acceptance_min": 0.8124999999999967,
+      "hidden_acceptance_max": 0.8124999999999969,
+      "support_fraction": 0.9722222222222222,
+      "warning": "Dense small-case check, no improved general GI complexity or novelty claim."
+    },
+    {
+      "m": 4,
+      "copies": 1,
+      "ambient_dimension": 1152,
+      "subgroup_order": 4,
+      "candidate_batches": 6,
+      "binary_support_projector_error": 7.479173457114089e-14,
+      "batch_conjugacy_error": 9.700107551347717e-14,
+      "batch_rank": 1150,
+      "original_rank": 1150,
+      "frame_minus_batches_min_eigenvalue": -1.787046253394235e-15,
+      "normalized_trace_defect": 0.5625000000000001,
+      "trace_defect_upper_bound": 0.75,
+      "low_spectral_hidden_weight": -1.259130820316139e-19,
+      "low_weight_upper_bound": 0.25,
+      "null_acceptance": 0.8151348879743858,
+      "hidden_acceptance_min": 0.8401901386983599,
+      "hidden_acceptance_max": 0.84019013869836,
+      "support_fraction": 0.9982638888888888,
+      "warning": "Dense small-case check, no improved general GI complexity or novelty claim."
+    }
+  ],
+  "subgroup_images": [
+    {
+      "m": 1,
+      "copies": 2,
+      "shape": [
+        1
+      ],
+      "normal_forms": [
+        {
+          "subgroup_degree": 1,
+          "subgroup_order": 1,
+          "rows": 4,
+          "columns": 1,
+          "spectator_coset_tuples": 1,
+          "restriction_branches": [
+            {
+              "shape": [
+                1
+              ],
+              "suffix": [],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 1,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 0,
+          "singular_spectrum_error": 0,
+          "projector_idempotence_error": 0,
+          "gram_mean_squared_defect": 0,
+          "gram_defect_formula": 0,
+          "min_positive_singular_value": 1,
+          "max_singular_value": 1
+        }
+      ],
+      "stages": [],
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense floating-point checks only; normal-form reduction is not a general efficient subgroup-image reflector."
+    },
+    {
+      "m": 2,
+      "copies": 1,
+      "shape": [
+        2
+      ],
+      "normal_forms": [
+        {
+          "subgroup_degree": 1,
+          "subgroup_order": 1,
+          "rows": 8,
+          "columns": 4,
+          "spectator_coset_tuples": 4,
+          "restriction_branches": [
+            {
+              "shape": [
+                1
+              ],
+              "suffix": [
+                1
+              ],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 4,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 7.343015162714698e-16,
+          "singular_spectrum_error": 1.1102230246251565e-16,
+          "projector_idempotence_error": 5.617039717573766e-16,
+          "gram_mean_squared_defect": 4.930380657631324e-32,
+          "gram_defect_formula": 0,
+          "min_positive_singular_value": 0.9999999999999999,
+          "max_singular_value": 1
+        },
+        {
+          "subgroup_degree": 2,
+          "subgroup_order": 2,
+          "rows": 4,
+          "columns": 4,
+          "spectator_coset_tuples": 1,
+          "restriction_branches": [
+            {
+              "shape": [
+                2
+              ],
+              "suffix": [],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 3,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 0,
+          "singular_spectrum_error": 0,
+          "projector_idempotence_error": 3.925231146709438e-16,
+          "gram_mean_squared_defect": 0.4999999999999998,
+          "gram_defect_formula": 0.5,
+          "min_positive_singular_value": 0.9999999999999998,
+          "max_singular_value": 1.414213562373095
+        }
+      ],
+      "stages": [
+        {
+          "stage": 2,
+          "previous_rows": 8,
+          "following_rows": 4,
+          "previous_image_rank": 4,
+          "commutator_observable": "F_j=E_j^dagger E_j/j",
+          "stage_identity_error": 0,
+          "merge_coisometry_error": 0,
+          "flag_projector_error": 0,
+          "previous_gram_mean_squared_defect": 4.930380657631324e-32,
+          "commutator_operator_norm": 0.5000000000000001,
+          "unnormalized_gram_commutator_operator_norm": 1.0000000000000002,
+          "commutator_frobenius_norm": 1,
+          "invariant_leakage_operator_norm": 0.5000000000000001,
+          "invariant_leakage_frobenius_norm": 0.7071067811865477,
+          "flag_reflection_leakage_operator_norm": 1
+        }
+      ],
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense floating-point checks only; normal-form reduction is not a general efficient subgroup-image reflector."
+    },
+    {
+      "m": 2,
+      "copies": 1,
+      "shape": [
+        1,
+        1
+      ],
+      "normal_forms": [
+        {
+          "subgroup_degree": 1,
+          "subgroup_order": 1,
+          "rows": 8,
+          "columns": 4,
+          "spectator_coset_tuples": 4,
+          "restriction_branches": [
+            {
+              "shape": [
+                1
+              ],
+              "suffix": [
+                2
+              ],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 4,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 7.343015162714698e-16,
+          "singular_spectrum_error": 1.1102230246251565e-16,
+          "projector_idempotence_error": 5.617039717573766e-16,
+          "gram_mean_squared_defect": 4.930380657631324e-32,
+          "gram_defect_formula": 0,
+          "min_positive_singular_value": 0.9999999999999999,
+          "max_singular_value": 1
+        },
+        {
+          "subgroup_degree": 2,
+          "subgroup_order": 2,
+          "rows": 4,
+          "columns": 4,
+          "spectator_coset_tuples": 1,
+          "restriction_branches": [
+            {
+              "shape": [
+                1,
+                1
+              ],
+              "suffix": [],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 3,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 0,
+          "singular_spectrum_error": 0,
+          "projector_idempotence_error": 3.925231146709438e-16,
+          "gram_mean_squared_defect": 0.4999999999999998,
+          "gram_defect_formula": 0.5,
+          "min_positive_singular_value": 0.9999999999999998,
+          "max_singular_value": 1.414213562373095
+        }
+      ],
+      "stages": [
+        {
+          "stage": 2,
+          "previous_rows": 8,
+          "following_rows": 4,
+          "previous_image_rank": 4,
+          "commutator_observable": "F_j=E_j^dagger E_j/j",
+          "stage_identity_error": 0,
+          "merge_coisometry_error": 0,
+          "flag_projector_error": 0,
+          "previous_gram_mean_squared_defect": 4.930380657631324e-32,
+          "commutator_operator_norm": 0.5000000000000001,
+          "unnormalized_gram_commutator_operator_norm": 1.0000000000000002,
+          "commutator_frobenius_norm": 1,
+          "invariant_leakage_operator_norm": 0.5000000000000001,
+          "invariant_leakage_frobenius_norm": 0.7071067811865477,
+          "flag_reflection_leakage_operator_norm": 1
+        }
+      ],
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense floating-point checks only; normal-form reduction is not a general efficient subgroup-image reflector."
+    },
+    {
+      "m": 2,
+      "copies": 2,
+      "shape": [
+        2
+      ],
+      "normal_forms": [
+        {
+          "subgroup_degree": 1,
+          "subgroup_order": 1,
+          "rows": 64,
+          "columns": 16,
+          "spectator_coset_tuples": 16,
+          "restriction_branches": [
+            {
+              "shape": [
+                1
+              ],
+              "suffix": [
+                1
+              ],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 16,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 0,
+          "singular_spectrum_error": 0,
+          "projector_idempotence_error": 0,
+          "gram_mean_squared_defect": 0,
+          "gram_defect_formula": 0,
+          "min_positive_singular_value": 1,
+          "max_singular_value": 1
+        },
+        {
+          "subgroup_degree": 2,
+          "subgroup_order": 2,
+          "rows": 32,
+          "columns": 16,
+          "spectator_coset_tuples": 1,
+          "restriction_branches": [
+            {
+              "shape": [
+                2
+              ],
+              "suffix": [],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 14,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 0,
+          "singular_spectrum_error": 0,
+          "projector_idempotence_error": 1.9327643140825432e-15,
+          "gram_mean_squared_defect": 0.25,
+          "gram_defect_formula": 0.25,
+          "min_positive_singular_value": 0.9999999999999998,
+          "max_singular_value": 1.414213562373095
+        }
+      ],
+      "stages": [
+        {
+          "stage": 2,
+          "previous_rows": 64,
+          "following_rows": 32,
+          "previous_image_rank": 16,
+          "commutator_observable": "F_j=E_j^dagger E_j/j",
+          "stage_identity_error": 0,
+          "merge_coisometry_error": 0,
+          "flag_projector_error": 0,
+          "previous_gram_mean_squared_defect": 0,
+          "commutator_operator_norm": 0.5000000000000002,
+          "unnormalized_gram_commutator_operator_norm": 1.0000000000000004,
+          "commutator_frobenius_norm": 2.449489742783178,
+          "invariant_leakage_operator_norm": 0.5000000000000001,
+          "invariant_leakage_frobenius_norm": 1.7320508075688772,
+          "flag_reflection_leakage_operator_norm": 1.0000000000000002
+        }
+      ],
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense floating-point checks only; normal-form reduction is not a general efficient subgroup-image reflector."
+    },
+    {
+      "m": 2,
+      "copies": 2,
+      "shape": [
+        1,
+        1
+      ],
+      "normal_forms": [
+        {
+          "subgroup_degree": 1,
+          "subgroup_order": 1,
+          "rows": 64,
+          "columns": 16,
+          "spectator_coset_tuples": 16,
+          "restriction_branches": [
+            {
+              "shape": [
+                1
+              ],
+              "suffix": [
+                2
+              ],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 16,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 0,
+          "singular_spectrum_error": 0,
+          "projector_idempotence_error": 0,
+          "gram_mean_squared_defect": 0,
+          "gram_defect_formula": 0,
+          "min_positive_singular_value": 1,
+          "max_singular_value": 1
+        },
+        {
+          "subgroup_degree": 2,
+          "subgroup_order": 2,
+          "rows": 32,
+          "columns": 16,
+          "spectator_coset_tuples": 1,
+          "restriction_branches": [
+            {
+              "shape": [
+                1,
+                1
+              ],
+              "suffix": [],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 14,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 0,
+          "singular_spectrum_error": 0,
+          "projector_idempotence_error": 1.9327643140825432e-15,
+          "gram_mean_squared_defect": 0.25,
+          "gram_defect_formula": 0.25,
+          "min_positive_singular_value": 0.9999999999999998,
+          "max_singular_value": 1.414213562373095
+        }
+      ],
+      "stages": [
+        {
+          "stage": 2,
+          "previous_rows": 64,
+          "following_rows": 32,
+          "previous_image_rank": 16,
+          "commutator_observable": "F_j=E_j^dagger E_j/j",
+          "stage_identity_error": 0,
+          "merge_coisometry_error": 0,
+          "flag_projector_error": 0,
+          "previous_gram_mean_squared_defect": 0,
+          "commutator_operator_norm": 0.5000000000000002,
+          "unnormalized_gram_commutator_operator_norm": 1.0000000000000004,
+          "commutator_frobenius_norm": 2.449489742783178,
+          "invariant_leakage_operator_norm": 0.5000000000000001,
+          "invariant_leakage_frobenius_norm": 1.7320508075688772,
+          "flag_reflection_leakage_operator_norm": 1.0000000000000002
+        }
+      ],
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense floating-point checks only; normal-form reduction is not a general efficient subgroup-image reflector."
+    },
+    {
+      "m": 2,
+      "copies": 3,
+      "shape": [
+        2
+      ],
+      "normal_forms": [
+        {
+          "subgroup_degree": 1,
+          "subgroup_order": 1,
+          "rows": 512,
+          "columns": 64,
+          "spectator_coset_tuples": 64,
+          "restriction_branches": [
+            {
+              "shape": [
+                1
+              ],
+              "suffix": [
+                1
+              ],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 64,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 9.581468607377587e-16,
+          "singular_spectrum_error": 2.482534153247273e-16,
+          "projector_idempotence_error": 3.4541347255888814e-15,
+          "gram_mean_squared_defect": 1.232595164407831e-32,
+          "gram_defect_formula": 0,
+          "min_positive_singular_value": 0.9999999999999999,
+          "max_singular_value": 1
+        },
+        {
+          "subgroup_degree": 2,
+          "subgroup_order": 2,
+          "rows": 256,
+          "columns": 64,
+          "spectator_coset_tuples": 1,
+          "restriction_branches": [
+            {
+              "shape": [
+                2
+              ],
+              "suffix": [],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 60,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 0,
+          "singular_spectrum_error": 0,
+          "projector_idempotence_error": 6.8971879700807225e-15,
+          "gram_mean_squared_defect": 0.12499999999999994,
+          "gram_defect_formula": 0.125,
+          "min_positive_singular_value": 0.9999999999999994,
+          "max_singular_value": 1.4142135623730951
+        }
+      ],
+      "stages": [
+        {
+          "stage": 2,
+          "previous_rows": 512,
+          "following_rows": 256,
+          "previous_image_rank": 64,
+          "commutator_observable": "F_j=E_j^dagger E_j/j",
+          "stage_identity_error": 0,
+          "merge_coisometry_error": 0,
+          "flag_projector_error": 0,
+          "previous_gram_mean_squared_defect": 1.232595164407831e-32,
+          "commutator_operator_norm": 0.5000000000000004,
+          "unnormalized_gram_commutator_operator_norm": 1.0000000000000009,
+          "commutator_frobenius_norm": 5.291502622129181,
+          "invariant_leakage_operator_norm": 0.5000000000000006,
+          "invariant_leakage_frobenius_norm": 3.7416573867739418,
+          "flag_reflection_leakage_operator_norm": 1.0000000000000009
+        }
+      ],
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense floating-point checks only; normal-form reduction is not a general efficient subgroup-image reflector."
+    },
+    {
+      "m": 2,
+      "copies": 3,
+      "shape": [
+        1,
+        1
+      ],
+      "normal_forms": [
+        {
+          "subgroup_degree": 1,
+          "subgroup_order": 1,
+          "rows": 512,
+          "columns": 64,
+          "spectator_coset_tuples": 64,
+          "restriction_branches": [
+            {
+              "shape": [
+                1
+              ],
+              "suffix": [
+                2
+              ],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 64,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 9.581468607377587e-16,
+          "singular_spectrum_error": 2.482534153247273e-16,
+          "projector_idempotence_error": 3.4541347255888814e-15,
+          "gram_mean_squared_defect": 1.232595164407831e-32,
+          "gram_defect_formula": 0,
+          "min_positive_singular_value": 0.9999999999999999,
+          "max_singular_value": 1
+        },
+        {
+          "subgroup_degree": 2,
+          "subgroup_order": 2,
+          "rows": 256,
+          "columns": 64,
+          "spectator_coset_tuples": 1,
+          "restriction_branches": [
+            {
+              "shape": [
+                1,
+                1
+              ],
+              "suffix": [],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 60,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 0,
+          "singular_spectrum_error": 0,
+          "projector_idempotence_error": 7.298443608653121e-15,
+          "gram_mean_squared_defect": 0.12499999999999994,
+          "gram_defect_formula": 0.125,
+          "min_positive_singular_value": 0.9999999999999996,
+          "max_singular_value": 1.4142135623730954
+        }
+      ],
+      "stages": [
+        {
+          "stage": 2,
+          "previous_rows": 512,
+          "following_rows": 256,
+          "previous_image_rank": 64,
+          "commutator_observable": "F_j=E_j^dagger E_j/j",
+          "stage_identity_error": 0,
+          "merge_coisometry_error": 0,
+          "flag_projector_error": 0,
+          "previous_gram_mean_squared_defect": 1.232595164407831e-32,
+          "commutator_operator_norm": 0.5000000000000006,
+          "unnormalized_gram_commutator_operator_norm": 1.000000000000001,
+          "commutator_frobenius_norm": 5.291502622129181,
+          "invariant_leakage_operator_norm": 0.5000000000000004,
+          "invariant_leakage_frobenius_norm": 3.7416573867739418,
+          "flag_reflection_leakage_operator_norm": 1.000000000000001
+        }
+      ],
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense floating-point checks only; normal-form reduction is not a general efficient subgroup-image reflector."
+    },
+    {
+      "m": 3,
+      "copies": 1,
+      "shape": [
+        3
+      ],
+      "normal_forms": [
+        {
+          "subgroup_degree": 1,
+          "subgroup_order": 1,
+          "rows": 72,
+          "columns": 36,
+          "spectator_coset_tuples": 36,
+          "restriction_branches": [
+            {
+              "shape": [
+                1
+              ],
+              "suffix": [
+                1,
+                1
+              ],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 36,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 1.4509908448063198e-15,
+          "singular_spectrum_error": 2.9373740229761033e-16,
+          "projector_idempotence_error": 1.841414803081038e-15,
+          "gram_mean_squared_defect": 4.930380657631324e-32,
+          "gram_defect_formula": 0,
+          "min_positive_singular_value": 0.9999999999999999,
+          "max_singular_value": 1
+        },
+        {
+          "subgroup_degree": 2,
+          "subgroup_order": 2,
+          "rows": 36,
+          "columns": 36,
+          "spectator_coset_tuples": 9,
+          "restriction_branches": [
+            {
+              "shape": [
+                2
+              ],
+              "suffix": [
+                1
+              ],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 27,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 3.3184048589658025e-15,
+          "singular_spectrum_error": 1.4087150935148696e-15,
+          "projector_idempotence_error": 2.701141068409579e-15,
+          "gram_mean_squared_defect": 0.4999999999999998,
+          "gram_defect_formula": 0.5,
+          "min_positive_singular_value": 0.9999999999999993,
+          "max_singular_value": 1.4142135623730954
+        },
+        {
+          "subgroup_degree": 3,
+          "subgroup_order": 6,
+          "rows": 12,
+          "columns": 36,
+          "spectator_coset_tuples": 1,
+          "restriction_branches": [
+            {
+              "shape": [
+                3
+              ],
+              "suffix": [],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 11,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 0,
+          "singular_spectrum_error": 0,
+          "projector_idempotence_error": 1.79319062989659e-15,
+          "gram_mean_squared_defect": 2.499999999999999,
+          "gram_defect_formula": 2.5,
+          "min_positive_singular_value": 1.7320508075688763,
+          "max_singular_value": 2.449489742783178
+        }
+      ],
+      "stages": [
+        {
+          "stage": 2,
+          "previous_rows": 72,
+          "following_rows": 36,
+          "previous_image_rank": 36,
+          "commutator_observable": "F_j=E_j^dagger E_j/j",
+          "stage_identity_error": 0,
+          "merge_coisometry_error": 0,
+          "flag_projector_error": 0,
+          "previous_gram_mean_squared_defect": 4.930380657631324e-32,
+          "commutator_operator_norm": 0.5000000000000002,
+          "unnormalized_gram_commutator_operator_norm": 1.0000000000000004,
+          "commutator_frobenius_norm": 3.0000000000000004,
+          "invariant_leakage_operator_norm": 0.5000000000000002,
+          "invariant_leakage_frobenius_norm": 2.121320343559643,
+          "flag_reflection_leakage_operator_norm": 1.0000000000000007
+        },
+        {
+          "stage": 3,
+          "previous_rows": 36,
+          "following_rows": 12,
+          "previous_image_rank": 27,
+          "commutator_observable": "F_j=E_j^dagger E_j/j",
+          "stage_identity_error": 0,
+          "merge_coisometry_error": 0,
+          "flag_projector_error": 0,
+          "previous_gram_mean_squared_defect": 0.4999999999999998,
+          "commutator_operator_norm": 0.5000000000000003,
+          "unnormalized_gram_commutator_operator_norm": 1.5000000000000009,
+          "commutator_frobenius_norm": 1.4142135623730954,
+          "invariant_leakage_operator_norm": 0.5000000000000002,
+          "invariant_leakage_frobenius_norm": 1.0000000000000002,
+          "flag_reflection_leakage_operator_norm": 1.0000000000000004
+        }
+      ],
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense floating-point checks only; normal-form reduction is not a general efficient subgroup-image reflector."
+    },
+    {
+      "m": 3,
+      "copies": 1,
+      "shape": [
+        2,
+        1
+      ],
+      "normal_forms": [
+        {
+          "subgroup_degree": 1,
+          "subgroup_order": 1,
+          "rows": 144,
+          "columns": 72,
+          "spectator_coset_tuples": 36,
+          "restriction_branches": [
+            {
+              "shape": [
+                1
+              ],
+              "suffix": [
+                1,
+                2
+              ],
+              "old_indices": [
+                1
+              ],
+              "degree": 1
+            },
+            {
+              "shape": [
+                1
+              ],
+              "suffix": [
+                2,
+                1
+              ],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 72,
+          "row_orthogonality_error": 1.0877919644084146e-15,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 1.2315398745776314e-16,
+          "image_normal_form_error": 6.23334459266006e-15,
+          "singular_spectrum_error": 1.3911054626160788e-15,
+          "projector_idempotence_error": 6.551138043458063e-15,
+          "gram_mean_squared_defect": 3.800835557638142e-32,
+          "gram_defect_formula": 0,
+          "min_positive_singular_value": 0.9999999999999994,
+          "max_singular_value": 1.0000000000000007
+        },
+        {
+          "subgroup_degree": 2,
+          "subgroup_order": 2,
+          "rows": 72,
+          "columns": 72,
+          "spectator_coset_tuples": 9,
+          "restriction_branches": [
+            {
+              "shape": [
+                1,
+                1
+              ],
+              "suffix": [
+                1
+              ],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            },
+            {
+              "shape": [
+                2
+              ],
+              "suffix": [
+                2
+              ],
+              "old_indices": [
+                1
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 54,
+          "row_orthogonality_error": 7.691850745534255e-16,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 1.2315398745776314e-16,
+          "image_normal_form_error": 1.1185918891154202e-14,
+          "singular_spectrum_error": 1.831026719408895e-15,
+          "projector_idempotence_error": 5.8565057150907775e-15,
+          "gram_mean_squared_defect": 0.4999999999999998,
+          "gram_defect_formula": 0.5,
+          "min_positive_singular_value": 0.9999999999999996,
+          "max_singular_value": 1.4142135623730954
+        },
+        {
+          "subgroup_degree": 3,
+          "subgroup_order": 6,
+          "rows": 24,
+          "columns": 72,
+          "spectator_coset_tuples": 1,
+          "restriction_branches": [
+            {
+              "shape": [
+                2,
+                1
+              ],
+              "suffix": [],
+              "old_indices": [
+                0,
+                1
+              ],
+              "degree": 2
+            }
+          ],
+          "image_rank": 24,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 0,
+          "singular_spectrum_error": 0,
+          "projector_idempotence_error": 4.817054012736905e-15,
+          "gram_mean_squared_defect": 2.499999999999999,
+          "gram_defect_formula": 2.5,
+          "min_positive_singular_value": 1.224744871391588,
+          "max_singular_value": 2.1213203435596437
+        }
+      ],
+      "stages": [
+        {
+          "stage": 2,
+          "previous_rows": 144,
+          "following_rows": 72,
+          "previous_image_rank": 72,
+          "commutator_observable": "F_j=E_j^dagger E_j/j",
+          "stage_identity_error": 0,
+          "merge_coisometry_error": 0,
+          "flag_projector_error": 0,
+          "previous_gram_mean_squared_defect": 3.800835557638142e-32,
+          "commutator_operator_norm": 0.5000000000000003,
+          "unnormalized_gram_commutator_operator_norm": 1.0000000000000007,
+          "commutator_frobenius_norm": 4.2426406871192865,
+          "invariant_leakage_operator_norm": 0.5000000000000003,
+          "invariant_leakage_frobenius_norm": 3.0000000000000004,
+          "flag_reflection_leakage_operator_norm": 1.0000000000000007
+        },
+        {
+          "stage": 3,
+          "previous_rows": 72,
+          "following_rows": 24,
+          "previous_image_rank": 54,
+          "commutator_observable": "F_j=E_j^dagger E_j/j",
+          "stage_identity_error": 0,
+          "merge_coisometry_error": 0,
+          "flag_projector_error": 0,
+          "previous_gram_mean_squared_defect": 0.4999999999999998,
+          "commutator_operator_norm": 0.5000000000000001,
+          "unnormalized_gram_commutator_operator_norm": 1.5000000000000004,
+          "commutator_frobenius_norm": 2.6457513110645907,
+          "invariant_leakage_operator_norm": 0.5000000000000001,
+          "invariant_leakage_frobenius_norm": 1.8708286933869707,
+          "flag_reflection_leakage_operator_norm": 1.0000000000000004
+        }
+      ],
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense floating-point checks only; normal-form reduction is not a general efficient subgroup-image reflector."
+    },
+    {
+      "m": 3,
+      "copies": 1,
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "normal_forms": [
+        {
+          "subgroup_degree": 1,
+          "subgroup_order": 1,
+          "rows": 72,
+          "columns": 36,
+          "spectator_coset_tuples": 36,
+          "restriction_branches": [
+            {
+              "shape": [
+                1
+              ],
+              "suffix": [
+                2,
+                3
+              ],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 36,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 1.4509908448063198e-15,
+          "singular_spectrum_error": 2.9373740229761033e-16,
+          "projector_idempotence_error": 1.841414803081038e-15,
+          "gram_mean_squared_defect": 4.930380657631324e-32,
+          "gram_defect_formula": 0,
+          "min_positive_singular_value": 0.9999999999999999,
+          "max_singular_value": 1
+        },
+        {
+          "subgroup_degree": 2,
+          "subgroup_order": 2,
+          "rows": 36,
+          "columns": 36,
+          "spectator_coset_tuples": 9,
+          "restriction_branches": [
+            {
+              "shape": [
+                1,
+                1
+              ],
+              "suffix": [
+                3
+              ],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 27,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 3.3184048589658025e-15,
+          "singular_spectrum_error": 1.4087150935148696e-15,
+          "projector_idempotence_error": 2.701141068409579e-15,
+          "gram_mean_squared_defect": 0.4999999999999998,
+          "gram_defect_formula": 0.5,
+          "min_positive_singular_value": 0.9999999999999993,
+          "max_singular_value": 1.4142135623730954
+        },
+        {
+          "subgroup_degree": 3,
+          "subgroup_order": 6,
+          "rows": 12,
+          "columns": 36,
+          "spectator_coset_tuples": 1,
+          "restriction_branches": [
+            {
+              "shape": [
+                1,
+                1,
+                1
+              ],
+              "suffix": [],
+              "old_indices": [
+                0
+              ],
+              "degree": 1
+            }
+          ],
+          "image_rank": 11,
+          "row_orthogonality_error": 0,
+          "column_orthogonality_error": 0,
+          "factor_normal_form_error": 0,
+          "image_normal_form_error": 0,
+          "singular_spectrum_error": 0,
+          "projector_idempotence_error": 1.79319062989659e-15,
+          "gram_mean_squared_defect": 2.499999999999999,
+          "gram_defect_formula": 2.5,
+          "min_positive_singular_value": 1.7320508075688763,
+          "max_singular_value": 2.449489742783178
+        }
+      ],
+      "stages": [
+        {
+          "stage": 2,
+          "previous_rows": 72,
+          "following_rows": 36,
+          "previous_image_rank": 36,
+          "commutator_observable": "F_j=E_j^dagger E_j/j",
+          "stage_identity_error": 0,
+          "merge_coisometry_error": 0,
+          "flag_projector_error": 0,
+          "previous_gram_mean_squared_defect": 4.930380657631324e-32,
+          "commutator_operator_norm": 0.5000000000000003,
+          "unnormalized_gram_commutator_operator_norm": 1.0000000000000007,
+          "commutator_frobenius_norm": 3.0000000000000004,
+          "invariant_leakage_operator_norm": 0.5000000000000003,
+          "invariant_leakage_frobenius_norm": 2.121320343559643,
+          "flag_reflection_leakage_operator_norm": 1.0000000000000009
+        },
+        {
+          "stage": 3,
+          "previous_rows": 36,
+          "following_rows": 12,
+          "previous_image_rank": 27,
+          "commutator_observable": "F_j=E_j^dagger E_j/j",
+          "stage_identity_error": 0,
+          "merge_coisometry_error": 0,
+          "flag_projector_error": 0,
+          "previous_gram_mean_squared_defect": 0.4999999999999998,
+          "commutator_operator_norm": 0.5000000000000002,
+          "unnormalized_gram_commutator_operator_norm": 1.5000000000000007,
+          "commutator_frobenius_norm": 1.4142135623730954,
+          "invariant_leakage_operator_norm": 0.5000000000000002,
+          "invariant_leakage_frobenius_norm": 1.0000000000000002,
+          "flag_reflection_leakage_operator_norm": 1.0000000000000007
+        }
+      ],
+      "spectral_tolerance": 1e-11,
+      "warning": "Dense floating-point checks only; normal-form reduction is not a general efficient subgroup-image reflector."
+    }
+  ],
+  "evidence": {
+    "analytic": "Subgroup normal form, binary image/support circuits, projector-domination low tail, batch amplification, maximal commuting cluster size: Section 12 of gi-pgm-note.md.",
+    "numerical": "Guarded dense verification only; no certified general spectral-gap inference.",
+    "implementation": "Exact binary classical reference and dense matrices; no full reversible Gaussian-elimination or finite-gate batch circuit compiled.",
+    "limits": "Factorial-scale improvement to this coset-state decoder; not a best general GI bound or novelty certificate; internal AI-assisted checks, not external peer review."
+  },
+  "primary_sources": [
+    {
+      "url": "https://arxiv.org/pdf/quant-ph/9812070",
+      "scope": "Known elementary-binary wreath-product HSP, especially sections 4.1 and 7."
+    },
+    {
+      "url": "https://arxiv.org/pdf/quant-ph/0501044",
+      "scope": "Section 8: coherent uniform subset-sum fibers as a PGM implementation primitive."
+    },
+    {
+      "url": "https://arxiv.org/abs/quant-ph/9605034",
+      "scope": "Randomized unknown-amplitude Grover schedule; our cost analysis specializes this tool."
+    }
+  ],
+  "test_result": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/pytest -q",
+    "passed": 1607,
+    "new_tests": 78,
+    "elapsed_seconds": 74.73
+  }
+}
