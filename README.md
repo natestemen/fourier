@@ -83,7 +83,7 @@ noncommuting images remain open. See
 and [`data/gi_image_reflection_audit.json`](data/gi_image_reflection_audit.json).
 
 Factorial-removal investigation: [`§13`](gi-pgm-note.md#13-removing-factorial-growth-a-sharper-decoder-target)
-proves deterministic subgroup restriction and a conditional lifting theorem
+specializes known deterministic subgroup restriction and proves a conditional lifting theorem
 for approximate batch decoders. Balanced Young subgroups have only a binomial
 outer index, but the naive combination of child measurements has factorially
 small overlap; larger solvable batches cannot fix the leading scale either.

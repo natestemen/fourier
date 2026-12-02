@@ -1391,11 +1391,17 @@ non-factorial algorithms are already known: Babai's bound is
 the measurement studied here. Arbitrary hiding-function labels and coset
 states do not provide the adjacency data his algorithm uses.
 
-This checkpoint establishes an access reduction and a conditional algorithm
+This checkpoint specializes a known access reduction and establishes a conditional algorithm
 that make the missing step smaller and more precise. It also checks three
 tempting ways to supply that step. None currently gives the desired bound.
 
 ### 13.1 Subgroup restriction is deterministic, not a rare projection
+
+This is a specialization of the subgroup-state restriction in Imran and
+Ivanyos [17, §2.4], not a new general restriction theorem. Their conversion
+discards the coset coordinate and replaces the hidden subgroup by its
+intersection with the retained subgroup. Here that intersection is either
+the same order-two subgroup or the identity.
 
 Let \(H\le K=S_m\) have efficient left-coset coordinates. In every
 register split
@@ -1713,3 +1719,6 @@ The main QFT manuscript and its asymptotic claim are unchanged.
     https://people.cs.uchicago.edu/~laci/17groups/version2.1.pdf .
     Its abstract and the author's correction announcement were verified;
     the full corrected proof was not reviewed in this checkpoint.
+17. Imran and Ivanyos, *Zero sum subsequences and hidden subgroups*,
+    Quantum Information Processing 23, 14 (2024), §2.4 and Lemma 2.
+    https://doi.org/10.1007/s11128-023-04228-2
