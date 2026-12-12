@@ -3042,6 +3042,55 @@ The QFT manuscript `paper.tex` and the user's unrelated `tmp/` directory
 were not modified. The unresolved AMR journal-proof access is documented,
 not counted as a completed proof check.
 
+## 18. Coherent binary prefilter (11 December 2026)
+
+The factorial barrier in §16.1 assumes the subset is prepared independently
+of the input. There is a cheaper circuit if the subset is chosen coherently
+from a character kernel. Keep §15's notation: \(M=(b!)^2/2\),
+\(q=2^t-1,\ \alpha=q/M\). Write \(d=\lfloor b/2\rfloor\). The disjoint
+swaps in the two copies of \(S_b\), subject to even total parity, form
+\(E\cong\mathbb F_2^{r}\le L_B\), \(r=2d-1\). Use §15's base cases for
+\(b\le2\). The improvement for \(b\ge3\) is from \(O(b!)\) to
+\(O(b!/2^d)\) full-test uses (polynomial overhead in degree, input count
+and precision). This is an exponential factor, **not** by itself a
+single-exponential converter.
+
+Each data pair carries copies of the regular action of \(E\). Coherently
+extract the \(r\) eigenbits of its commuting involutions by controlled
+translations and Hadamards. Let \(X\) be the matrix of the \(t\) character
+columns; they are iid uniform under the promised maximally mixed marginal.
+Route deficient row rank to failure. On full row rank \(P\), reversibly
+row-reduce \(X\), prepare uniform nonzero free bits and map them bijectively
+to the \(h=2^{t-r}-1\) nonzero binary vectors \(J\) with \(XJ=0\).
+Uncompute the free bits, elimination scratch and individual character labels
+**before** the full \(\Pi_{J,z}\) test. The success block is exactly
+\(C=h^{-1/2}\sum_{J,z}|J,z\rangle\Pi_{J,z}P\): the omitted character
+compatibility projector is the diagonal \(E\)-invariant test, whose image
+contains that of \(\Pi_{J,z}\). No commutation of \(P\) with \(F\) is
+assumed. Measuring or retaining the eigenbits instead would not implement
+this block.
+
+In §15.4 use \(M'=h/\alpha\) in place of \(M\) for Grover calibration
+(\(1\le M'\le M/|E|\) for \(b\ge3,\ t>r\)). On \(P\) the normalized
+Gram operator is \(PFP/\alpha\), and its spectrum is in \([0,M']\)
+since \(C\) is a contraction. Its squared Hilbert–Schmidt deviation from
+\(P\), divided by \(D\), is at most \(v=(M-1)/q\): compressing
+\(F/\alpha-I\) cannot increase that norm. Thus the actual-versus-formal
+vector error on this part of a promised purification is at most
+\(\sqrt{3v}\). On the complement the actual vector has norm \(\sqrt f\),
+where \(f=\operatorname{Tr}(I-P)/D\le(2^r-1)2^{-t}\) by a union bound
+over null row combinations. The formal vector there has squared norm at
+most \(f+\sqrt{fv}\), by trace Cauchy–Schwarz applied to \(F/\alpha-I\).
+Adding the three norm bounds and choosing \(q\ge c M/\delta^2\) for a
+sufficiently large absolute constant gives trace error at most \(\delta\)
+including a reserved synthesis margin. The signed fusion is unchanged.
+This uses the same asymptotic copies and polynomial scratch as §15.
+
+The bounded reference in `experiments/gi_kernel_prefilter.py` checks the
+compression, rejected weight and calibration; its dense matrices are not
+the proposed large-instance implementation. This construction extends the
+binary kernel idea of §§12,14; it does not establish historical priority.
+
 ## Sources
 
 1. Beigi and König, *Simplified instantaneous non-local quantum computation
