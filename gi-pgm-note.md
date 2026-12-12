@@ -3,14 +3,21 @@
 Research checkpoint, 1 December 2026. This is a separate investigation from
 the full-QFT theorem in `paper.tex`; that manuscript is unchanged.
 
-**Current status, 2 December 2026 (§§15–16).** The strongest derived
-constant-error bound is
+**Current status, 11 December 2026.** Section 19 derives a single-exponential
+upper bound for the specified supplied-state decision and recovery problem:
+\((3\sqrt3/2)^{m+o(m)}\) gates with quasipolynomial copies and space.
+The new converter erases an internally generated translation label using a
+smaller decoder. This is an internally checked research result, not a
+priority determination or a polynomial-time algorithm for graph isomorphism.
+
+**Prior checkpoint, 2 December 2026 (§§15–16).** The strongest then-derived
+constant-error bound was
 \(\exp[\tfrac12m(\log\log m-\log\log\log m)+O(m)]\)
 coherent gates, with \(\exp(O(\log^3m))\) supplied states and
 retained qubits, for the specified order-two promise. A state-only
 reduction extends decision to recovery of the hidden permutation.
-The local converter still costs \(b!\); \(\exp(O(m))\) remains
-open. Two fresh-context internal proof audits found no fatal or major
+At that checkpoint the local converter still cost \(b!\), and
+\(\exp(O(m))\) remained open. Two fresh-context internal proof audits found no fatal or major
 defect. The proof-presentation corrections and literature comparison are
 recorded in §17. These are AI-assisted checks, not external human peer
 review or a certificate of priority. The sample and space bounds are
@@ -129,7 +136,7 @@ nontrivial candidate, and never holds for any candidate if the hidden
 subgroup is trivial.
 
 That last verification describes the usual oracle formulation only.
-The algorithms in §§13–17 instead receive **independent supplied mixed
+The algorithms in §§13–19 instead receive **independent supplied mixed
 states with the same fixed unknown \(s\)**, or independent null states.
 They have no hiding-function queries, unknown-state preparation unitary,
 preparation inverse, or reflection about an unknown input. Their guarantees
@@ -3091,6 +3098,264 @@ compression, rejected weight and calibration; its dense matrices are not
 the proposed large-instance implementation. This construction extends the
 binary kernel idea of §§12,14; it does not establish historical priority.
 
+## 19. Erasing a known translation label: a single-exponential recursion
+
+**Theorem (11 December 2026, AI-assisted internal derivation).** In the
+supplied-state model of §1 there is a uniform bounded-error decision and
+recovery algorithm with at most
+\[
+ (3\sqrt3/2)^{m+o(m)}=\exp(O(m))
+\]
+elementary gates and \(\exp((\log(m+2))^{O(1)})\) supplied copies and
+retained qubits. The base is an **upper** bound, not an optimality claim
+or a hardware estimate. In particular, one can convert away a symmetric
+factor \(S_b\) in \(\exp(O(b))\operatorname{poly}(a,\log(1/\delta))\)
+gates, independent of any search over a spectator shift in \(S_a\).
+This section uses the restriction, lifting, formal fusion, and recovery
+lemmas of §§13,15,16. It does **not** assume the claimed runtime for a
+same-size recursive call.
+
+### 19.1 A different way to implement the subset stack
+
+The expensive step in §15 was not testing a given subset. It was making
+the coherent sum of all successful tests large enough. Here we produce
+that sum by a group average instead. A second decoder is needed because
+the summation index must be **erased without measuring it**. The index
+is a translation introduced by our circuit, not either hidden shift in
+the input.
+
+Write \(K=S_b^2,\ L=L_B\le K,\ M=|L|\), and let
+\(D_g|x\rangle=|xg\rangle\) for \(x\in K,\ g\in L\). For each
+candidate \(g\), introduce one mask bit per input pair and set
+\[
+ V_g|x_1,\ldots,x_t\rangle
+ =2^{-t/2}\sum_{J\subseteq[t]} |J\rangle D_g^J|x_1,\ldots,x_t\rangle ,
+ \qquad D_g^J=\bigotimes_{i=1}^t D_g^{1[i\in J]} .
+\]
+Prepare a uniform tag \(g\in L\) and apply \(V_g\) controlled by the tag.
+Both steps take polynomial cost in \(b,t\). For instance, uniform
+equal-parity permutation pairs are bijective with an arbitrary first
+permutation and a uniformly even second one, correcting the second
+parity by a fixed transposition as needed. Uniform even permutations
+can be prepared by multiplying a uniform permutation by the fixed
+transposition precisely when odd, and erasing the independent fair parity bit
+with a Hadamard. Use a reversible bijection, without a record of the
+chosen pair. Degrees \(b\le2\) also have the direct earlier circuits.
+
+If the tag could be reset to zero, the resulting **formal**, unsigned
+sum would be
+\[
+ Z=M^{-1/2}\sum_{g\in L}V_g
+   =\sqrt{M/2^t}\sum_{J\subseteq[t]} |J\rangle\Pi_J,\qquad
+ \Pi_\varnothing=I .
+\]
+This follows by averaging right translations (§15.2); it is not an
+identity asserting \(Z\) is an isometry. Let \(W_0\) denote the *nonempty*
+unsigned stack with coefficient \(\sqrt{M/(2^t-1)}\). Its output has
+unit norm on any purification \(\psi\) of a promised parent block,
+since the \(K^t\) marginal is maximally mixed. Different masks are
+orthogonal, so, writing \(p=2^{-t}\),
+\[
+ \|(Z-W_0)\psi\|^2=Mp+(1-\sqrt{1-p})^2\le(M+1)p.
+\]
+This accounts for the empty mask; it must not be assigned a free success.
+
+### 19.2 How to erase the tag without knowing the input shifts
+
+Condition on a **fixed** tag \(g\) for the purpose of analysis. On the
+mask and \(K\)-data alone the state after \(V_g\) is a tensor product
+of \(t\) standard mixed translation states, each a uniform mixture over
+\(x\in K\) of \((|0,x\rangle+|1,xg\rangle)/\sqrt2\). This holds for
+every original hidden shift and on null inputs, because their reduced
+data were exactly \(I/|K|^t\). No true measurement of the tag, original
+shift, or data is made. Standard hidden-shift states and their relation
+to the wreath-product *oracle* model are discussed in Childs–Wocjan
+[25, §§2–3]; we need the following explicit **state** reduction.
+
+Embed \(K\) as the two-block subgroup of \(S_{2b}\). Append independent
+uniform left-coset coordinates and reversibly relabel each group element
+with its ambient permutation. For example, the image set of the first
+block determines the coset; use the representative ordered within each
+block. Coset label and subgroup element together biject onto the ambient
+group. Thus the reduced state is a translation state with uniform
+ambient \(x\). Purifications of the mixed coset coordinates may be
+retained but **no which-branch copy of the subgroup element** may be left
+behind. All changes of coordinates have polynomial reversible cost.
+
+Take two independent such states and compute the XOR of their mask bits.
+On odd parity, which has probability \(1/2\), eliminate the redundant
+bit reversibly. Conditional on the original \(x,y\), the state is
+\[
+ (|0,x,yg\rangle+|1,xg,y\rangle)/\sqrt2 .
+\]
+The base pair \((x,yg)\) is uniform, and right multiplication by the
+wreath involution \(h_g=(g,g^{-1},1)\) takes it, with flip zero, to the
+second branch. This is **exactly** one supplied hidden wreath state for
+degree \(2b\); even \(g=e\) corresponds to a nontrivial flip. If a
+recovery circuit needs \(k\) copies, take \(O(k+\log(1/\eta))\)
+independent pairs, compute their parity flags, and route the first \(k\)
+odd pairs to the decoder, with a fallback on shortage. A binomial tail
+makes the shortage probability at most \(\eta/2\). Conditioning on the
+flag list leaves independent correct states in the selected registers.
+Flags, unused pairs, and routing and decision records are all retained.
+This is a fixed reversible circuit, not postselection of an event of
+probability \(2^{-k}\).
+
+Run §16.4 recovery at degree \(2b\) to error \(\eta/2\), including its
+internal confidence boosts. Let \(D\) denote this entire unitary
+preprocessing and recovery, with prediction in a known output register.
+On each fixed branch it predicts \(g\) except with probability \(\eta\).
+**It does not read the original tag.** Encode the predicted permutation
+in the same binary code as the tag, XOR it into that tag, and apply
+\(D^\dagger\) on the other registers. (Handle a nonmatching/invalid
+prediction by any fixed code.) On the correctly predicted subspace this
+acts just like XOR by \(g\). On the error subspace the difference of the
+two unitaries has norm at most 2. Thus on a fixed branch of a promised
+purification the vector error from erasure is at most \(2\sqrt\eta\).
+This comparison holds even if all original \(A\) and reference registers
+are retained: the error probability only uses the stated marginal.
+By the triangle inequality over the \(M\) branches, the actual vector
+differs from \(|0\rangle Z\psi\) (with restored reference ancillas) by
+at most \(2\sqrt{M\eta}\). We explicitly pay this interference loss.
+
+Take \(\eta\le\delta^2/(64M)\) and
+\(2^t\ge16(M+1)/\delta^2\), increasing \(t\) also to supply all training
+pairs. The two vector errors sum to at most \(\delta/2\). Compare with
+the normalized \(W_0\psi\), **not** with a normalized version of \(Z\psi\).
+On nonempty masks resolve the sign of \(U_e^{\otimes J}\) coherently;
+on the image of \(\Pi_J\) this gives exactly the two projectors of §15.
+Apply the same selected fusion and known sign correction as §15.3, using
+a fresh known null output on the empty mask. Contractivity gives the
+promised-output trace error, with a margin for compilation. Registers
+not used by the subsequent decoder remain in the reversible dilation.
+Nothing here learns the actual spectator or discarded shift. In contrast
+to §16.4's circular suggestion to recover the original discarded shift,
+the embedded search now has degree **\(2b\)** independent of the
+spectator. No reflection about, or preparation inverse for, the original
+mixed states is needed.
+
+### 19.3 Closing the recursion without a hidden copy cost
+
+Fix the original degree \(m\). Throughout this execution, including **all
+recovery subcalls**, use the same cutoff
+\[
+ x_0=\max(6,\lfloor m/\lceil\log_2(m+1)\rceil^2\rfloor).
+\]
+Below or at \(x_0\), use the §8 candidate test, with polynomially many
+copies and \(\sqrt{x_0!}\operatorname{poly}(m)=\exp(o(m))\) gates.
+Above it take \(b=\lfloor n/3\rfloor,\ a=n-b,\ I_n=\binom nb\).
+Restrict to each candidate batch in superposition (§13), run the
+eraser to supply the decision circuit at degree \(a\), and lift its
+acceptance effect using §13.2. Its other recursive need is the recovery
+circuit at degree \(2b\). Both degrees are strictly smaller than \(n\).
+Small degrees in the stabilizer chain may run cheaper decoders; the
+estimates below use maxima over all degrees up to the relevant child
+bound. Batch labels, candidate membership arithmetic and stabilizer
+representatives are generated reversibly, not loaded from exponential
+tables.
+
+For clarity let \(T_j,F_j\) denote constant-error decision resource
+envelopes for degrees at most \(j\), with the fixed cutoff. A call to
+recovery at degree \(j\) and failure \(\eta\) uses at most
+\(\operatorname{poly}(m,1+\log(1/\eta))\) constant-error decision
+calls on disjoint inputs of degrees at most \(j\): §16.4 tries at
+most \(O(j^2)\) cosets, and repeated decision with majority reduces each
+error to \(O(\eta/j^2)\). Coherent classical control changes the tested
+representative, not the size of the circuit at that step. If one wants
+fixed-degree decision registers, embed each smaller stabilizer in
+\(S_j\) and append independent mixed left-coset coordinates to its two
+permutation registers, as in §16.4. This preserves both the hidden
+and null promises and never calls a decision circuit above degree \(j\).
+
+At an internal node, boost the child decision by \(k_n=O(1+\log I_n)\)
+fresh runs. As in §15.5, set the local trace error
+\(\delta=c/(I_n k_n T_a)\) for a sufficiently small constant \(c\).
+On each fixed batch label the \(k_nT_a\) converter blocks are disjoint;
+their errors add. The lifting proof uses the *actual* unitary and its
+inverse thereafter. The eraser needs only
+\(\log(1/\eta)=O(m\log(m+2)+\log T_a)\) bits of confidence in recovery.
+For some fixed polynomial \(P=\operatorname{poly}(m,1+\log T_a,
+1+\log T_{2b})\), a degree-\(n\) node therefore uses at most
+\[
+ T_{\rm node}\le P\,T_aT_{2b}.
+\]
+In particular there is **no** \(\sqrt{I_n}\) in the copy recurrence:
+Grover reuses the input. There **is** a product of the two child copy
+counts. Ignoring this product, or naively recursing to degree one, would
+not prove the bound below.
+
+Both children \(j\) obey \(j-2\le(2/3)(n-2)\). Thus the height
+\(h\) above the cutoff is \(O(\log\log(m+2))\). For the maximum
+log-copy count \(s_i\) on nodes of height at most \(i\), the displayed
+recurrence gives \(s_0=O(\log(m+2))\) and
+\(s_i\le 2s_{i-1}+O(\log(m+2)+\log(1+s_{i-1}))\).
+In particular \(s_h=(\log(m+2))^{O(1)}\). This also bounds the log
+of every local training-block length. Write \(Q_m=\exp(\log^{O(1)}(m+2))\)
+for an upper envelope on copy counts and fixed polynomial overheads in
+these lengths, including group arithmetic, sorting, and routing. It
+does **not** absorb a child gate count.
+
+One reversible batch verifier costs at most \(Q_m(1+F_a+F_{2b})\)
+gates. In particular it pays for a recovery computation and its inverse
+for each needed child state; it does not nest an execution of \(F_a\)
+inside each gate of \(F_{2b}\), or conversely. Lifting pays the outer
+\(O(\sqrt{I_n})\) multiplier. Consequently unrolling gates along a
+maximum-cost path charges
+\[
+ \sqrt{x_0!}\;(3Q_m)^{O(h+1)}
+ \prod_{n\ {\rm internal\ on\ path}}\sqrt{\binom n{\lfloor n/3\rfloor}} .
+\]
+The same bound applies to the monotone envelopes by allowing each
+successive degree to be *at most* the relevant child degree.
+The exact binomial bound \(\binom n{\lfloor n/3\rfloor}^3\le(27/4)^n\)
+follows from one term of the binomial distribution with probability
+\(1/3\). The sum of internal degrees on any path is at most
+\(3(m-2)+2h\). All non-index factors have logarithm \(o(m)\).
+This gives the stated \((3\sqrt3/2)^{m+o(m)}\) bound. Applying the
+stabilizer search at the top costs only an additional polynomial.
+
+For space, keep all fresh data, training environments and outcomes from
+one verifier. The counts multiplying **either** child workspace, plus
+new local workspace, are at most \(Q_m\), since each trial, vote and
+recovery uses at most polynomially many operations on the retained
+data per sample other than the named child calls. Long amplitude-
+amplification loops reuse the same registers (§15.5). Thus maximum
+space is at most \((3Q_m)^{O(h+1)}\operatorname{poly}(m)\), still
+quasipolynomial. All ideal operations here have known descriptions.
+Use the §15.5 global finite-gate budget with a coarse
+\(\exp(Cm^2)\) occurrence envelope and \(O(m^2)\) bits of precision.
+Compile the complete constant-error circuit with slack, reversing the
+compiled gates exactly on inverse calls. Computing the integer schedules
+bottom-up and streaming the gate descriptions costs at most polynomial
+overhead per local instruction in register widths and counters; those
+overheads fit \(Q_m\). In particular the coefficient of \(m\) above is
+not an estimate that treats arbitrary block-diagonal unitaries as gates.
+
+**Standalone local corollary.** Now use the *proved* degree-\(2b\)
+recovery bound in §19.2, with its own top-degree cutoff. Boost for
+\(\eta=O(\delta^2/M)\) using independent runs. The converter's copies
+are quasipolynomial in \(b+2\) times a polynomial in
+\(1+\log(1/\delta)\); its gates are
+\((3\sqrt3/2)^{2b+o(b)}\operatorname{poly}(a,1+\log(1/\delta))\).
+This corollary is not assumed in the proof of the global recursion.
+
+**Scope and checks.** This is an analytic circuit construction for the
+order-two supplied-state promise, not a full compiled large-instance
+decoder, a polynomial-time algorithm, or a general graph-isomorphism
+speedup. The small dense binary erasure test compares the actual vector
+map with the unnormalized all-mask sum; the nonabelian pairing check
+exhausts both branch directions for all 216 triples in \(S_3\).
+For one and two translation states over \(S_3\), an additional dense
+test implements a noisy pretty-good decoder and its inverse and checks
+the residual tag against the branch error bound. This tests the erasure
+step, not an entire recursive instance. The factorial barrier of §16.1
+does not apply: the eraser does not amplify a reweighted subset test.
+The cutoff tests compare exact stripped path products with explicit
+enumeration and an integer entropy bound. See
+`experiments/gi_shift_eraser.py` and `experiments/gi_capped_recursion.py`.
+These checks do not establish the theorem for all degrees or certify
+priority. The unresolved journal-version comparison in §17 still applies.
+
 ## Sources
 
 1. Beigi and König, *Simplified instantaneous non-local quantum computation
@@ -3177,3 +3442,7 @@ binary kernel idea of §§12,14; it does not establish historical priority.
     inspected at commit `cfcbef38aedf4827b773100a189bb2219c96b566`.
     This is not a peer-reviewed source or an implemented fast detector.
     https://github.com/Jaspersands/qsearch/blob/cfcbef38aedf4827b773100a189bb2219c96b566/research/representation/coset_hidden_involution_binary_identification_self_reduction.json
+25. Childs and Wocjan, *On the quantum hardness of solving isomorphism
+    problems as nonabelian hidden shift problems*, §§2–4 (standard shift
+    states, oracle vs. state reductions, subgroup coset padding).
+    https://arxiv.org/pdf/quant-ph/0510185

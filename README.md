@@ -29,6 +29,18 @@ Run the tests with `.venv/bin/pytest -q` in the configured environment.
 
 ## Graph-isomorphism measurement investigation
 
+**11 December 2026: single-exponential decoder.** On the specified
+order-two promise in S_m wr Z₂, [§19 of the research note](gi-pgm-note.md#19-erasing-a-known-translation-label-a-single-exponential-recursion)
+derives **(3√3/2)^(m+o(m)) elementary gates**, with quasipolynomially
+many supplied mixed coset states and retained qubits, for constant-error
+decision and permutation recovery. The local converter replaces its b!
+amplification cost by a call to a smaller decoder to erase an internally
+generated translation label. A cutoff tied to the original degree controls
+the total sample count. This is an internally checked analytic upper
+bound, not a polynomial-time algorithm, an improvement for explicit
+input graphs, a compiled large-scale circuit, or a priority certificate.
+The earlier checkpoints below document the route to this result.
+
 [`gi-pgm-note.md`](gi-pgm-note.md) studies the pretty-good measurement for
 the cross-half order-two hidden subgroups in S_m wreath Z_2, with m vertices
 per graph. Polynomially many coset states suffice information-theoretically,
@@ -115,7 +127,7 @@ have independent internal checks; a full large-instance gate compiler and
 external theorem/novelty review remain outstanding. See
 [`data/gi_subfactorial_audit.json`](data/gi_subfactorial_audit.json).
 
-**Latest refinement:** [`§16`](gi-pgm-note.md#16-a-sharper-global-bound-and-converter-cost-barriers)
+**2 December refinement:** [`§16`](gi-pgm-note.md#16-a-sharper-global-bound-and-converter-cost-barriers)
 sharpens the gate bound to
 **exp(½m(log log m − log log log m) + O(m))**, with the same
 exp(O(log³m)) sample and retained-qubit bounds. A state-only stabilizer-chain
