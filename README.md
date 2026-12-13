@@ -33,6 +33,8 @@ Run the tests with `.venv/bin/pytest -q` in the configured environment.
 turns any proposed joint detector into a sampler for the hidden swap,
 without a block-destination search. This is a way to test designs; it
 does not improve the proved runtime or supply a polynomial-time detector.
+The [matched-edge experiment](gi-point-detector.md) gives a more local
+target and a tight copy threshold for reading point images before decoding.
 
 **11 December 2026: single-exponential decoder.** On the specified
 order-two promise in S_m wr Z₂, [§19 of the research note](gi-pgm-note.md#19-erasing-a-known-translation-label-a-single-exponential-recursion)

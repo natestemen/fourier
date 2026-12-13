@@ -106,3 +106,14 @@ detector.
 The first result tests what happens if the right Fourier directions are
 treated as interchangeable; the second tests a classical relabeling before
 interference. Neither covers a general group-aware joint quantum circuit.
+
+## A smaller constructive target
+
+[One matched vertex pair](gi-point-detector.md) is enough: an edge predictor
+whose accuracy is just `δ` above random becomes a two-shot detector with
+gap `δ²/(m−1)`. Reading one point of a relative permutation preserves
+enough information for a constant-gap joint test with polynomial copies;
+reading a growing number before any joint processing provably does not.
+The remaining problem is to implement the useful readout in polynomial gates.
+Even arbitrary joint processing separately in the two permutation banks
+does not suffice: see the [bank-separation bound](gi-bank-detector.md).
