@@ -1,5 +1,10 @@
 # One matched vertex pair would suffice
 
+The [multi-copy benchmark](gi-edge-benchmark.md) gives an exact one-copy
+optimum and certified joint improvements at three and four vertices.
+It distinguishes a measurement that has inverse-polynomial edge bias
+from a circuit that can implement it efficiently.
+
 Research checkpoint, 12 December 2026. Let \(m\ge2\), \(N=m!\).
 The task is to distinguish the [hidden swap from the null state](gi-pgm-note.md#1-model-and-notation).
 We tried to extract just one edge of the hidden matching, without
