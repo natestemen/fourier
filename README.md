@@ -40,6 +40,29 @@ has a nonzero signal from interfering different subset tests, but even
 exponentially many parallel subsets do not give inverse-polynomial advantage
 in this one-layer construction.
 
+**Predict one matched pair before decoding the whole permutation.** We
+now have three benchmarks for the same task (\(m\) vertices per half):
+
+| Joint pair predictor | Supplied copies | Work for one output | Success above \(1/m\) |
+|---|---:|---|---|
+| [Pretty-good measurement on all copies](gi-edge-benchmark.md) | \(\lceil\log_2((m-1)!+1)\rceil\) | No polynomial circuit known here for these effects | At least \(1/(3m)\) for \(m\ge3\) |
+| [Reuse the copies after each unsuccessful subset test](gi-edge-coupling.md) | \(\lceil\log_2(R+1)\rceil\) | \(R\,\mathrm{poly}(m,\log R)\) gates | For polynomial \(R\), nearly \(R\) times the one-filter bias; still factorially small |
+| [Keep only two one-dimensional sectors](gi-edge-coupling.md#a-narrow-filter-reaches-inverse-polynomial-advantage-at-factorial-squared-cost) | \(O(m\log m)\) | \(((m-1)!)^2\,\mathrm{poly}(m)\) gates | At least \(1/(64m)\) ideally for \(m\ge5\); same order after gate synthesis |
+
+There is a [scalable small-copy separation](gi-edge-hierarchy.md): the
+polynomial-gate circuit with about \(5\log_2 m\) copies beats **every**
+measurement on \(\lfloor\log_2 m\rfloor\) copies by an asymptotic factor
+of at least \((1-o(1))m^2\) in excess accuracy. Both excess probabilities
+are still factorially small.
+The [collective filter](gi-edge-collective.md) gives an alternative circuit
+baseline with square-root-factorial cost. The [point score itself](gi-edge-learning.md)
+can be encoded efficiently even though reading it as a single normalized
+number fails. The [physical encoder](gi-edge-score-encoder.md) shows
+explicitly why a useful pair *conditional* on success can still be a poor
+predictor. None of these results improves the single-exponential runtime
+below. An efficient inverse-polynomial pair predictor would already suffice
+for [full recovery by repeated sampling](gi-point-detector.md#a-weak-predictor-would-recover-the-whole-permutation-too).
+
 **11 December 2026: single-exponential decoder.** On the specified
 order-two promise in S_m wr Z₂, [§19 of the research note](gi-pgm-note.md#19-erasing-a-known-translation-label-a-single-exponential-recursion)
 derives **(3√3/2)^(m+o(m)) elementary gates**, with quasipolynomially
