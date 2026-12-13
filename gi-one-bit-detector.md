@@ -107,6 +107,11 @@ The first result tests what happens if the right Fourier directions are
 treated as interchangeable; the second tests a classical relabeling before
 interference. Neither covers a general group-aware joint quantum circuit.
 
+We also [implemented a coherent many-copy mask test](gi-coherent-mask-detector.md).
+Its signal disappears when the mask is randomized instead of interfered,
+but its exact gap saturates below `1/m!`. The proof explains why changing
+the shape or the number of masks alone does not fix this one-layer design.
+
 ## A smaller constructive target
 
 [One matched vertex pair](gi-point-detector.md) is enough: an edge predictor

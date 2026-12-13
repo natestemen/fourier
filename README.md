@@ -35,6 +35,10 @@ without a block-destination search. This is a way to test designs; it
 does not improve the proved runtime or supply a polynomial-time detector.
 The [matched-edge experiment](gi-point-detector.md) gives a more local
 target and a tight copy threshold for reading point images before decoding.
+An explicit [coherent many-copy detector](gi-coherent-mask-detector.md)
+has a nonzero signal from interfering different subset tests, but even
+exponentially many parallel subsets do not give inverse-polynomial advantage
+in this one-layer construction.
 
 **11 December 2026: single-exponential decoder.** On the specified
 order-two promise in S_m wr Z₂, [§19 of the research note](gi-pgm-note.md#19-erasing-a-known-translation-label-a-single-exponential-recursion)
