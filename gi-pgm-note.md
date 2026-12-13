@@ -3356,6 +3356,9 @@ enumeration and an integer entropy bound. See
 These checks do not establish the theorem for all degrees or certify
 priority. The unresolved journal-version comparison in §17 still applies.
 
+The [one-bit detector follow-up](gi-one-bit-detector.md) investigates
+polynomial-time measurements directly. It does not change the §19 bound.
+
 ## Sources
 
 1. Beigi and König, *Simplified instantaneous non-local quantum computation

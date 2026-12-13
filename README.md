@@ -29,6 +29,11 @@ Run the tests with `.venv/bin/pytest -q` in the configured environment.
 
 ## Graph-isomorphism measurement investigation
 
+**12 December 2026: the one-bit detector.** A [phase-readout reduction](gi-one-bit-detector.md)
+turns any proposed joint detector into a sampler for the hidden swap,
+without a block-destination search. This is a way to test designs; it
+does not improve the proved runtime or supply a polynomial-time detector.
+
 **11 December 2026: single-exponential decoder.** On the specified
 order-two promise in S_m wr Z₂, [§19 of the research note](gi-pgm-note.md#19-erasing-a-known-translation-label-a-single-exponential-recursion)
 derives **(3√3/2)^(m+o(m)) elementary gates**, with quasipolynomially
