@@ -126,6 +126,26 @@ Thus the envelope is relatively tight for polynomial \(r\). Nevertheless,
 Using polynomially many registers does not give a free polynomial-cost
 search over exponentially many tests.
 
+### Why narrowing the filter does not yet give a stronger theorem
+
+One candidate for reducing early false hits is to keep only the equal
+trivial/trivial base sector and the swap sign within it; send all other
+sectors to zero. Its support \(P'\) is the projector invariant under the
+entire base \(S_n^2\), of normalized rank \(1/N^2\); equivalently it is
+the uniform average of all even group elements. On that support the
+class average is precisely the swap involution. Thus \(B'=P' B\),
+\(|C'|=P'\) for \(C'=P'C\), and \(b'=w'=1/N^2\).
+
+There is a qualification in rerunning the proof: the source expansion
+still gives the **full** \(C_J\). For crossing masks, the preceding \(F\)
+need not preserve the chosen trivial sector at \(J\), so simply replacing
+\(C\) by \(C'\) inside \(\tau(C_J F^\dagger B'_J F)\) would not be
+justified. The general-mask estimate above uses the full weight \(|C_J|\);
+it does **not** by itself prove that truncating and testing \(\Theta(N^2)\)
+crossing masks achieves inverse-polynomial advantage. A compressed search
+would need both an implementation and a leakage estimate for the discarded
+sectors.
+
 ### A noncommuting worked check
 
 Take three registers with masks \(K=\{1,2\}\), \(J=\{2,3\}\).
