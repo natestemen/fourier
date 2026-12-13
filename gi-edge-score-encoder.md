@@ -120,7 +120,10 @@ readout has unconditional bias
 For \(m=3\) the gain is \(5/2592\), fifteen times the single-range readout.
 This is not competitive with the [optimal one-copy predictor](gi-edge-benchmark.md).
 It identifies a specific obstacle: keeping more dimensions is useful only
-if we can also read the sign correlation they carry.
+if we can also read the sign correlation they carry. A
+[full-coordinate extension](gi-edge-spectators.md) gains a further factor
+of \(2m!\), but proves that keeping only this simultaneous-flip term is
+exactly equivalent to starting with just one hidden copy.
 
 ## Renormalization is not free: exact check for any number of copies
 

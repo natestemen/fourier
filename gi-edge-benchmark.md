@@ -5,7 +5,10 @@ measurement (PGM), beats the optimal one-copy predictor at two copies for
 \(m=3\) and at three copies for \(m=4\). For general \(m\), it achieves
 inverse-polynomial excess accuracy with \(\lceil\log_2((m-1)!+1)\rceil\)
 copies. This is an information and measurement target, **not a
-polynomial-gate circuit** for those joint effects. We can, separately,
+polynomial-gate circuit** for those joint effects. For explicit alternatives,
+the [subset circuit](gi-edge-coupling.md) trades runtime for edge bias and
+the [collective filter](gi-edge-collective.md) isolates a single spectral
+threshold. We can, separately,
 compile the exact optimal **single-copy** predictor to arbitrary precision.
 
 Here both endpoints are chosen by the measurement. This is important: a
