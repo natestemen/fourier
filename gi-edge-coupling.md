@@ -11,9 +11,11 @@ where \(\delta_{\rm F}\) is the [one-copy Fourier edge bias](gi-point-detector.m
 In particular, one can check **all** \(2^t-1\) masks of \(t=O(\log m)\)
 copies in polynomial time, gaining a factor about \(2^t\) in signal from
 just \(t\) copies. The price is one test per mask, and even the amplified
-bias is still factorially small, not inverse polynomial. No optimality or
-priority is claimed. A commuting tree below admits a sharper bound and
-an exact finite-size evaluation.
+bias is still factorially small at polynomial cost. A different filter
+retaining just two sectors achieves \(\Omega(1/m)\) bias with
+\(O(m\log m)\) copies, but its proved implementation tests
+\(\Theta(((m-1)!)^2)\) masks. No optimality or priority is claimed.
+A commuting tree below admits an exact finite-size evaluation.
 
 ## Circuit
 
@@ -126,25 +128,57 @@ Thus the envelope is relatively tight for polynomial \(r\). Nevertheless,
 Using polynomially many registers does not give a free polynomial-cost
 search over exponentially many tests.
 
-### Why narrowing the filter does not yet give a stronger theorem
+### A narrow filter reaches inverse-polynomial advantage, at factorial-squared cost
 
-One candidate for reducing early false hits is to keep only the equal
-trivial/trivial base sector and the swap sign within it; send all other
-sectors to zero. Its support \(P'\) is the projector invariant under the
-entire base \(S_n^2\), of normalized rank \(1/N^2\); equivalently it is
-the uniform average of all even group elements. On that support the
-class average is precisely the swap involution. Thus \(B'=P' B\),
-\(|C'|=P'\) for \(C'=P'C\), and \(b'=w'=1/N^2\).
+Change only the filter: **keep both** the trivial/trivial and sign/sign
+base sectors, resolving the swap sign there and returning zero everywhere
+else. Write \(P'\) for their joint support, \(B'=P'B\), \(C'=P'C\). For
+\(n\ge2\) these are two different one-dimensional base representations,
+\(|C'|=P'\), and \(w'=b'=\tau(P')=2/N^2\). Both are needed for the
+spectral gap: outside their support every nonzero eigenvalue of \(C\) has
+absolute value \(1/d_\lambda\le1/2\). There are no other one-dimensional
+irreducibles of \(S_n\). This filter can use the same Fourier circuit,
+replacing its equal-label flag by a test for these two specific labels.
 
-There is a qualification in rerunning the proof: the source expansion
-still gives the **full** \(C_J\). For crossing masks, the preceding \(F\)
-need not preserve the chosen trivial sector at \(J\), so simply replacing
-\(C\) by \(C'\) inside \(\tau(C_J F^\dagger B'_J F)\) would not be
-justified. The general-mask estimate above uses the full weight \(|C_J|\);
-it does **not** by itself prove that truncating and testing \(\Theta(N^2)\)
-crossing masks achieves inverse-polynomial advantage. A compressed search
-would need both an implementation and a leakage estimate for the discarded
-sectors.
+Why this works despite noncommutation: the actual source still supplies the
+full \(C_J\), **not** \(C'_J\). Apply the signed-disturbance proof above to
+\(C'_J\) and the narrow tests. It lower-bounds that part of the next
+signed contribution by \(w'(1-4kw')\) after \(k\) previous masks. For
+the discarded part, Hölder's inequality and the contraction \(F\) give
+\[
+ |\tau((C-C')_J F^\dagger B'_J F)|
+ \le \tfrac12\tau(|F^\dagger B'_J F|)
+ \le \tfrac12\tau(|B'_J|)=w'/2 .
+\]
+The second inequality uses the trace norm under left/right multiplication
+by contractions. This bound does not assume \(F\) preserves the retained
+sectors. Therefore the total hidden signed mean is at least
+\(r w'[1/2-2(r-1)w']\). The null signed mean is still zero.
+
+For \(m\ge5\) set \(r=N^2/16\) (an integer),
+\(t=\lceil\log_2(r+1)\rceil\), and use, for example, the first
+\(r\) nonempty binary masks. Now \(rw'=1/8\), so the signed mean is
+at least \(1/32\). The resulting **ideal edge advantage is at least
+\(1/(64m)\)** on every hidden permutation. An additional \(O(\log(rm))\)
+bits of synthesis precision suffices to retain a constant fraction of
+this advantage by the circuit hybrid bound. Costs side by side:
+
+| Copies | Individual masks tried in the worst case | Gates per trial | Excess over random edge guessing |
+|---|---:|---:|---:|
+| \(O(m\log m)\) | \(((m-1)!)^2/16\) | \(((m-1)!)^2\operatorname{poly}(m)\) | \(\Omega(1/m)\) |
+
+Here “trial” means one run of the whole predictor. This is **not** a
+polynomial-time predictor or an improvement on the existing exponential-time
+decoder. It does separate a circuit-synthesis problem from signal loss:
+these particular low-rank masks *collectively* have enough signal, without
+guessing a block destination. Evaluating their ordered first hit without
+performing a factorial-squared number of tests remains open.
+
+Small check on the leakage: for the crossing masks in the next example
+and \(n=3\), the second narrow signed contribution from the physical
+source is \(49/972\); retaining only the truncated source would give
+\(73/1458\). The difference \(1/2916\) is nonzero on each of the six
+actual matched inputs, as checked by ordered group-algebra contractions.
 
 ### A noncommuting worked check
 

@@ -12,6 +12,7 @@ from math import factorial, prod
 import numpy as np
 
 from gi_antichain_signal import _algebra
+from gi_phase_readout import instance
 
 
 @cache
@@ -160,11 +161,48 @@ def crossing_means(m):
     return b, w, kappa, b*(1-2*w+kappa)
 
 
-def crossing_contraction(m):
+def narrow_budget(m):
+    """No mask enumeration: exact certified bound at the prescribed budget."""
+    if type(m) is not int or not 5 <= m <= 128:
+        raise ValueError("budget reference requires 5 <= m <= 128")
+    order = factorial(m-1)
+    r = order**2//16
+    w = Fraction(2,order**2)
+    mean = r*w*(Fraction(1,2)-2*(r-1)*w)
+    return r, r.bit_length(), mean/(2*m)
+
+
+def _narrow_coeff(n):
+    """Group coefficients of the signed unit-eigenvalue filter at n=2,3."""
+    if n not in (2,3):
+        raise ValueError("finite narrow filter requires degree 2 or 3")
+    group, _, _, _ = instance(n,1)
+    def sign(a):
+        return (-1)**sum(a[i] > a[j] for i in range(n) for j in range(i+1,n))
+    return np.array([f*(1+sign(a)*sign(c))/factorial(n)**2 for a,c,f in group])
+
+
+def narrow_spectrum(m):
+    """Regular-matrix check: compare parity filter with the true unit spectrum."""
+    _, right, _, _, _, _, hidden = _algebra(m-1)
+    coeff = _narrow_coeff(m-1)
+    d = len(coeff)
+    ident = np.eye(d)
+    projected = sum(c*ident[:,rows] for c,rows in zip(coeff,right))
+    c = d*np.mean(hidden,axis=0)-ident
+    ev,basis = np.linalg.eigh(c)
+    unit = (basis*np.where(np.isclose(abs(ev),1),np.sign(ev),0))@basis.T
+    return (np.max(abs(projected-unit)), np.linalg.norm(c-projected,2),
+            np.trace(projected@projected)/d)
+
+
+def crossing_contraction(m, *, narrow=False):
     """Independent actual three-copy word contraction, no joint matrix."""
     if type(m) is not int or not 2 <= m <= 4:
         raise ValueError("finite word contraction requires 2 <= m <= 4")
     e, _, mult, coeff, traces, _, _ = _algebra(m-1)
+    if narrow:
+        coeff = _narrow_coeff(m-1)
     # Products in the regular algebra directly from the diagonalized B.
     q = -np.bincount(mult.ravel(),weights=np.outer(coeff,coeff).ravel(),
                      minlength=len(coeff))
@@ -175,6 +213,18 @@ def crossing_contraction(m):
     uv,ulv = mult[u,v],mult[mult[u,l],v]
     weights = q[u]*coeff[l]*q[v]
     return np.array([np.sum(weights*t[uv]*t[ulv]*t[l]) for t in traces])
+
+
+def narrow_crossing_retained_mean(m):
+    """Evaluate the *truncated source* contribution, not the physical source."""
+    e, _, mult, _, _, _, _ = _algebra(m-1)
+    b = _narrow_coeff(m-1)
+    q = -np.bincount(mult.ravel(),weights=np.outer(b,b).ravel(),minlength=len(b))
+    q[e] += 1
+    # In the normalized trace of C'_110 Q'_011 B'_110 Q'_011, three
+    # independent register traces enforce h=l^-1, v=u^-1, and hu=uh.
+    # Both coefficient arrays are real and inversion-invariant.
+    return sum(x*x*sum(q[mult[h] == mult[:,h]]**2) for h,x in enumerate(b))
 
 
 def literal_masks(m, copies, mask_list):

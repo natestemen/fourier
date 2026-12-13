@@ -1,4 +1,5 @@
 from fractions import Fraction
+from math import factorial
 from pathlib import Path
 import sys
 
@@ -7,7 +8,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 from gi_edge_coupling import (coupled_bias, crossing_contraction, crossing_means,
-                              literal_masks, literal_tree, schur_reference, tree_bias)
+                              literal_masks, literal_tree, narrow_budget,
+                              narrow_crossing_retained_mean, narrow_spectrum,
+                              schur_reference, tree_bias)
 
 
 @pytest.mark.parametrize("m,t", [(2,2), (3,2), (3,3), (4,2), (4,3), (4,5)])
@@ -95,3 +98,35 @@ def test_all_masks_and_orders_by_literal_measurement():
 def test_literal_mask_guards(seq):
     with pytest.raises(ValueError):
         literal_masks(3,1,seq)
+
+
+@pytest.mark.parametrize("m", [3,4])
+def test_retained_filter_and_discarded_norm_against_actual_group(m):
+    error,gap,rank = narrow_spectrum(m)
+    order = factorial(m-1)
+    w = Fraction(2,order**2)
+    assert error < 1e-12
+    assert gap <= 0.5+1e-12
+    assert rank == pytest.approx(float(w),abs=1e-12)
+    actual = crossing_contraction(m,narrow=True)
+    # For the thin filter p(a,a)=2/N², so kappa=N*(2/N²)^2.
+    expect = w*(1-2*w+order*w**2)
+    assert abs(actual[0]) < 1e-12
+    assert np.allclose(actual[1:],float(expect),atol=1e-12)
+    truncated_source = narrow_crossing_retained_mean(m)
+    assert truncated_source >= float(w*(1-4*w))-1e-12
+    assert abs(actual[1]-truncated_source) <= gap*rank+1e-12
+    if m == 4:
+        # Leakage really is nonzero; discarding the complementary source
+        # instead of bounding it would get even these two-mask results wrong.
+        assert actual[1]-truncated_source == pytest.approx(1/2916,abs=1e-12)
+
+
+@pytest.mark.parametrize("m", [5,6,8,13,32])
+def test_narrow_filter_budget_and_edge_guarantee(m):
+    r,t,delta = narrow_budget(m)
+    assert r*16 == factorial(m-1)**2
+    assert 2**(t-1)-1 < r <= 2**t-1
+    assert delta >= Fraction(1,64*m)
+    if m == 5:
+        assert (r,t,delta) == (36,6,Fraction(37,11520))
