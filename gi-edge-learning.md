@@ -112,6 +112,36 @@ score**. A circuit using another access model, several noncommuting
 scores, an unbounded polynomial between discrete eigenvalues, or a
 data-dependent normalizer is not covered.
 
+### Querying many different scores through a canonical interface
+
+There is also a narrow obstruction that allows different, possibly
+noncommuting scores in one algorithm. Grant coherent access to the
+edge-indexed canonical dilations of \(A_e=K_e/\Lambda_e\),
+\(\Lambda_e\ge\|K_e\|\):
+\(U_{A_e}=Z\otimes A_e+X\otimes\sqrt{I-A_e^2}\).
+Between queries allow arbitrary operations on auxiliary registers,
+including the edge index, but **not** direct gates on the supplied data.
+Only the auxiliaries may be read out. This is a stronger statement about
+multiple *canonical score queries*, not about general access to the
+physical mixed states or the internals of our signed permutation circuit.
+
+For every fixed hidden input \(\sigma=\rho_s^{\otimes t}\), and every
+edge, \(\operatorname{Tr}(\sigma A_e^2)\le 2m^2/[(m-1)N]\).
+Indeed \(\sigma\le 2^t I/D\); the Gram identity gives
+\(\operatorname{Tr}(K_e^2)/D=(2^t-1)(m-1)/(Nm^2)\). Divide by the
+square of the positive test-vector bound on \(\Lambda_e\).
+Replace all queries by \(U_0=X\otimes I\); this reference circuit
+cannot learn the secret. Before every reference query, the ancillas
+and data are independent. The squared query difference for each edge
+is \(2I\otimes(I-\sqrt{I-A_e^2})\le2I\otimes A_e^2\), so the norm
+difference on a purification of the reference input is at most
+\(2m/\sqrt{(m-1)N}\), also under coherent control of the edge. Inserting
+queries one at a time and using unitarity bounds the final trace distance
+by \(2Qm/\sqrt{(m-1)N}\) for \(Q\) queries (trace distance uses the
+one-half convention). Thus even this multiple-score interface has
+factorially small uniform-secret advantage for polynomial \(Q\).
+The actual mixed-data circuit can do more than this interface permits.
+
 ## Can throwing away rare local Fourier sectors cure the outliers?
 
 One possible repair is to remove entire atypical irreducible sectors
@@ -194,10 +224,9 @@ by Cauchy–Schwarz and \(\sum_{ij}\operatorname{Tr}E_{ij}^2\le D\).
 These two cases give the claimed barrier without assuming all spectra
 look like the Hilbert–Schmidt mean.
 
-These arguments do **not** rule out handling the full joint
-Fourier-label transcript differently for different combinations of
-labels, or processing right multiplicity spaces coherently. They show
-why a good predictor must do more than read a normalized scalar score
-after a common sector cutoff. [Finite checks](tests/test_gi_edge_learning.py)
+The [transcript-conditioned extension](gi-edge-transcript.md) also covers
+choosing each scalar normalization and polynomial *after* seeing all local
+Fourier labels. Neither result rules out processing the within-label
+matrix indices coherently. [Finite checks](tests/test_gi_edge_learning.py)
 verify the natural witness, the covariance calculation, and the binary
 subgroup witness on actual group actions. No priority claim is made.

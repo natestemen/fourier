@@ -41,6 +41,37 @@ uniform over all \(m^2\) pairs. Hence the hidden collision probability is
 is exactly as claimed. Using a shared random relabeling for both runs,
 or recycling a measured input block, would not justify this calculation.
 
+### A weak predictor would recover the whole permutation, too
+
+Under the independent relabeling above, for **each fixed** hidden \(s\)
+the probability of any particular correct cell is \(p/m\); for any
+particular wrong cell it is \((1-p)/(m(m-1))\). They differ by exactly
+\(\delta/(m-1)\). Run the twirled predictor repeatedly on fresh blocks,
+count each output cell, and in each row pick the largest count when
+\(\delta>0\), or the smallest when \(\delta<0\). No block destination
+is enumerated. With probability \(1-\epsilon\) all rows recover \(s\)
+after
+\[
+ O\!\left(\frac{1+m|\delta|}{\delta^2}\log(m/\epsilon)\right)
+\]
+runs. To see this, fix a correct and a wrong cell in the same row.
+Per run their count difference has absolute value at most one,
+mean \(\delta/(m-1)\), and variance at most the sum of their cell
+probabilities, \(O((1+m|\delta|)/m^2)\). Bernstein's inequality and
+a union bound over at most \(m(m-1)\) comparisons give the claim.
+If only a lower bound on \(|\delta|\) is known, use it in the run
+budget. Try both signs, discard outputs that are not permutations,
+then verify each candidate \(u\) on fresh copies by measuring the
+known involution \(R_{h_u}\): its \(+1\) outcome is certain for the
+true secret and has probability \(1/2\) for a wrong one or null input,
+by the regular trace. Repetition controls false acceptances.
+
+Thus in this state-only model, a polynomial-time predictor with any
+inverse-polynomial advantage would already give polynomial-time full
+hidden-permutation recovery. Conversely a reliable full decoder gives
+a predictor by outputting one of its edges. This explains why even
+predicting one pair is a substantial target.
+
 ## An actual sampler and a more informative partial readout
 
 Use the active coordinates of [§15.1](gi-pgm-note.md#151-keep-matrix-valued-phases-until-the-final-approximate-measurement):
