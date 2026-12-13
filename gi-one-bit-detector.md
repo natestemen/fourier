@@ -115,5 +115,15 @@ gap `δ²/(m−1)`. Reading one point of a relative permutation preserves
 enough information for a constant-gap joint test with polynomial copies;
 reading a growing number before any joint processing provably does not.
 The remaining problem is to implement the useful readout in polynomial gates.
+A [Fourier edge sampler](gi-point-detector.md#a-group-aware-circuit-keep-the-signal-in-the-fourier-indices)
+improves the explicit prediction bias from order `1/m!` to
+`(m!)^(-1/2+o(1))`; neither bias is inverse polynomial.
 Even arbitrary joint processing separately in the two permutation banks
 does not suffice: see the [bank-separation bound](gi-bank-detector.md).
+Keeping the relative permutation while classically relabeling and then
+discarding its large anchor per copy also loses the signal, even when
+the relative permutation controls the relabeling
+([gauge bound](gi-gauge-pinching.md)). The
+[point-score identity](gi-point-detector.md#which-signal-should-a-circuit-optimize)
+specifies the remaining \((m-1)^2\)-dimensional target without assuming
+that access to its operators is efficient.

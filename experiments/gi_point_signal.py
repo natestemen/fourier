@@ -7,7 +7,7 @@ The survivors are entries in a density matrix, not an available success flag.
 from collections import Counter
 from fractions import Fraction
 from itertools import permutations
-from math import comb, factorial
+from math import comb, factorial, prod
 
 
 def mul(p, q):
@@ -72,6 +72,18 @@ def pinching_fraction(m, k):
             fixed = k-2*a-b
             total += Fraction(1, factorial(fixed)*2**a*factorial(a)*factorial(b))
     return total / comb(m, k)
+
+
+def fourier_point_bias(m):
+    """Exact predicted bias; the circuit does not enumerate these partitions."""
+    from fourier.diagrams import partitions
+    if type(m) is not int or not 2 <= m <= 40:
+        raise ValueError("finite hook-length check requires 2 <= m <= 40")
+    order = factorial(m-1)
+    def degree(shape):
+        return order // prod(row-j+sum(other>j for other in shape[i+1:])
+                             for i,row in enumerate(shape) for j in range(row))
+    return Fraction(sum(degree(shape)**3 for shape in partitions(m-1)), 2*m*order**2)
 
 
 def twirled_law(s, sampler):

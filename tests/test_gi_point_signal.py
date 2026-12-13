@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
-from gi_point_signal import (baseline_edge_law, collision, group, inv, mul,
+from gi_point_signal import (baseline_edge_law, collision, fourier_point_bias, group, inv, mul,
                              pinching_fraction, point_counts, twirled_law)
 
 
@@ -102,3 +102,51 @@ def test_noisy_ensemble_moment_and_support_dimension(m, k, t):
         sigmas.append(sigma)
     moment = sum((d*np.trace(a@b))**t for a in sigmas for b in sigmas)/len(ps)**2-1
     assert moment == pytest.approx(float(((1+f)**t-1)/len(ps)))
+    # All m^2 centered point scores tested at once, against the physical
+    # one-copy overlaps (tensor overlaps are powers). No operator oracle.
+    m2 = m*m
+    q = np.ones((m,m))/m
+    labels = np.array([(np.eye(m)[list(s)]-q).reshape(m2) for s in ps])
+    gram = np.array([[d*np.trace(a@b) for b in sigmas] for a in sigmas])**t
+    score_gram = labels.T @ gram @ labels/len(ps)**2
+    projector = np.kron(np.eye(m)-q,np.eye(m)-q)
+    factor = float(((1+f)**t-1)/(len(ps)*(m-1)))
+    assert np.allclose(score_gram, factor*projector)
+    assert np.linalg.matrix_rank(score_gram, tol=1e-10) == (m-1)**2
+
+
+@pytest.mark.parametrize("m", [2,3,4])
+def test_fourier_edge_sampler_against_both_point_measurements(m):
+    ps = group(m)
+    s = ps[-2]
+    i = 0
+    accept = []
+    for j in range(m):
+        # Fix x(j)=0. Fixing another value only conjugates the representation
+        # by a left translation of the anchor and gives the same probabilities.
+        pairs = [(x,y) for x in ps if x[j] == 0 for y in ps if mul(inv(x),y)[i] == j]
+        indices = {w:k for k,w in enumerate(pairs)}
+        def survive(r):
+            v = np.zeros((len(pairs),len(pairs)))
+            for k,(x,y) in enumerate(pairs):
+                out = mul(y,inv(r)),mul(x,r)
+                if out in indices:
+                    v[indices[out],k] = 1
+            return v
+        rs = [r for r in ps if r[i] == j]
+        mean = sum(map(survive, rs))/len(rs)
+        vals, vec = np.linalg.eigh(mean)
+        sign = (vec*np.where(np.abs(vals)>1e-9,np.sign(vals),0.)) @ vec.T
+        # In these coordinates the signed Fourier-sector test implements
+        # X times sign(mean); traces over flip give the expression below.
+        gap = np.trace(sign @ survive(s))/(2*len(pairs))
+        assert gap == pytest.approx(float(fourier_point_bias(m))*m if j == s[i] else 0)
+        accept.append(.5+gap)
+    correct = (accept[s[i]] + sum(1-accept[j] for j in range(m) if j != s[i])/(m-1))/m
+    assert correct-1/m == pytest.approx(float(fourier_point_bias(m)))
+
+
+def test_nonabelian_point_bias_improves_on_sign_readout():
+    assert fourier_point_bias(4) == Fraction(5,144)
+    assert fourier_point_bias(5) == Fraction(1,90)
+    assert fourier_point_bias(9) > 1 / (2*factorial(9))

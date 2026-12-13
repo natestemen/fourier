@@ -80,6 +80,61 @@ removing the known left coset coordinate of \(x\), is exactly the same
 hidden-swap problem at degree \(m-1\). Simply reading this second point
 has not supplied an easy witness.
 
+## A group-aware circuit: keep the signal in the Fourier indices
+
+This smaller instance *does* give a better physical edge sampler.
+Choose the source \(i\) uniformly, read \(j=g(i)\) and \(x(j)\) as above.
+On the resulting child run the following one-copy test. If it accepts,
+emit \((i,j)\); if it rejects, replace \(j\) by a uniform different
+vertex. There is no search over destination sets, nor an oracle that
+announces when \(j=s(i)\). This circuit gives
+\[
+ \delta_{\rm F}=\frac{\sum_{\lambda\vdash m-1} d_\lambda^3}{2mK^2},
+ \qquad K=(m-1)! ,
+\]
+where \(d_\lambda\) are the irreducible representation dimensions of
+\(S_{m-1}\). The circuit does **not** tabulate these dimensions.
+
+To implement the test, write the child in its two ordinary permutation
+banks in the **active** convention and apply an \(S_{m-1}\) Fourier
+transform to each bank. If the irreducible labels differ, flip a fair
+coin. If they agree, measure the flip \(X\) times the swap of their
+**left matrix indices**, leaving their right indices intact; accept on
+\(+1\). The two labels and indices must not all be measured and then
+replaced by classical data. To check the formula, average the child's
+\(U_r\) over all hidden \(r\). Matrix-coefficient orthogonality gives
+zero on unequal labels, and the left-index swap divided by \(d_\lambda\)
+on equal labels, in a sector of dimension \(d_\lambda^4\).
+Thus our observable takes the sign of the uniform hidden-minus-null
+operator, with zero mean on its kernel. Its acceptance gap is
+\(\gamma=\sum_\lambda d_\lambda^3/(2K^2)\), and its null acceptance is
+\(1/2\). If desired, independently relabel the smaller instance first
+to make the same gap explicit for every correct child. A correct \(j\)
+is kept with probability \(1/2+\gamma\); wrong \(j\)'s are kept with
+probability \(1/2\). Since the original \(j\) was uniform, the excess
+edge accuracy is \(\gamma/m\). This uses the equal-sector calculation
+of [§6](gi-pgm-note.md#6-what-our-representation-machinery-can-already-reach)
+and the [explicit swap action](gi-gauge-pinching.md); it is not a new
+one-copy Helstrom principle.
+
+For example, at \(m=4\) the elementary sign sampler has bias \(1/48\);
+the Fourier sampler gives \(5/144\). In general,
+\[
+ \frac{1}{2m\sqrt{K p(m-1)}}\ \le\ \delta_{\rm F}\
+ \le\ \frac{1}{2m\sqrt K},
+\]
+by the power-mean inequality and \(\sum d_\lambda^2=K\), with \(p(n)\)
+the partition count. Since \(p(n)\le2^{n-1}\) for \(n\ge1\),
+this improves the **specific edge sampler** from order \(1/m!\) to
+\((m!)^{-1/2+o(1)}\). Its two-shot decision gap is
+\(\delta_{\rm F}^2/(m-1)=(m!)^{-1+o(1)}\): **still far too small**.
+It is not a better one-copy decision algorithm than using the full
+one-copy Fourier information directly. The point is to supply a
+group-aware benchmark for edge prediction. Even relative to this
+small signal, the transforms and interval preparations can be synthesized
+to sufficient accuracy using \(O(m\log m)\) precision bits and polynomial
+gates; the cost of statistically resolving the gap is not polynomial.
+
 ## How many point images can be read before joint decoding?
 
 Suppose the same fixed \(k\) distinct source points of \(g\) are read
@@ -142,3 +197,36 @@ conditional distances, the counting formula, and both spectral identities.
 The open constructive target is a **group-aware joint readout of even
 one edge with inverse-polynomial correlation**, not the count of surviving
 rows or a projection onto a span given at zero cost.
+
+## Which signal should a circuit optimize?
+
+There is an exact low-dimensional target for that experiment. Let
+\(\sigma_s\) be one pinched state above (including \(k=0\), no readout).
+For a real \(m\times m\) matrix \(B\) with zero row and column sums, set
+\[
+ b(s)=\sum_i B_{i,s(i)},\qquad
+ T(B)=\frac1N\sum_s b(s)\,\sigma_s^{\otimes t}.
+\]
+Then for any two such matrices \(B,C\),
+\[
+ d^t\operatorname{Tr}\big(T(B)T(C)\big)
+  =\frac{(1+f_k)^t-1}{N(m-1)}\,\langle B,C\rangle_F .
+\]
+Indeed \(\mathbb E_s b(s)=0\). Splitting the second moment
+\(\mathbb E_s b(s)c(s)\) into same and distinct source vertices gives
+\(\langle B,C\rangle_F/(m-1)\): two distinct sources have uniform
+distinct images. Insert the pairwise state overlaps from the copy proof
+to obtain the formula. Thus these operators span exactly \((m-1)^2\)
+directions for \(t\ge1\), with the same nonzero singular scale.
+
+To see why this matters, take \(B_{ij}=(e_i-\mathbf1/m)(e_j-\mathbf1/m)^T\);
+its score is precisely \(1_{s(i)=j}-1/m\). An edge-output circuit with
+effects \(E_{ij}\) has correlation
+\(\delta=\sum_{ij}\operatorname{Tr}(E_{ij}T(B_{ij}))\). This supplies
+a concrete objective for looking for a structured circuit: it only needs
+overlap with the *point-image* component, not all of the permutation
+labels in the full likelihood operator. The effective number of directions
+is polynomial, but their matrices act on a space of dimension \(d^t\).
+Their Hilbert–Schmidt normalization includes \(d^t\); this identity does
+**not** give an efficient circuit for measuring them or a free quantum
+change of basis. That implementation is the remaining question.
