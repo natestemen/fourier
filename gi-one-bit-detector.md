@@ -90,3 +90,19 @@ unitary dilation and checks both possible output flags. Its
 hybrid difference is zero, a negative gap, complex entries, and null
 verification. These tests validate the reduction, not an asymptotic
 detector.
+
+## Two collective designs tested
+
+- [Signed swaps and Fourier sectors](gi-joint-spectrum.md): a physical
+  circuit detects every hidden swap, but its gap is only `1/(2m!)`.
+  Even unrestricted many-copy processing within two specified basis
+  symmetries cannot lift this to an inverse-polynomial worst-case gap.
+- [Binary-period encoding](gi-commuting-kernels.md): one tempting plan is
+  to relabel the *entire* input block, apply binary Fourier transforms,
+  and check the rank of the outputs. For polynomially many copies, only
+  a negligible fraction of shifts can have even one nearly deterministic
+  nonzero parity of the strength this rank test needs in a fixed encoding.
+
+The first result tests what happens if the right Fourier directions are
+treated as interchangeable; the second tests a classical relabeling before
+interference. Neither covers a general group-aware joint quantum circuit.
