@@ -160,6 +160,13 @@ run_cmd do
       ``Fourier.RectangleSchedule.UnitGrid.RowBand.upper, ``Fourier.RectangleSchedule.UnitGrid.BandKernel.Transport.along_eq,
       ``Fourier.CliffordT.Boolean.Arithmetic.Cordic.prob_correct, ``Fourier.CliffordT.Boolean.Arithmetic.Cordic.prob_size,
       ``Fourier.CliffordT.Boolean.Arithmetic.Cordic.prob_basis, ``Fourier.CliffordT.Boolean.Arithmetic.Cordic.prob_gates,
+      ``Fourier.Carrier.Circuit.orbit_copy, ``Fourier.Carrier.Circuit.expand, ``Fourier.Carrier.Circuit.decoupled, ``Fourier.Carrier.Circuit.undo,
+      ``Fourier.Carrier.Circuit.Across.shift_eq, ``Fourier.Carrier.Circuit.Across.save_restore, ``Fourier.Carrier.Circuit.saved_at,
+      ``Fourier.Contents.Reading.send_character, ``Fourier.Contents.Reading.write_signed, ``Fourier.Contents.Reading.write_read,
+      ``Fourier.RectangleSchedule.UnitGrid.Junction.intertwine, ``Fourier.RectangleSchedule.UnitGrid.Slots.carrier_law,
+      ``Fourier.RectangleSchedule.UnitGrid.Slots.row_lower, ``Fourier.RectangleSchedule.UnitGrid.Slots.natural_segment,
+      ``Fourier.Young.Cut.Panel.Series.moved_span, ``Fourier.RectangleSchedule.Geometry.Seam.compressed_expansion,
+      ``Fourier.RectangleSchedule.Geometry.Seam.circuit, ``Fourier.CliffordT.Boolean.Arithmetic.Cordic.angle_error,
       ``Fourier.TraceChannel.batched_diamond, ``Fourier.TraceChannel.reduced_clean,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do
