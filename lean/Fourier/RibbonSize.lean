@@ -24,7 +24,7 @@ theorem active_card (sub : K ≤ B) : (active K B).card ≤ B.card - K.card := b
       fun m => (lt_irrefl _) (mem_iff_lt_rowLen.mp m)⟩
   · exact fun _ _ _ _ e => congrArg Prod.fst e
 
-private theorem staircase (D : YoungDiagram) (J : Finset ℕ)
+theorem staircase (D : YoungDiagram) (J : Finset ℕ)
     (drop : ∀ i ∈ J, D.rowLen (i+1) < D.rowLen i) : J.card ≤ Nat.sqrt (2 * D.card) := by
   have total : (∑ i ∈ J, D.rowLen i) ≤ D.card := by
     simp_rw [rowLen_eq_card]
