@@ -14,11 +14,11 @@ namespace Fourier.RectangleSchedule.Geometry
 open Edge DiagramWindow Layout
 variable {g : Geometry} {r q n b : ℕ} {a f : Frontier} {c : Cell} {cs : List Cell}
 
-abbrev Occupied (g : Geometry) (r : ℕ) (a : Frontier) (c : Cell) (cs : List Cell) :=
+abbrev OccupiedTile (g : Geometry) (r : ℕ) (a : Frontier) (c : Cell) (cs : List Cell) :=
   Σ z : g.ActiveSector a c cs (vertex r c-1), (physicalTile z).Source
 
 variable (opp : g.Opposite r q) (av : Ready r q a (c::cs))
-    (adj : Adjacent r c a f) (z : g.Occupied r a c cs)
+    (adj : Adjacent r c a f) (z : g.OccupiedTile r a c cs)
 
 include opp av adj in
 theorem occupied_size (i : ℕ) (hi : i ≠ vertex r c-1+1) :
@@ -61,7 +61,7 @@ include sch hc in
 theorem occupied_matrix {a f : Frontier} {c : Cell} {cs : List Cell}
     (av : Ready (W.runs false) (W.runs true) a (c::cs))
     (adj : Adjacent (W.runs false) c a f)
-    (z : (W.contracted Y zR zC).Occupied (W.runs false) a c cs)
+    (z : (W.contracted Y zR zC).OccupiedTile (W.runs false) a c cs)
     (small : d ≤ b) (size : b ≤ 2*n) (p t : ℕ) :
     let D := window z.1.property
     let e := windowNodes z.1.property
