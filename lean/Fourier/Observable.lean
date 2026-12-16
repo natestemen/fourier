@@ -10,9 +10,8 @@ A dyad `(x,y)` denotes |x⟩⟨y|, so its pairing with a bounded operator O is
 ⟪y, O x⟫. No self-adjointness or positivity assumption is required.
 
 These are bounds on scalar readouts of specific finite decompositions.
-Identifying the infimum of the decomposition masses with the trace norm,
-proving duality, and packaging the result as a diamond norm for linear
-channels are separate steps.
+The independent diamond bound in `Fourier.TraceChannel` uses the
+operator-dual trace norm directly and needs no decomposition theorem.
 -/
 
 noncomputable section

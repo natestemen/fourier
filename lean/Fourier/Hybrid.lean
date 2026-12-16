@@ -122,8 +122,8 @@ Take `out x y` to mean the operator |x⟩⟨y| after any output processing
 such as discarding work. The only required facts are additivity in
 each argument and a trace-norm bound on *one* such operator. The
 estimates below work for any reference dimension already included
-in `E`. Instantiating a concrete trace norm, partial trace and singular
-value decomposition is a separate obligation.
+in `E`. The independent proof in `Fourier.TraceChannel` uses the
+operator-dual trace norm and a concrete partial trace.
 -/
 
 variable {F : Type*} [NormedAddCommGroup F]
