@@ -22,6 +22,7 @@ and what would have to change to improve the exponent.
 
 - [Arbitrary-precision exterior circuit](compiler/exterior-resources.md)
 - [Local coordinate and sign circuits](induction/local-circuits.md)
+- [Carrier and workspace analysis](routing/carrier-resources.md)
 
 ## The proof in five steps
 
