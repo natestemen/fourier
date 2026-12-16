@@ -1,11 +1,12 @@
-import Fourier.PrimaryFixed
+import Fourier.PrimaryJoint
 
 /-!
 # Compressed horizontal panel in one earlier-tableau block
 
 Two open rectangles, with the actual input lengths and their swapped
-order, surround the grouped active subword circuit. No call to a full
-suffix transform occurs in this implementation.
+order, surround the grouped active subword circuit. The center copies
+the old column chain and transports the bit table with its parity.
+It acts once on the surviving row word, with no expansion to masks.
 -/
 
 noncomputable section
@@ -58,27 +59,27 @@ variable (V : Series (n+k) q) (start : V.cut 0 = n) (B : Shape (n+k))
 
 def fixedPanel (b : ℕ) (v : Tableau B → ℂ) :=
   let first := port V start D (xs ++ ys) (total_size P last size hx hy)
-  let second := port V start D (ys ++ xs) (total_swapped P last size hx hy)
-  let L := labels (n+k) P.a (xs ++ ys)
+  let second := swap_port D xs ys V start (total_swapped P last size hx hy)
   let f := anchor (V.D 0)
-  unpack V B f (rectangles first second (V.colors start)
-    (aligned P hx hy).bands (Aligned.reorder P P L) b (pack V B f v))
+  unpack V B f (bypass (g := joint V D (xs ++ ys)) (h := joint V D (ys ++ xs))
+    rfl rfl first second (bandsPlan xs ys) b (pack V B f v))
 
 theorem fixedPanel_exact (tip : B.val = V.D q) (neg : ∀ i < q, V.sign i = .vertical)
     (sch : Schedule b) (x : P.x ≤ w b) (y : P.y ≤ w b)
     {u : Tableau B → ℂ} (T : Fill D) (base : Based T u)
     (signed : Chain (young B) .horizontal u P.a (xs ++ ys) P.c) :
     fixedPanel V start B P last size hx hy b u = young B P.perm u := by
-  have pos := pack_horizontal V B (anchor (V.D 0)) signed
-  have alt := V.alternating start neg (anchor (V.D 0)) (payload B u)
   have moved := signed.exchange (young_law B) P hx hy
   have newBase := moved_based T P size.le base
   rw [← size] at signed moved
   have input := pack_admits V neg T base signed
   have output := pack_admits V neg T newBase moved
   rw [← pack_motion] at output
-  have inc := (aligned P hx hy).monotone (monotone _ _ _)
-  rw [fixedPanel,rectangles_exact _ _ _ _ _ input output pos alt inc sch x y,
+  have target := swap_admits V D xs ys output
+  rw [fixedPanel,bypass_exact (g := joint V D (xs ++ ys)) (h := joint V D (ys ++ xs))
+    rfl rfl (joint_exchanged V D xs ys)
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) _ _ P
+    (joint_plan V D xs ys P size hx hy) size.le sch x y input target,
     pack_motion,unpack_pack _ _ _ tip (anchor_unit _)]
 
 end Fourier.Primary
