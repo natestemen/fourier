@@ -1,10 +1,12 @@
 import Fourier.ColumnNetwork
+import Fourier.ComparatorLookup
 import Fourier.DiagramWindow
 import Fourier.FmmCircuit
 import Fourier.FmmIntegerRange
+import Fourier.FmmShared
 import Fourier.FmmTransduction
 import Fourier.FmmTreeSites
-import Fourier.GridParallel
+import Fourier.GridHilbert
 import Fourier.OpenCancellation
 import Fourier.PanelVerticalCoverage
 import Fourier.PermutationPreparation

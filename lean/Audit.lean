@@ -240,6 +240,13 @@ run_cmd do
       ``Fourier.Young.Cut.half_isometry, ``Fourier.RectangleSchedule.Geometry.Inbound.core_cancel,
       ``Fourier.RectangleSchedule.Geometry.Inbound.core_synthesis,
       ``Fourier.Primary.virtual_correct, ``Fourier.Primary.panel_clean, ``Fourier.Primary.applyPanel_exact,
+      ``Fourier.Carrier.Circuit.expose_ip, ``Fourier.Carrier.Circuit.shift_ip,
+      ``Fourier.Contents.Reading.Bank.store_ip, ``Fourier.Contents.Reading.Bank.clear_ip,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.file_ip, ``Fourier.RectangleSchedule.UnitGrid.Chunks.waveAt_ip,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.Round.process_ip, ``Fourier.RectangleSchedule.UnitGrid.Chunks.Program.eval_ip,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.atCut, ``Fourier.RectangleSchedule.UnitGrid.Chunks.Round.entered,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.Round.processed, ``Fourier.RectangleSchedule.UnitGrid.Chunks.atOutput,
+      ``Fourier.Comparator.sort_sorted, ``Fourier.Comparator.sort_price, ``Fourier.Comparator.gathered, ``Fourier.Fmm.Shared.simultaneous,
       ``Fourier.TraceChannel.batched_diamond, ``Fourier.TraceChannel.reduced_clean,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do
