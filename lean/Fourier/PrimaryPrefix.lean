@@ -1,3 +1,4 @@
+import Fourier.RibbonSlice
 import Fourier.PrimaryClosed
 
 /-!
@@ -13,32 +14,6 @@ namespace Fourier.Primary
 open Young Young.Cut.Panel Secondary Contents Carrier.Circuit Layout Strip
 variable {N n k a c b l t : ℕ} {B : Shape (n+k)} {A : Shape n} {σ : Orientation}
   {xs ys : List ℕ} {v : Tableau B → ℂ}
-
-theorem put_prefix (fit : a+t ≤ n) (g : GroupN t) (k : ℕ) :
-    Benes.put a (fit.trans (Nat.le_add_right n k)) g =
-      Prefix.embed (Benes.put a fit g) k := by
-  apply Equiv.ext
-  intro r
-  by_cases late : n ≤ r.val
-  · rw [Prefix.embed_suffix _ r late,Benes.put_outside _ _ _ (by omega)]
-  let u : Fin n := ⟨r.val,by omega⟩
-  rw [show r = u.castAdd k from Fin.ext rfl,Prefix.embed_cast]
-  by_cases out : u.val < a ∨ a+t ≤ u.val
-  · rw [Benes.put_outside _ _ (u.castAdd k) out,Benes.put_outside fit _ u out]
-  let j : Fin t := ⟨u.val-a,by omega⟩
-  have eq : u.val = a+j.val := (Nat.add_sub_of_le (by omega : a ≤ u.val)).symm
-  apply Fin.ext
-  rw [Benes.put_inside _ _ (u.castAdd k) j eq,Fin.val_castAdd,Benes.put_inside fit _ u j eq]
-
-def slice (r : Prefix.Path A k B) (v : Tableau B → ℂ) (T : Tableau A) := v (r.attach T)
-
-theorem slice_action (r : Prefix.Path A k B) (v : Tableau B → ℂ)
-    (fit : a+t ≤ n) (g : GroupN t) :
-    slice r (young B (Benes.put a (fit.trans (Nat.le_add_right n k)) g) v) =
-      young A (Benes.put a fit g) (slice r v) := by
-  rw [put_prefix]
-  funext T
-  exact Prefix.amplitude v r T _
 
 theorem Chain.slice (r : Prefix.Path A k B) (h : Chain (young B) σ v a xs c) (fit : c ≤ n) :
     Chain (young A) σ (Primary.slice r v) a xs c := by
