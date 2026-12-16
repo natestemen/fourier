@@ -3,12 +3,15 @@ import Fourier.DiagramWindow
 import Fourier.ExteriorSteps
 import Fourier.FmmCircuit
 import Fourier.FmmTransduction
-import Fourier.GridFourier
+import Fourier.FmmTreeSites
+import Fourier.GridVolume
 import Fourier.PanelVerticalCoverage
 import Fourier.PermutationPreparation
+import Fourier.PrimaryCalls
 import Fourier.RibbonCuts
 import Fourier.RibbonInverse
 import Fourier.SecondaryAudit
+import Fourier.StrictWindow
 import Fourier.TagErasure
 import Fourier.TraceChannel
 import Fourier.WindowError

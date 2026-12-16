@@ -222,6 +222,12 @@ run_cmd do
       ``Fourier.Young.Cut.Panel.Colors.memory_clean, ``Fourier.RectangleSchedule.Geometry.Seam.closed_circuit,
       ``Fourier.RectangleSchedule.Geometry.Seam.closed_vertical,
       ``Fourier.Fmm.Strict.flag_angle, ``Fourier.Fmm.Port.View.compiled, ``Fourier.Fmm.Port.View.launch,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.fixed_panels, ``Fourier.RectangleSchedule.UnitGrid.Chunks.volume_bound,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.motion,
+      ``Fourier.SignedWindow.Data.Placement.matrix, ``Fourier.SignedWindow.Data.Placement.blocks,
+      ``Fourier.Fmm.Tree.Lookup.Valid.compiled, ``Fourier.Fmm.Tree.Lookup.occupied, ``Fourier.Fmm.Tree.Lookup.absent,
+      ``Fourier.Fmm.Strict.row_packet, ``Fourier.Fmm.Strict.col_packet,
+      ``Fourier.Primary.clean, ``Fourier.Primary.ideal_clean, ``Fourier.Primary.calls_exact, ``Fourier.Primary.public_order,
       ``Fourier.TraceChannel.batched_diamond, ``Fourier.TraceChannel.reduced_clean,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do
