@@ -1,4 +1,5 @@
 import Fourier.PrimaryFactors
+import Fourier.SecondaryPhysical
 
 /-!
 # Grouped secondary circuit on each active skew word
@@ -19,13 +20,13 @@ variable {b r q : ℕ} {g : Geometry} (s : g.Opposite r q) (x : g.OpenInput r q)
   (sch : Schedule b) (capX : P.x ≤ w b) (capY : P.y ≤ w b)
 
 def routed (L : YoungDiagram) (b : ℕ) : Operation L :=
-  fun A z => Secondary.Chunks.circuit (young (⟨L,rfl⟩ : Shape L.card)) A
+  fun A z => Secondary.Exterior.program (⟨L,rfl⟩ : Shape L.card) A
     (Layout.u b) (t b) (J (t b)) z (blank _)
 
 theorem routed_eq {L : YoungDiagram} (sch : Schedule b) (A : Plan L.card)
     (x : A.x ≤ w b) (y : A.y ≤ w b) : routed L b A = ideal L A := by
   funext v
-  rw [routed,Secondary.Chunks.clean (young_law _) (Secondary.stop sch)
+  rw [routed,Secondary.Exterior.clean _ (Secondary.stop sch)
     (x.trans sch.cover) (y.trans sch.cover),put,if_pos rfl]
   rfl
 

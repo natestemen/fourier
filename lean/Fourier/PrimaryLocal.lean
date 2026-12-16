@@ -50,12 +50,12 @@ theorem local_correct (B : Shape N) (P : Plan N) (z : ℕ) (pos : 0 < l) (sch : 
 variable {P : Plan N} {B : Shape N}
 
 def localPanel (B : Shape N) (P : Plan N) (b z l : ℕ) (pos : 0 < l) :=
-  circuit (young B) z (dispatch (young B) z (localKernel B P b z l pos))
+  circuit (young B) z (useExterior B z (localKernel B P b z l pos))
 
 theorem local_clean (sch : Schedule b) (small : P.x + P.y ≤ b)
     (cut : 0 < z) (pos : 0 < l) (v : Tableau B → ℂ) :
     localPanel B P b z l pos v = put (blank _) (young B P.perm v) :=
-  dispatch_clean (young_law _) sch small cut (local_correct _ _ _ pos sch) v
+  exterior_clean B sch small cut (local_correct _ _ _ pos sch) v
 
 def applyLocal (B : Shape N) (P : Plan N) (b z l : ℕ) (pos : 0 < l) (v : Tableau B → ℂ) :=
   localPanel B P b z l pos v (blank _)

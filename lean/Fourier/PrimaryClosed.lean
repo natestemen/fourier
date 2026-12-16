@@ -1,4 +1,5 @@
 import Fourier.PrimaryVertical
+import Fourier.PrimaryExterior
 import Fourier.PrimaryCalls
 
 /-!
@@ -48,12 +49,12 @@ theorem virtual_correct (B : Shape N) (P : Plan N) (z : ℕ) (pos : 0 < l) (sch 
   · simpa only [exchange,Benes.panelPlan,← Nat.add_assoc] using words.first.append h
 
 def panel (B : Shape N) (P : Plan N) (b z l : ℕ) (pos : 0 < l) :=
-  circuit (young B) z (dispatch (young B) z (virtualKernel B P b z l pos))
+  circuit (young B) z (useExterior B z (virtualKernel B P b z l pos))
 
 theorem panel_clean (sch : Schedule b) (small : P.x + P.y ≤ b)
     (cut : 0 < z) (pos : 0 < l) (v : Tableau B → ℂ) :
     panel B P b z l pos v = put (blank _) (young B P.perm v) :=
-  dispatch_clean (young_law _) sch small cut (virtual_correct _ _ _ pos sch) v
+  exterior_clean B sch small cut (virtual_correct _ _ _ pos sch) v
 
 def applyPanel (B : Shape N) (P : Plan N) (b z l : ℕ) (pos : 0 < l) (v : Tableau B → ℂ) :=
   panel B P b z l pos v (blank _)
