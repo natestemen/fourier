@@ -324,6 +324,12 @@ run_cmd do
       ``Fourier.DiagramWindow.Ribbon.circuit_exact, ``Fourier.Secondary.Exterior.clean, ``Fourier.Primary.exterior_clean,
       ``Fourier.Primary.reducedPlan_sparse, ``Fourier.RectangleSchedule.Geometry.Inbound.NameCircuit.extract,
       ``Fourier.RectangleSchedule.Geometry.Inbound.NameCircuit.restore,
+      ``Fourier.Exterior.Batch.Runs.back, ``Fourier.Exterior.Batch.Runs.compare, ``Fourier.Exterior.Batch.all_lanes, ``Fourier.Exterior.Batch.level,
+      ``Fourier.Fmm.Tree.Lookup.chart_prepared, ``Fourier.Fmm.Strict.row_controls, ``Fourier.Fmm.Strict.col_controls,
+      ``Fourier.Fmm.Rack.Input.hit, ``Fourier.Fmm.Guard.row_marker, ``Fourier.Fmm.Guard.col_marker,
+      ``Fourier.Fmm.Rect.Layer.Represents.equivariant, ``Fourier.Fmm.Rect.Layer.Represents.payload,
+      ``Fourier.RectangleSchedule.Geometry.Inbound.MatchCircuit.extract, ``Fourier.RectangleSchedule.Geometry.Inbound.MatchCircuit.restore,
+      ``Fourier.Primary.physicalOrder_get, ``Fourier.DiagramWindow.Ribbon.placed_error, ``Fourier.DiagramWindow.Ribbon.reverse_error,
       ``Fourier.TraceChannel.batched_diamond, ``Fourier.TraceChannel.reduced_clean,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do
