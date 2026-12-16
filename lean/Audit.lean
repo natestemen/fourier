@@ -109,6 +109,12 @@ run_cmd do
       ``Fourier.DiagramWindow.RowPath.normalized, ``Fourier.RectangleSchedule.Geometry.column_entry,
       ``Fourier.RectangleSchedule.Geometry.rectangle_columns, ``Fourier.RectangleSchedule.Geometry.ColumnStart.output_support,
       ``Fourier.RectangleSchedule.Geometry.ColumnStart.expansion, ``Fourier.RectangleSchedule.Geometry.ColumnStart.pair_sweep,
+      ``Fourier.RectangleSchedule.Geometry.encode_step, ``Fourier.RectangleSchedule.Geometry.sweep_rectangle,
+      ``Fourier.Young.Cut.sweep_deletions, ``Fourier.RectangleSchedule.Geometry.fourier_rectangle,
+      ``Fourier.DiagramWindow.Ribbon.factorization, ``Fourier.DiagramWindow.Ribbon.exchange_vector,
+      ``Fourier.DiagramWindow.Ribbon.counted_formula, ``Fourier.DiagramWindow.Ribbon.reverse_vector,
+      ``Fourier.DiagramWindow.Ribbon.dimension, ``Fourier.CliffordT.Rotation.guarantee,
+      ``Fourier.CliffordT.Rotation.dyadic, ``Fourier.CliffordT.Rotation.slots,
       ``Fourier.TraceChannel.batched_diamond, ``Fourier.TraceChannel.reduced_clean,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do
