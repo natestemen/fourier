@@ -2,14 +2,13 @@ import Fourier.ColumnNetwork
 import Fourier.DiagramWindow
 import Fourier.ExteriorSteps
 import Fourier.FmmCircuit
-import Fourier.FmmMoments
+import Fourier.FmmTransduction
+import Fourier.GridFourier
 import Fourier.PanelVerticalCoverage
 import Fourier.PermutationPreparation
 import Fourier.RibbonCuts
 import Fourier.RibbonInverse
-import Fourier.SecondaryCentral
-import Fourier.SingletonExit
-import Fourier.SliceOutputs
+import Fourier.SecondaryAudit
 import Fourier.TagErasure
 import Fourier.TraceChannel
 import Fourier.WindowError
