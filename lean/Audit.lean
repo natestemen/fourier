@@ -330,6 +330,12 @@ run_cmd do
       ``Fourier.Fmm.Rect.Layer.Represents.equivariant, ``Fourier.Fmm.Rect.Layer.Represents.payload,
       ``Fourier.RectangleSchedule.Geometry.Inbound.MatchCircuit.extract, ``Fourier.RectangleSchedule.Geometry.Inbound.MatchCircuit.restore,
       ``Fourier.Primary.physicalOrder_get, ``Fourier.DiagramWindow.Ribbon.placed_error, ``Fourier.DiagramWindow.Ribbon.reverse_error,
+      ``Fourier.FiniteExterior.Plan.guarded_walk, ``Fourier.Exterior.Batch.Ratio.layer_error, ``Fourier.Exterior.Batch.Ratio.sampler,
+      ``Fourier.Fmm.Rect.Layer.sampler_error, ``Fourier.Fmm.Rect.Layer.sampler_columns, ``Fourier.Fmm.Lane.certify,
+      ``Fourier.Fmm.LaunchCost.tree, ``Fourier.Fmm.LaunchCost.offer, ``Fourier.Fmm.LaunchCost.guard, ``Fourier.Fmm.LaunchCost.install,
+      ``Fourier.Fmm.Square.circuit, ``Fourier.Fmm.Square.Pulse.restricted, ``Fourier.Fmm.Square.Pulse.pair_row,
+      ``Fourier.RectangleSchedule.Geometry.Inbound.MatchCircuit.coherent, ``Fourier.RectangleSchedule.Geometry.Inbound.MatchCircuit.split_uniform,
+      ``Fourier.Fmm.Square.Pulse.parallel, ``Fourier.Fmm.Square.Pulse.length,
       ``Fourier.TraceChannel.batched_diamond, ``Fourier.TraceChannel.reduced_clean,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do

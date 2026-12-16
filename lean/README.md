@@ -608,14 +608,43 @@ $3{,}200{,}000KD^3$ gates and $17{,}600KD^3$ wires in the original plan.
 estimate in the full tape norm, given the error bound for the shared
 particle word. The endpoint codes assume both prefix signs are in place.
 
+## Shared particle operations
+
+[BatchSampler](Fourier/BatchSampler.lean) proves the simultaneous
+prefix sampler on the full lane alphabet, including states entangled
+with the retained dictionary. Each digit makes one batched lookup,
+rotates the lanes using the same arithmetic scratch, and reverses the
+lookup. Under the public capacity bounds, [BatchRates](Fourier/BatchRates.lean)
+charges the sampler at most $10^{11}(F+1)KD^6$ gates and $10^9KD^4$
+additional wires, where $F$ is the single-qubit synthesis factor.
+[BatchPrecision](Fourier/BatchPrecision.lean) pays for the $d+1$
+sampled bits and the acceptance rotation using two internal guard
+bits. This estimate covers repeated calls at the specified allowance.
+
+[FmmSquareWalk](Fourier/FmmSquareWalk.lean) reduces the square ribbon
+matrix to a larger star matrix, two probability filters and one round
+of amplification. Its circuit and price assume implementations of
+the star operation and filters. The [parallel reduction](Fourier/FmmSquareParallel.lean)
+uses three star batches, six filter batches and two phase masks.
+Implementing the filters and masks and fitting all eleven operations
+within the local tolerance is still open.
+
+[OpenLaneCircuit](Fourier/OpenLaneCircuit.lean) proves the coherent
+matching split from its specified packet. Its input wire order depends
+on the matching. The conversion from a fixed layout still needs a
+priced implementation.
+
 ## What is still open in Lean
 
 1. Implement the composite changes of basis in the grouped grid
    within their cost bounds. Construct the physical segments required
    by `Tape.Passes` for the initial encoding and each public round.
-2. Generate the complete Clifford+T words, including routing, finite
-   arithmetic, exterior walks and amplification. Verify local accuracy,
-   cleanliness, physical linearity and costs for this very sequence.
+2. Connect [Lane.certify](Fourier/FmmLaneSite.lean) to both concrete
+   Cauchy launch directions. Prove the complete launch on the unused
+   labels and the private failure registers as well as the live labels.
+   Compose the sampler, acceptance, sign, reflections and cleanup on
+   one physical layout. The estimates for the sampler alone leave
+   this step open.
 3. Supply the allocations, slot counts and prices for the same schedule
    to `Billed`, with uniform constants. The local arithmetic circuits
    and the bounds on the recursion tree leave this connection open.
