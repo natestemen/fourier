@@ -19,6 +19,12 @@ uses $O(nT^{54}\Lambda^6)$ live qubits at diamond-norm error at most
 $\epsilon$. The [QFT guide](docs/qft/README.md) maps the proof,
 the compiler, the checks and the open problems.
 
+The [Lean verification](lean/README.md) proves the recursive resource
+and clean-error bounds from local estimates. It also connects them to
+the two-index transform assuming the Young representation data and an
+ideal basis calculation. Verifying those inputs for the proposed circuit
+remains open.
+
 The proposed three-halves construction batches insertions into a grid.
 It makes short permutations cheaper by canceling a shared prefix of an
 auxiliary transform. The [recursive cost](docs/qft/routing/three-halves.md#4-closing-the-recursive-cost-without-an-exponent-loss)
@@ -60,6 +66,8 @@ latexmk -pdf -outdir=output/pdf paper.tex
 
 The last command rebuilds the paper and requires a TeX installation.
 The [QFT guide](docs/qft/README.md#checks) lists focused test commands.
+The [Lean build and axiom audit](lean/README.md#build-and-inspect) run
+separately with Lake.
 
 ## Other research in this repository
 

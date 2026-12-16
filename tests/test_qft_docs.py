@@ -25,6 +25,7 @@ def test_guide_indexes_each_qft_note():
 
 def test_research_links_resolve():
     pages = [ROOT / name for name in ("README.md", "RESULTS.md", "NEW_METHODS.md")]
+    pages.append(ROOT / "lean" / "README.md")
     pages.extend((ROOT / "docs").rglob("*.md"))
     broken = [
         f"{page.relative_to(ROOT)} -> {target}"

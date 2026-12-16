@@ -735,6 +735,11 @@ $2^{4096}$, so this bound gives no practical crossover. The
 beyond the 48-bit public angle limit of the existing executable.
 Independent proof review and end-to-end circuit emission remain open.
 
+The [Lean project](lean/README.md) verifies the recursive gate, space
+and error accounting. Its [conditional theorem](lean/Fourier/Batched.lean)
+specifies the remaining representation data, the ideal basis calculation
+and the local circuit estimates required to apply it to the full QFT.
+
 ## Open directions for the earlier constructions
 
 0. **New priority:** externally review the simpler direct-induction theorem

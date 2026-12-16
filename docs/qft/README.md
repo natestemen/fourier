@@ -27,6 +27,12 @@ Read the [arbitrary-precision exterior circuit](compiler/exterior-resources.md),
 interfaces. The [precision rule](routing/finite-resources.md#6-an-explicit-precision-rule)
 counts recursive calls separately from local error sources.
 
+The [Lean proof guide](../../lean/README.md) maps the conditional
+[QFT theorem](../../lean/Fourier/Batched.lean) to its hypotheses.
+Lean checks the recursion, the clean-error calculation and several
+representation identities. The emitted circuit, the remaining Young
+representation inputs and the diamond-norm identification are open.
+
 ## The proof in five steps
 
 1. **Keep both indices at a cut.** Split insertion time into signed runs.

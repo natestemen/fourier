@@ -431,6 +431,24 @@ quantum registers themselves. This completes the resource argument.
 
 ## 8. What has been checked
 
+The [Lean project](../../../lean/README.md) proves a conditional version
+of the clean-error and resource bounds. Its [recursion proof](../../../lean/Fourier/Resources.lean)
+uses the counting weight $H$ and bounds every ambient factor by
+$(2n)^{3/10}$ for gates and $(2n)^{3/5}$ for space. This gives the
+exponents of (1) directly. The [execution schedule](../../../lean/Fourier/Rates.lean)
+keeps the parent live and requires a child to finish before its sibling
+can run. The [precision proof](../../../lean/Fourier/Accuracy.lean)
+uses the ceiling in §1 and the dyadic allowances in (6).
+
+The [conditional QFT theorem](../../../lean/Fourier/Batched.lean) applies
+to coherent sizes and a finite reference. It requires Young representation
+data, a proof of the ideal basis action and prefix promises, and local
+schedule and cost certificates. Lean also verifies the
+[observable error after discarding work](../../../lean/Fourier/Observable.lean).
+The construction of those certificates for actual Clifford+T circuits,
+the uniform compiler bound and the diamond-norm identification remain
+outside this formalization.
+
 The [integer schedule](../../../experiments/three_halves_resources.py)
 and [tests](../../../tests/test_three_halves_resources.py) check (2)–(6)
 by integer powers and rational comparisons, including widths above
