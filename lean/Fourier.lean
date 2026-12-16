@@ -1,21 +1,20 @@
 import Fourier.ColumnNetwork
-import Fourier.ComparatorLookup
 import Fourier.DiagramWindow
 import Fourier.FmmCircuit
 import Fourier.FmmIntegerRange
-import Fourier.FmmShared
+import Fourier.FmmLookup
 import Fourier.FmmTransduction
 import Fourier.FmmTreeSites
-import Fourier.GridHilbert
-import Fourier.OpenCancellation
+import Fourier.GridCompiled
+import Fourier.OpenCompression
 import Fourier.PanelVerticalCoverage
 import Fourier.PermutationPreparation
-import Fourier.PrimaryClosed
+import Fourier.PrimaryEndpoint
+import Fourier.PrimaryNetwork
 import Fourier.RibbonCuts
 import Fourier.RibbonInverse
 import Fourier.SecondaryAudit
 import Fourier.TagErasure
-import Fourier.TraceChannel
 import Fourier.WindowError
 
 /-!
