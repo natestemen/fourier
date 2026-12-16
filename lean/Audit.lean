@@ -275,6 +275,13 @@ run_cmd do
       ``Fourier.RectangleSchedule.Geometry.Inbound.direct_point,
       ``Fourier.RectangleSchedule.Geometry.Inbound.weighted_action,
       ``Fourier.RectangleSchedule.Geometry.Inbound.collapsed,
+      ``Fourier.DiagramWindow.tie_bound, ``Fourier.DiagramWindow.in_parity, ``Fourier.DiagramWindow.out_parity,
+      ``Fourier.DiagramWindow.grid_reduced, ``Fourier.DiagramWindow.grid_endpoints, ``Fourier.DiagramWindow.residual_bound,
+      ``Fourier.DiagramWindow.reduced_error,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.Window.basis_lookup,
+      ``Fourier.RectangleSchedule.Geometry.Inbound.shuffle_formula, ``Fourier.Primary.Skew.exchange,
+      ``Fourier.RectangleSchedule.Geometry.Packet.plan_at,
+      ``Fourier.CliffordT.Boolean.Arithmetic.RingTape.Term.modular,
       ``Fourier.TraceChannel.batched_diamond, ``Fourier.TraceChannel.reduced_clean,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do

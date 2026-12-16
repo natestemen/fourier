@@ -5,13 +5,14 @@ import Fourier.FmmIntegerRange
 import Fourier.FmmRawCircuit
 import Fourier.FmmTransduction
 import Fourier.FmmTreeSites
-import Fourier.ForcedSign
-import Fourier.ForcedWindow
+import Fourier.ForcedError
 import Fourier.GridCompiled
 import Fourier.GridSectors
-import Fourier.OpenMultiplicity
+import Fourier.IntegerExpression
+import Fourier.OpenShuffle
 import Fourier.PanelVerticalCoverage
 import Fourier.PermutationPreparation
+import Fourier.PrimaryBind
 import Fourier.PrimaryNetwork
 import Fourier.PrimaryRates
 import Fourier.RibbonCuts
@@ -36,8 +37,12 @@ geometric construction to ordinary permutations and tableau pairs.
 and `Fourier.Young.Cut.Panel.Colors.table_action` computes the stable
 exchange on a signed cut in compressed coordinates.
 
-`Fourier.Young.Cut.batched_of_slices` and
-`Fourier.TraceChannel.batched_diamond` are conditional circuit theorems.
-The compiler still has to deliver verified physical steps, local cut
-actions and a resource ledger for the same chronological list.
+In `Fourier.RectangleSchedule.UnitGrid.Chunks`, `synchronized` proves
+the ideal grouped map on every size at once, with a blank final bank.
+`Tape.Passes.compiled` and `Tape.Passes.diamond_bounds` reduce the
+physical result to local circuit segments and a bill for their exact
+concatenation. Constructing all these segments and their bill remains
+open. `Fourier.DiagramWindow.grid_reduced` uses just the free exterior
+degree. `Fourier.Fmm.Shared.Raw.canonical_answer` checks the physical
+moment circuit on unsorted inputs.
 -/
