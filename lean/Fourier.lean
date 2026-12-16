@@ -5,25 +5,23 @@ import Fourier.ExteriorAngles
 import Fourier.ExteriorSteps
 import Fourier.FrameOrder
 import Fourier.FrontierEnds
-import Fourier.InputTableau
 import Fourier.Moments
-import Fourier.SignedStream
-import Fourier.StripCharacter
+import Fourier.OutputSupport
+import Fourier.SweepStrip
 import Fourier.TagErasure
 import Fourier.TraceChannel
 import Fourier.WindowError
-import Fourier.YoungProduct
 
 /-!
 The exact two-index Young transform is `Fourier.Young.fourier`.
 `Fourier.Young.Grid.Column.run_eq` realizes it by a network of singleton
 crossings using only box contents for the local amplitudes.
 
-`Fourier.Boundary.Nodes.Window.young_minor` and `young_vertical_minor`
-derive both signed minors from products of Young matrix elements.
-`Fourier.DiagramWindow.signedSplit` constructs the geometric sectors.
-`Fourier.RectangleSchedule.signed_rectangle` composes the windows
-given sector decompositions at the cuts and ordered word placements.
+`Fourier.Young.Cut.sweep_sum` evaluates the singleton sweeps on signed
+assignments. `Fourier.DiagramWindow.PhysicalStream.recover` recovers the
+exterior minor from the actual signed columns in either orientation.
+`Fourier.RectangleSchedule.Geometry.closed_unitary` proves unitarity on
+binary tables and pairs of signed strip chains with a common endpoint.
 
 `Fourier.Young.Cut.batched_of_slices` and
 `Fourier.TraceChannel.batched_diamond` are conditional circuit theorems.

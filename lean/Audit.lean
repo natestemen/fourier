@@ -82,6 +82,12 @@ run_cmd do
       ``Fourier.DiagramWindow.InputStrip.orders, ``Fourier.DiagramWindow.InputStrip.coefficient,
       ``Fourier.RectangleSchedule.Geometry.rectangle_inverse, ``Fourier.RectangleSchedule.Geometry.rectangle_unitary,
       ``Fourier.RectangleSchedule.Geometry.chainsEquiv, ``Fourier.RectangleSchedule.Geometry.closed_unitary,
+      ``Fourier.Young.Cut.suffix_kernel, ``Fourier.Young.Cut.orbit_valid,
+      ``Fourier.Young.Cut.orbit_invalid, ``Fourier.Young.Cut.assignment_norm,
+      ``Fourier.Young.Cut.signed_suffix, ``Fourier.Young.Cut.sweep_sum,
+      ``Fourier.DiagramWindow.PhysicalStream.single_column, ``Fourier.DiagramWindow.PhysicalStream.cell,
+      ``Fourier.DiagramWindow.PhysicalStream.recover, ``Fourier.DiagramWindow.PhysicalStream.transfer_zero,
+      ``Fourier.DiagramWindow.InputStrip.Placement.collect_signed, ``Fourier.DiagramWindow.RawPrefix.chronology,
       ``Fourier.TraceChannel.batched_diamond, ``Fourier.TraceChannel.reduced_clean,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do
