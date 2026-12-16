@@ -359,6 +359,12 @@ private theorem diagram_tail {m : ℕ} (f : Fin m → ℤ) (hf : Antitone f)
 def emittedShape (ok : w.Chronology) (t : ℕ) := diagram (w.emitted t) (w.emitted_antitone ok t)
 def oldShape (ok : w.Chronology) (t : ℕ) := diagram (w.old t) (w.old_antitone ok t)
 
+theorem old_tail (ok : w.Chronology) (t : ℕ) :
+    (w.oldShape ok t).rowLen n = 0 := diagram_tail _ _ le_rfl
+
+theorem emitted_tail (ok : w.Chronology) (t : ℕ) :
+    (w.emittedShape ok t).rowLen (n+1) = 0 := diagram_tail _ _ le_rfl
+
 theorem emitted_len (ok : w.Chronology) (pad : Padded b) (t : ℕ) (r : Fin (n+1)) :
     ((w.emittedShape ok t).rowLen r.val : ℤ) = w.emitted t r := by
   rw [emittedShape, diagram_len, Int.toNat_of_nonneg (w.emitted_nonneg ok pad _ _)]
