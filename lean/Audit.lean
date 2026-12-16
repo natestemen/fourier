@@ -1,0 +1,58 @@
+import Fourier
+import Lean.Util.CollectAxioms
+
+/-!
+Audit all declarations in the imported Fourier modules, including private
+helpers. Traverse dependencies once, using the same collector as #print axioms.
+-/
+
+open Lean
+
+run_cmd do
+  let env ← getEnv
+  let mut roots := #[]
+  let mut count := 0
+  for name in env.header.moduleNames, data in env.header.moduleData do
+    if (`Fourier).isPrefixOf name then
+      count := count + 1
+      roots := roots ++ data.constNames
+  for name in #[``Fourier.Young.batched_qft, ``Fourier.batched_accuracy,
+      ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
+      ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do
+    unless roots.contains name do
+      throwError "Missing declaration in audit: {name}"
+  let collect : CollectAxioms.M Unit := roots.forM CollectAxioms.collect
+  let (_, state) := (collect.run env).run {}
+  for name in state.axioms do
+    unless #[`propext, `Classical.choice, `Quot.sound].contains name do
+      throwError "Unexpected axiom dependency: {name}"
+  logInfo m!"Checked {count} Fourier modules. Axiom dependencies: {state.axioms}"
+
+-- Precision example from §6 and edge cases for empty and singleton groups.
+example : Fourier.frameBits 1000 20 = 54 := by decide
+example : Fourier.slotBits 1000 20 1000 = 64 := by decide
+example : Fourier.slotBits 1 1 0 = 23 := by decide
+example : Fourier.slotBits 1 1 1 = 23 := by decide
+
+-- Exactly 20 bits are necessary and sufficient for this real target.
+example : Fourier.bits (1 / 1000000) = 20 := by
+  have h := Fourier.bits_le_iff (show (0:ℝ) < 1 / 1000000 by norm_num)
+  have upper := (h 20).mpr (by norm_num [Fourier.tol])
+  have lower : ¬ Fourier.bits (1 / 1000000) ≤ 19 := by
+    rw [h 19]
+    norm_num [Fourier.tol]
+  omega
+
+-- First non-base width and two boundary bisections.
+set_option exponentiation.threshold 8192 in
+set_option maxRecDepth 16384 in
+example : Fourier.Layout.t (2^4096 + 1) = 4099 ∧
+    Fourier.Layout.w (2^4096 + 1) = 2^3936 := by decide +kernel
+
+open Fourier in
+example : Children ⟨.action, 4⟩ [⟨.action, 1⟩, ⟨.action, 3⟩, ⟨.gather, 4⟩, ⟨.gather, 4⟩] :=
+  .permutation rfl (by decide) (by decide)
+
+open Fourier in
+example : Children ⟨.gather, 7⟩ [⟨.gather, 4⟩, ⟨.gather, 3⟩, ⟨.panel, 7⟩] :=
+  .evenOdd rfl (by decide) (by decide) (by decide)

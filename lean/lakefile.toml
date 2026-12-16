@@ -1,9 +1,12 @@
 name = "fourier"
 version = "0.1.0"
-defaultTargets = ["Fourier"]
+defaultTargets = ["Fourier", "Audit"]
 
 [[lean_lib]]
 name = "Fourier"
+
+[[lean_lib]]
+name = "Audit"
 
 [[require]]
 name = "mathlib"
