@@ -234,6 +234,12 @@ run_cmd do
       ``Fourier.Primary.word_budget, ``Fourier.Primary.mixed_count, ``Fourier.Primary.dispatch_clean, ``Fourier.Primary.realized,
       ``Fourier.RectangleSchedule.Geometry.Inbound.factor, ``Fourier.RectangleSchedule.Geometry.Inbound.entry_expansion,
       ``Fourier.Fmm.Integer.row_relative, ``Fourier.Fmm.Integer.col_relative, ``Fourier.Fmm.Integer.row_final, ``Fourier.Fmm.Integer.col_final,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.batchedGrid_eq, ``Fourier.RectangleSchedule.UnitGrid.Chunks.batchedGrid_inverse,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.bundle, ``Fourier.RectangleSchedule.UnitGrid.Chunks.Round.uniform,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.every_round, ``Fourier.RectangleSchedule.UnitGrid.Chunks.synchronized,
+      ``Fourier.Young.Cut.half_isometry, ``Fourier.RectangleSchedule.Geometry.Inbound.core_cancel,
+      ``Fourier.RectangleSchedule.Geometry.Inbound.core_synthesis,
+      ``Fourier.Primary.virtual_correct, ``Fourier.Primary.panel_clean, ``Fourier.Primary.applyPanel_exact,
       ``Fourier.TraceChannel.batched_diamond, ``Fourier.TraceChannel.reduced_clean,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do

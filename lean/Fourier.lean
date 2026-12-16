@@ -4,11 +4,11 @@ import Fourier.FmmCircuit
 import Fourier.FmmIntegerRange
 import Fourier.FmmTransduction
 import Fourier.FmmTreeSites
-import Fourier.GridRates
-import Fourier.OpenSplice
+import Fourier.GridParallel
+import Fourier.OpenCancellation
 import Fourier.PanelVerticalCoverage
 import Fourier.PermutationPreparation
-import Fourier.PrimaryResolved
+import Fourier.PrimaryClosed
 import Fourier.RibbonCuts
 import Fourier.RibbonInverse
 import Fourier.SecondaryAudit
