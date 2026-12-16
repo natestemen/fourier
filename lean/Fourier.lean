@@ -1,4 +1,5 @@
 import Fourier.BandExtraction
+import Fourier.BooleanDivide
 import Fourier.BooleanMultiply
 import Fourier.ColumnNetwork
 import Fourier.DiagramWindow
@@ -6,11 +7,11 @@ import Fourier.ExteriorAngles
 import Fourier.ExteriorSteps
 import Fourier.FrameOrder
 import Fourier.Moments
-import Fourier.OpenRectangle
-import Fourier.PanelRuns
+import Fourier.OpenEndpoints
+import Fourier.PanelTableAction
 import Fourier.RibbonCuts
 import Fourier.RibbonInverse
-import Fourier.SingletonFourier
+import Fourier.SingletonAction
 import Fourier.SynthesisRates
 import Fourier.TagErasure
 import Fourier.TraceChannel
