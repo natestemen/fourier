@@ -9,7 +9,15 @@ factors the transform into a network of individual box crossings, using
 only box contents for its local coefficients. The network uses ideal
 matrices and makes no claim about the gate cost of a crossing.
 
-**One mixed window has a verified representation formula.**
+**A full signed rectangle has a verified representation formula.**
+[OpenEndpoints](Fourier/OpenEndpoints.lean) proves the forward and
+inverse sweep identities on the encoded subspaces, even when both
+exterior tableaux and the cut are in joint superposition.
+[SingletonFourier](Fourier/SingletonFourier.lean) identifies the
+unit-capacity case with the full Fourier transform on ordinary
+permutations. This specialization uses a quadratic number of cells.
+
+For a single mixed window,
 [`pieri_minor`](Fourier/PieriWindow.lean) and
 [`vertical_minor`](Fourier/VerticalPieri.lean) compute the sum over
 input orders from the two diagrams at each crossing. The determinant
@@ -315,6 +323,37 @@ output weights and one sign computed from the endpoints.
   and pending bits. [FrontierEnds](Fourier/FrontierEnds.lean) proves
   that closing both endpoints at the empty diagram gives a unitary
   from binary tables to two strip chains meeting at a single diagram.
+* [ColumnTrace](Fourier/ColumnTrace.lean) reads the chronological
+  sequence of faces from a physical tableau. [ColumnSupport](Fourier/ColumnSupport.lean)
+  proves there is no leakage by summing the mass of the disjoint
+  output sectors. [SeamSweep](Fourier/SeamSweep.lean) joins the columns
+  with all remaining masks in superposition.
+  [RectangleProjection](Fourier/RectangleProjection.lean) proves the
+  resulting closed transform is the restriction of the full two-index
+  QFT between two explicit orthonormal families. It identifies both
+  projections and both adjoints.
+* [MaskPositions](Fourier/MaskPositions.lean) identifies assignment orbits.
+  [StripReverse](Fourier/StripReverse.lean) pulls a signed strip back to
+  its actual prefix and masks. [OpenPair](Fourier/OpenPair.lean) uses
+  this construction for a general open column. [OpenRectangle](Fourier/OpenRectangle.lean)
+  proves the physical suffix identity at every straight seam with
+  arbitrary roots. [OpenInner](Fourier/OpenInner.lean) and
+  [OpenEndpoints](Fourier/OpenEndpoints.lean) prove inner-product
+  preservation and cancellation with the cut action.
+* [SingletonSeam](Fourier/SingletonSeam.lean) identifies each straight
+  singleton seam with a mask and two-index tableau label, with amplitude
+  $+1$. [SingletonAction](Fourier/SingletonAction.lean) identifies
+  the action on these coordinates with the permutation of active ranks
+  and the relabeling of the remaining matching.
+* [RibbonFormula](Fourier/RibbonFormula.lean) and [RibbonInverse](Fourier/RibbonInverse.lean)
+  prove that a mixed exchange is one exterior power in each direction.
+  [RibbonCuts](Fourier/RibbonCuts.lean) bounds a common list of phase
+  sweep endpoints by $8\min(h+k,\lfloor\sqrt{2n}\rfloor)$.
+  [PanelOrbits](Fourier/PanelOrbits.lean) proves isometric compression
+  on the prescribed horizontal and alternating sector.
+  [PanelTableAction](Fourier/PanelTableAction.lean) computes the stable
+  exchange at that cut, including the active lengths and the phase
+  from repeated negative colors.
 
 ## Finite precision for a window
 
@@ -333,16 +372,43 @@ output weights and one sign computed from the endpoints.
   error fields for exterior calls from their volumes, precision,
   encodings, template certificates and prices.
 
+## Gates and arithmetic
+
+[CliffordExecution](Fourier/CliffordExecution.lean) connects gate lists
+and their inverses to the same chronological hybrid computation.
+[CliffordToffoli](Fourier/CliffordToffoli.lean) proves the three-bit
+gate exactly. [BooleanOracle](Fourier/BooleanOracle.lean) compiles
+compute, copy and uncompute with clean scratch. The following counts
+are for the compiled oracles at width $w$.
+
+| Operation | Gate bound |
+| --- | --- |
+| [Strict or nonstrict comparison](Fourier/BooleanCompare.lean) | $42w+1$ |
+| [Addition or subtraction with carry or borrow](Fourier/BooleanRipple.lean) | $47w+1$ |
+| [Full product](Fourier/BooleanMultiply.lean) | $122w^2+2w$ |
+| [Division with remainder](Fourier/BooleanDivide.lean) | $168w^2+7w$ |
+
+[ComputedRotation](Fourier/ComputedRotation.lean) uses a Boolean
+program of $k$ instructions and a library of single-wire words.
+Its controlled rotations cancel a common synthesis phase and return
+the tape to zero. [DyadicTargets](Fourier/DyadicTargets.lean) constructs
+finite rational approximations using integer square roots.
+[SynthesisRates](Fourier/SynthesisRates.lean) derives the price
+$30k+C(t+1)^5$ at error $2^{-t}$, in both directions, given the
+angle approximation and the published one-qubit routine's guarantees.
+[SolovayKitaev](Fourier/SolovayKitaev.lean) records those guarantees as
+an explicit parameter. The exterior synthesis bound also takes the
+list of increments and its length bound as inputs.
+
 ## What is still open in Lean
 
-1. Identify the geometric rectangle throughout the full schedule with
-   the appropriate signed suffix actions, including pending shuffles,
-   changing encodings and exterior assignments.
-2. Prove that the mixed ribbons and same-sign panels give the required
-   suffix actions, exhibit the translated regions for carrier extraction
-   and produce `Cut.Sectors` for the complete schedule.
-3. Produce one uniform Clifford+T emitter. Verify its reversible arithmetic,
-   rotations, synthesis, cleanup and physical linearity. Supply the
-   schedule, local estimates for all operations, prices and live allocations
-   needed for `Billed` with uniform constants. The template inequalities
-   alone do not construct any gate sequence.
+1. Connect the signed encodings to all dynamically selected band
+   changes, including exterior spectators on partial cuts. Assemble the
+   carrier changes, rectangles and panels in the actual recursive order
+   and produce `Cut.Sectors` for that schedule.
+2. Generate the complete Clifford+T words, including routing, finite
+   arithmetic, exterior walks and amplification. Verify local accuracy,
+   cleanliness, physical linearity and costs for this very sequence.
+3. Supply the allocations, slot counts and prices for the same schedule
+   to `Billed`, with uniform constants. The local arithmetic circuits
+   and the bounds on the recursion tree leave this connection open.

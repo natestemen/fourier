@@ -462,6 +462,25 @@ constructs the sector decompositions from the actual Young diagrams,
 margins and pending matches. The [traversal](../../../lean/Fourier/RectangleSchedule.lean)
 counts frontier motion separately from the gate costs of those operations.
 
+[OpenEndpoints](../../../lean/Fourier/OpenEndpoints.lean) proves the
+suffix identity in both directions, allowing the exterior tableaux to
+be entangled with a cut. [SingletonFourier](../../../lean/Fourier/SingletonFourier.lean)
+identifies the ordinary permutation input and the two terminal tableaux.
+[SingletonAction](../../../lean/Fourier/SingletonAction.lean) computes
+the exact intermediate action on a straight cut. The [mixed exchange](../../../lean/Fourier/RibbonFormula.lean)
+and the [panel transport](../../../lean/Fourier/PanelTableAction.lean)
+include their signs.
+
+[CliffordExecution](../../../lean/Fourier/CliffordExecution.lean)
+interprets gate lists and their literal inverses. The reversible
+arithmetic includes [products](../../../lean/Fourier/BooleanMultiply.lean)
+and [division](../../../lean/Fourier/BooleanDivide.lean).
+[SynthesisRates](../../../lean/Fourier/SynthesisRates.lean) verifies the
+error and cost of compiled rotation words under the explicit one-wire
+synthesis contract and a bound on the computed angle. The exterior
+estimate there applies to a supplied list of increments within the
+volume cap. Constructing that list for the full walk is a separate step.
+
 The [batch theorem](../../../lean/Fourier/SweepCircuit.lean) combines
 encoded suffix actions into the ideal columns for a single schedule.
 The [channel theorem](../../../lean/Fourier/TraceChannel.lean) uses the

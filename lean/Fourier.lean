@@ -25,8 +25,13 @@ crossings using only box contents for the local amplitudes.
 `Fourier.Young.Cut.sweep_sum` evaluates the singleton sweeps on signed
 assignments. `Fourier.DiagramWindow.PhysicalStream.recover` recovers the
 exterior minor from the actual signed columns in either orientation.
-`Fourier.RectangleSchedule.Geometry.closed_unitary` proves unitarity on
-binary tables and pairs of signed strip chains with a common endpoint.
+`Fourier.RectangleSchedule.Geometry.sweep_ends` and `reverse_ends`
+identify open rectangles with physical sweeps on the encoded subspace.
+`Fourier.RectangleSchedule.UnitGrid.transform_eq` specializes the
+geometric construction to ordinary permutations and tableau pairs.
+`Fourier.DiagramWindow.Ribbon.exchange_vector` realizes mixed exchanges
+and `Fourier.Young.Cut.Panel.Colors.table_action` computes the stable
+exchange on a signed cut in compressed coordinates.
 
 `Fourier.Young.Cut.batched_of_slices` and
 `Fourier.TraceChannel.batched_diamond` are conditional circuit theorems.

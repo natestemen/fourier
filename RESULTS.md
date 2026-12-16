@@ -749,6 +749,16 @@ superpositions of pending assignments on both tableau indices.
 [FrontierEnds](lean/Fourier/FrontierEnds.lean) constructs the geometric
 rectangle and proves unitarity between binary tables and pairs of strip
 chains with a common endpoint. Its two axes have opposite signs.
+[RectangleProjection](lean/Fourier/RectangleProjection.lean) identifies
+this closed transform with the corresponding restriction of the full QFT.
+[OpenEndpoints](lean/Fourier/OpenEndpoints.lean) proves the physical
+suffix identity and its inverse with arbitrary entangled endpoint tableaux.
+[SingletonAction](lean/Fourier/SingletonAction.lean) identifies the
+permutation action on a straight cut of the actual singleton grid.
+[RibbonFormula](lean/Fourier/RibbonFormula.lean) proves the mixed interval
+exchange and [PanelTableAction](lean/Fourier/PanelTableAction.lean) gives
+the active permutation and sign on compressed horizontal runs with
+alternating pending colors.
 The [circuit theorem](lean/Fourier/TraceChannel.lean)
 gives recursive gate, space and two-sided diamond-error bounds assuming
 the same physical circuit meets the batch, linearity, accuracy and cost

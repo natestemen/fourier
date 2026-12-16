@@ -33,8 +33,10 @@ cancellation and the [two signed minor formulas](../../lean/README.md#from-order
 The [signed block proof](../../lean/Fourier/SweepStrip.lean) evaluates the
 singleton sweep on signed assignments. The [cell proof](../../lean/Fourier/PhysicalCell.lean)
 recovers the compressed matrix from actual Young entries. The
-[geometric rectangle](../../lean/Fourier/FrontierEnds.lean) constructs
-the sector decompositions from the strip chains and remaining matches.
+[open rectangle](../../lean/Fourier/OpenEndpoints.lean) implements the
+physical suffix on its encoded inputs, with both endpoint registers.
+The [singleton instance](../../lean/Fourier/SingletonFourier.lean)
+acts on ordinary permutations and yields the full two-index QFT.
 The [conditional circuit theorem](../../lean/Fourier/TraceChannel.lean)
 includes both diamond-error bounds. Verifying the physical actions of
 all compressed batches and producing a uniform circuit with the required

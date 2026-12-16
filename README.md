@@ -21,9 +21,12 @@ the compiler, the checks and the open problems.
 
 The [Lean verification](lean/README.md) proves that a sweep of individual
 box crossings computes the full two-index Young QFT for every size.
-It also derives the [signed block action](lean/Fourier/SignedSuffix.lean)
-from that sweep and the [mixed window determinant](lean/Fourier/PhysicalCell.lean)
-from Young representation matrices for unequal boundaries. The fast gate,
+The [singleton grid](lean/Fourier/SingletonFourier.lean) accepts ordinary
+permutation matrices. The [signed rectangle](lean/Fourier/OpenEndpoints.lean)
+agrees with a block of those sweeps on the encoded subspace, even with
+both endpoint tableaux in superposition. Lean also verifies the
+[mixed ribbon exchange](lean/Fourier/RibbonFormula.lean) and concrete
+[reversible arithmetic](lean/Fourier/BooleanDivide.lean). The fast gate,
 space and diamond-error bounds remain conditional on proving the complete
 batch schedule and verifying the compiled circuit.
 
