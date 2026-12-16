@@ -739,8 +739,12 @@ The [Lean project](lean/README.md) constructs the orthogonal
 representations, proves the tableau dimension identity and verifies a
 [reference QFT](lean/Fourier/ColumnNetwork.lean) with local amplitudes
 computed from box contents. It proves straight-cut cancellation, carrier
-extraction on translated straight bands and unitarity of the normalized
-signed windows. The [circuit theorem](lean/Fourier/TraceChannel.lean)
+extraction on translated straight bands and the
+[horizontal](lean/Fourier/PieriWindow.lean) and
+[vertical](lean/Fourier/VerticalPieri.lean) minor formulas from the local
+diagram rules. The [rectangle proof](lean/Fourier/SignedRectangle.lean)
+requires sector decompositions and the ordered word action at each cut.
+The [circuit theorem](lean/Fourier/TraceChannel.lean)
 gives recursive gate, space and two-sided diamond-error bounds assuming
 the same physical circuit meets the batch, linearity, accuracy and cost
 conditions. Constructing such a uniform Clifford+T circuit remains open in Lean.

@@ -9,6 +9,14 @@ factors the transform into a network of individual box crossings, using
 only box contents for its local coefficients. The network uses ideal
 matrices and makes no claim about the gate cost of a crossing.
 
+**One mixed window has a verified determinant formula.**
+[`pieri_minor`](Fourier/PieriWindow.lean) and
+[`vertical_minor`](Fourier/VerticalPieri.lean) compute the sum over
+input orders from the two diagrams at each crossing. The determinant
+keeps every forced coordinate in its original position. The vertical
+case also has an endpoint sign. Both proofs allow a star and arbitrary
+window length.
+
 **The batched circuit theorem remains conditional.**
 [`TraceChannel.batched_diamond`](Fourier/TraceChannel.lean) derives the
 [finite-resource bounds](../docs/qft/routing/finite-resources.md) and
@@ -216,8 +224,64 @@ restoration through linear maps on multiplicities.
   proves unitarity of the normalized matrix in every exterior degree and
   identifies the explicit residue stream with the signed output. This
   includes the star, coincident coordinates and mandatory occupations.
-  Its separate `horizontal` and `vertical` theorems require an isometry
-  and a product formula for each legal ordered pair of physical words.
+  [MovingStream](Fourier/MovingStream.lean) supplies the isometry and
+  the ordered entries needed by its `horizontal` and `vertical` theorems.
+
+## From ordered words to a determinant
+
+Fix an input subset $P$, an output subset $Q$ and a legal output order
+$\tau$. For horizontal insertion, [PieriWindow](Fourier/PieriWindow.lean)
+proves
+$$
+ \sum_{\sigma\text{ legal}} K(Q,\tau;P,\sigma)\,
+     \mathrm{source}(P,\sigma)
+ = V(Q,\tau)\det U[Q,P].
+$$
+Here $K$ is the product of the filtered crossings on the changing
+diagrams, with value zero when a cut fails. $U$ is the one-particle
+matrix at the original boundary. [VerticalPieri](Fourier/VerticalPieri.lean)
+gives the formula for vertical insertion with nonnegative input and
+output weights and one sign computed from the endpoints.
+
+* [CausalSweep](Fourier/CausalSweep.lean) proves isometry on the full
+  word register when each step reads only earlier outputs and later
+  inputs. [WeakParticle](Fourier/WeakParticle.lean) handles temporary
+  coincidences by keeping matched wires and proving positivity only
+  for free residues. [StepChronology](Fourier/StepChronology.lean)
+  and [StepPrefix](Fourier/StepPrefix.lean) show that a failed path
+  already has a zero entry in a valid local matrix. The extension
+  chosen for malformed controls cannot affect the formula.
+* [StepResidues](Fourier/StepResidues.lean) and
+  [MovingStream](Fourier/MovingStream.lean) recover the ordered entries
+  from those matrices. The signed subspace is mapped onto the required
+  output subspace, including zero leakage. [MovingBoundary](Fourier/MovingBoundary.lean)
+  identifies the chronological tests with horizontal strips at every cut.
+  [DiagramStep](Fourier/DiagramStep.lean), [WireDeletion](Fourier/WireDeletion.lean)
+  and [FilteredStep](Fourier/FilteredStep.lean) read the current diagrams,
+  drop blocked pairs and return $+1$ on a detour.
+* [PhaseSweep](Fourier/PhaseSweep.lean) factors the vertical signs into
+  row and column operations. [VerticalCoordinates](Fourier/VerticalCoordinates.lean)
+  computes their counts from actual transposed diagrams and proves
+  that a detour has trivial phase.
+* On the representation side, [PieriMove](Fourier/PieriMove.lean)
+  proves the Jucys–Murphy commutator for the cycle moving one letter.
+  [StripOverlap](Fourier/StripOverlap.lean) evaluates the overlap of
+  the displaced strip vectors given a common decreasing filling.
+  [PieriCoefficients](Fourier/PieriCoefficients.lean) includes the
+  binomial and dimension ratios for both old letters and stars.
+  [PieriDetour](Fourier/PieriDetour.lean) proves the unique missing-cell
+  move and cancellation of its normalization.
+* [RectangleSchedule](Fourier/RectangleSchedule.lean) visits each
+  vertex once with adjacent slots. The total distance including the
+  return is $2rq$ for an $r\times q$ rectangle in either direction.
+  [SignedTile](Fourier/SignedTile.lean) and
+  [SignedRectangle](Fourier/SignedRectangle.lean) compose the signed
+  identities on superpositions. The inverse uses adjoints in reverse
+  order. The theorems take sector decompositions at the cuts and the
+  action on the underlying ordered words as inputs.
+
+## Finite precision for a window
+
 * [WindowError](Fourier/WindowError.lean) bounds coherent error on the
   forced sector by $\epsilon_{\rm in}+k\eta+\epsilon_{\rm out}$
   given the two preparation bounds and a one-particle bound $\eta$.
@@ -235,14 +299,15 @@ restoration through linear maps on multiplicities.
 
 ## What is still open in Lean
 
-1. Derive the ordered-word identities for the actual Young crossings in
-   arbitrary rectangles, including changes of encoding, pending shuffles
-   and the vertical phases. The singleton identification covers equal
-   boundaries and one particle.
-2. Prove that the compressed cuts, mixed ribbons and same-sign panels
-   compose into the required suffix actions. This includes exhibiting the
-   translated regions for the carrier lemmas and producing `Cut.Sectors`
-   for the complete schedule.
+1. Connect the two local calculations for unequal boundaries. Construct
+   the shared fillings and sorted content lists from the Young paths and
+   identify the normalized old and star products with the filtered
+   residues. The equal-boundary singleton identification is complete.
+2. Construct the sector decompositions and ordered word layouts at the
+   actual Young cuts, including pending shuffles and changes of encoding.
+   Prove that the mixed ribbons and same-sign panels give the required
+   suffix actions, exhibit the translated regions for carrier extraction
+   and produce `Cut.Sectors` for the complete schedule.
 3. Produce one uniform Clifford+T emitter. Verify its reversible arithmetic,
    rotations, synthesis, cleanup and physical linearity. Supply the
    schedule, local estimates for all operations, prices and live allocations

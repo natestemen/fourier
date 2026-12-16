@@ -447,6 +447,14 @@ computes it from box contents. Lean also proves
 [prefix cancellation](../../../lean/Fourier/VirtualCut.lean) on straight
 cuts, [extraction on translated bands](../../../lean/Fourier/BandExtraction.lean)
 and [unitarity of the exterior windows](../../../lean/Fourier/WindowUnitary.lean).
+The [ordered sweep](../../../lean/Fourier/MovingStream.lean) acts on the
+entire word register. Its [horizontal](../../../lean/Fourier/PieriWindow.lean)
+and [vertical](../../../lean/Fourier/VerticalPieri.lean) minor formulas
+use the current diagrams for every local crossing. The
+[rectangle proof](../../../lean/Fourier/SignedRectangle.lean) composes
+these identities given the sector decompositions and ordered word
+placements at the cuts. The [traversal](../../../lean/Fourier/RectangleSchedule.lean)
+counts frontier motion separately from the gate costs of those operations.
 
 The [batch theorem](../../../lean/Fourier/SweepCircuit.lean) combines
 encoded suffix actions into the ideal columns for a single schedule.

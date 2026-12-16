@@ -21,9 +21,10 @@ the compiler, the checks and the open problems.
 
 The [Lean verification](lean/README.md) proves that a sweep of individual
 box crossings computes the full two-index Young QFT for every size.
-It also proves unitarity of the signed exterior windows. The fast gate,
-space and diamond-error bounds remain conditional on implementing the
-batches and verifying their local costs and errors.
+It also derives the [signed determinant formulas](lean/README.md#from-ordered-words-to-a-determinant)
+from the changing Young diagrams in a mixed window. The fast gate,
+space and diamond-error bounds remain conditional on connecting these
+windows to the full sweep and verifying the compiled circuit.
 
 The proposed three-halves construction batches insertions into a grid.
 It makes short permutations cheaper by canceling a shared prefix of an

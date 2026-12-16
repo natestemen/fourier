@@ -29,7 +29,9 @@ counts recursive calls separately from local error sources.
 
 The [Lean proof guide](../../lean/README.md) covers the
 [exact singleton sweep](../../lean/Fourier/ColumnNetwork.lean), straight-cut
-cancellation and [signed exterior windows](../../lean/Fourier/WindowUnitary.lean).
+cancellation and the [two signed minor formulas](../../lean/README.md#from-ordered-words-to-a-determinant).
+The [rectangle proof](../../lean/Fourier/SignedRectangle.lean) composes
+these windows given the word layouts and local actions at the cuts.
 The [conditional circuit theorem](../../lean/Fourier/TraceChannel.lean)
 includes both diamond-error bounds. Verifying the physical actions of
 all compressed batches and producing a uniform circuit with the required

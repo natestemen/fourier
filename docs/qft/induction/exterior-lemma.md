@@ -257,6 +257,15 @@ The physical symmetric old and emitted path coefficients are positive.
 
 ## 6. Numerical reference and scope
 
+Lean proves the ordered sum in §§2–4 in
+[`pieri_minor`](../../../lean/Fourier/PieriWindow.lean) and the version
+with nonnegative word weights and an endpoint sign in §5 in
+[`vertical_minor`](../../../lean/Fourier/VerticalPieri.lean). These proofs
+start from the filtered matrices of the two current diagrams.
+Identifying their residues with the
+[normalized Young coefficients](../../../lean/Fourier/PieriCoefficients.lean)
+for general unequal boundaries remains open in Lean.
+
 [The exterior reference](../../../experiments/exterior_window.py) uses a
 star-**first** storage convention for determinant columns and input
 coefficients. Moving a star across $h-1$ old letters multiplies the
