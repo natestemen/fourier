@@ -1,10 +1,10 @@
 """Lazy, phase-safe Clifford+T lowering of the elementary reversible IR.
 
-Only public one-qubit angles enter Solovay--Kitaev synthesis.  No classical
+Only public one-qubit angles enter Solovay--Kitaev or grid synthesis. No classical
 table indexed by a quantum shape or arithmetic value occurs.  Each returned
 rotation contains its actual finite gate word; counts come from those words.
 
-For CRy(phi), synthesize V approximately Ry(phi/2), retaining ONLY the H/T/Tdg
+For CRy(phi), synthesize V approximately Ry(phi/2), retaining ONLY the finite
 word and deliberately dropping Qiskit's global-phase metadata. Chronological
 V, CX, V^dagger, CX is exactly identity on control zero, and X V^dagger X V on
 control one. Thus V's projective phase cancels. Uncontrolled rotations use the
@@ -28,7 +28,10 @@ from typing import Iterable, Iterator, Sequence
 
 import numpy as np
 
-from reversible_gate_ir import Circuit, Gate, inverse_gates
+if __package__:
+    from .reversible_gate_ir import Circuit, Gate, inverse_gates
+else:
+    from reversible_gate_ir import Circuit, Gate, inverse_gates
 
 
 FINITE_OPS = frozenset({"x", "z", "h", "s", "sdg", "t", "tdg", "cx", "phase"})
@@ -111,7 +114,7 @@ class SynthesisFailure(RuntimeError):
         self.best = best
         super().__init__(f"public rotation {best.angle:.17g}: achieved actual operator error "
                          f"{best.operator_error:.6g}, exceeding tolerance {best.tolerance:.6g} "
-                         f"at maximum allowed recursion degree; no uncertified lowering returned")
+                         f"after synthesis; no uncertified lowering returned")
 
 
 @lru_cache(maxsize=8)
@@ -168,6 +171,13 @@ class RotationSynthesizer:
             if record.meets_tolerance:
                 self.records[angle] = record
                 return record
+        record = self._approximate(angle)
+        if not record.meets_tolerance:
+            raise SynthesisFailure(record)
+        self.records[angle] = record
+        return record
+
+    def _approximate(self, angle: float) -> SynthesizedRotation:
         best = None
         engine = _sk_engine(self.basis_depth)
         for degree in range(self.max_recursion_degree + 1):
@@ -183,10 +193,41 @@ class RotationSynthesizer:
             if best is None or record.operator_error < best.operator_error:
                 best = record
             if record.meets_tolerance:
-                self.records[angle] = record
                 return record
         assert best is not None
-        raise SynthesisFailure(best)
+        return best
+
+
+class GridSynthesizer(RotationSynthesizer):
+    """Use Qiskit's Ross--Selinger Rz synthesis for the public half angles.
+
+    Grid records use basis_depth=0 and recursion_degree=0. Exact shortcuts
+    retain recursion_degree=-1. The inherited cache, adjoints and tolerance
+    check are common to both backends.
+    """
+
+    def __init__(self, tolerance: float = 1e-9):
+        if not 0 < tolerance < 1:
+            raise ValueError("invalid synthesis precision")
+        self.tolerance = tolerance
+        self.basis_depth = self.max_recursion_degree = 0
+        self.records: dict[float, SynthesizedRotation] = {}
+
+    def _approximate(self, angle: float) -> SynthesizedRotation:
+        from qiskit.synthesis import gridsynth_rz
+
+        # S H Z H S† = Y. Omit the projective phase as in the SK
+        # backend. Allow a factor of two for the sandwich and additional
+        # numerical headroom. The acceptance test uses the actual word.
+        circuit = gridsynth_rz(angle / 2, epsilon=max(self.tolerance / 4, 1e-15))
+        word = [Gate("sdg", (0,)), Gate("h", (0,))]
+        for instruction in circuit.data:
+            name = instruction.operation.name
+            if name not in FINITE_OPS - {"cx", "phase"} or len(instruction.qubits) != 1:
+                raise ValueError(f"unexpected grid synthesis instruction {name}")
+            word.append(Gate(name, (0,)))
+        word.extend((Gate("h", (0,)), Gate("s", (0,))))
+        return _record(angle, word, self.tolerance, 0, 0)
 
 
 class LoweredProgram:
