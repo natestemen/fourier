@@ -469,7 +469,15 @@ identifies the ordinary permutation input and the two terminal tableaux.
 [SingletonAction](../../../lean/Fourier/SingletonAction.lean) computes
 the exact intermediate action on a straight cut. The [mixed exchange](../../../lean/Fourier/RibbonFormula.lean)
 and the [panel transport](../../../lean/Fourier/PanelTableAction.lean)
-include their signs.
+include their signs. [PanelCircuit](../../../lean/Fourier/PanelCircuit.lean)
+derives the entire horizontal destination vector with its virtual
+chain fixed. [CarrierRelease](../../../lean/Fourier/CarrierRelease.lean)
+proves group-register cleanup for arbitrary input vectors.
+[ReadingBank](../../../lean/Fourier/ReadingBank.lean) and
+[ReadingEncounter](../../../lean/Fourier/ReadingEncounter.lean) check
+that once-saved indices can be reused, given the signed restriction
+of the intervening kernel. [GridChunks](../../../lean/Fourier/GridChunks.lean)
+identifies the commuting actions on both axes at a partial column.
 
 [CliffordExecution](../../../lean/Fourier/CliffordExecution.lean)
 interprets gate lists and their literal inverses. The reversible
@@ -477,7 +485,10 @@ arithmetic includes [products](../../../lean/Fourier/BooleanMultiply.lean)
 and [division](../../../lean/Fourier/BooleanDivide.lean).
 [SynthesisRates](../../../lean/Fourier/SynthesisRates.lean) verifies the
 error and cost of compiled rotation words under the explicit one-wire
-synthesis contract and a bound on the computed angle. The exterior
+synthesis contract and a bound on the computed angle. For integer
+probabilities, [ProbabilityRotation](../../../lean/Fourier/ProbabilityRotation.lean)
+also supplies the computed angle, including reversible square roots,
+rounded CORDIC steps, rational constants and endpoint cases. The exterior
 estimate there applies to a supplied list of increments within the
 volume cap. Constructing that list for the full walk is a separate step.
 

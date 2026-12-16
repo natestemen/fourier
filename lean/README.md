@@ -209,6 +209,42 @@ actual subgroup Fourier amplitudes, including zero amplitudes off that
 copy. [Carrier](Fourier/Carrier.lean) handles coherent reseeding and
 restoration through linear maps on multiplicities.
 
+## Chunk saves and signed bands
+
+[CarrierCircuit](Fourier/CarrierCircuit.lean) includes the uniform
+group amplitudes, the controlled action, the two-index QFT, a
+permutation on the memory and last index, and the inverse transform
+and action. [CarrierOrbit](Fourier/CarrierOrbit.lean) decomposes an
+arbitrary input by Fourier transforming its orbit and evaluating the
+inverse at the identity. [CarrierRelease](Fourier/CarrierRelease.lean)
+then proves that every input of a group action returns the group
+register to the uniform state, independent of the other registers.
+[CarrierNatural](Fourier/CarrierNatural.lean) proves cancellation
+through an intertwining map.
+
+[ReadingLayout](Fourier/ReadingLayout.lean) partitions an actual
+chunk shape into dyadic bands and greedily packs whole lines into
+$2J+1$ public slab slots per band. Each has size at most $u$.
+[ReadingAssembly](Fourier/ReadingAssembly.lean) realizes all the
+slab fillings simultaneously in one chunk tableau.
+[ReadingProgram](Fourier/ReadingProgram.lean) changes their reading
+orders and proves the sign on every run, including empty slots.
+[ReadingBank](Fourier/ReadingBank.lean) saves the original shape and
+index of each chunk. [ReadingPrepared](Fourier/ReadingPrepared.lean)
+proves that all those chunks retain their seeds simultaneously.
+[ReadingEncounter](Fourier/ReadingEncounter.lean) reduces a meeting
+to its signed restriction and cancels its changes at the destination.
+It still requires the crossing kernel to agree on that restriction.
+
+[GridChunks](Fourier/GridChunks.lean) instantiates the two axes and
+proves independence at every cut in the ordinary column traversal.
+[SingletonCarrier](Fourier/SingletonCarrier.lean) transports both
+group actions through every segment of that traversal.
+[SingletonCarrierRows](Fourier/SingletonCarrierRows.lean),
+[SingletonCarrierColumns](Fourier/SingletonCarrierColumns.lean)
+and [SingletonWaiting](Fourier/SingletonWaiting.lean) identify the
+local rank actions and the permutations of pending endpoints.
+
 ## From individual crossings to batches
 
 * [GridTransfer](Fourier/GridTransfer.lean) and [GridBlock](Fourier/GridBlock.lean)
@@ -353,7 +389,13 @@ output weights and one sign computed from the endpoints.
   on the prescribed horizontal and alternating sector.
   [PanelTableAction](Fourier/PanelTableAction.lean) computes the stable
   exchange at that cut, including the active lengths and the phase
-  from repeated negative colors.
+  from repeated negative colors. [PanelExpansion](Fourier/PanelExpansion.lean)
+  proves completeness on the destination chains, and
+  [PanelCircuit](Fourier/PanelCircuit.lean) identifies the unique
+  compressed forward input for the horizontal panel. The output
+  coefficients are Young overlaps with the virtual chain fixed.
+  [PanelTwist](Fourier/PanelTwist.lean) proves the interval
+  transposition rule and its block permutation sign.
 
 ## Finite precision for a window
 
@@ -399,6 +441,20 @@ angle approximation and the published one-qubit routine's guarantees.
 [SolovayKitaev](Fourier/SolovayKitaev.lean) records those guarantees as
 an explicit parameter. The exterior synthesis bound also takes the
 list of increments and its length bound as inputs.
+
+[BooleanSquareRoot](Fourier/BooleanSquareRoot.lean) and
+[ProbabilityProgram](Fourier/ProbabilityProgram.lean) compile an
+integer ratio to a rotation index. [CordicAccuracy](Fourier/CordicAccuracy.lean)
+bounds the actual signed, rounded iteration, and
+[CordicConstants](Fourier/CordicConstants.lean) proves the rational
+coefficient generator accurate. [ProbabilityRotation](Fourier/ProbabilityRotation.lean)
+combines the resulting tape with the one-qubit routine. For an enabled
+ratio $0\le A<B$ of two $2j$-bit words, it targets cosine $\sqrt{A/B}$
+and sine $\sqrt{1-A/B}$. A disabled input or $B\le A$ gives the
+identity exactly on clean input. At tolerance $2^{-t}$, including a
+prior tape of $k$ instructions, the scratch tape has length at most
+$S=k+2100(j+t+3)^2$. The gate count is at most
+$30S+C(t+1)^5$. Both directions return the clean work register.
 
 ## What is still open in Lean
 
