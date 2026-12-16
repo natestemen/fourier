@@ -9,13 +9,18 @@ factors the transform into a network of individual box crossings, using
 only box contents for its local coefficients. The network uses ideal
 matrices and makes no claim about the gate cost of a crossing.
 
-**One mixed window has a verified determinant formula.**
+**One mixed window has a verified representation formula.**
 [`pieri_minor`](Fourier/PieriWindow.lean) and
 [`vertical_minor`](Fourier/VerticalPieri.lean) compute the sum over
 input orders from the two diagrams at each crossing. The determinant
 keeps every forced coordinate in its original position. The vertical
 case also has an endpoint sign. Both proofs allow a star and arbitrary
-window length.
+window length. [PhysicalCell](Fourier/PhysicalCell.lean) recovers this
+matrix from signed vectors in the actual Young representations.
+[SweepStrip](Fourier/SweepStrip.lean) computes the signed block action
+of the singleton network on arbitrary left inputs and both output
+tableaux. [FrontierEnds](Fourier/FrontierEnds.lean) constructs a unitary
+between binary tables and pairs of strip chains for opposite signs.
 
 **The batched circuit theorem remains conditional.**
 [`TraceChannel.batched_diamond`](Fourier/TraceChannel.lean) derives the
@@ -122,6 +127,10 @@ These are loose bounds. The direct cutoff is $2^{4096}$.
   return before its sibling runs. The parent remains live throughout.
   The peak uses a maximum across siblings. Same-width calls spend one
   unit of a decreasing rank. Adjoint and masked occurrences pay separately.
+  [FrameOrder](Fourier/FrameOrder.lean) checks the order of recursive
+  calls, including the inverse gather after both action calls and the
+  save, slab and restore passes. Reversing a billed execution preserves
+  its peak and its price under the stated adjoint assumptions.
 * [Overhead](Fourier/Overhead.lean) and [Accuracy](Fourier/Accuracy.lean)
   bound the logarithmic factors and prove that $p$ is the least sufficient
   nonnegative precision index. Exact operations contribute to price even
@@ -271,14 +280,41 @@ output weights and one sign computed from the endpoints.
   binomial and dimension ratios for both old letters and stars.
   [PieriDetour](Fourier/PieriDetour.lean) proves the unique missing-cell
   move and cancellation of its normalization.
+* [PieriResidues](Fourier/PieriResidues.lean) proves the residue identities
+  for unequal boundaries. [PieriElement](Fourier/PieriElement.lean)
+  supplies the fillings and identifies the physical matrix element
+  for every prefix tableau. [StripUniqueness](Fourier/StripUniqueness.lean)
+  proves that a fixed prefix supports a unique signed line on a valid
+  strip and only zero otherwise. [SignedStream](Fourier/SignedStream.lean)
+  uses this to multiply all the local factors into a single group column
+  without intermediate projections.
+* [InputChain](Fourier/InputChain.lean) and [OutputStrip](Fourier/OutputStrip.lean)
+  identify both physical tableaux at every chronological cut.
+  [RawPrefix](Fourier/RawPrefix.lean) proves the converse from the actual
+  prefix shapes. [PhysicalStream](Fourier/PhysicalStream.lean) proves
+  the ordered identity, including zero entries. In
+  [PhysicalCell](Fourier/PhysicalCell.lean), `cell` sums over placements
+  and all old tableaux. The theorem `recover` contracts both signed
+  lines and recovers the compressed entry times the positive incoming
+  normalization. This avoids dividing by an individual tableau amplitude.
+* [SuffixKernel](Fourier/SuffixKernel.lean) evaluates the exact cut on
+  every right path. [SignedOrbit](Fourier/SignedOrbit.lean) evaluates
+  the character sum over all assignments. [SignedSuffix](Fourier/SignedSuffix.lean)
+  proves that these inputs are normalized and computes the output of
+  the actual singleton network. [SweepStrip](Fourier/SweepStrip.lean)
+  handles arbitrary superpositions of mask choices and every right
+  output tableau, including mismatched prefixes.
 * [RectangleSchedule](Fourier/RectangleSchedule.lean) visits each
   vertex once with adjacent slots. The total distance including the
   return is $2rq$ for an $r\times q$ rectangle in either direction.
   [SignedTile](Fourier/SignedTile.lean) and
   [SignedRectangle](Fourier/SignedRectangle.lean) compose the signed
   identities on superpositions. The inverse uses adjoints in reverse
-  order. The theorems take sector decompositions at the cuts and the
-  action on the underlying ordered words as inputs.
+  order. [FrontierSplit](Fourier/FrontierSplit.lean) constructs the
+  decompositions from the two endpoints, fixed margins, current shapes
+  and pending bits. [FrontierEnds](Fourier/FrontierEnds.lean) proves
+  that closing both endpoints at the empty diagram gives a unitary
+  from binary tables to two strip chains meeting at a single diagram.
 
 ## Finite precision for a window
 
@@ -299,13 +335,10 @@ output weights and one sign computed from the endpoints.
 
 ## What is still open in Lean
 
-1. Connect the two local calculations for unequal boundaries. Construct
-   the shared fillings and sorted content lists from the Young paths and
-   identify the normalized old and star products with the filtered
-   residues. The equal-boundary singleton identification is complete.
-2. Construct the sector decompositions and ordered word layouts at the
-   actual Young cuts, including pending shuffles and changes of encoding.
-   Prove that the mixed ribbons and same-sign panels give the required
+1. Identify the geometric rectangle throughout the full schedule with
+   the appropriate signed suffix actions, including pending shuffles,
+   changing encodings and exterior assignments.
+2. Prove that the mixed ribbons and same-sign panels give the required
    suffix actions, exhibit the translated regions for carrier extraction
    and produce `Cut.Sectors` for the complete schedule.
 3. Produce one uniform Clifford+T emitter. Verify its reversible arithmetic,

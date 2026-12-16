@@ -262,9 +262,13 @@ Lean proves the ordered sum in §§2–4 in
 with nonnegative word weights and an endpoint sign in §5 in
 [`vertical_minor`](../../../lean/Fourier/VerticalPieri.lean). These proofs
 start from the filtered matrices of the two current diagrams.
-Identifying their residues with the
-[normalized Young coefficients](../../../lean/Fourier/PieriCoefficients.lean)
-for general unequal boundaries remains open in Lean.
+[PieriResidues](../../../lean/Fourier/PieriResidues.lean) identifies
+the residues with normalized Young coefficients for unequal boundaries.
+[PhysicalStream](../../../lean/Fourier/PhysicalStream.lean) proves the
+ordered formula using one representation matrix per placement and shows
+why forbidden intermediate shapes give zero. [PhysicalCell](../../../lean/Fourier/PhysicalCell.lean)
+sums the signed inputs and contracts the output strip to recover the
+minor in either orientation, including the star.
 
 [The exterior reference](../../../experiments/exterior_window.py) uses a
 star-**first** storage convention for determinant columns and input

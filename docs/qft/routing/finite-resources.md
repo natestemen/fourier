@@ -437,7 +437,10 @@ uses the counting weight $H$ and bounds every ambient factor by
 $(2n)^{3/10}$ for gates and $(2n)^{3/5}$ for space. This gives the
 exponents of (1) directly. The [execution schedule](../../../lean/Fourier/Rates.lean)
 keeps the parent live and requires a child to finish before its sibling
-can run. The [precision proof](../../../lean/Fourier/Accuracy.lean)
+can run. [FrameOrder](../../../lean/Fourier/FrameOrder.lean) checks the
+actual call orders for action, gather, grid and panel, including the
+reversed orders. Reversal preserves the peak allocation and the total
+cost when the adjoint has the same price. The [precision proof](../../../lean/Fourier/Accuracy.lean)
 uses the ceiling in §1 and the dyadic allowances in (6).
 
 The [Young representation](../../../lean/Fourier/Representation.lean)
@@ -450,10 +453,13 @@ and [unitarity of the exterior windows](../../../lean/Fourier/WindowUnitary.lean
 The [ordered sweep](../../../lean/Fourier/MovingStream.lean) acts on the
 entire word register. Its [horizontal](../../../lean/Fourier/PieriWindow.lean)
 and [vertical](../../../lean/Fourier/VerticalPieri.lean) minor formulas
-use the current diagrams for every local crossing. The
-[rectangle proof](../../../lean/Fourier/SignedRectangle.lean) composes
-these identities given the sector decompositions and ordered word
-placements at the cuts. The [traversal](../../../lean/Fourier/RectangleSchedule.lean)
+use the current diagrams for every local crossing.
+[PhysicalCell](../../../lean/Fourier/PhysicalCell.lean) computes the
+same compressed matrix from signed Young columns.
+[SweepStrip](../../../lean/Fourier/SweepStrip.lean) derives these columns
+from the exact suffix on signed masks. The [rectangle proof](../../../lean/Fourier/FrontierEnds.lean)
+constructs the sector decompositions from the actual Young diagrams,
+margins and pending matches. The [traversal](../../../lean/Fourier/RectangleSchedule.lean)
 counts frontier motion separately from the gate costs of those operations.
 
 The [batch theorem](../../../lean/Fourier/SweepCircuit.lean) combines

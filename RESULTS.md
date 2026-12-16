@@ -742,8 +742,13 @@ computed from box contents. It proves straight-cut cancellation, carrier
 extraction on translated straight bands and the
 [horizontal](lean/Fourier/PieriWindow.lean) and
 [vertical](lean/Fourier/VerticalPieri.lean) minor formulas from the local
-diagram rules. The [rectangle proof](lean/Fourier/SignedRectangle.lean)
-requires sector decompositions and the ordered word action at each cut.
+diagram rules. [PhysicalCell](lean/Fourier/PhysicalCell.lean) recovers
+these minors from the actual representation by contracting the signed
+strips. [SweepStrip](lean/Fourier/SweepStrip.lean) evaluates signed
+superpositions of pending assignments on both tableau indices.
+[FrontierEnds](lean/Fourier/FrontierEnds.lean) constructs the geometric
+rectangle and proves unitarity between binary tables and pairs of strip
+chains with a common endpoint. Its two axes have opposite signs.
 The [circuit theorem](lean/Fourier/TraceChannel.lean)
 gives recursive gate, space and two-sided diamond-error bounds assuming
 the same physical circuit meets the batch, linearity, accuracy and cost

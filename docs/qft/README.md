@@ -30,8 +30,11 @@ counts recursive calls separately from local error sources.
 The [Lean proof guide](../../lean/README.md) covers the
 [exact singleton sweep](../../lean/Fourier/ColumnNetwork.lean), straight-cut
 cancellation and the [two signed minor formulas](../../lean/README.md#from-ordered-words-to-a-determinant).
-The [rectangle proof](../../lean/Fourier/SignedRectangle.lean) composes
-these windows given the word layouts and local actions at the cuts.
+The [signed block proof](../../lean/Fourier/SweepStrip.lean) evaluates the
+singleton sweep on signed assignments. The [cell proof](../../lean/Fourier/PhysicalCell.lean)
+recovers the compressed matrix from actual Young entries. The
+[geometric rectangle](../../lean/Fourier/FrontierEnds.lean) constructs
+the sector decompositions from the strip chains and remaining matches.
 The [conditional circuit theorem](../../lean/Fourier/TraceChannel.lean)
 includes both diamond-error bounds. Verifying the physical actions of
 all compressed batches and producing a uniform circuit with the required
