@@ -4,10 +4,10 @@ import Fourier.Young
 /-!
 # Conditional batched Young QFT theorem
 
-This theorem concerns the direct sum of permutation transforms through
-a public cap, with any finite reference register. It separates the missing
-compiler and representation constructions from what follows from their
-local properties and ideal action on basis inputs.
+This generic theorem takes representation data as a parameter. The
+specialization in Fourier.Canonical constructs the data for every public
+cap and gives inverse error on the entire clean output. The local circuit
+estimates and the ideal basis computation are still hypotheses.
 -/
 
 noncomputable section
