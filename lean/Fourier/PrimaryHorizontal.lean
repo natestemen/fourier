@@ -1,4 +1,4 @@
-import Fourier.PrimaryVirtual
+import Fourier.PrimaryCompact
 
 /-!
 # Instantiating the exchange at the rounded endpoint
@@ -16,7 +16,7 @@ def atSize (eq : n+k = N) (V : Series N l) (start : V.cut 0 = n)
     (B : Shape N) (P : Plan N) (xs ys : List ℕ) (b : ℕ) (u : Tableau B → ℂ) :
     Tableau B → ℂ := by
   subst N
-  exact splitHorizontal V start B (anchor (V.D 0)) P xs ys b u
+  exact compactHorizontal V start B P xs ys b u
 
 theorem atSize_exact (eq : n+k = N) (V : Series N l) (start : V.cut 0 = n)
     (B : Shape N) (P : Plan N) (tip : B.val = V.D l)
@@ -25,7 +25,7 @@ theorem atSize_exact (eq : n+k = N) (V : Series N l) (start : V.cut 0 = n)
     {u : Tableau B → ℂ} (h : Chain (young B) .horizontal u P.a (xs ++ ys) P.c) :
     atSize eq V start B P xs ys b u = young B P.perm u := by
   subst N
-  exact splitHorizontal_exact V start B _ P tip neg (anchor_unit _) sch x y hx hy h
+  exact compact_exact V start B P tip neg sch x y hx hy h
 
 theorem cut_le (V : Series N l) : V.cut 0 ≤ N :=
   (V.mono (Nat.zero_le l) le_rfl).trans_eq V.final
