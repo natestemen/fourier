@@ -1,13 +1,21 @@
 import Fourier.BandExtraction
-import Fourier.Covariance
-import Fourier.Observable
-import Fourier.Prefix
+import Fourier.ColumnNetwork
+import Fourier.DiagramWindow
+import Fourier.ExteriorAngles
+import Fourier.ExteriorSteps
+import Fourier.Moments
+import Fourier.StripCharacter
 import Fourier.TagErasure
+import Fourier.TraceChannel
+import Fourier.WindowError
 
 /-!
-Use `Fourier.Young.fourier` and `Fourier.Young.parseval` for the exact
-transform. `Fourier.Young.canonical_batched_qft` is the circuit theorem,
-conditional on `Fourier.Billed` and `Fourier.Hybrid.BasisProof`.
-The representation data in `Fourier.Young.canonical` are constructed
-for all sizes, including the empty shape.
+The exact two-index Young transform is `Fourier.Young.fourier`.
+`Fourier.Young.Grid.Column.run_eq` realizes it by a network of singleton
+crossings using only box contents for the local amplitudes.
+
+`Fourier.Young.Cut.batched_of_slices` and
+`Fourier.TraceChannel.batched_diamond` are conditional circuit theorems.
+The compiler still has to deliver verified physical steps, local cut
+actions and a resource ledger for the same chronological list.
 -/
