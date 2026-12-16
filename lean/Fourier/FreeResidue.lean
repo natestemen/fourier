@@ -40,7 +40,23 @@ theorem xy (i : d.X) (j : d.Y) : d.nodeX i ≠ d.nodeY j := by
   intro he
   exact i.property ⟨j.val,(d.y_eq j).trans (congrArg some he.symm)⟩
 
-variable (g : d.IntegerBoundary)
+/-- A shifted list may acquire lower ties. Its free Cauchy block
+only needs distinct nodes within each side. -/
+structure DistinctNodes : Prop where
+  injective : Function.Injective d.q
+  inputDistinct : Function.Injective d.p
+
+/-- Residues on coincident wires are never used in the free block. -/
+structure FreeWeights [LinearOrder α] [LinearOrder β] [Fintype α] [Fintype β] where
+  card : Fintype.card α = Fintype.card β
+  star : α
+  isStar : d.p star = none
+  rowPos : ∀ b, ¬ d.forceOut b → 0 < d.fullRowSq b
+  colPos : ∀ a, ¬ d.forceIn a → 0 < d.fullColSq a
+  row : ∀ b, ¬ d.forceOut b → d.row b = Real.sqrt (d.fullRowSq b)
+  col : ∀ a, ¬ d.forceIn a → d.col a = Real.sqrt (d.fullColSq a)
+
+variable (g : d.DistinctNodes)
 
 include g in
 theorem x_inj : Function.Injective d.nodeX := fun _ _ h => Subtype.ext (g.injective h)
@@ -52,7 +68,7 @@ theorem y_inj : Function.Injective d.nodeY := by
   apply g.inputDistinct
   rw [d.y_eq, d.y_eq, h]
 
-def splitRows (g : d.IntegerBoundary) : (d.Forced ⊕ d.X) ≃ β := by
+def splitRows (g : d.DistinctNodes) : (d.Forced ⊕ d.X) ≃ β := by
   refine Equiv.ofBijective (Sum.elim d.wire Subtype.val) ⟨?_, ?_⟩
   · rintro (w|i) (z|j) h
     · change d.wire w = d.wire z at h
@@ -67,9 +83,9 @@ def splitRows (g : d.IntegerBoundary) : (d.Forced ⊕ d.X) ≃ β := by
       exact ⟨.inl w, g.injective (Option.some.inj ((d.wire_eq w).symm.trans ha))⟩
     · exact ⟨.inr ⟨b,hb⟩,rfl⟩
 
-variable [LinearOrder α] [LinearOrder β] [Fintype α] [Fintype β] (f : d.FullResidues)
+variable [LinearOrder α] [LinearOrder β] [Fintype α] [Fintype β] (f : d.FreeWeights)
 
-def freeCol (f : d.FullResidues) : Option d.Y → α
+def freeCol (f : d.FreeWeights) : Option d.Y → α
   | none => f.star
   | some j => j.val
 
@@ -87,7 +103,7 @@ theorem freeCol_inj : Function.Injective (d.freeCol f) := by
   · exact (i.property.2 ((congrArg d.p h).trans f.isStar)).elim
   · exact congrArg some (Subtype.ext h)
 
-def splitCols (g : d.IntegerBoundary) (f : d.FullResidues) : (d.Forced ⊕ Option d.Y) ≃ α := by
+def splitCols (g : d.DistinctNodes) (f : d.FreeWeights) : (d.Forced ⊕ Option d.Y) ≃ α := by
   refine Equiv.ofBijective (Sum.elim Subtype.val (d.freeCol f)) ⟨?_, ?_⟩
   · rintro (w|i) (z|j) h
     · exact congrArg Sum.inl (Subtype.ext h)
@@ -144,7 +160,7 @@ theorem row_residue (i : d.X) :
     simp [rowGap, nodeX, Subtype.val_inj]
   have ne : (∏ w : d.Forced, d.rowGap i.val (d.wire w)) ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr fun w _ => d.rowGap_ne g.injective _ _
-  rw [f.row _ i.property, Real.sq_sqrt (f.rowPos _).le, fullRowSq,
+  rw [f.row _ i.property, Real.sq_sqrt (f.rowPos _ i.property).le, fullRowSq,
     d.prod_cols g f, d.prod_rows g]
   simp_rw [paired, residual, denom, f.isStar, show reducedGap (d.q i.val) none = 1 by
     simp [reducedGap, gap], one_mul, prod_skip, mul_div_mul_left _ _ ne]
@@ -169,7 +185,7 @@ theorem col_residue (j : d.Y) :
     Finset.prod_ne_zero_iff.mpr fun w _ => d.colGap_ne g.inputDistinct _ _
   have star : d.colGap j.val f.star = 1 := by simp [colGap, f.isStar, d.y_eq]
   have sign : d.columnSign j.val = -1 := if_neg j.property.2
-  rw [f.col _ j.property.1, Real.sq_sqrt (f.colPos _).le, fullColSq,
+  rw [f.col _ j.property.1, Real.sq_sqrt (f.colPos _ j.property.1).le, fullColSq,
     d.prod_rows g, d.prod_cols g f, sign, star, one_mul]
   simp_rw [paired, residual, denom, prod_skip]
   rw [neg_one_mul, ← mul_neg, mul_div_mul_left _ _ ne]

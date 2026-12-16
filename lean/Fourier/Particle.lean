@@ -17,7 +17,7 @@ namespace Fourier.SignedWindow.Data
 open Triangular
 
 variable {α β : Type} [LinearOrder α] [LinearOrder β] [Fintype α] [Fintype β]
-  (d : Data α β) (g : d.IntegerBoundary) (f : d.FullResidues)
+  (d : Data α β) (g : d.DistinctNodes) (f : d.FreeWeights)
 
 def strictPart : Matrix d.X (Option d.Y) ℂ :=
   Cauchy.matrix d.nodeX d.nodeY (fun i => d.row i.val) (fun j => d.col j.val)
@@ -53,7 +53,7 @@ theorem particle_blocks :
       simp [freeCol, d.y_eq, bare, strictPart, Cauchy.matrix, nodeX, div_eq_mul_inv, mul_assoc]
 
 include g f in
-theorem particle_columns : d.particleᴴ * d.particle = 1 := by
+theorem particle_columns_free : d.particleᴴ * d.particle = 1 := by
   have hs : d.strictPartᴴ * d.strictPart = 1 :=
     (Cauchy.orthogonal _ _ _ _ (d.x_inj g) (d.y_inj g) d.xy
       (d.free_card g f) (d.row_residue g f) (d.col_residue g f)).1
@@ -72,7 +72,18 @@ theorem particle_columns : d.particleᴴ * d.particle = 1 := by
     congrArg (fun M => M a b) e
 
 include g f in
-theorem particle_rows : d.particle * d.particleᴴ = 1 :=
-  (Matrix.mul_eq_one_comm_of_card_eq _ _ ℂ f.card).mp (d.particle_columns g f)
+theorem particle_rows_free : d.particle * d.particleᴴ = 1 :=
+  (Matrix.mul_eq_one_comm_of_card_eq _ _ ℂ f.card).mp (d.particle_columns_free g f)
+
+def FullResidues.free {d : Data α β} (r : d.FullResidues) : d.FreeWeights :=
+  ⟨r.card, r.star, r.isStar, fun b _ => r.rowPos b, fun a _ => r.colPos a, r.row, r.col⟩
+
+theorem particle_columns (h : d.IntegerBoundary) (r : d.FullResidues) :
+    d.particleᴴ * d.particle = 1 :=
+  d.particle_columns_free ⟨h.injective, h.inputDistinct⟩ r.free
+
+theorem particle_rows (h : d.IntegerBoundary) (r : d.FullResidues) :
+    d.particle * d.particleᴴ = 1 :=
+  d.particle_rows_free ⟨h.injective, h.inputDistinct⟩ r.free
 
 end Fourier.SignedWindow.Data
