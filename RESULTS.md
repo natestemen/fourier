@@ -736,12 +736,14 @@ beyond the 48-bit public angle limit of the existing executable.
 Independent proof review and end-to-end circuit emission remain open.
 
 The [Lean project](lean/README.md) constructs the orthogonal
-representations and proves the tableau dimension identity. It verifies
-the exact two-index transform, the one-box induction recurrence and
-carrier extraction on translated straight bands. The
-[circuit theorem](lean/Fourier/Canonical.lean) derives the recursive
-gate, space and clean-error bounds given the ideal basis computation
-and local circuit estimates.
+representations, proves the tableau dimension identity and verifies a
+[reference QFT](lean/Fourier/ColumnNetwork.lean) with local amplitudes
+computed from box contents. It proves straight-cut cancellation, carrier
+extraction on translated straight bands and unitarity of the normalized
+signed windows. The [circuit theorem](lean/Fourier/TraceChannel.lean)
+gives recursive gate, space and two-sided diamond-error bounds assuming
+the same physical circuit meets the batch, linearity, accuracy and cost
+conditions. Constructing such a uniform Clifford+T circuit remains open in Lean.
 
 ## Open directions for the earlier constructions
 

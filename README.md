@@ -19,10 +19,11 @@ uses $O(nT^{54}\Lambda^6)$ live qubits at diamond-norm error at most
 $\epsilon$. The [QFT guide](docs/qft/README.md) maps the proof,
 the compiler, the checks and the open problems.
 
-The [Lean verification](lean/README.md) constructs the Young
-representations, proves the dimension identity and verifies the exact
-two-index Fourier transform for every size. The batched gate and clean-error
-bounds remain conditional on the ideal circuit action and local estimates.
+The [Lean verification](lean/README.md) proves that a sweep of individual
+box crossings computes the full two-index Young QFT for every size.
+It also proves unitarity of the signed exterior windows. The fast gate,
+space and diamond-error bounds remain conditional on implementing the
+batches and verifying their local costs and errors.
 
 The proposed three-halves construction batches insertions into a grid.
 It makes short permutations cheaper by canceling a shared prefix of an

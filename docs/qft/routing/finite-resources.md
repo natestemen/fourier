@@ -441,19 +441,23 @@ can run. The [precision proof](../../../lean/Fourier/Accuracy.lean)
 uses the ceiling in §1 and the dyadic allowances in (6).
 
 The [Young representation](../../../lean/Fourier/Representation.lean)
-and [dimension identity](../../../lean/Fourier/Dimension.lean) supply
-the exact Fourier equivalence in Lean. The
-[conditional circuit theorem](../../../lean/Fourier/Canonical.lean)
-uses this equivalence for coherent sizes and a finite reference, in
-both directions. Its remaining hypotheses cover the ideal basis action
-and prefix promises, and the local schedule, accuracy and cost estimates.
-Lean verifies [one-box induction](../../../lean/Fourier/Induction.lean),
-[subgroup extraction on translated bands](../../../lean/Fourier/BandExtraction.lean)
-and the
-[observable error after discarding work](../../../lean/Fourier/Observable.lean).
-The entire signed grid calculation, verification of emitted Clifford+T
-circuits, the uniform compiler bound and the diamond-norm identification
-remain outside this formalization.
+and [dimension identity](../../../lean/Fourier/Dimension.lean) give an
+exact Fourier equivalence. The [singleton sweep](../../../lean/Fourier/ColumnNetwork.lean)
+computes it from box contents. Lean also proves
+[prefix cancellation](../../../lean/Fourier/VirtualCut.lean) on straight
+cuts, [extraction on translated bands](../../../lean/Fourier/BandExtraction.lean)
+and [unitarity of the exterior windows](../../../lean/Fourier/WindowUnitary.lean).
+
+The [batch theorem](../../../lean/Fourier/SweepCircuit.lean) combines
+encoded suffix actions into the ideal columns for a single schedule.
+The [channel theorem](../../../lean/Fourier/TraceChannel.lean) uses the
+operator-dual trace norm. It derives the forward and inverse bounds
+after tracing out work, for every finite reference dimension. The
+[exterior cost proof](../../../lean/Fourier/ExteriorSteps.lean) supplies
+local bounds given the call volumes, encodings, template estimates and
+prices. A complete formal proof still needs to identify all physical
+batch actions with the specified suffixes and construct a uniform
+Clifford+T emitter meeting these hypotheses for the entire schedule.
 
 The [integer schedule](../../../experiments/three_halves_resources.py)
 and [tests](../../../tests/test_three_halves_resources.py) check (2)–(6)

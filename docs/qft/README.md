@@ -27,11 +27,13 @@ Read the [arbitrary-precision exterior circuit](compiler/exterior-resources.md),
 interfaces. The [precision rule](routing/finite-resources.md#6-an-explicit-precision-rule)
 counts recursive calls separately from local error sources.
 
-The [Lean proof guide](../../lean/README.md) maps the
-[exact transform and conditional circuit theorem](../../lean/Fourier/Canonical.lean)
-to their proofs. Lean constructs the representation data and verifies
-the one-box recurrence and translated-band action. The batched grid
-composition, emitted circuit and diamond-norm identification remain open.
+The [Lean proof guide](../../lean/README.md) covers the
+[exact singleton sweep](../../lean/Fourier/ColumnNetwork.lean), straight-cut
+cancellation and [signed exterior windows](../../lean/Fourier/WindowUnitary.lean).
+The [conditional circuit theorem](../../lean/Fourier/TraceChannel.lean)
+includes both diamond-error bounds. Verifying the physical actions of
+all compressed batches and producing a uniform circuit with the required
+costs remain open in Lean.
 
 ## The proof in five steps
 

@@ -4,13 +4,17 @@
 [`Fourier.Young.fourier`](Fourier/Canonical.lean) constructs the full
 two-index Fourier equivalence over $S_n$, with inversion and Parseval.
 Lean supplies the orthogonal representations and proves the dimension
-identity, including at $n=0$.
+identity, including at $n=0$. [`Grid.Column.run_eq`](Fourier/ColumnNetwork.lean)
+factors the transform into a network of individual box crossings, using
+only box contents for its local coefficients. The network uses ideal
+matrices and makes no claim about the gate cost of a crossing.
 
 **The batched circuit theorem remains conditional.**
-[`Fourier.Young.canonical_batched_qft`](Fourier/Canonical.lean) applies
-the [finite-resource proof](../docs/qft/routing/finite-resources.md) to
-this specific transform. It requires a proof that the circuit computes
-the ideal columns and meets local resource and accuracy estimates.
+[`TraceChannel.batched_diamond`](Fourier/TraceChannel.lean) derives the
+[finite-resource bounds](../docs/qft/routing/finite-resources.md) and
+both diamond-error estimates from certificates about one circuit.
+The main open step is to produce a uniform gate sequence and prove that
+its compressed batches have the required action, cost and accuracy.
 
 ## Build and inspect
 
@@ -48,12 +52,19 @@ Here $f^\lambda$ counts standard tableaux. The input and output embeddings
 specify the clean states in a common ambient space. [Unitary](Fourier/Unitary.lean)
 proves that this direct sum is a linear isometric equivalence for any finite
 reference. It identifies its columns with the specification used by the
-circuit proof. Two implementation obligations remain.
+circuit proof. The strongest circuit theorem takes the following
+inputs for the same chronological list of operations.
 
 | Required input | What a concrete proof must supply |
 | --- | --- |
 | [`Billed`](Fourier/Rates.lean) | A nested schedule with a [legal list of children](Fourier/Frames.lean) per frame, correct gate prices, suspended allocations, width and ambient bounds, a polynomial slot cap and [local error allowances](Fourier/Precision.lean). Every physical [step](Fourier/Hybrid.lean) must be a global reversible isometry fixing zero and meet its tolerance on the entire promised subspace. |
-| [`Hybrid.BasisProof`](Fourier/Superposition.lean) | Linear ideal maps on subspaces, every ideal prefix promise on the input basis, and the exact target column on each basis input, including cleanup. The physical estimates must hold on superpositions already at the local level. |
+| [`Cut.Sectors`](Fourier/SweepCircuit.lean) | For each size and reference label, split the ideal computation into batches. For a batch of width $k$, every matching uses the same prefix circuit. The batch must implement the remaining $k$ sweeps on the encoded basis, including all prefix promises and cleanup. |
+| [`LinearOnPromise`](Fourier/Superposition.lean) and [`PhysicalLinear`](Fourier/TraceChannel.lean) | Ideal steps are complex linear on promised subspaces. Each physical step agrees globally with a complex linear isometric equivalence. |
+
+[`Cut.basis_of_slices`](Fourier/SweepCircuit.lean) derives the full
+basis computation from these batch tests and ideal linearity. A batch
+can span the whole width, so the tests still require a substantive
+proof of the action on all of its legal inputs.
 
 The [conclusion](Fourier/Execution.lean) bounds the clean forward error
 on every clean input $x$ by $\epsilon\|x\|/2$. On every clean output $y$
@@ -61,6 +72,17 @@ the physical inverse has error at most $\epsilon\|y\|/2$. Lean also
 bounds frame count, total gate price and peak allocated space. Only ideal
 prefix states must satisfy each promise. The physical circuit can carry
 leakage into the next operation.
+
+[`DiamondLE`](Fourier/TraceChannel.lean) compares the channels of
+the physical and ideal embeddings after discarding work, in both
+directions. It quantifies over every finite untouched reference and
+every operator $X$ on the enlarged input, including nonpositive
+operators. The trace norm is defined by operator duality,
+$\|X\|_1=\sup_{\|O\|\le 1}|\operatorname{tr}(OX)|$.
+The proof bounds the output difference by $\epsilon\|X\|_1$.
+The partial trace sums the diagonal work blocks. When the ideal
+embedding appends a clean work state, `discard_clean_map` identifies
+its reduced channel with the intended retained output.
 
 ## From local costs to total costs
 
@@ -162,15 +184,67 @@ actual subgroup Fourier amplitudes, including zero amplitudes off that
 copy. [Carrier](Fourier/Carrier.lean) handles coherent reseeding and
 restoration through linear maps on multiplicities.
 
+## From individual crossings to batches
+
+* [GridTransfer](Fourier/GridTransfer.lean) and [GridBlock](Fourier/GridBlock.lean)
+  derive the one-box crossing, including the star column and the positive
+  detour sign. [GridSweep](Fourier/GridSweep.lean) iterates it.
+  [GridResidue](Fourier/GridResidue.lean) determines the squared weights
+  by interpolation, giving the [content-only sweep](Fourier/ContentSweep.lean).
+  [CellCoordinates](Fourier/CellCoordinates.lean)
+  identifies the resulting matrix with the normalized one-particle
+  window on equal boundaries. Its row and column bijections are built
+  from the strict drops of the actual diagram.
+* [ColumnFront](Fourier/ColumnFront.lean) applies the smaller columns
+  in a direct sum and passes a new match through unchanged.
+  [ColumnTurn](Fourier/ColumnTurn.lean) proves that one final unitary
+  crossing completes this induction block. A change of side shape is a
+  [reversible relabeling](Fourier/ColumnDetour.lean) by join and meet.
+  [SweepBlocks](Fourier/SweepBlocks.lean) assembles all shapes and
+  spectator tableaux at once. [ColumnNetwork](Fourier/ColumnNetwork.lean)
+  iterates these factors, reverses them by adjoints and proves that
+  the batch tests can use this network at any straight cut.
+* [Matching](Fourier/Matching.lean) and [VirtualCut](Fourier/VirtualCut.lean)
+  prove the active-rank rule and cancellation of the common prefix on
+  a straight, uncompressed cut. [PanelPhase](Fourier/PanelPhase.lean)
+  proves vanishing for two opposite-sign hits and the pending sign under
+  a stable exchange. [StripCharacter](Fourier/StripCharacter.lean)
+  transports strip characters in the ambient tableau space.
+* [DiagramWindow](Fourier/DiagramWindow.lean) derives interlacing from
+  geometric strips. [Boundary](Fourier/Boundary.lean) identifies forced
+  and blocked coordinates. [WindowUnitary](Fourier/WindowUnitary.lean)
+  proves unitarity of the normalized matrix in every exterior degree and
+  identifies the explicit residue stream with the signed output. This
+  includes the star, coincident coordinates and mandatory occupations.
+  Its separate `horizontal` and `vertical` theorems require an isometry
+  and a product formula for each legal ordered pair of physical words.
+* [WindowError](Fourier/WindowError.lean) bounds coherent error on the
+  forced sector by $\epsilon_{\rm in}+k\eta+\epsilon_{\rm out}$
+  given the two preparation bounds and a one-particle bound $\eta$.
+  [Moments](Fourier/Moments.lean) bounds truncation and rounding given
+  the box geometry, mass range and logarithm identity.
+  [ExteriorAngles](Fourier/ExteriorAngles.lean) bounds coherent rotation
+  error. [FiniteExterior](Fourier/FiniteExterior.lean) proves separate
+  arithmetic and synthesis estimates, with template counts bounded by
+  $O(KD^7)$ gates and $O(KD^5)$ scratch.
+* [Plateau](Fourier/Plateau.lean) bounds the number of distinct rounded
+  lengths after deletion. [ExteriorRates](Fourier/ExteriorRates.lean)
+  and [ExteriorSteps](Fourier/ExteriorSteps.lean) derive local cost and
+  error fields for exterior calls from their volumes, precision,
+  encodings, template certificates and prices.
+
 ## What is still open in Lean
 
-The one-box identity is a reference for the ideal action. The faster
-schedule also needs proofs for the signed open cells, matching updates,
-virtual cuts and their composition across a whole grid. The band lemmas
-start with a consecutive translated straight region. The proposed routing
-must supply such regions whenever it invokes the lemmas.
-
-A verified gate emitter must account for register encodings, arithmetic,
-synthesis, the launches and reflections, local costs, live wires and
-classical uniformity. The trace-norm characterization of dyadic
-decompositions and the diamond-norm statement also remain open.
+1. Derive the ordered-word identities for the actual Young crossings in
+   arbitrary rectangles, including changes of encoding, pending shuffles
+   and the vertical phases. The singleton identification covers equal
+   boundaries and one particle.
+2. Prove that the compressed cuts, mixed ribbons and same-sign panels
+   compose into the required suffix actions. This includes exhibiting the
+   translated regions for the carrier lemmas and producing `Cut.Sectors`
+   for the complete schedule.
+3. Produce one uniform Clifford+T emitter. Verify its reversible arithmetic,
+   rotations, synthesis, cleanup and physical linearity. Supply the
+   schedule, local estimates for all operations, prices and live allocations
+   needed for `Billed` with uniform constants. The template inequalities
+   alone do not construct any gate sequence.
