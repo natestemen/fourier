@@ -43,7 +43,9 @@ def Batch (fs : List Frame) (width count : ℕ) : Prop :=
   fs.length ≤ count ∧ ∀ f ∈ fs, f.width ≤ width
 
 /-- Direct circuits are leaves. Split counts combine both child types.
-Bisections permit every split within the three-quarter bound. -/
+Bisections permit every split within the three-quarter bound. The rules
+first group siblings for counting. `perm` admits their actual order of
+execution and preserves every occurrence, including repeated calls. -/
 inductive Children : Frame → List Frame → Prop where
   | leaf (f) : Children f []
   | split {k b chunks slabs}
@@ -56,6 +58,11 @@ inductive Children : Frame → List Frame → Prop where
   | evenOdd {b x y v} (sum : x + y = b) (left : 4*x ≤ 3*b) (right : 4*y ≤ 3*b)
       (middle : v ≤ b) :
       Children ⟨gather, b⟩ [⟨gather, x⟩, ⟨gather, y⟩, ⟨panel, v⟩]
+  | perm {f xs ys} (rule : Children f xs) (order : xs.Perm ys) : Children f ys
+
+/-- Adjoint execution reverses sibling order without changing widths. -/
+theorem Children.reverse {f fs} (h : Children f fs) : Children f fs.reverse :=
+  h.perm (List.reverse_perm fs).symm
 
 theorem q_nonneg (b : ℕ) : 0 ≤ q b := Real.rpow_nonneg (by positivity) _
 theorem z_nonneg (b : ℕ) : 0 ≤ z b := Real.rpow_nonneg (by positivity) _
@@ -132,7 +139,8 @@ private theorem combined (a d x y r : ℝ)
 
 theorem Children.contract {f fs} (hc : Children f fs) :
     total fs ≤ 31 / 32 * f.mass := by
-  cases hc with
+  induction hc with
+  | perm _ order ih => exact (order.map Frame.mass).sum_eq.ge.trans ih
   | leaf f =>
     simp only [total, List.map_nil, List.sum_nil, Frame.mass]
     have : 0 ≤ coeff f.kind := by cases f.kind <;> norm_num [coeff]
@@ -171,7 +179,8 @@ private theorem short_child {f c : Frame} (hw : 4*c.width ≤ 3*f.width) :
 child reservation. The ranks 32,31,30 cover same-width calls as well. -/
 theorem Children.stack {f fs} (h : Children f fs) (c : Frame) (hc : c ∈ fs) :
     c.reserve + z f.width ≤ f.reserve := by
-  cases h with
+  induction h with
+  | perm _ order ih => exact ih (order.mem_iff.mpr hc)
   | leaf => simp at hc
   | @split k b chunks slabs hb _ h₁ h₂ =>
     have s := schedule hb

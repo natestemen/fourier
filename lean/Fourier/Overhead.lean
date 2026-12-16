@@ -18,7 +18,8 @@ set_option exponentiation.threshold 8192
 /-- A child width cannot increase, including the same-width gather calls. -/
 theorem Children.width_le {f fs} (h : Children f fs) {c : Frame} (hc : c ∈ fs) :
     c.width ≤ f.width := by
-  cases h with
+  induction h with
+  | perm _ order ih => exact ih (order.mem_iff.mpr hc)
   | leaf => simp at hc
   | @split k b chunks slabs hb _ h₁ h₂ =>
     have s := schedule hb
