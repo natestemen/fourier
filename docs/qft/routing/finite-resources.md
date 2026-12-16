@@ -484,8 +484,13 @@ ideal grouped grid correct, including the blank final bank.
 [GridCalls](../../../lean/Fourier/GridCalls.lean) and
 [SecondaryAudit](../../../lean/Fourier/SecondaryAudit.lean) identify
 the chronological child lists. The [input conversion](../../../lean/Fourier/SliceBridge.lean)
-is a composition of two isometries on the promise. Its efficient
-gate realization remains open.
+is a composition of two isometries on the promise.
+[OpenLookup](../../../lean/Fourier/OpenLookup.lean) reduces an entry
+of that composite to old-word and matching coefficients. The
+[primary network](../../../lean/Fourier/PrimaryNetwork.lean) proves
+the ideal permutation action. [GridRates](../../../lean/Fourier/GridRates.lean)
+and [PrimaryRates](../../../lean/Fourier/PrimaryRates.lean) bound
+the respective visit budgets under local price estimates.
 
 [CliffordExecution](../../../lean/Fourier/CliffordExecution.lean)
 interprets gate lists and their literal inverses. The reversible
@@ -497,6 +502,12 @@ synthesis contract and a bound on the computed angle. For integer
 probabilities, [ProbabilityRotation](../../../lean/Fourier/ProbabilityRotation.lean)
 also supplies the computed angle, including reversible square roots,
 rounded CORDIC steps, rational constants and endpoint cases.
+[ForcedGrid](../../../lean/Fourier/ForcedGrid.lean) reduces the mixed
+window to the free modes and both row-prefix signs.
+[ForcedError](../../../lean/Fourier/ForcedError.lean) charges the
+single-particle error once per free particle. [FmmRawCircuit](../../../lean/Fourier/FmmRawCircuit.lean)
+implements all signed dyadic moments from unsorted padded inputs,
+including scratch cleanup and gate and wire counts.
 [FmmTransduction](../../../lean/Fourier/FmmTransduction.lean) builds
 the signed acceptance word from a lookup tape.
 [FmmCircuit](../../../lean/Fourier/FmmCircuit.lean) combines two launch
@@ -511,9 +522,13 @@ operator-dual trace norm. It derives the forward and inverse bounds
 after tracing out work, for every finite reference dimension. The
 [exterior cost proof](../../../lean/Fourier/ExteriorSteps.lean) supplies
 local bounds given the call volumes, encodings, template estimates and
-prices. A complete formal proof still needs to identify all physical
-batch actions with the specified suffixes and construct a uniform
-Clifford+T emitter meeting these hypotheses for the entire schedule.
+prices. [GridParallel](../../../lean/Fourier/GridParallel.lean)
+synchronizes the ideal grid over all input sizes and saved files.
+[GridCompiled](../../../lean/Fourier/GridCompiled.lean) derives the
+two channel bounds for the actual concatenated gate list from
+[local circuit segments](../../../lean/Fourier/GridTape.lean) and
+a bill for that list. A uniform Clifford+T emitter providing all
+these segments with their accuracy and cost proofs is still open.
 
 The [integer schedule](../../../experiments/three_halves_resources.py)
 and [tests](../../../tests/test_three_halves_resources.py) check (2)–(6)

@@ -24,10 +24,12 @@ box crossings computes the full two-index Young QFT for every size.
 The [grouped grid](lean/Fourier/GridFourier.lean) also computes it with
 shape-dependent signed rectangles and restores the saved registers.
 This ideal identity holds for every size within a legal public layout.
-Lean verifies the [secondary exchanges](lean/Fourier/SecondaryAudit.lean)
-and the [amplification circuit](lean/Fourier/FmmCircuit.lean) under
-explicit local hypotheses. The gate, space and diamond-error bounds
-remain conditional on a full compilation and cost proof.
+The [synchronized program](lean/Fourier/GridParallel.lean) works on
+superpositions of sizes. Lean also verifies the [free exterior degree](lean/Fourier/ForcedGrid.lean)
+and a [clean circuit for the shared moments](lean/Fourier/FmmRawCircuit.lean).
+The [gate, space and diamond-error bounds](lean/Fourier/GridCompiled.lean)
+remain conditional on constructing the local circuit segments and
+proving their total cost.
 
 The proposed three-halves construction batches insertions into a grid.
 It makes short permutations cheaper by canceling a shared prefix of an

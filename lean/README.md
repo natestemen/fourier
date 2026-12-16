@@ -36,13 +36,13 @@ public layout, every input size up to its cap, and arbitrary complex
 input amplitudes. Every nonblank value of the saved memory has zero
 output amplitude. The proof uses the actual row and column characters,
 including when exterior matches make holes in the active intervals.
-The basis changes are specified by their matrix entries. This leaves
-their efficient realization as a separate obligation.
+[GridParallel](Fourier/GridParallel.lean) proves that the same public
+rounds work on a superposition of sizes and saved files.
 
 **The batched circuit theorem remains conditional.**
-[`TraceChannel.batched_diamond`](Fourier/TraceChannel.lean) derives the
-[finite-resource bounds](../docs/qft/routing/finite-resources.md) and
-both diamond-error estimates from certificates about one circuit.
+[`Tape.Passes.compiled` and `diamond_bounds`](Fourier/GridCompiled.lean)
+derive the [finite-resource bounds](../docs/qft/routing/finite-resources.md)
+and both diamond-error estimates given local words and their bill.
 The main open step is to produce a uniform gate sequence and prove that
 its compressed batches have the required action, cost and accuracy.
 
@@ -283,6 +283,57 @@ group actions through every segment of that traversal.
 and [SingletonWaiting](Fourier/SingletonWaiting.lean) identify the
 local rank actions and the permutations of pending endpoints.
 
+## From the synchronized grid to physical gates
+
+[GridRounds](Fourier/GridRounds.lean) puts all sizes and saved files
+on one list of public addresses. [GridParallel](Fourier/GridParallel.lean)
+proves the action on their joint superposition, including the promises
+at every visit and the final blank bank. [GridHilbert](Fourier/GridHilbert.lean)
+proves that the intermediate maps preserve inner products. This
+includes the state immediately before and after a signed crossing.
+
+[GridTape](Fourier/GridTape.lean) specifies basis injections into qubits
+and local words for saving, launching, processing, restoring, clearing
+and reading out. Launch and restore act on the whole encoded register.
+Processing needs its promised action only on the exact incoming image.
+[CircuitSegment](Fourier/CircuitSegment.lean) composes the local
+estimates, carrying physical leakage forward. Given these words,
+[GridCompiled](Fourier/GridCompiled.lean) proves the ideal basis action
+and physical linearity for the resulting trace. Its `Charged` hypothesis
+bills that very trace and covers its wire count. Together these give
+the gate, workspace and diamond-error bounds for a word and its reverse.
+
+[PrimaryNetwork](Fourier/PrimaryNetwork.lean) implements the ideal
+Young action of a controlled permutation by routing through adjacent
+steps and panels. [PrimaryCompact](Fourier/PrimaryCompact.lean)
+specializes the terminal panel to the two signed rectangles.
+[GridVolume](Fourier/GridVolume.lean) and [GridRates](Fourier/GridRates.lean)
+bound the volume and number of exterior visits at public grid addresses.
+[PrimaryRates](Fourier/PrimaryRates.lean) does the same for panels.
+The price per visit still has to be justified by the emitted gates.
+
+The open input conversion has a cancellation that occurs only in
+the composite map. [OpenCancellation](Fourier/OpenCancellation.lean)
+eliminates the common prefix and [OpenMultiplicity](Fourier/OpenMultiplicity.lean)
+counts the remaining old-column permutations. Their signs cancel
+in pairs of factors. [OpenLookup](Fourier/OpenLookup.lean) evaluates
+the resulting coefficient at two old word indices and one matching
+mask, subject to the valley equality. [OpenShuffle](Fourier/OpenShuffle.lean)
+identifies the surviving normalization. A single reverse shuffle can
+itself produce several masks.
+
+[GridSectors](Fourier/GridSectors.lean) instantiates a finite Cauchy plan
+at every occupied split from bounds on its actual two diagrams.
+[ForcedGrid](Fourier/ForcedGrid.lean) removes the occupied identity
+wires and intertwines the full block with the smaller exterior power.
+Writing $b$ for the area cap and $K=1+\lfloor\sqrt{2b}\rfloor$,
+each of the two signs uses row prefix counts with at most $5K$
+[interval endpoints](Fourier/ForcedCounts.lean). If the window has
+degree $h$ with $f$ forced coordinates, the particle error $\eta$
+contributes $(h-f)\eta$ in [ForcedError](Fourier/ForcedError.lean).
+Here $h-f\le K$ on every occupied input. Both preparation errors
+are additional, and the comparison includes leaked amplitude.
+
 ## From individual crossings to batches
 
 * [GridTransfer](Fourier/GridTransfer.lean) and [GridBlock](Fourier/GridBlock.lean)
@@ -513,12 +564,20 @@ bounds the resulting error and price given the two launch circuits.
 acceptance flag given a Boolean tape with the two rounded masses,
 distance and control bits.
 
+[FmmRawCircuit](Fourier/FmmRawCircuit.lean) compiles the shared
+signed moments for every dyadic band and order, starting from padded
+points in arbitrary order. It returns the answers in sorted order,
+restores scratch and accounts for sorting, powers and arithmetic.
+For plan parameters $K,D$ its bounds are $10^{14}KD^5$ gates and
+$10^{13}KD^5$ wires. These estimates stop at the integer moments.
+The remaining rational calculations and the two coherent launches
+still need to be joined to the amplified walk.
+
 ## What is still open in Lean
 
 1. Implement the composite changes of basis in the grouped grid
-   within their cost bounds. Realize every nested action and panel
-   and connect the chronological circuit to the ideal grouped map
-   on a common ambient space for all sizes.
+   within their cost bounds. Construct the physical segments required
+   by `Tape.Passes` for each public round and both endpoints.
 2. Generate the complete Clifford+T words, including routing, finite
    arithmetic, exterior walks and amplification. Verify local accuracy,
    cleanliness, physical linearity and costs for this very sequence.
