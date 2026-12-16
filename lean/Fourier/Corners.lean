@@ -35,16 +35,16 @@ private theorem oneBox {μ : Shape n} {ν : Shape (n+1)} (h : μ.val ≤ ν.val)
   exact le_of_eq (ν.property.trans (congrArg Nat.succ μ.property.symm))
 
 /-- A row whose last cell is removable. -/
-private abbrev Drop (μ : YoungDiagram) := {i : ℕ // μ.rowLen (i+1) < μ.rowLen i}
+abbrev Drop (μ : YoungDiagram) := {i : ℕ // μ.rowLen (i+1) < μ.rowLen i}
 
-private abbrev Lower (μ : Shape (n+1)) := {ν : Shape n // ν.val ≤ μ.val}
-private abbrev Upper (μ : Shape (n+1)) := {ν : Shape (n+2) // μ.val ≤ ν.val}
+abbrev Lower (μ : Shape (n+1)) := {ν : Shape n // ν.val ≤ μ.val}
+abbrev Upper (μ : Shape (n+1)) := {ν : Shape (n+2) // μ.val ≤ ν.val}
 
 variable (μ : Shape (n+1))
 
-private def endCell (i : Drop μ.val) : Cell := (i.val, μ.val.rowLen i.val - 1)
+def endCell (i : Drop μ.val) : Cell := (i.val, μ.val.rowLen i.val - 1)
 
-private theorem end_mem (i : Drop μ.val) : endCell μ i ∈ μ.val.cells := by
+theorem end_mem (i : Drop μ.val) : endCell μ i ∈ μ.val.cells := by
   apply mem_iff_lt_rowLen.mpr
   have := i.property
   omega
@@ -106,7 +106,7 @@ private theorem remove_surjective : Function.Surjective (remove μ) := by
   change μ.val.cells.erase (endCell μ i) = ν.val.val.cells
   rw [ie, he, Finset.erase_insert hc]
 
-private def newRow : Option (Drop μ.val) → ℕ
+def newRow : Option (Drop μ.val) → ℕ
   | none => 0
   | some i => i.val + 1
 
@@ -120,10 +120,10 @@ private theorem above (i : Option (Drop μ.val)) {r : ℕ} (hr : r < newRow μ i
   | none => exact (Nat.not_lt_zero _ hr).elim
   | some j => exact lt_of_lt_of_le j.property (μ.val.rowLen_anti r j.val (Nat.le_of_lt_succ hr))
 
-private def newCell (i : Option (Drop μ.val)) : Cell :=
+def newCell (i : Option (Drop μ.val)) : Cell :=
   (newRow μ i, μ.val.rowLen (newRow μ i))
 
-private theorem newCell_out (i : Option (Drop μ.val)) : newCell μ i ∉ μ.val.cells := by
+theorem newCell_out (i : Option (Drop μ.val)) : newCell μ i ∉ μ.val.cells := by
   simp [newCell, mem_iff_lt_rowLen]
 
 private theorem insert_lower (i : Option (Drop μ.val)) :
@@ -181,12 +181,25 @@ private theorem add_surjective : Function.Surjective (add μ) := by
   change insert (newCell μ i) μ.val.cells = ν.val.val.cells
   rw [newCell, hi, len, he]
 
+/-- The removable boxes are the last cells of the strict row drops. -/
+def dropEquiv : Drop μ.val ≃ Lower μ :=
+  Equiv.ofBijective (remove μ) ⟨remove_injective μ, remove_surjective μ⟩
+
+/-- The addable rows are row zero and the rows just below a strict drop. -/
+def riseEquiv : Option (Drop μ.val) ≃ Upper μ :=
+  Equiv.ofBijective (add μ) ⟨add_injective μ, add_surjective μ⟩
+
+theorem drop_cells (i : Drop μ.val) :
+    (dropEquiv μ i).val.val.cells = μ.val.cells.erase (endCell μ i) := rfl
+
+theorem rise_cells (i : Option (Drop μ.val)) :
+    (riseEquiv μ i).val.val.cells = insert (newCell μ i) μ.val.cells := rfl
+
 theorem diagonal_count :
     Fintype.card (Upper μ) = Fintype.card (Lower μ) + 1 := by
   letI : Fintype (Drop μ.val) := Fintype.ofInjective _ (remove_injective μ)
-  let down := Equiv.ofBijective (remove μ) ⟨remove_injective μ, remove_surjective μ⟩
-  let up := Equiv.ofBijective (add μ) ⟨add_injective μ, add_surjective μ⟩
-  rw [← Fintype.card_congr down, ← Fintype.card_congr up, Fintype.card_option]
+  rw [← Fintype.card_congr (dropEquiv μ), ← Fintype.card_congr (riseEquiv μ),
+    Fintype.card_option]
 
 private theorem diagonal :
     (∑ κ : Shape (n+2), inc μ κ * inc μ κ) =
