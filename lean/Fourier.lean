@@ -6,11 +6,12 @@ import Fourier.FmmLookup
 import Fourier.FmmTransduction
 import Fourier.FmmTreeSites
 import Fourier.GridCompiled
-import Fourier.OpenCompression
+import Fourier.GridSectors
+import Fourier.OpenSeparated
 import Fourier.PanelVerticalCoverage
 import Fourier.PermutationPreparation
-import Fourier.PrimaryEndpoint
 import Fourier.PrimaryNetwork
+import Fourier.PrimaryRates
 import Fourier.RibbonCuts
 import Fourier.RibbonInverse
 import Fourier.SecondaryAudit

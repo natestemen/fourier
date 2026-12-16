@@ -257,6 +257,13 @@ run_cmd do
       ``Fourier.Fmm.Shared.physical,
       ``Fourier.RectangleSchedule.Geometry.Packet.Relative.recover, ``Fourier.RectangleSchedule.Geometry.Packet.compare_eq,
       ``Fourier.RectangleSchedule.UnitGrid.Slice.compressInput_direct, ``Fourier.RectangleSchedule.UnitGrid.Slice.compressInput_sum,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.Position.size, ``Fourier.RectangleSchedule.Geometry.Cut.rank_bound,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.Window.contracted_bound,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.Window.occupied_matrix,
+      ``Fourier.Primary.Sparse.ribbon, ``Fourier.Primary.active_sector, ``Fourier.Primary.visit_slots, ``Fourier.Primary.panel_bill, ``Fourier.Primary.panel_steps,
+      ``Fourier.RectangleSchedule.Geometry.Packet.compare_factors,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.Window.compress_window,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.Window.compress_pinned,
       ``Fourier.TraceChannel.batched_diamond, ``Fourier.TraceChannel.reduced_clean,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do
