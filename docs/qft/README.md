@@ -18,6 +18,10 @@ separate, conditional argument. Start with its table of circuit assumptions.
 The sections below explain what each assumption buys, how the recursion closes
 and what would have to change to improve the exponent.
 
+### Circuit proofs
+
+- [Arbitrary-precision exterior circuit](compiler/exterior-resources.md)
+
 ## The proof in five steps
 
 1. **Keep both indices at a cut.** Split insertion time into signed runs.
