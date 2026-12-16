@@ -64,18 +64,25 @@ private theorem descent (p : P n) (hp : p ≠ 1) :
       · exact lt_trans (ih a (by omega) lt) step
   exact hp (Equiv.ext fun i => le_antisymm (mono.le_id i) (mono.id_le i))
 
-/-- To prove a property of every permutation it suffices to start at
-one and close under right multiplication by adjacent transpositions. -/
-theorem induction {motive : Perm (Fin n) → Prop} (one : motive 1)
+/-- A reduced adjacent word can be built using only ascents. -/
+theorem induction_ascent {motive : Perm (Fin n) → Prop} (one : motive 1)
     (step : ∀ (p : Perm (Fin n)) (i j : Fin n), i.val + 1 = j.val →
-      motive p → motive (p * swap i j)) (p : Perm (Fin n)) : motive p := by
+      p i < p j → motive p → motive (p * swap i j)) (p : Perm (Fin n)) : motive p := by
   induction p using (measure weight).wf.induction with
   | h p ih =>
     by_cases hp : p = 1
     · exact hp.symm ▸ one
     obtain ⟨i, j, hij, ht⟩ := descent p hp
-    simpa only [mul_swap_mul_self] using step (p * swap i j) i j hij
+    have asc : (p * swap i j) i < (p * swap i j) j := by simpa using ht
+    simpa only [mul_swap_mul_self] using step (p * swap i j) i j hij asc
       (ih _ (decreases hij ht))
+
+/-- To prove a property of every permutation it suffices to start at
+one and close under right multiplication by adjacent transpositions. -/
+theorem induction {motive : Perm (Fin n) → Prop} (one : motive 1)
+    (step : ∀ (p : Perm (Fin n)) (i j : Fin n), i.val + 1 = j.val →
+      motive p → motive (p * swap i j)) (p : Perm (Fin n)) : motive p := by
+  exact induction_ascent one (fun p i j hij _ => step p i j hij) p
 
 variable {M : Type*} [Monoid M] (s : Fin n → Fin n → M)
 
