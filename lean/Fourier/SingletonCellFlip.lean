@@ -30,7 +30,7 @@ theorem small_valid (s : Orientation) {A B : YoungDiagram} (le : A ≤ B)
   | vertical => exact ⟨le,fun _ _ _ h f k e => congrArg Prod.snd (one h f k e)⟩
   | horizontal => exact ⟨le,fun _ _ _ h f k e => congrArg Prod.fst (one h f k e)⟩
 
-private theorem atom (v : Valid d K.val B.val) (a : N = m+h) (hh : h ≤ 1)
+theorem small_vector (v : Valid d K.val B.val) (a : N = m+h) (hh : h ≤ 1)
     (V : Tableau K) (Y : Tableau B) : vector v a V Y = if Extends V Y then 1 else 0 := by
   split
   next pre =>
@@ -49,7 +49,7 @@ private theorem resign {d' e' : Orientation} (a : r = m+h) (b : N = r+k)
   unfold state
   apply Finset.sum_congr rfl
   intro W _
-  rw [atom _ b hk,atom _ a hh,atom _ b hk,atom _ a hh]
+  rw [small_vector _ b hk,small_vector _ a hh,small_vector _ b hk,small_vector _ a hh]
 
 
 private def swapAt (a : N = m+k+h) : GroupN N := Stream.recast a.symm (exchange m h k)
