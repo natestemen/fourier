@@ -1,11 +1,13 @@
-import Fourier.Amplification
-import Fourier.Batched
+import Fourier.BandExtraction
+import Fourier.Covariance
 import Fourier.Observable
+import Fourier.Prefix
+import Fourier.TagErasure
 
 /-!
-Partial verification of the batched Young transform. Start with
-`Fourier.Young.batched_qft` for the conditional QFT result and
-`Fourier.batched_accuracy` for the independent resource theorem.
-See `Fourier.Young.Data`, `Fourier.Billed` and `Fourier.Hybrid.BasisProof`
-for the main obligations left to a concrete construction.
+Use `Fourier.Young.fourier` and `Fourier.Young.parseval` for the exact
+transform. `Fourier.Young.canonical_batched_qft` is the circuit theorem,
+conditional on `Fourier.Billed` and `Fourier.Hybrid.BasisProof`.
+The representation data in `Fourier.Young.canonical` are constructed
+for all sizes, including the empty shape.
 -/

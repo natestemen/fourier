@@ -16,7 +16,15 @@ run_cmd do
     if (`Fourier).isPrefixOf name then
       count := count + 1
       roots := roots ++ data.constNames
-  for name in #[``Fourier.Young.batched_qft, ``Fourier.batched_accuracy,
+  for name in #[``Fourier.Young.canonical_batched_qft, ``Fourier.batched_accuracy,
+      ``Fourier.Young.representation, ``Fourier.Young.generator_braid,
+      ``Fourier.Contents.dimension, ``Fourier.Contents.differential,
+      ``Fourier.Young.parseval, ``Fourier.Young.inverse_formula,
+      ``Fourier.Young.covariance, ``Fourier.Young.unitary_eq_target,
+      ``Fourier.Young.recurrence, ``Fourier.Young.OneBox.rows,
+      ``Fourier.Young.OneBox.erase, ``Fourier.Young.OneBox.erase_error,
+      ``Fourier.Young.Prefix.amplitude, ``Fourier.Contents.Band.ofTranslate_range,
+      ``Fourier.Contents.Band.extraction_inside,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do
     unless roots.contains name do
