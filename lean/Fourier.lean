@@ -2,12 +2,14 @@ import Fourier.ColumnNetwork
 import Fourier.DiagramWindow
 import Fourier.FmmCircuit
 import Fourier.FmmIntegerRange
-import Fourier.FmmLookup
+import Fourier.FmmRawCircuit
 import Fourier.FmmTransduction
 import Fourier.FmmTreeSites
+import Fourier.ForcedSign
+import Fourier.ForcedWindow
 import Fourier.GridCompiled
 import Fourier.GridSectors
-import Fourier.OpenSeparated
+import Fourier.OpenMultiplicity
 import Fourier.PanelVerticalCoverage
 import Fourier.PermutationPreparation
 import Fourier.PrimaryNetwork
