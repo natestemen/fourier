@@ -43,8 +43,11 @@ rounds work on a superposition of sizes and saved files.
 [`Tape.Passes.compiled` and `diamond_bounds`](Fourier/GridCompiled.lean)
 derive the [finite-resource bounds](../docs/qft/routing/finite-resources.md)
 and both diamond-error estimates given local words and their bill.
-The main open step is to produce a uniform gate sequence and prove that
-its compressed batches have the required action, cost and accuracy.
+[GridBits](Fourier/GridBits.lean) encodes the intermediate cuts on at
+most $(18b+1)\,\mathrm{sizeBits}(n)+r+a$ wires for $r$ reference bits
+and $a$ work bits. The blank terminal bank lets
+[GridReadout](Fourier/GridReadout.lean) use an empty final gate list.
+Preparing and connecting the intermediate cuts within budget is open.
 
 ## Build and inspect
 
@@ -322,6 +325,17 @@ mask, subject to the valley equality. [OpenShuffle](Fourier/OpenShuffle.lean)
 identifies the surviving normalization. A single reverse shuffle can
 itself produce several masks.
 
+[OpenRadixClean](Fourier/OpenRadixClean.lean) factors the two families
+of independent permutations into the matching and the unmatched names.
+It proves that undoing the old permutations leaves the normalized
+matching, with the correct sign. [OpenNameCircuit](Fourier/OpenNameCircuit.lean)
+implements the column-name extraction and its inverse on a bit tape.
+[PrimaryRectangle](Fourier/PrimaryRectangle.lean) contracts the two open
+rectangles around a signed table permutation and a single active row
+operation. [RibbonRun](Fourier/RibbonRun.lean) supplies the ideal mixed
+exchange used by [primary](Fourier/PrimaryExterior.lean) and
+[secondary](Fourier/SecondaryPhysical.lean) routing.
+
 [GridSectors](Fourier/GridSectors.lean) instantiates a finite Cauchy plan
 at every occupied split from bounds on its actual two diagrams.
 [ForcedGrid](Fourier/ForcedGrid.lean) removes the occupied identity
@@ -569,15 +583,36 @@ signed moments for every dyadic band and order, starting from padded
 points in arbitrary order. It returns the answers in sorted order,
 restores scratch and accounts for sorting, powers and arithmetic.
 For plan parameters $K,D$ its bounds are $10^{14}KD^5$ gates and
-$10^{13}KD^5$ wires. These estimates stop at the integer moments.
-The remaining rational calculations and the two coherent launches
-still need to be joined to the amplified walk.
+$10^{13}KD^5$ wires. [FmmMassRates](Fourier/FmmMassRates.lean)
+continues through the rounded mass table, including cleanup. Its
+complete circuit uses at most $10^{24}KD^6$ gates and $10^{21}KD^5$
+wires. [FmmTwinBank](Fourier/FmmTwinBank.lean) implements batched
+queries for a parent prefix and its left child.
+
+## Signed exterior circuits
+
+[SeedCircuit](Fourier/SeedCircuit.lean) prepares the signed exterior
+state using independent random keys, reversible sorting and parity.
+On arbitrary superpositions the collision component has norm at most
+$2^{-p}$ times the input norm for $N=2^h$ lanes and $w\ge 2h+2p$
+key bits. The sorted keys stay on the tape through the particle
+operation. [SeedSandwich](Fourier/SeedSandwich.lean) runs the inverse
+and bounds the total error by the particle error plus $2\cdot2^{-p}$.
+
+[PaddedMinor](Fourier/PaddedMinor.lean) fills unused lanes with
+occupied identity modes. The same matrix works at every degree,
+including degree zero. [PaddedCapacity](Fourier/PaddedCapacity.lean)
+rounds $K$ up to a power of two and charges both transfers at most
+$3{,}200{,}000KD^3$ gates and $17{,}600KD^3$ wires in the original plan.
+[PaddedWindow](Fourier/PaddedWindow.lean) then gives the signed block
+estimate in the full tape norm, given the error bound for the shared
+particle word. The endpoint codes assume both prefix signs are in place.
 
 ## What is still open in Lean
 
 1. Implement the composite changes of basis in the grouped grid
    within their cost bounds. Construct the physical segments required
-   by `Tape.Passes` for each public round and both endpoints.
+   by `Tape.Passes` for the initial encoding and each public round.
 2. Generate the complete Clifford+T words, including routing, finite
    arithmetic, exterior walks and amplification. Verify local accuracy,
    cleanliness, physical linearity and costs for this very sequence.

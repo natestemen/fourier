@@ -26,7 +26,10 @@ shape-dependent signed rectangles and restores the saved registers.
 This ideal identity holds for every size within a legal public layout.
 The [synchronized program](lean/Fourier/GridParallel.lean) works on
 superpositions of sizes. Lean also verifies the [free exterior degree](lean/Fourier/ForcedGrid.lean)
-and a [clean circuit for the shared moments](lean/Fourier/FmmRawCircuit.lean).
+and [reversible mass computation](lean/Fourier/FmmMassRates.lean).
+The [signed window proof](lean/Fourier/PaddedWindow.lean) now includes
+physical antisymmetrization and its inverse for every degree. It assumes
+a common circuit for the intervening particle operations.
 The [gate, space and diamond-error bounds](lean/Fourier/GridCompiled.lean)
 remain conditional on constructing the local circuit segments and
 proving their total cost.

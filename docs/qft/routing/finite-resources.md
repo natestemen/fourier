@@ -507,7 +507,20 @@ window to the free modes and both row-prefix signs.
 [ForcedError](../../../lean/Fourier/ForcedError.lean) charges the
 single-particle error once per free particle. [FmmRawCircuit](../../../lean/Fourier/FmmRawCircuit.lean)
 implements all signed dyadic moments from unsorted padded inputs,
-including scratch cleanup and gate and wire counts.
+including scratch cleanup and gate and wire counts. The
+[full mass circuit](../../../lean/Fourier/FmmMassRates.lean) continues
+through the ordinary rounded masses in sorted order. Paired
+[prefix queries](../../../lean/Fourier/FmmTwinBank.lean) use one
+public tape size for all tree levels.
+
+[SeedSandwich](../../../lean/Fourier/SeedSandwich.lean) prepares and
+unprepares the signed state by a reversible sort. Both transfers
+together add at most twice the collision norm. The
+[degree padding](../../../lean/Fourier/PaddedMinor.lean) introduces
+no determinant sign or leakage. The [window bound](../../../lean/Fourier/PaddedWindow.lean)
+then needs one particle estimate for the common padded alphabet and
+the specified signed endpoint encodings.
+
 [FmmTransduction](../../../lean/Fourier/FmmTransduction.lean) builds
 the signed acceptance word from a lookup tape.
 [FmmCircuit](../../../lean/Fourier/FmmCircuit.lean) combines two launch

@@ -6,19 +6,20 @@ import Fourier.FmmMassRates
 import Fourier.FmmTransduction
 import Fourier.FmmTreeSites
 import Fourier.FmmTwinBank
-import Fourier.ForcedError
 import Fourier.GridCompiled
 import Fourier.GridReadout
 import Fourier.GridSectors
+import Fourier.OpenNameCircuit
 import Fourier.OpenRadixClean
+import Fourier.PaddedWindow
 import Fourier.PanelVerticalCoverage
 import Fourier.PermutationPreparation
+import Fourier.PrimaryBoardBounds
 import Fourier.PrimaryNetwork
 import Fourier.PrimaryRates
 import Fourier.RibbonCuts
 import Fourier.RibbonInverse
 import Fourier.SecondaryAudit
-import Fourier.SeedRates
 import Fourier.TagErasure
 import Fourier.WindowError
 
@@ -43,7 +44,11 @@ the ideal grouped map on every size at once, with a blank final bank.
 `Tape.Passes.compiled` and `Tape.Passes.diamond_bounds` reduce the
 physical result to local circuit segments and a bill for their exact
 concatenation. Constructing all these segments and their bill remains
-open. `Fourier.DiagramWindow.grid_reduced` uses just the free exterior
-degree. `Fourier.Fmm.Shared.Raw.canonical_answer` checks the physical
-moment circuit on unsorted inputs.
+open. The binary readout at the final cut is the empty word.
+
+`Fourier.DiagramWindow.placed_error` reduces a signed window to a
+single batched particle estimate. Both antisymmetrizers use physical
+gate lists, with collision and workspace bounds across all degrees.
+`Fourier.Fmm.Integer.Physical.clean` computes the mass table on the
+unsorted padded inputs and clears the computation scratch.
 -/

@@ -319,6 +319,11 @@ run_cmd do
       ``Fourier.RectangleSchedule.Geometry.Shuffle.undo_eq, ``Fourier.RectangleSchedule.UnitGrid.Chunks.Window.expand_permutations,
       ``Fourier.Fmm.Strict.row_root, ``Fourier.Fmm.Strict.col_root, ``Fourier.Fmm.Rect.Bank.parent_read, ``Fourier.Fmm.Rect.Bank.child_read,
       ``Fourier.Primary.rectangles_exact,
+      ``Fourier.Exterior.Padding.lift_exact, ``Fourier.FiniteExterior.Plan.cost_round, ``Fourier.CliffordT.Antisym.sector_error,
+      ``Fourier.DiagramWindow.placed_error, ``Fourier.CliffordT.Antisym.preparation,
+      ``Fourier.DiagramWindow.Ribbon.circuit_exact, ``Fourier.Secondary.Exterior.clean, ``Fourier.Primary.exterior_clean,
+      ``Fourier.Primary.reducedPlan_sparse, ``Fourier.RectangleSchedule.Geometry.Inbound.NameCircuit.extract,
+      ``Fourier.RectangleSchedule.Geometry.Inbound.NameCircuit.restore,
       ``Fourier.TraceChannel.batched_diamond, ``Fourier.TraceChannel.reduced_clean,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do
