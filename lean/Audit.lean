@@ -228,6 +228,12 @@ run_cmd do
       ``Fourier.Fmm.Tree.Lookup.Valid.compiled, ``Fourier.Fmm.Tree.Lookup.occupied, ``Fourier.Fmm.Tree.Lookup.absent,
       ``Fourier.Fmm.Strict.row_packet, ``Fourier.Fmm.Strict.col_packet,
       ``Fourier.Primary.clean, ``Fourier.Primary.ideal_clean, ``Fourier.Primary.calls_exact, ``Fourier.Primary.public_order,
+      ``Fourier.DiagramWindow.free_modes, ``Fourier.DiagramWindow.grid_encoding, ``Fourier.DiagramWindow.grid_blocks,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.volume_slots, ``Fourier.RectangleSchedule.UnitGrid.Chunks.visit_bill,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.visit_steps,
+      ``Fourier.Primary.word_budget, ``Fourier.Primary.mixed_count, ``Fourier.Primary.dispatch_clean, ``Fourier.Primary.realized,
+      ``Fourier.RectangleSchedule.Geometry.Inbound.factor, ``Fourier.RectangleSchedule.Geometry.Inbound.entry_expansion,
+      ``Fourier.Fmm.Integer.row_relative, ``Fourier.Fmm.Integer.col_relative, ``Fourier.Fmm.Integer.row_final, ``Fourier.Fmm.Integer.col_final,
       ``Fourier.TraceChannel.batched_diamond, ``Fourier.TraceChannel.reduced_clean,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do
