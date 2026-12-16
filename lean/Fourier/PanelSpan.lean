@@ -1,10 +1,10 @@
 import Fourier.PanelPullAction
 
 /-!
-# Completeness of the destination horizontal chains
+# Completeness of the signed chains
 
 Fixing only the old tableau and the public lengths, every vector
-invariant under the adjacent generators of each band lies in the
+transforming by the specified character on each band lies in the
 span of the normalized strip chains. This also covers repeated
 ranks and a prefix of arbitrary size.
 -/
@@ -105,16 +105,15 @@ theorem span_base (T : Fill g.right) (last : n = g.right.card) (z : Tableau B �
       exact congrArg Sigma.fst ((take_full U).symm.trans (take_eq U le_rfl T (hz U nz)))
     rw [e];exact Submodule.zero_mem _
 
-theorem span_chains (T : Fill g.right) (last : n = rowRank g r)
-    (pos : ∀ i < r, g.sign (row i) = .horizontal)
+theorem signed_span (T : Fill g.right) (last : n = rowRank g r)
     (z : Tableau B → ℂ) (base : Based T z)
-    (inv : ∀ i < r, Invariant (rowRank g i) (rowRank g (i+1)) z) :
+    (inv : ∀ i < r, Character (g.sign (row i)) (rowRank g i) (rowRank g (i+1)) z) :
     z ∈ Submodule.span ℂ (chains g r B T) := by
   induction r generalizing n with
   | zero => exact span_base T last z base
   | succ r ih =>
     have len : n = rowRank g r + g.capacity (row r) := last
-    have hz : Invariant (rowRank g r) n z := by
+    have hz : Character (g.sign (row r)) (rowRank g r) n z := by
       have hh := inv r (by omega)
       rw [← last] at hh
       exact hh
@@ -122,7 +121,7 @@ theorem span_chains (T : Fill g.right) (last : n = rowRank g r)
     apply Submodule.sum_mem
     intro D _
     have v := D.property
-    have a := ih (B := D.val) rfl (fun i h => pos i (by omega)) (pull len v z)
+    have a := ih (B := D.val) rfl (pull len v z)
       (pull_based len v z T base) (fun i h => pull_earlier len v z (inv i (by omega)))
     let U := Submodule.span ℂ (chains g (r+1) B T)
     have hsub : Submodule.span ℂ (chains g r D.val T) ≤ U.comap (insertMap len v) := by
@@ -130,13 +129,16 @@ theorem span_chains (T : Fill g.right) (last : n = rowRank g r)
       intro w hw
       change insertMap len v w ∈ U
       apply Submodule.subset_span
-      have step := pos r (by omega)
-      have valid : Valid (g.sign (row r)) D.val.val B.val := step.symm ▸ v
-      have eq : insertMap len v = insertMap len valid := by
-        generalize g.sign (row r) = s at step valid
-        subst s; rfl
-      rw [eq]
-      exact insert_chain len valid T hw
+      exact insert_chain len v T hw
     exact hsub a
+
+theorem span_chains (T : Fill g.right) (last : n = rowRank g r)
+    (pos : ∀ i < r, g.sign (row i) = .horizontal)
+    (z : Tableau B → ℂ) (base : Based T z)
+    (inv : ∀ i < r, Invariant (rowRank g i) (rowRank g (i+1)) z) :
+    z ∈ Submodule.span ℂ (chains g r B T) := by
+  refine signed_span T last z base ?_
+  intro i hi x y lo bound adj
+  rw [inv i hi x y lo bound adj,pos i hi,Orientation.phase,Complex.ofReal_one,one_smul]
 
 end Fourier.Young.Cut.Panel
