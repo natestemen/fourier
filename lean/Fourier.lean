@@ -3,8 +3,10 @@ import Fourier.ColumnNetwork
 import Fourier.DiagramWindow
 import Fourier.ExteriorAngles
 import Fourier.ExteriorSteps
+import Fourier.FrameOrder
 import Fourier.Moments
-import Fourier.OrientedSectors
+import Fourier.OutputStrip
+import Fourier.SignedInduction
 import Fourier.SignedRectangle
 import Fourier.StripCharacter
 import Fourier.TagErasure
