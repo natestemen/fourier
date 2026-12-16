@@ -49,8 +49,17 @@ theorem collected : Digit.Block m r (sequence w gs)
   simpa only [List.length_reverse,List.length_finRange] using
     Digit.collect (fun i => (ok i).placeAt (w i)) (List.finRange k).reverse
 
+private abbrev ordered {ι : Type} [DecidableEq ι] (o : LinearOrder ι) : LinearOrder ι :=
+  { o with
+    toDecidableEq := inferInstance
+    compare_eq_compareOfLessAndEq := by
+      intro x y
+      refine (o.compare_eq_compareOfLessAndEq x y).trans ?_
+      unfold compareOfLessAndEq
+      congr 2 }
+
 scoped instance laneOrder (n : ℕ) : LinearOrder (Bits n) :=
-  LinearOrder.lift' (Fintype.equivFin (Bits n)) (Fintype.equivFin (Bits n)).injective
+  ordered (LinearOrder.lift' (Fintype.equivFin (Bits n)) (Fintype.equivFin (Bits n)).injective)
 
 include ok rule a in
 theorem level {I : T × (Fin k → Bits n) ↪ Bits m} {G : Circuit m}
