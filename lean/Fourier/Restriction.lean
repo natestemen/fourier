@@ -117,7 +117,7 @@ theorem addLast_ne (h : μ.val ≤ ν.val) (k : κ.val ≤ ν.val) (hne : μ ≠
   intro e
   exact hne (congrArg Sigma.fst ((branchEquiv ν).injective e))
 
-private theorem added_cell (h : μ.val ≤ ν.val) (S T : Tableau μ) :
+theorem added_cell (h : μ.val ≤ ν.val) (S T : Tableau μ) :
     (addLast h S).box (Fin.last n) = (addLast h T).box (Fin.last n) := by
   obtain ⟨k,hk⟩ := ((addLast h T).mem_iff _).mp ((addLast h S).val (Fin.last n)).property
   cases k using Fin.lastCases with
