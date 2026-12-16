@@ -4,10 +4,10 @@ import Fourier.DiagramWindow
 import Fourier.ExteriorAngles
 import Fourier.ExteriorSteps
 import Fourier.FrameOrder
+import Fourier.FrontierEnds
+import Fourier.InputTableau
 import Fourier.Moments
-import Fourier.OutputStrip
-import Fourier.SignedInduction
-import Fourier.SignedRectangle
+import Fourier.SignedStream
 import Fourier.StripCharacter
 import Fourier.TagErasure
 import Fourier.TraceChannel

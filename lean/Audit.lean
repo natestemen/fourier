@@ -78,6 +78,10 @@ run_cmd do
       ``Fourier.Young.SignedInduction.old_zero, ``Fourier.Young.SignedInduction.star_zero,
       ``Fourier.DiagramWindow.OutputStrip.orders, ``Fourier.DiagramWindow.OutputStrip.chain,
       ``Fourier.DiagramWindow.OutputStrip.horizontal_coefficient, ``Fourier.DiagramWindow.OutputStrip.vertical_coefficient,
+      ``Fourier.Young.SignedInduction.Stream.global, ``Fourier.Young.SignedInduction.Stream.cuts_valid,
+      ``Fourier.DiagramWindow.InputStrip.orders, ``Fourier.DiagramWindow.InputStrip.coefficient,
+      ``Fourier.RectangleSchedule.Geometry.rectangle_inverse, ``Fourier.RectangleSchedule.Geometry.rectangle_unitary,
+      ``Fourier.RectangleSchedule.Geometry.chainsEquiv, ``Fourier.RectangleSchedule.Geometry.closed_unitary,
       ``Fourier.TraceChannel.batched_diamond, ``Fourier.TraceChannel.reduced_clean,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do
