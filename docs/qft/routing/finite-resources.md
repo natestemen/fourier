@@ -475,9 +475,17 @@ chain fixed. [CarrierRelease](../../../lean/Fourier/CarrierRelease.lean)
 proves group-register cleanup for arbitrary input vectors.
 [ReadingBank](../../../lean/Fourier/ReadingBank.lean) and
 [ReadingEncounter](../../../lean/Fourier/ReadingEncounter.lean) check
-that once-saved indices can be reused, given the signed restriction
-of the intervening kernel. [GridChunks](../../../lean/Fourier/GridChunks.lean)
-identifies the commuting actions on both axes at a partial column.
+that once-saved indices can be reused. [SliceOutputs](../../../lean/Fourier/SliceOutputs.lean)
+restricts the grid to each fixed exterior assignment. The two
+[character conditions](../../../lean/Fourier/SingletonSigns.lean)
+give [lossless compression](../../../lean/Fourier/OpenEncoder.lean).
+[GridFourier](../../../lean/Fourier/GridFourier.lean) proves the full
+ideal grouped grid correct, including the blank final bank.
+[GridCalls](../../../lean/Fourier/GridCalls.lean) and
+[SecondaryAudit](../../../lean/Fourier/SecondaryAudit.lean) identify
+the chronological child lists. The [input conversion](../../../lean/Fourier/SliceBridge.lean)
+is a composition of two isometries on the promise. Its efficient
+gate realization remains open.
 
 [CliffordExecution](../../../lean/Fourier/CliffordExecution.lean)
 interprets gate lists and their literal inverses. The reversible
@@ -488,9 +496,13 @@ error and cost of compiled rotation words under the explicit one-wire
 synthesis contract and a bound on the computed angle. For integer
 probabilities, [ProbabilityRotation](../../../lean/Fourier/ProbabilityRotation.lean)
 also supplies the computed angle, including reversible square roots,
-rounded CORDIC steps, rational constants and endpoint cases. The exterior
-estimate there applies to a supplied list of increments within the
-volume cap. Constructing that list for the full walk is a separate step.
+rounded CORDIC steps, rational constants and endpoint cases.
+[FmmTransduction](../../../lean/Fourier/FmmTransduction.lean) builds
+the signed acceptance word from a lookup tape.
+[FmmCircuit](../../../lean/Fourier/FmmCircuit.lean) combines two launch
+words with explicit reflections and inverses, subject to the launch
+accuracy and cost hypotheses. The complete lookup, launch and
+many-particle circuits still need a joint implementation proof.
 
 The [batch theorem](../../../lean/Fourier/SweepCircuit.lean) combines
 encoded suffix actions into the ideal columns for a single schedule.

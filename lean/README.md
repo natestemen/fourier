@@ -30,6 +30,15 @@ of the singleton network on arbitrary left inputs and both output
 tableaux. [FrontierEnds](Fourier/FrontierEnds.lean) constructs a unitary
 between binary tables and pairs of strip chains for opposite signs.
 
+**The ideal grouped grid computes every Fourier amplitude.**
+[`grouped_fourier`](Fourier/GridFourier.lean) holds for every legal
+public layout, every input size up to its cap, and arbitrary complex
+input amplitudes. Every nonblank value of the saved memory has zero
+output amplitude. The proof uses the actual row and column characters,
+including when exterior matches make holes in the active intervals.
+The basis changes are specified by their matrix entries. This leaves
+their efficient realization as a separate obligation.
+
 **The batched circuit theorem remains conditional.**
 [`TraceChannel.batched_diamond`](Fourier/TraceChannel.lean) derives the
 [finite-resource bounds](../docs/qft/routing/finite-resources.md) and
@@ -234,7 +243,36 @@ index of each chunk. [ReadingPrepared](Fourier/ReadingPrepared.lean)
 proves that all those chunks retain their seeds simultaneously.
 [ReadingEncounter](Fourier/ReadingEncounter.lean) reduces a meeting
 to its signed restriction and cancels its changes at the destination.
-It still requires the crossing kernel to agree on that restriction.
+[GridRoute](Fourier/GridRoute.lean) constructs the whole itinerary
+from those saved shapes. It visits every cell exactly once. The
+addresses of the bands have a fixed order across branches even when
+their intervals are empty. [GridCalls](Fourier/GridCalls.lean) checks
+the child list against the recursion in both directions.
+
+[SliceOutputs](Fourier/SliceOutputs.lean) fixes the exterior matching
+bits and both outer paths. It proves that the restriction of the full
+operator equals a local rectangle whose capacities are zero or one.
+[SingletonSigns](Fourier/SingletonSigns.lean) transports the two sets
+of signs to the output and identifies the swaps on the surviving
+positions. [OutputSpan](Fourier/OutputSpan.lean) proves completeness
+on both indices. [OpenEncoder](Fourier/OpenEncoder.lean) then shows
+that reading the initial placement columns loses no amplitude and
+that the inverse recovers the signed input.
+
+[SliceBridge](Fourier/SliceBridge.lean) compares the two descriptions
+through their common physical mask space. It synthesizes the singleton
+input, reads the grouped input, applies the grouped rectangle, and
+reverses the two output coordinate changes. The singleton crossing
+network is used to prove this equality. [GridFourier](Fourier/GridFourier.lean)
+runs the grouped operation at every encounter, restores each chunk and
+proves the Fourier formula for the whole grid.
+
+The ideal input basis change still requires an efficient implementation.
+A zero- or one-box **output** word has a single tableau coordinate by
+[SliceDelta](Fourier/SliceDelta.lean). For an open **input**, even a
+one-box step can have several possible deletion masks. Pricing that
+basis change as a wire permutation would skip the cost of these
+amplitudes.
 
 [GridChunks](Fourier/GridChunks.lean) instantiates the two axes and
 proves independence at every cut in the ordinary column traversal.
@@ -456,12 +494,31 @@ prior tape of $k$ instructions, the scratch tape has length at most
 $S=k+2100(j+t+3)^2$. The gate count is at most
 $30S+C(t+1)^5$. Both directions return the clean work register.
 
+[BenesNetwork](Fourier/BenesNetwork.lean) constructs a routing
+network whose gate locations are independent of the permutation.
+[BenesYoung](Fourier/BenesYoung.lean) gives its action on an arbitrary
+Young interval. [SecondaryAudit](Fourier/SecondaryAudit.lean) checks
+the signs before each mixed ribbon operation and the order of recursive
+calls. [SecondarySigned](Fourier/SecondarySigned.lean) includes both
+gauge choices and restoration of the auxiliary bank.
+
+[PermutationPreparation](Fourier/PermutationPreparation.lean)
+prepares uniform factorial digits for each permitted size with a
+shared Clifford+T circuit. [FmmWalk](Fourier/FmmWalk.lean) proves
+the exact amplified Cauchy block including padded failure sectors.
+[SignalWalk](Fourier/SignalWalk.lean) implements the two reflections,
+iteration and inverse words. [FmmCircuit](Fourier/FmmCircuit.lean)
+bounds the resulting error and price given the two launch circuits.
+[FmmTransduction](Fourier/FmmTransduction.lean) compiles the signed
+acceptance flag given a Boolean tape with the two rounded masses,
+distance and control bits.
+
 ## What is still open in Lean
 
-1. Connect the signed encodings to all dynamically selected band
-   changes, including exterior spectators on partial cuts. Assemble the
-   carrier changes, rectangles and panels in the actual recursive order
-   and produce `Cut.Sectors` for that schedule.
+1. Implement the composite changes of basis in the grouped grid
+   within their cost bounds. Realize every nested action and panel
+   and connect the chronological circuit to the ideal grouped map
+   on a common ambient space for all sizes.
 2. Generate the complete Clifford+T words, including routing, finite
    arithmetic, exterior walks and amplification. Verify local accuracy,
    cleanliness, physical linearity and costs for this very sequence.

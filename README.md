@@ -21,14 +21,13 @@ the compiler, the checks and the open problems.
 
 The [Lean verification](lean/README.md) proves that a sweep of individual
 box crossings computes the full two-index Young QFT for every size.
-The [singleton grid](lean/Fourier/SingletonFourier.lean) accepts ordinary
-permutation matrices. The [signed rectangle](lean/Fourier/OpenEndpoints.lean)
-agrees with a block of those sweeps on the encoded subspace, even with
-both endpoint tableaux in superposition. Lean also verifies the
-[mixed ribbon exchange](lean/Fourier/RibbonFormula.lean) and concrete
-[reversible arithmetic](lean/Fourier/BooleanDivide.lean). The fast gate,
-space and diamond-error bounds remain conditional on proving the complete
-batch schedule and verifying the compiled circuit.
+The [grouped grid](lean/Fourier/GridFourier.lean) also computes it with
+shape-dependent signed rectangles and restores the saved registers.
+This ideal identity holds for every size within a legal public layout.
+Lean verifies the [secondary exchanges](lean/Fourier/SecondaryAudit.lean)
+and the [amplification circuit](lean/Fourier/FmmCircuit.lean) under
+explicit local hypotheses. The gate, space and diamond-error bounds
+remain conditional on a full compilation and cost proof.
 
 The proposed three-halves construction batches insertions into a grid.
 It makes short permutations cheaper by canceling a shared prefix of an
