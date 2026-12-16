@@ -183,6 +183,13 @@ run_cmd do
       ``Fourier.RectangleSchedule.Geometry.Seam.vertical_circuit, ``Fourier.RectangleSchedule.Geometry.Seam.vertical_matrix,
       ``Fourier.Young.Cut.Panel.Gauge.coverage, ``Fourier.Factorial.digits_bijective, ``Fourier.Factorial.bank_product,
       ``Fourier.CliffordT.Digit.Request.exact_uniform, ``Fourier.CliffordT.Digit.Request.certified,
+      ``Fourier.Young.Cut.Panel.signed_span,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.Window.signed, ``Fourier.RectangleSchedule.UnitGrid.Chunks.cross_branch,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.run_clean, ``Fourier.RectangleSchedule.UnitGrid.Chunks.grid_fourier,
+      ``Fourier.RectangleSchedule.UnitGrid.Chunks.reference_fourier, ``Fourier.RectangleSchedule.UnitGrid.Slots.chunk_row_lower,
+      ``Fourier.Benes.route, ``Fourier.Benes.gather_step,
+      ``Fourier.CliffordT.Digit.Standard.column, ``Fourier.CliffordT.Digit.Standard.gate_bound, ``Fourier.CliffordT.Digit.Standard.wire_bound,
+      ``Fourier.CliffordT.Digit.Bank.coherent, ``Fourier.CliffordT.Digit.Bank.prepare_slots,
       ``Fourier.TraceChannel.batched_diamond, ``Fourier.TraceChannel.reduced_clean,
       ``Fourier.Guarantee.discard, ``Fourier.Amplification.two_promise_oaa,
       ``Fourier.Carrier.change_transport_restore, ``Fourier.Young.qft_apply] do
