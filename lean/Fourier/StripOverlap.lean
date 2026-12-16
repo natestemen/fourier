@@ -310,6 +310,29 @@ theorem overlap (ax : ∀ j : Fin h, A.slot j.succ = M.slot j)
     overlap_term A B M s u D p q X Y π ρ ax by' leftOut up uq xπ yρ sx sy dx dy sep,
     ← Finset.mul_sum, he, mul_one]
 
+/-- On a star step the shorter signed strip fixes the last slot. Its
+overlap with the extended strip is exactly the last-box coefficient.
+The shorter strip can be empty. -/
+theorem star_overlap (slots : ∀ j : Fin h, B.slot j.castSucc = M.slot j)
+    (uq : u (B.slot (Fin.last h)) = s.physical q)
+    (yρ : Y ∘ ρ = (Fin.snoc D q : Fin (h+1) → ℝ))
+    (sd : StrictMono D) (sy : StrictMono Y) (sep : Separated D) (dy : Separated Y)
+    (seed : Perm (Fin h)) (sorted : StrictAnti (D ∘ seed))
+    (T : Tableau μ) (start : eigen μ T = M.word s u D seed) :
+    (restrict μ (M.amplitude s u D)) ⬝ᵥ (restrict μ (B.amplitude s u Y)) = s.last D q := by
+  have term (w : W n) : M.amplitude s u D w * B.amplitude s u Y w =
+      (M.amplitude s u D w) ^ 2 * s.last D q := by
+    by_cases hw : w ∈ Set.range (M.word s u D)
+    · obtain ⟨τ,rfl⟩ := hw
+      have ext := B.on_word s u dy (ρ * fixLast τ)
+      rw [right_word B M s u D q Y ρ slots uq yρ τ, ← s.wordCoeff_eq_coeff sy,
+        append_back D q Y ρ yρ τ, s.wordCoeff_snoc, s.last_perm, s.wordCoeff_eq_coeff sd] at ext
+      rw [ext, M.on_word s u sep, sq, mul_assoc]
+    · rw [vanish s u M D w hw, zero_mul, zero_pow (by decide : (2:ℕ) ≠ 0), zero_mul]
+  have he := M.norm_sq s u sep seed sorted T start
+  simp only [restrict, Function.comp_apply] at he
+  simp only [dotProduct, restrict, Function.comp_apply, term, ← Finset.sum_mul, he, one_mul]
+
 end Fourier.Strip.Interval
 
 namespace Fourier.Strip.Orientation
