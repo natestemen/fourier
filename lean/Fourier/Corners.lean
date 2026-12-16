@@ -181,7 +181,7 @@ private theorem add_surjective : Function.Surjective (add μ) := by
   change insert (newCell μ i) μ.val.cells = ν.val.val.cells
   rw [newCell, hi, len, he]
 
-private theorem diagonal_count :
+theorem diagonal_count :
     Fintype.card (Upper μ) = Fintype.card (Lower μ) + 1 := by
   letI : Fintype (Drop μ.val) := Fintype.ofInjective _ (remove_injective μ)
   let down := Equiv.ofBijective (remove μ) ⟨remove_injective μ, remove_surjective μ⟩
