@@ -1,0 +1,204 @@
+# A guide to the Young QFT argument
+
+For a permutation $g\in S_n$, the convention throughout the main argument is
+$$
+\langle \lambda,P,Q|F_n|g\rangle
+ = \sqrt{d_\lambda/n!}\,\rho_\lambda(g)_{P,Q}.
+$$
+Here $\rho_\lambda$ is the real Young orthogonal representation of dimension
+$d_\lambda$. Both standard tableaux $P,Q$ are output. A clean error bound
+includes the work registers on the promised subspace, even for inputs entangled
+with a reference. Gate counts use bounded-arity operations and charge for
+indexed access. Tildes suppress fixed powers of logarithms of size and inverse
+error.
+
+The [standalone paper](../../paper.tex) gives a direct-induction proof with
+exponent $5/2$. The [three-halves proposal](routing/three-halves.md) is a
+separate, conditional argument. Start with its table of circuit assumptions.
+The sections below explain what each assumption buys, how the recursion closes
+and what would have to change to improve the exponent.
+
+## The proof in five steps
+
+1. **Keep both indices at a cut.** Split insertion time into signed runs.
+   A horizontal run uses the trivial character and a vertical run uses the
+   sign character. The [cut identity](routing/band-grid.md#action-of-a-whole-band-at-a-cut)
+   specifies the active word, the exterior permutation and the carrier that
+   must be restored. A partial grid can have two nonempty incoming chains.
+2. **Cross opposite signs.** The [exterior identity](induction/exterior-lemma.md)
+   gives the matrix of one mixed crossing, including the possible extra
+   column for a pending hit. The [open cell](routing/band-grid.md#3-crossing-a-rectangle-with-an-open-boundary)
+   also needs the matching bit, boundary encodings and phases. Its assumed
+   cost is $\widetilde O(\sqrt N)$ in area $N$. For
+   [mixed ribbon exchange](induction/routing.md#local-cost-of-a-mixed-exchange)
+   the charge depends on the two boundary record counts instead.
+3. **Make a short panel cheaper.** For $b$ consecutive letters in area cap
+   $N$, paying $\sqrt N$ per letter leaves no slack for repeated recursive
+   calls. [Cancel a common prefix](routing/skew-uniform.md#91-canceling-a-prefix-of-the-color-induction)
+   of an auxiliary induction and [round its endpoint](routing/skew-uniform.md#92-a-rounded-endpoint-and-all-possible-active-subshapes).
+   The new budget $N^{3/10}b^{6/5}$ is $(b/N)^{1/5}$ times the old
+   budget $\sqrt N\,b$.
+4. **Count every child.** [Carrier transfer](routing/band-routing.md#1-interfaces-and-reseeding)
+   calls smaller controlled actions and transforms in both directions.
+   [Equations (6) and (7)](routing/three-halves.md#4-closing-the-recursive-cost-without-an-exponent-loss)
+   count chunk transfers separately from slab transfers. With a fixed split
+   $M$, logarithmic scale $t$ and $J=t^{30}$ slabs, the child fraction is
+   bounded by a constant times $M^{-1/5}+M^{4/5}/t$. Choose $M$ first,
+   then a fixed base threshold. The proof uses one precision budget at the
+   root and keeps recursive extractions outside local amplification.
+5. **Separate the improvement for short intervals.** The preceding steps
+   suffice for the proposed $\widetilde O(n^{3/2})$ count. [Binary refinement](routing/skew-uniform.md#10-binary-refinement-of-the-rounded-endpoint)
+   gives the stronger $\widetilde O(N^{1/4}b^{5/4})$ interval estimate by
+   charging for the changing number of corners. Both estimates give
+   exponent $3/2$ when $b$ is proportional to $N$.
+
+## What is still missing
+
+**Compilation.** The [exterior compiler](compiler/exterior-compiler.md) covers
+a local interlacing transform, including arithmetic, synthesized rotations,
+amplification and cleanup. The executable uses binary64 public angles and
+accepts up to 48 angle bits. The [resource records](../../data/exterior_compile_audit.json)
+include a five-mode example with 652,542,904,114 gates at requested error
+$10^{-3}$. The complete recursive QFT still needs coherent tableau encoding,
+boundary phases and a schedule implementing all the stated interfaces together.
+
+**A smaller exponent.** The current balanced grid pays about $\sqrt n$
+per mixed cell across order $n$ padded cells, up to logarithms. The
+[rounded target](routing/rounded-target.md) asks for a clean
+$\widetilde O(K^{3-\Delta})$ circuit for some fixed $\Delta>0$ on
+$O(K)$ runs per axis in area $O(K^2)$. The two exterior shapes obey the
+rounding promises there. Intermediate shapes can have many corners.
+Both incoming chains and hit data must remain coherent. This is a sufficient
+target under the other [elongated-band assumptions](routing/skinny-bands.md).
+The [local access calculation](routing/skinny-bands.md#1-scales) uses
+per-block hit counts. Rescanning the entire matching table at each crossing
+would exceed the claimed access budget.
+
+The [complement](routing/open-window.md) and [open rounding](routing/open-round.md)
+give a proposed $\widetilde O(K^2+KD(D/K^2)^{1/12})$ cost when $D$ caps the
+total active length in the chosen encoding. At $D=O(K^{3/2})$ this is
+$\widetilde O(K^{59/24})$. A half-filled grid can still have
+$D=\Theta(K^2)$ in either encoding, leaving a cubic cost.
+
+## Which inputs get a faster transform?
+
+| Promise | Proposed gate count | What is controlled |
+| --- | --- | --- |
+| [Small displacement](growth/bandwidth.md) | $\widetilde O(n(b+1)^4)$ | Every input permutation moves each point by at most $b$. Crossings of block boundaries are allowed. |
+| [Small residual diagram](growth/core.md) | $\widetilde O(n\sqrt{R+1})$ | Delete a fixed number of top rows and left columns. At most $R$ boxes remain. The inverse works on all such labels, the forward transform on their preimage. |
+| [Prefix extension](growth/fourier-extension.md) | $\widetilde O(n)$ | Start in the Fourier basis on $m$ letters. The added points are fixed in the permutation basis. |
+
+The first two bounds are quasilinear for polylogarithmic $b$ or $R$,
+respectively. Neither promise covers all inputs. The
+[alternative reductions](alternatives.md) explain the scope of the crossed
+transform, spin, matching and lower-bound results.
+
+## Checks
+
+From the repository root, run the cut, grid, recurrence and rounding checks
+with the first command and the local compiler checks with the second.
+
+```sh
+uv run pytest -q tests/test_color_cut.py tests/test_band_grid.py tests/test_skew_uniform.py \
+  tests/test_three_halves.py tests/test_open_round.py tests/test_rounded_target.py
+uv run pytest -q tests/test_exterior_*.py tests/test_audit_*.py
+```
+
+The checks compare small representation matrices, track leakage and test
+integer capacity and recurrence inequalities. The [compiler reproduction
+instructions](compiler/exterior-compiler.md#reproduction) explain how to
+replay saved gate costs. These checks leave the general proof and full
+circuit integration open to review.
+
+## Index by question
+
+### How does induction become a grid?
+
+- **Batch insertions.** [Time cuts](induction/time-cuts.md),
+  [signed Pieri induction](induction/batched-induction.md),
+  [rectangular windows](induction/rectangle-batch.md).
+- **Implement exchanges.** [Exterior lemma](induction/exterior-lemma.md),
+  [two-dimensional batching](induction/two-dimensional.md),
+  [panel routing](induction/routing.md).
+- **Prepare signed chains.** [Chain oracle](induction/chain-oracle.md),
+  [skew batching](induction/skew-batching.md),
+  [calendar](induction/skew-calendar.md),
+  [short chains](induction/skew-short-chains.md).
+- **Compile the exterior transform.** [Circuit](compiler/exterior-compiler.md),
+  [angles](compiler/exterior-angle-compiler.md),
+  [mass arithmetic](compiler/exterior-mass-compiler.md),
+  [antisymmetry](compiler/exterior-wedge-compiler.md).
+
+### Where does the exponent come from?
+
+- **Earlier bounds.** [Band grid](routing/band-grid.md),
+  [band routing](routing/band-routing.md),
+  [five-thirds audit](routing/five-thirds-audit.md),
+  [growing bands](routing/growing-bands.md),
+  [skew action](routing/skew-action.md).
+- **Limits of local changes.** [Grid obstruction](routing/grid-obstruction.md),
+  [mixing](routing/mixing-grid.md), [stripe barrier](routing/stripe-barrier.md),
+  [thin tiles](routing/thin-tiles.md), [batching costs](routing/below-three-halves.md),
+  [elongated bands](routing/skinny-bands.md).
+- **Short intervals and the recurrence.** [Collective spin](routing/square-batch.md),
+  [uniform interval action](routing/skew-uniform.md),
+  [three-halves recurrence](routing/three-halves.md).
+- **Open rectangles.** [Complement](routing/open-window.md),
+  [rounding](routing/open-round.md), [sufficient target](routing/rounded-target.md).
+
+### What can be done with a promise on the input?
+
+- **Grow tableaux.** [Square sampler](growth/square-sampler.md),
+  [characteristics](growth/tableau-characteristics.md),
+  [sparse tableaux](growth/sparse-tableau.md),
+  [Plancherel paths](growth/plancherel-path.md),
+  [prefix extension](growth/fourier-extension.md).
+- **Restrict permutations.** [Skew matrix units](growth/skew-unit.md),
+  [Young subgroups](growth/young-subgroup-extension.md),
+  [tilted blocks](growth/tilted-blocks.md), [bandwidth](growth/bandwidth.md).
+- **Restrict diagrams.** [Hook recursion](growth/hook-recursion.md),
+  [residual boxes](growth/core.md).
+
+### Can a whole square be factored?
+
+- **Represent the square.** [Duality](recoupling/square-duality.md),
+  [Gaussian tests](recoupling/square-gaussian.md),
+  [panels](recoupling/square-panel.md),
+  [recoupling](recoupling/square-recoupling.md),
+  [trees](recoupling/recoupling-tree.md),
+  [generator limits](recoupling/generator-barrier.md).
+- **Solve special crossed transforms.** [Pieri](recoupling/crossed-pieri.md),
+  [spectral description](recoupling/crossed-spectral.md),
+  [Hahn factors](recoupling/crossed-hahn.md),
+  [Hahn circuit](recoupling/hahn-circuit.md).
+- **Add a box.** [Channels](marks/box-channels.md),
+  [closure](marks/box-closure.md), [conditioning](marks/box-conditioning.md),
+  [decoder](marks/box-decoder.md), [input](marks/box-input.md),
+  [output](marks/box-output.md), [hooks](marks/box-hook.md),
+  [walk](marks/box-walk.md), [balanced rectangles](marks/box-balanced.md).
+- **Track copies.** [Mark transport](marks/mark-transport.md),
+  [companion](marks/mark-companion.md), [strip Gram matrix](marks/strip-gram.md).
+
+### Which other operations would suffice?
+
+- **Kronecker and phase reductions.** [One-sided coupling](reductions/one-sided.md),
+  [rectangles](reductions/rectangular-kronecker.md), [spin](reductions/kronecker-spin.md),
+  [square mask](reductions/square-mask.md), [mask phase](reductions/mask-phase.md),
+  [exchanges](reductions/exchange-phase.md), [branches](reductions/phase-branches.md),
+  [point hooks](reductions/point-hook.md).
+- **Spin exchanges.** [Phase](spin/spin-phase.md), [padding](spin/spin-padding.md),
+  [windows](spin/spin-window.md), [mixed spin](spin/mixed-spin.md),
+  [terminal exchange](spin/terminal-exchange.md), [hook batching](spin/hook-batch.md).
+- **Clifford products.** [Blade group](spin/blade-group.md),
+  [weak readout](spin/blade-weak.md), [joint product](spin/blade-joint.md),
+  [correction](spin/blade-correction.md).
+- **Vacuum tests.** [Coherence](spin/vacuum-coherence.md),
+  [radial symmetry](spin/vacuum-radial.md), [response](spin/vacuum-response.md),
+  [synthesis](spin/vacuum-synthesis.md).
+- **Central threshold.** [Geometry](matching/threshold-geometry.md),
+  [coherence](matching/threshold-coherence.md), [dominoes](matching/threshold-domino.md),
+  [frontier](matching/threshold-frontier.md), [walk](matching/threshold-walk.md),
+  [marked matchings](matching/matching-marks.md).
+- **Limits and error models.** [Routing lower bounds](reductions/routing-lower.md),
+  [robust routing](reductions/robust-routing.md), [Hecke barrier](reductions/hecke-barrier.md),
+  [averaged error](reductions/average-upgrade.md).

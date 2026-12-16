@@ -8,6 +8,10 @@ that reproduces each claim. Repository matrix identities are checked by the
 test suite (`uv run pytest`); literature-based circuit bounds and open
 precision questions are identified separately.
 
+For the current full-transform question, start with [Finding 21](#finding-21-batched-induction)
+and the [QFT guide](docs/qft/README.md). The historical test totals below
+refer to the individual checkpoints at which they were recorded.
+
 ## Definitions
 
 For a Young diagram λ with k addable cells, A(λ) is the k×k orthogonal matrix
@@ -530,8 +534,8 @@ preparation scratch during reflection; the theorem requires all of it.
 
 ## 16. Beyond 5/2: a transport lemma, a simpler matching route, and limits
 
-The complete coherent QFT bound remains **Õ(n^(5/2))**, not a smaller
-exponent. The current search adds:
+The direct-induction construction in this search gives **Õ(n^(5/2))**
+for the coherent QFT. The one-box lemma isolates the cost of a local update.
 
 | Result | Bound | What it does and does not establish |
 |---|---|---|
@@ -585,8 +589,8 @@ arity. The amplified route has independent Ω(√M) polynomial-degree and
 
 The research audit explicitly separates these proofs from finite checks
 and rejects the unjustified step of multiplying local bounds for arbitrary
-circuits. The remaining route below 5/2 is global reuse/fusion or a different
-architecture, not a faster isolated fresh-input local primitive.
+circuits. The later [batched construction](docs/qft/induction/batched-induction.md)
+changes the architecture by sharing work across insertions.
 
 Validation: **976 tests pass**, including 210 new lower-bound checks. The
 standalone proof note compiles successfully; its three main proof areas
@@ -696,7 +700,26 @@ host floating-point constants. It is **not** the certified arbitrary-precision
 compiler in the theorem, nor a practical speedup. Compiling that precision
 scheme, reducing constants, and external proof/priority review remain open.
 
-## Open directions (updated)
+## Finding 21. Batched induction
+
+The [three-halves argument](docs/qft/routing/three-halves.md) proposes
+$\widetilde O(n^{3/2})$ gates for both Young indices, including the inverse.
+This bound assumes the coherent open-cell, ribbon, run-conversion and
+carrier-transfer interfaces listed in that note. Rounding an endpoint lets
+the circuit cancel a common prefix. A [binary refinement](docs/qft/routing/skew-uniform.md#10-binary-refinement-of-the-rounded-endpoint)
+then gives $\widetilde O(N^{1/4}b^{5/4})$ for controlled permutations on
+$b$ consecutive letters in an ambient tableau of area bounded by $N$.
+At $b=\Theta(N)$ this still has exponent $3/2$.
+
+The [exterior compiler](docs/qft/compiler/exterior-compiler.md) and
+[saved resource counts](data/exterior_compile_audit.json) cover a local
+primitive. End-to-end compilation of the recursive transform remains open.
+The [rounded rectangle reduction](docs/qft/routing/rounded-target.md)
+specifies one sufficient condition for a further power saving. The
+[standalone paper](paper.tex) uses the direct-induction proof in Findings
+18–20.
+
+## Open directions for the earlier constructions
 
 0. **New priority:** externally review the simpler direct-induction theorem
    and improve the now-measured constants of the complete small QFT compiler.

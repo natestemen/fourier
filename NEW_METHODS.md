@@ -1,20 +1,23 @@
-# New decomposition methods (updated October 2026)
+# Decomposition methods and coherent induction
 
-## Latest search: beyond the 5/2 exponent
+This file documents the A-matrix and direct-induction work through October
+2026. The [paper](paper.tex) develops the direct-induction proof. The later
+[QFT guide](docs/qft/README.md) explains how batched induction changes the
+recurrence and what the conditional three-halves bound requires.
 
-The best complete coherent bound established in this repository remains
-**n^(5/2)·poly(log n,log(1/ε))**. This search has not established a smaller
-exponent. It has produced a useful new structural theorem: adding one box
-to a diagram changes its A transform, after aligning the surviving content
-labels, by a correction of **rank O(log(1/δ)) to operator error δ**.
-This is a potential tool for sharing work between steps, not yet a fast
-coherent update circuit. Fresh-input access and cache-cleanup obstructions
-explain why the distinction matters. See §14 for proofs, tests, and the
-remaining algorithmic targets.
+## One-box updates and the 5/2 exponent
 
-## Latest October 22 pass: a full subcubic QFT theorem draft
+The direct and streaming constructions here give a coherent bound of
+**n^(5/2)·poly(log n,log(1/ε))**. The one-box update search produced a
+structural result. After aligning the surviving content labels, adding one
+box changes the A transform by a correction of **rank O(log(1/δ)) to
+operator error δ**. Turning that correction into a fast coherent update
+still requires a way to access fresh inputs and clean up cached work.
+See §14 for proofs, tests and the remaining algorithmic targets.
 
-The current formal statement and proof are in
+## October 22 streaming theorem draft
+
+The formal statement and proof for compact streaming are in
 [`subcubic-qft-theorem.tex`](subcubic-qft-theorem.tex). They supersede the
 earlier informal global rounding estimate below. The numerical proof now
 uses exact rational truncated potentials with explicit polynomial word

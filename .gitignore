@@ -5,3 +5,4 @@ __pycache__/
 /output/pdf/*
 !/output/pdf/paper.pdf
 /tmp/pdfs/paper-review/
+/tmp/pdfs/*.pdf
