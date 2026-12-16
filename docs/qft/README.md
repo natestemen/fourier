@@ -21,6 +21,7 @@ and what would have to change to improve the exponent.
 ### Circuit proofs
 
 - [Arbitrary-precision exterior circuit](compiler/exterior-resources.md)
+- [Local coordinate and sign circuits](induction/local-circuits.md)
 
 ## The proof in five steps
 
