@@ -13,16 +13,19 @@ indexed access. Tildes suppress fixed powers of logarithms of size and inverse
 error.
 
 The [standalone paper](../../paper.tex) gives a direct-induction proof with
-exponent $5/2$. The [three-halves proposal](routing/three-halves.md) is a
-separate, conditional argument. Start with its table of circuit assumptions.
-The sections below explain what each assumption buys, how the recursion closes
-and what would have to change to improve the exponent.
+exponent $5/2$. The separate [finite-gate theorem draft](routing/finite-resources.md)
+develops the [three-halves recurrence](routing/three-halves.md) with explicit
+precision and memory bounds. For $T=2+\lceil\log_2(n+1)\rceil$ and
+$\Lambda=T+\lceil\log_2(1/\epsilon)\rceil$ it gives
+$O(n^{3/2}T^{54}\Lambda^7)$ gates and $O(nT^{54}\Lambda^6)$ live qubits
+at diamond-norm error $\epsilon$. This is an analytic argument with
+large constants. Independent review and end-to-end synthesis remain open.
 
-### Circuit proofs
-
-- [Arbitrary-precision exterior circuit](compiler/exterior-resources.md)
-- [Local coordinate and sign circuits](induction/local-circuits.md)
-- [Carrier and workspace analysis](routing/carrier-resources.md)
+Read the [arbitrary-precision exterior circuit](compiler/exterior-resources.md),
+[local coordinate and sign circuits](induction/local-circuits.md) and
+[carrier and workspace analysis](routing/carrier-resources.md) to check the
+interfaces. The [precision rule](routing/finite-resources.md#6-an-explicit-precision-rule)
+counts recursive calls separately from local error sources.
 
 ## The proof in five steps
 
@@ -34,7 +37,7 @@ and what would have to change to improve the exponent.
 2. **Cross opposite signs.** The [exterior identity](induction/exterior-lemma.md)
    gives the matrix of one mixed crossing, including the possible extra
    column for a pending hit. The [open cell](routing/band-grid.md#3-crossing-a-rectangle-with-an-open-boundary)
-   also needs the matching bit, boundary encodings and phases. Its assumed
+   also needs the matching bit, boundary encodings and phases. Its proposed
    cost is $\widetilde O(\sqrt N)$ in area $N$. For
    [mixed ribbon exchange](induction/routing.md#local-cost-of-a-mixed-exchange)
    the charge depends on the two boundary record counts instead.
@@ -52,6 +55,8 @@ and what would have to change to improve the exponent.
    bounded by a constant times $M^{-1/5}+M^{4/5}/t$. Choose $M$ first,
    then a fixed base threshold. The proof uses one precision budget at the
    root and keeps recursive extractions outside local amplification.
+   The [finite-gate variant](routing/finite-resources.md#4-a-public-schedule-with-fixed-constants)
+   takes $J=2^{820}t^{25}$ and gives explicit contraction constants.
 5. **Separate the improvement for short intervals.** The preceding steps
    suffice for the proposed $\widetilde O(n^{3/2})$ count. [Binary refinement](routing/skew-uniform.md#10-binary-refinement-of-the-rounded-endpoint)
    gives the stronger $\widetilde O(N^{1/4}b^{5/4})$ interval estimate by
@@ -65,8 +70,9 @@ a local interlacing transform, including arithmetic, synthesized rotations,
 amplification and cleanup. The executable uses binary64 public angles and
 accepts up to 48 angle bits. The [resource records](../../data/exterior_compile_audit.json)
 include a five-mode example with 652,542,904,114 gates at requested error
-$10^{-3}$. The complete recursive QFT still needs coherent tableau encoding,
-boundary phases and a schedule implementing all the stated interfaces together.
+$10^{-3}$. The proof uses a separate integer-moment calculation for
+arbitrary precision. The executable has yet to integrate that calculation,
+the tableau encodings, boundary phases and recursive schedule.
 
 **A smaller exponent.** The current balanced grid pays about $\sqrt n$
 per mixed cell across order $n$ padded cells, up to logarithms. The
@@ -101,13 +107,16 @@ transform, spin, matching and lower-bound results.
 
 ## Checks
 
-From the repository root, run the cut, grid, recurrence and rounding checks
-with the first command and the local compiler checks with the second.
+From the repository root, the commands below check the recurrence and cuts,
+the local compiler, and the new finite-precision and workspace arguments,
+respectively.
 
 ```sh
 uv run pytest -q tests/test_color_cut.py tests/test_band_grid.py tests/test_skew_uniform.py \
   tests/test_three_halves.py tests/test_open_round.py tests/test_rounded_target.py
 uv run pytest -q tests/test_exterior_*.py tests/test_audit_*.py
+uv run pytest -q tests/test_three_halves_resources.py tests/test_carrier_resources.py \
+  tests/test_exterior_resources.py tests/test_local_circuits.py
 ```
 
 The checks compare small representation matrices, track leakage and test

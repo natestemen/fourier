@@ -10,18 +10,21 @@ many elementary gates it takes to do this coherently and erase the workspace.
 | Scope | Gate count | Where to start |
 | --- | --- | --- |
 | Standalone paper, all inputs | $O(n^{5/2}\Lambda^5)$ | [Direct induction proof](paper.tex) · [PDF](output/pdf/paper.pdf) |
-| Later research, all inputs | Conditional $\widetilde O(n^{3/2})$ | [Assumptions and recurrence](docs/qft/routing/three-halves.md) |
+| Batched theorem draft, all inputs | $O(n^{3/2}T^{54}\Lambda^7)$ | [Finite-gate bound](docs/qft/routing/finite-resources.md) · [Recurrence](docs/qft/routing/three-halves.md) |
 | Polylogarithmic displacement or residual size | Proposed quasilinear bounds | [Bounded displacement](docs/qft/growth/bandwidth.md) · [Small residual diagrams](docs/qft/growth/core.md) |
 
-Here $\Lambda=O(\log(n+1)+\log(1/\epsilon))$. The tilde hides fixed powers
-of these logarithms. The [QFT guide](docs/qft/README.md) maps the proof,
+Here $T=2+\lceil\log_2(n+1)\rceil$ and
+$\Lambda=T+\lceil\log_2(1/\epsilon)\rceil$. The batched construction
+uses $O(nT^{54}\Lambda^6)$ live qubits at diamond-norm error at most
+$\epsilon$. The [QFT guide](docs/qft/README.md) maps the proof,
 the compiler, the checks and the open problems.
 
 The proposed three-halves construction batches insertions into a grid.
 It makes short permutations cheaper by canceling a shared prefix of an
 auxiliary transform. The [recursive cost](docs/qft/routing/three-halves.md#4-closing-the-recursive-cost-without-an-exponent-loss)
-depends on coherent local exchanges and carrier transfers. The full
-recursive circuit has yet to be compiled. **A fixed power saving below
+includes coherent local exchanges and carrier transfers. The bounds have
+very large constants. Independent proof review and compilation of the
+full recursive circuit remain open. **A fixed power saving below
 $3/2$ on all inputs remains open.** The [rounded rectangle reduction](docs/qft/routing/rounded-target.md)
 specifies a sufficient next step.
 

@@ -3,7 +3,8 @@
 This file documents the A-matrix and direct-induction work through October
 2026. The [paper](paper.tex) develops the direct-induction proof. The later
 [QFT guide](docs/qft/README.md) explains how batched induction changes the
-recurrence and what the conditional three-halves bound requires.
+recurrence. The [finite-gate draft](docs/qft/routing/finite-resources.md)
+gives the proposed error, gate and workspace bounds for that method.
 
 ## One-box updates and the 5/2 exponent
 

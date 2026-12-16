@@ -704,8 +704,8 @@ scheme, reducing constants, and external proof/priority review remain open.
 
 The [three-halves argument](docs/qft/routing/three-halves.md) proposes
 $\widetilde O(n^{3/2})$ gates for both Young indices, including the inverse.
-This bound assumes the coherent open-cell, ribbon, run-conversion and
-carrier-transfer interfaces listed in that note. Rounding an endpoint lets
+The [finite-resource argument](docs/qft/routing/finite-resources.md)
+develops the local interfaces and carrier transfers. Rounding an endpoint lets
 the circuit cancel a common prefix. A [binary refinement](docs/qft/routing/skew-uniform.md#10-binary-refinement-of-the-rounded-endpoint)
 then gives $\widetilde O(N^{1/4}b^{5/4})$ for controlled permutations on
 $b$ consecutive letters in an ambient tableau of area bounded by $N$.
@@ -718,6 +718,22 @@ The [rounded rectangle reduction](docs/qft/routing/rounded-target.md)
 specifies one sufficient condition for a further power saving. The
 [standalone paper](paper.tex) uses the direct-induction proof in Findings
 18–20.
+
+## Finding 22. Finite precision and live workspace for batched induction
+
+For $T=2+\lceil\log_2(n+1)\rceil$ and $\Lambda=T+\lceil\log_2(1/\epsilon)\rceil$,
+the [theorem draft](docs/qft/routing/finite-resources.md) gives
+$O(n^{3/2}T^{54}\Lambda^7)$ Clifford+T gates and
+$O(nT^{54}\Lambda^6)$ live qubits. It uses a clean isometry error budget
+of $\epsilon/2$ for diamond-norm error at most $\epsilon$. The
+[recursive count](docs/qft/routing/finite-resources.md#5-two-bounds-on-the-same-recursion-tree)
+is independent of precision. The [moving frontier](docs/qft/induction/local-circuits.md#moving-the-frontier)
+stores one full shape plus strip increments, and scratch is reused
+between child calls. The explicit schedule uses direct bases through
+$2^{4096}$, so this bound gives no practical crossover. The
+[integer-moment analysis](docs/qft/compiler/exterior-resources.md) goes
+beyond the 48-bit public angle limit of the existing executable.
+Independent proof review and end-to-end circuit emission remain open.
 
 ## Open directions for the earlier constructions
 

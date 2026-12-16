@@ -1,6 +1,10 @@
 # Reaching three halves for the unrestricted Young transform
 
-15 December 2026. **Conditional gate bound.** In the real Young
+15 December 2026. **Recurrence and circuit interfaces.** The
+[finite-gate theorem draft](finite-resources.md) supplies constructions
+for the interfaces below, gives an explicit choice of slab count and
+tracks precision, live qubits and error through the full recursion.
+This note develops the underlying width-sensitive bound. In the real Young
 orthogonal basis, use the convention
 $$
  \langle \lambda,P,Q|F_n|g\rangle
@@ -23,7 +27,7 @@ The first estimate removes the superpolylogarithmic factor of the
 [growing-band bound](growing-bands.md). A fixed saving below
 $3/2$ for unrestricted inputs remains open.
 
-**Circuit assumptions.** The following are the interfaces charged in
+**Circuit dependencies.** The following are the interfaces charged in
 the proof. Each must preserve amplitudes and phases on coherent inputs.
 
 | Operation | Required cost or identity |
