@@ -1,4 +1,5 @@
 import Fourier.Execution
+import Fourier.FrameOrder
 import Fourier.Overhead
 
 /-!
@@ -94,7 +95,10 @@ counts only maps that require an error allowance and any padding.
 After the list of frames and their groups of local steps, the next two
 indices are the caller's steps and the entire chronological execution.
 At each node the caller can run a prefix, then the node runs to completion
-before the caller resumes. In the nil case only caller steps remain. -/
+before the caller resumes. In the nil case only caller steps remain.
+`FrameOrder` proves the child rules for the forward and reverse schedules.
+`Children.perm` concerns only the frame count certificate. The child list
+below is always in execution order, as is the sequence of physical steps. -/
 inductive Billed (n p : ℕ) (A B : ℝ) (price : Step E → ℕ) :
     List Frame → List (List (Step E)) → List (Step E) → List (Step E) → ℕ → Prop where
   | nil {caller} : Billed n p A B price [] [] caller caller 0
@@ -149,5 +153,105 @@ theorem batched_bound {ε : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hp : tol p ≤ �
   exact verified_schedule (mul_nonneg (mul_nonneg (by norm_num) hA) (hinfl 7))
     (mul_nonneg (mul_nonneg (by norm_num) hB) (hinfl 6)) hp
     (bills.ledger hA hB widths) (by simpa using bills.order)
+
+/-! ## Reversing a complete execution
+
+The price and tolerance of each supplied adjoint are the same as for
+its forward call. A reversed forest finishes all former later siblings
+before entering the first frame. Its children execute in reverse order
+inside that frame, with the same peak allocation.
+-/
+
+private theorem Billed.prepend (h : Billed n p A B price fs groups caller ss peak)
+    (xs : List (Step E)) :
+    Billed n p A B price fs groups (xs ++ caller) (xs ++ ss) peak := by
+  cases h with
+  | nil => exact .nil
+  | @node f cs fs subs rest own pre body post later N r s sc sf rule bill acc children siblings =>
+    simpa only [List.append_assoc] using
+      Billed.node (pre := xs ++ pre) rule bill acc children siblings
+
+/-- Consecutive forests reuse the same child workspace. -/
+theorem Billed.append {fs' groups' caller' ss' peak'}
+    (h : Billed n p A B price fs groups caller ss peak)
+    (next : Billed n p A B price fs' groups' caller' ss' peak') :
+    Billed n p A B price (fs ++ fs') (groups ++ groups') (caller ++ caller')
+      (ss ++ ss') (max peak peak') := by
+  induction h with
+  | nil => simpa using next.prepend _
+  | @node f cs fs subs rest own pre body post later N r s sc sf rule bill acc children _ _ ih =>
+    simpa only [List.append_assoc, List.cons_append, max_assoc] using
+      Billed.node (pre := pre) rule bill acc children ih
+
+def reverseSteps (adj : Step E → Step E) (xs : List (Step E)) := (xs.map adj).reverse
+
+private theorem reverse_append (adj : Step E → Step E) (xs ys : List (Step E)) :
+    reverseSteps adj (xs ++ ys) = reverseSteps adj ys ++ reverseSteps adj xs := by
+  simp only [reverseSteps, List.map_append, List.reverse_append]
+
+theorem Within.reverseSteps {adj : Step E → Step E} {r : ℕ} (h : Within n p ss r)
+    (tol_eq : ∀ a, (adj a).tolerance = a.tolerance) :
+    Within n p (Fourier.reverseSteps adj ss) r := by
+  obtain ⟨paid, exacts, order, count, hp, he⟩ := h
+  refine ⟨paid.map adj, exacts.map adj, ?_, by simpa using count, ?_, ?_⟩
+  · rw [← List.map_append]
+    exact (List.reverse_perm _).trans (order.map adj)
+  · intro z hz
+    obtain ⟨a,ha,rfl⟩ := List.mem_map.mp hz
+    rw [tol_eq]
+    exact hp a ha
+  · intro z hz
+    obtain ⟨a,ha,rfl⟩ := List.mem_map.mp hz
+    rw [tol_eq]
+    exact he a ha
+
+theorem cost_reverse {adj : Step E → Step E} (price_eq : ∀ a, price (adj a) = price a)
+    (xs : List (Step E)) : cost price (reverseSteps adj xs) = cost price xs := by
+  simp [cost, reverseSteps, List.map_map, Function.comp_def, price_eq]
+
+private theorem run_append_apply (xs ys : List (Step E)) (x : E) :
+    run (xs ++ ys) x = run ys (run xs x) := by
+  induction xs generalizing x with
+  | nil => rfl
+  | cons s xs ih => exact ih (s.physical x)
+
+/-- Reversal uses literal inverse operations on the entire ambient space. -/
+theorem run_reverse {adj : Step E → Step E}
+    (inverse : ∀ a, (adj a).physical = a.physical.symm) (xs : List (Step E)) :
+    run (reverseSteps adj xs) = (run xs).symm := by
+  induction xs with
+  | nil => rfl
+  | cons a xs ih =>
+    ext x
+    rw [reverseSteps, List.map_cons, List.reverse_cons, run_append_apply]
+    change (adj a).physical (run (reverseSteps adj xs) x) = a.physical.symm ((run xs).symm x)
+    rw [inverse, ih]
+
+/-- Reverse every occurrence, including nested calls. The frame count,
+the price of the complete execution and the peak allocation are unchanged.
+The reverse step promises are a separate correctness obligation. -/
+theorem Billed.reverse {adj : Step E → Step E}
+    (h : Billed n p A B price fs groups caller ss peak)
+    (price_eq : ∀ a, price (adj a) = price a)
+    (tol_eq : ∀ a, (adj a).tolerance = a.tolerance) :
+    ∃ groups', groups'.length = groups.length ∧
+      Billed n p A B price fs.reverse groups' (reverseSteps adj caller)
+        (reverseSteps adj ss) peak := by
+  induction h with
+  | nil => exact ⟨[], rfl, .nil⟩
+  | @node f cs fs subs rest own pre body post later N r s sc sf rule bill acc _ _ ihc ihf =>
+    obtain ⟨subs',hc,children⟩ := ihc
+    obtain ⟨rest',hf,siblings⟩ := ihf
+    have charge : Local n p A B f N r (cost price (reverseSteps adj own)) s := by
+      rwa [cost_reverse price_eq]
+    have one : Billed n p A B price [f] (reverseSteps adj own :: subs')
+        (reverseSteps adj pre) (reverseSteps adj body ++ reverseSteps adj pre) (s+sc) := by
+      simpa using Billed.node (pre := []) (post := reverseSteps adj pre) rule.reverse
+        charge (acc.reverseSteps tol_eq) children (Billed.nil (caller := reverseSteps adj pre))
+    refine ⟨rest' ++ reverseSteps adj own :: subs', ?_, ?_⟩
+    · simp only [List.length_append, List.length_cons, hf, hc]
+      omega
+    · simpa only [List.reverse_cons, reverse_append, List.append_assoc, max_comm sf]
+        using siblings.append one
 
 end Fourier
