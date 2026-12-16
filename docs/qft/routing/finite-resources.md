@@ -440,14 +440,20 @@ keeps the parent live and requires a child to finish before its sibling
 can run. The [precision proof](../../../lean/Fourier/Accuracy.lean)
 uses the ceiling in §1 and the dyadic allowances in (6).
 
-The [conditional QFT theorem](../../../lean/Fourier/Batched.lean) applies
-to coherent sizes and a finite reference. It requires Young representation
-data, a proof of the ideal basis action and prefix promises, and local
-schedule and cost certificates. Lean also verifies the
+The [Young representation](../../../lean/Fourier/Representation.lean)
+and [dimension identity](../../../lean/Fourier/Dimension.lean) supply
+the exact Fourier equivalence in Lean. The
+[conditional circuit theorem](../../../lean/Fourier/Canonical.lean)
+uses this equivalence for coherent sizes and a finite reference, in
+both directions. Its remaining hypotheses cover the ideal basis action
+and prefix promises, and the local schedule, accuracy and cost estimates.
+Lean verifies [one-box induction](../../../lean/Fourier/Induction.lean),
+[subgroup extraction on translated bands](../../../lean/Fourier/BandExtraction.lean)
+and the
 [observable error after discarding work](../../../lean/Fourier/Observable.lean).
-The construction of those certificates for actual Clifford+T circuits,
-the uniform compiler bound and the diamond-norm identification remain
-outside this formalization.
+The entire signed grid calculation, verification of emitted Clifford+T
+circuits, the uniform compiler bound and the diamond-norm identification
+remain outside this formalization.
 
 The [integer schedule](../../../experiments/three_halves_resources.py)
 and [tests](../../../tests/test_three_halves_resources.py) check (2)–(6)

@@ -735,10 +735,13 @@ $2^{4096}$, so this bound gives no practical crossover. The
 beyond the 48-bit public angle limit of the existing executable.
 Independent proof review and end-to-end circuit emission remain open.
 
-The [Lean project](lean/README.md) verifies the recursive gate, space
-and error accounting. Its [conditional theorem](lean/Fourier/Batched.lean)
-specifies the remaining representation data, the ideal basis calculation
-and the local circuit estimates required to apply it to the full QFT.
+The [Lean project](lean/README.md) constructs the orthogonal
+representations and proves the tableau dimension identity. It verifies
+the exact two-index transform, the one-box induction recurrence and
+carrier extraction on translated straight bands. The
+[circuit theorem](lean/Fourier/Canonical.lean) derives the recursive
+gate, space and clean-error bounds given the ideal basis computation
+and local circuit estimates.
 
 ## Open directions for the earlier constructions
 

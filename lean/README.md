@@ -1,10 +1,16 @@
-# Lean verification of the batched Young QFT
+# Lean verification of the Young QFT
 
-**Partial verification.** [`Fourier.Young.batched_qft`](Fourier/Batched.lean)
-connects the [finite-resource argument](../docs/qft/routing/finite-resources.md)
-to the two-index Fourier matrix on $S_d$ for $0\le d\le n$. It proves a
-conditional theorem for every circuit meeting three explicit obligations.
-Constructing such a family for all $n$ remains open in Lean.
+**The exact mathematical transform is verified for every size.**
+[`Fourier.Young.fourier`](Fourier/Canonical.lean) constructs the full
+two-index Fourier equivalence over $S_n$, with inversion and Parseval.
+Lean supplies the orthogonal representations and proves the dimension
+identity, including at $n=0$.
+
+**The batched circuit theorem remains conditional.**
+[`Fourier.Young.canonical_batched_qft`](Fourier/Canonical.lean) applies
+the [finite-resource proof](../docs/qft/routing/finite-resources.md) to
+this specific transform. It requires a proof that the circuit computes
+the ideal columns and meets local resource and accuracy estimates.
 
 ## Build and inspect
 
@@ -39,20 +45,22 @@ $$
  \rho_\lambda(g)_{P,Q}\,|d,\lambda,P,Q,r\rangle .
 $$
 Here $f^\lambda$ counts standard tableaux. The input and output embeddings
-specify the clean states in a common ambient space. Lean proves the following
-implication for all complex amplitudes $x$, including entangled inputs.
+specify the clean states in a common ambient space. [Unitary](Fourier/Unitary.lean)
+proves that this direct sum is a linear isometric equivalence for any finite
+reference. It identifies its columns with the specification used by the
+circuit proof. Two implementation obligations remain.
 
 | Required input | What a concrete proof must supply |
 | --- | --- |
-| [`Young.Data`](Fourier/Batched.lean) | A real orthogonal representation family at every size, its [adjacent diagonal and support laws](Fourier/Murphy.lean), and $\sum_\lambda(f^\lambda)^2=d!$. The generator conditions leave the choice of tableau phases to the family. |
 | [`Billed`](Fourier/Rates.lean) | A nested schedule with a [legal list of children](Fourier/Frames.lean) per frame, correct gate prices, suspended allocations, width and ambient bounds, a polynomial slot cap and [local error allowances](Fourier/Precision.lean). Every physical [step](Fourier/Hybrid.lean) must be a global reversible isometry fixing zero and meet its tolerance on the entire promised subspace. |
 | [`Hybrid.BasisProof`](Fourier/Superposition.lean) | Linear ideal maps on subspaces, every ideal prefix promise on the input basis, and the exact target column on each basis input, including cleanup. The physical estimates must hold on superpositions already at the local level. |
 
 The [conclusion](Fourier/Execution.lean) bounds the clean forward error
-and the error of the physical inverse on the ideal output by
-$\epsilon\|x\|/2$ each. It also bounds frame count, total gate price and peak
-allocated space. No assumption about the actual state satisfying the next
-promise after leakage is needed.
+on every clean input $x$ by $\epsilon\|x\|/2$. On every clean output $y$
+the physical inverse has error at most $\epsilon\|y\|/2$. Lean also
+bounds frame count, total gate price and peak allocated space. Only ideal
+prefix states must satisfy each promise. The physical circuit can carry
+leakage into the next operation.
 
 ## From local costs to total costs
 
@@ -93,30 +101,76 @@ These are loose bounds. The direct cutoff is $2^{4096}$.
   for supported sums of dyads of total norm product at most one. This
   requires the hypotheses on the enlarged space for each reference.
 
-## Independent components and remaining work
+## How the exact transform is proved
 
-[Contents](Fourier/Contents.lean), [ShapeCount](Fourier/ShapeCount.lean)
-and [Connectivity](Fourier/Connectivity.lean) use Mathlib Young diagrams.
-They prove finiteness, separation by content sequences, connectivity by
-standard adjacent exchanges and an axial distance bound. [Murphy](Fourier/Murphy.lean)
-and [Young](Fourier/Young.lean) derive Jucys–Murphy diagonalization and
-nonzero exchange amplitudes. [Schur](Fourier/Schur.lean) derives
-coefficient orthogonality by averaging. [Transform](Fourier/Transform.lean)
-proves inversion and Parseval using the dimension count and connects
-uniform controlled action to [carrier extraction](Fourier/Carrier.lean).
-The carrier proofs cover reseeding and restoration across linear transport
-of the multiplicity space.
+1. **Construct the generators.** [Contents](Fourier/Contents.lean) models
+   standard tableaux as linear extensions of Mathlib Young diagrams.
+   [Axial](Fourier/Axial.lean) proves that entries at most two positions
+   apart have different contents. [WordAction](Fourier/WordAction.lean)
+   checks the square, far commutation and three-letter braid relations
+   on content words under the corresponding local gap bounds.
+   [OrthogonalForm](Fourier/OrthogonalForm.lean) restricts to tableaux.
+   Illegal adjacent exchanges have zero amplitude, and a legal exchange
+   uses the nonnegative square root.
+2. **Extend to permutations.** [PermLift](Fourier/PermLift.lean) proves
+   that every adjacent-descent sorting choice gives the same product,
+   using the two- and three-step relations. [Representation](Fourier/Representation.lean)
+   constructs the homomorphisms and proves inverse by transpose.
+   [Murphy](Fourier/Murphy.lean), [Connectivity](Fourier/Connectivity.lean)
+   and [Young](Fourier/Young.lean) supply the spectral criterion for
+   [Schur orthogonality](Fourier/Schur.lean).
+3. **Count the labels.** [ShapeCount](Fourier/ShapeCount.lean) gives a
+   finite type of shapes. [BranchCount](Fourier/BranchCount.lean) removes
+   the last entry bijectively. [Corners](Fourier/Corners.lean) proves
+   $DU=UD+I$ on positive levels of the Young lattice, with $U$ the
+   [one-box incidence operator](Fourier/Incidence.lean) and $D$ its
+   transpose. [Dimension](Fourier/Dimension.lean) handles the empty
+   level and deduces both
+   $\sum_{\nu\succ\mu}f^\nu=(n+1)f^\mu$ and
+   $\sum_{\mu\vdash n}(f^\mu)^2=n!$.
+4. **Invert.** [Transform](Fourier/Transform.lean) proves orthonormal
+   rows from the coefficient identities. The dimension theorem turns
+   this into a square unitary with an explicit adjoint.
+   [Covariance](Fourier/Covariance.lean) checks that routing
+   $g\mapsto a g b^{-1}$ acts on the two tableau indices by
+   $\rho(a)$ and $\rho(b)$, respectively.
 
-[Amplification](Fourier/Amplification.lean) proves exact phase and the
-$(4r+1)\eta$ perturbation bound from a scaled isometric block identity.
-The two-launch bound with physical cleanup is $(8r+2)\eta$ when the
-ideal walk reaches the specified image. These component lemmas are
-available to prove local circuit obligations. The resource theorem does
-not assert that a particular circuit uses them.
+## Induction and bands
 
-An end-to-end verification still needs the representation and dimension
-constructions, the signed grid and panel identities with the chosen phases,
-and a verified gate emitter. In particular Lean has yet to connect the
-emitter to the slot counts, local arithmetic and synthesis errors, live
-wires, or classical uniformity claim. The trace-norm characterization of
-dyadic decompositions and the diamond-norm statement also remain open.
+[Restriction](Fourier/Restriction.lean) proves the branching rule for
+the stabilizer of the last letter. [Prefix](Fourier/Prefix.lean) iterates
+it to arbitrary prefix cuts and proves that each suffix path labels an
+independent copy. [Transversal](Fourier/Transversal.lean) uses the
+same cycles as the [paper](../paper.tex). The [branch weights](Fourier/BranchWeights.lean)
+are normalized and turn the smaller Fourier coefficient into the larger one.
+
+[Induction](Fourier/Induction.lean) derives the one-box recurrence for
+arbitrary complex amplitudes. [OneBox](Fourier/OneBox.lean) proves both
+matrix identities for each fixed predecessor, including orthogonality
+between distinct tags. [TagErasure](Fourier/TagErasure.lean) retains
+the tag, proves the full block overlap $1/\sqrt{n+1}$, and attenuates it
+to the exact amplification angle. [Amplification](Fourier/Amplification.lean)
+then gives exact ideal erasure in $r=\lceil\sqrt{n+1}\rceil$ rounds
+and error at most $(4r+1)\eta$ per unit input for launch error $\eta$.
+
+For the batched construction, [BandFilling](Fourier/BandFilling.lean)
+identifies **all** fillings of a consecutive translated straight shape
+with the exterior fixed. [BandAction](Fourier/BandAction.lean) proves
+that permutations supported on that interval act by the smaller Young
+matrices. [BandExtraction](Fourier/BandExtraction.lean) computes the
+actual subgroup Fourier amplitudes, including zero amplitudes off that
+copy. [Carrier](Fourier/Carrier.lean) handles coherent reseeding and
+restoration through linear maps on multiplicities.
+
+## What is still open in Lean
+
+The one-box identity is a reference for the ideal action. The faster
+schedule also needs proofs for the signed open cells, matching updates,
+virtual cuts and their composition across a whole grid. The band lemmas
+start with a consecutive translated straight region. The proposed routing
+must supply such regions whenever it invokes the lemmas.
+
+A verified gate emitter must account for register encodings, arithmetic,
+synthesis, the launches and reflections, local costs, live wires and
+classical uniformity. The trace-norm characterization of dyadic
+decompositions and the diamond-norm statement also remain open.

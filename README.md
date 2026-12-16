@@ -19,11 +19,10 @@ uses $O(nT^{54}\Lambda^6)$ live qubits at diamond-norm error at most
 $\epsilon$. The [QFT guide](docs/qft/README.md) maps the proof,
 the compiler, the checks and the open problems.
 
-The [Lean verification](lean/README.md) proves the recursive resource
-and clean-error bounds from local estimates. It also connects them to
-the two-index transform assuming the Young representation data and an
-ideal basis calculation. Verifying those inputs for the proposed circuit
-remains open.
+The [Lean verification](lean/README.md) constructs the Young
+representations, proves the dimension identity and verifies the exact
+two-index Fourier transform for every size. The batched gate and clean-error
+bounds remain conditional on the ideal circuit action and local estimates.
 
 The proposed three-halves construction batches insertions into a grid.
 It makes short permutations cheaper by canceling a shared prefix of an
