@@ -10,13 +10,15 @@ many elementary gates it takes to do this coherently and erase the workspace.
 | Scope | Gate count | Where to start |
 | --- | --- | --- |
 | Standalone paper, all inputs | $O(n^{5/2}\Lambda^5)$ | [Direct induction proof](paper.tex) · [PDF](output/pdf/paper.pdf) |
-| Batched theorem draft, all inputs | $O(n^{3/2}T^{54}\Lambda^7)$ | [Finite-gate bound](docs/qft/routing/finite-resources.md) · [Recurrence](docs/qft/routing/three-halves.md) |
+| Batched schedule without slabs, research draft | $O(n^{3/2}\Lambda^7)$ | [Staircase cut and recursion](docs/qft/routing/slab-free.md) · [Finite comparison](docs/qft/routing/slab-free.md#7-finite-sizes) |
+| Earlier batched theorem draft, all inputs | $O(n^{3/2}T^{54}\Lambda^7)$ | [Finite-gate bound](docs/qft/routing/finite-resources.md) · [Recurrence](docs/qft/routing/three-halves.md) |
 | Polylogarithmic displacement or residual size | Proposed quasilinear bounds | [Bounded displacement](docs/qft/growth/bandwidth.md) · [Small residual diagrams](docs/qft/growth/core.md) |
 
 Here $T=2+\lceil\log_2(n+1)\rceil$ and
-$\Lambda=T+\lceil\log_2(1/\epsilon)\rceil$. The batched construction
-uses $O(nT^{54}\Lambda^6)$ live qubits at diamond-norm error at most
-$\epsilon$. The [QFT guide](docs/qft/README.md) maps the proof,
+$\Lambda=T+\lceil\log_2(1/\epsilon)\rceil$. The revised schedule
+uses $O(n\Lambda^6)$ live qubits at diamond-norm error at most
+$\epsilon$ in the analytic argument. Its packed routing and revised
+cost recurrence have not been verified in Lean. The [QFT guide](docs/qft/README.md) maps the proof,
 the compiler, the checks and the open problems.
 
 The [Lean verification](lean/README.md) proves that a sweep of individual
@@ -36,8 +38,11 @@ proving their total cost.
 
 The proposed three-halves construction batches insertions into a grid.
 It makes short permutations cheaper by canceling a shared prefix of an
-auxiliary transform. The [recursive cost](docs/qft/routing/three-halves.md#4-closing-the-recursive-cost-without-an-exponent-loss)
-includes coherent local exchanges and carrier transfers. The bounds have
+auxiliary transform. The [revised recursive cost](docs/qft/routing/slab-free.md#6-an-explicit-contraction-and-error-budget)
+counts simultaneous changes of tableau index by decreasing band size.
+The [balanced exterior walk](docs/qft/compiler/balanced-boxes.md) reduces
+rotation counts at the cost of extra table arithmetic. A practical
+Clifford+T crossover is unknown. The bounds have
 very large constants. Independent proof review and compilation of the
 full recursive circuit remain open. **A fixed power saving below
 $3/2$ on all inputs remains open.** The [rounded rectangle reduction](docs/qft/routing/rounded-target.md)

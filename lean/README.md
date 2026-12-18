@@ -136,6 +136,10 @@ $$
  S\le30(2B I_6)nT^{54}\Lambda^6 .
 $$
 These are loose bounds. The direct cutoff is $2^{4096}$.
+They refer to the original recursive slab schedule. The later
+[staircase schedule](../docs/qft/routing/slab-free.md) changes the
+child list, weights and routing. Its improved logarithmic bound
+has not been formalized here.
 
 * [Layout](Fourier/Layout.lean) proves the floor, ceiling and packing
   inequalities for every width above the cutoff. [Contraction](Fourier/Contraction.lean)

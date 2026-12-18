@@ -21,6 +21,15 @@ $O(n^{3/2}T^{54}\Lambda^7)$ gates and $O(nT^{54}\Lambda^6)$ live qubits
 at diamond-norm error $\epsilon$. This is an analytic argument with
 large constants. Independent review and end-to-end synthesis remain open.
 
+The newer [schedule without slabs](routing/slab-free.md) proposes
+$O(n^{3/2}\Lambda^7)$ gates and $O(n\Lambda^6)$ live qubits.
+It changes all grid bands at one staircase cut. The proof prices
+the recursive calls by band size and gives reversible routing for
+the resulting variable schedules. This revision is outside the Lean
+verification. An optional [balanced exterior walk](compiler/balanced-boxes.md)
+reduces amplification rounds. The [finite-size sweep](routing/slab-free.md#7-finite-sizes)
+compares selected rotation counts. The elementary-gate crossover is open.
+
 Read the [arbitrary-precision exterior circuit](compiler/exterior-resources.md),
 [local coordinate and sign circuits](induction/local-circuits.md) and
 [carrier and workspace analysis](routing/carrier-resources.md) to check the
@@ -72,6 +81,8 @@ costs remain open in Lean.
    root and keeps recursive extractions outside local amplification.
    The [finite-gate variant](routing/finite-resources.md#4-a-public-schedule-with-fixed-constants)
    takes $J=2^{820}t^{25}$ and gives explicit contraction constants.
+   The [newer recurrence](routing/slab-free.md#6-an-explicit-contraction-and-error-budget)
+   replaces slabs with ranked widths and charges both whole-word output actions.
 5. **Separate the improvement for short intervals.** The preceding steps
    suffice for the proposed $\widetilde O(n^{3/2})$ count. [Binary refinement](routing/skew-uniform.md#10-binary-refinement-of-the-rounded-endpoint)
    gives the stronger $\widetilde O(N^{1/4}b^{5/4})$ interval estimate by
@@ -127,6 +138,8 @@ the local compiler, and the new finite-precision and workspace arguments,
 respectively.
 
 ```sh
+uv run --no-sync python -m experiments.slab_sensitivity
+uv run --no-sync pytest -q tests/test_slab_*.py tests/test_packed_frontier.py tests/test_staircase_*.py tests/test_balanced_box_launch.py
 uv run pytest -q tests/test_color_cut.py tests/test_band_grid.py tests/test_skew_uniform.py \
   tests/test_three_halves.py tests/test_open_round.py tests/test_rounded_target.py
 uv run pytest -q tests/test_exterior_*.py tests/test_audit_*.py

@@ -7,6 +7,10 @@ argument. The logarithmic powers and cutoff below are sufficient
 choices. They are very large. The construction has yet to be compiled
 end to end or independently reviewed.
 
+A [later schedule](slab-free.md) replaces the recursive slabs and
+recovers both whole-word unsorts. Its cost argument is separate.
+The formulas and checks below refer to the original slab schedule.
+
 ## 1. Statement
 
 For $n\ge 1$ and $0<\epsilon\le 1/2$, put

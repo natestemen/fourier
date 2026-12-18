@@ -764,6 +764,27 @@ gives recursive gate, space and two-sided diamond-error bounds assuming
 the same physical circuit meets the batch, linearity, accuracy and cost
 conditions. Constructing such a uniform Clifford+T circuit remains open in Lean.
 
+## Finding 23. A staircase cut removes the recursive slab factor
+
+The [revised draft](docs/qft/routing/slab-free.md) proposes
+$O(n^{3/2}\Lambda^7)$ gates and $O(n\Lambda^6)$ live qubits.
+Two opposite key orders put all grid seed changes on one cut.
+Successive stable merges and two grouped virtual cuts suffice for
+a panel. Charging the $r$th largest band in each chunk at width
+$\lfloor w/r\rfloor$ makes the child weights summable without slabs.
+[Packed routing](experiments/packed_frontier.py) uses a schedule
+computed from saved shapes. The [dense check](experiments/staircase_grid.py)
+compares complete matrices on selected $S_4,S_5$ layouts.
+
+A [balanced exterior walk](docs/qft/compiler/balanced-boxes.md)
+reduces the number of amplification rounds while adding table work.
+For one grid with direct children, the [finite comparison](docs/qft/routing/slab-free.md#7-finite-sizes)
+uses 1.059 times the direct probability-angle count at $n=200{,}000$
+and 0.907 times at $n=250{,}000$. These are sample points for one
+cost metric. The recursive proof uses the separate sufficient split
+$2^{70}$. Neither result determines a practical gate crossover.
+The new schedule and balancing argument remain outside the Lean proof.
+
 ## Open directions for the earlier constructions
 
 0. **New priority:** externally review the simpler direct-induction theorem
