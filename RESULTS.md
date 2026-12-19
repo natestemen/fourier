@@ -808,6 +808,37 @@ analytic control allowances. Neither a first crossing nor a speedup
 for the full recursive implementation follows. The finite grid
 reserves over 270 billion logical qubits just for its vertices.
 
+## Finding 25. One moving vertex and a smaller clock for occupied crossings
+
+The [streaming frontier](docs/qft/compiler/stream-frontier.md)
+stores two toggle sites per seed position on each axis and one
+full vertex. In the $1{,}250{,}000$ example its permanent shape
+registers take 110 million qubits. A [fixed clock](docs/qft/compiler/packed-pulses.md)
+derived from saved shapes needs at most $6mn$ cell entries for $m$
+chunks. It charges a complete table build and erasure on every
+particle block, even when the same cell spans several blocks.
+
+The [logarithmic convolution](docs/qft/compiler/fast-log-masses.md)
+uses shape area to bound the tails. A full table at $K=\Theta(\sqrt n)$
+costs $\widetilde O(K^{3/2})$ gates at polylogarithmic precision.
+The [compact implementation](docs/qft/compiler/compact-log-masses.md)
+retains one extra bit per butterfly. Alternatively, the
+[streamed products](docs/qft/compiler/stream-masses.md) minimize
+table storage among these options in the large examples.
+
+With [normalized rotations](docs/qft/compiler/normalized-angles.md)
+on both sides and channel error $10^{-6}$, the
+[packed grid estimate](docs/qft/compiler/packed-table-cost.md)
+at $125{,}000$ takes $5.822\times10^{18}$ gates against
+$6.289\times10^{18}$ for the direct generator rotations alone.
+Under phase cancellation the first sampled separation is at
+$175{,}000$. At $250{,}000$ even the streamed products give
+separation under both conventions. At $10{,}000$ the counted
+rotations alone rule out a win for the sampled layouts.
+The finite control budgets are analytical, the full workspace
+remains unpriced and these comparisons use a single grid with
+direct children. They do not establish a practical recursive QFT.
+
 ## Open directions for the earlier constructions
 
 0. **New priority:** externally review the simpler direct-induction theorem

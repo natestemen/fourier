@@ -1,5 +1,10 @@
 # A finite Clifford+T comparison for one grid
 
+The later [packed comparison](packed-table-cost.md) replaces the
+static frontier, changes the mass computation and gives both
+compilers cheaper rotations. The estimates below preserve the
+earlier circuits for comparison.
+
 18 December 2026. **Research estimate with explicit gate templates.**
 For the specified circuits at channel error $10^{-6}$, the first
 sample with a separated advantage for the grid is $n=1{,}250{,}000$.

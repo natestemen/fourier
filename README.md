@@ -44,12 +44,15 @@ The [balanced exterior walk](docs/qft/compiler/balanced-boxes.md) reduces
 rotation counts at the cost of extra table arithmetic. The
 [adjacent-box walk](docs/qft/compiler/adjacent-boxes.md) removes that
 iteration. At channel error $10^{-6}$ the
-[one-grid Clifford+T estimate](docs/qft/compiler/shared-table-cost.md)
-falls below the direct generator rotations alone at the sampled
-$n=1{,}250{,}000$. This is specific to the two priced implementations.
-It requires hundreds of billions of logical qubits and has no complete
-gate-by-gate verification. Independent proof review and compilation of the
-full recursive circuit remain open. **A fixed power saving below
+[packed one-grid Clifford+T estimate](docs/qft/compiler/packed-table-cost.md)
+first falls below the direct generator rotations alone in the sweep
+at $n=125{,}000$ with standard Toffolis and $175{,}000$ with phase
+cancellation. A streamed table gives a saving under both conventions
+at $250{,}000$. These comparisons use specific compilers with direct
+children. The streamed example still budgets about 120 million
+logical qubits for selected components alone. Independent proof review
+and compilation of the full recursive circuit remain open.
+**A fixed power saving below
 $3/2$ on all inputs remains open.** The [rounded rectangle reduction](docs/qft/routing/rounded-target.md)
 specifies a sufficient next step.
 
