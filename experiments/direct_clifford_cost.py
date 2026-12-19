@@ -153,9 +153,11 @@ class _CountingBuilder(BooleanBuilder):
 
 
 @lru_cache(maxsize=128)
-def rotation_cost(width, bits):
+def rotation_cost(width, bits, *, unit_numerator=False, relative=False):
     """Exact count for distinct width-bit A,B and a separate quantum enable.
 
+    For a Young generator use unit_numerator=True. The numerator is a
+    public one and the builder can fold its entire square root.
     The gradient is shared. One forward use and one inverse use each cost
     this much, including all CORDIC and adder cleanup.
     """
@@ -163,12 +165,16 @@ def rotation_cost(width, bits):
         raise ValueError("positive probability width required")
     b = _CountingBuilder(2 * width)
     inputs = tuple(Wire(i) for i in range(2 * width))
-    word, _, _ = _compute(b, inputs[:width], inputs[width:], bits)
+    numerator = (1,) if unit_numerator else inputs[:width]
+    word, _, _ = _compute(b, numerator, inputs[width:], bits)
     if len(set(word)) != bits + 1 or not all(isinstance(x, Wire) for x in word):
         raise ValueError("CORDIC output must consist of distinct wires")
     arithmetic, rotation = _finite(b.counts), kickback_cost(bits)
-    return GateCost(2 * arithmetic.total + rotation.total,
-                    2 * arithmetic.t_count + rotation.t_count)
+    # The angle's entire Boolean computation only controls the kickback.
+    # In the relative-phase version use its actual physical adjoint.
+    pairs = b.counts["ccx"] if relative else 0
+    return GateCost(2 * (arithmetic.total - 6*pairs) + rotation.total,
+                    2 * (arithmetic.t_count - 3*pairs) + rotation.t_count)
 
 
 # Independently verify the finite preparation words, including their phases.
@@ -307,7 +313,7 @@ def _sort_cost(records, s):
     return comparators * (140 * (4*s + 4) + 120)
 
 
-def direct_core(n, angle_bits, weight_bits, *, s=None, mass=None, one_line=True):
+def direct_core(n, angle_bits, weight_bits, *, s=None, mass=None, one_line=True, relative=False):
     """Price a fixed-width direct subroutine with an existing gradient.
 
     The caller supplies the precision and error budget. To amortize CORDIC
@@ -325,11 +331,11 @@ def direct_core(n, angle_bits, weight_bits, *, s=None, mass=None, one_line=True)
     if n == 1:
         return DirectCost(1, p, b, 0, 0, 0, 0, 0, 0, 0, 10*s, 0)
 
-    rotation = rotation_cost(2*s, p).total
+    rotation = rotation_cost(2*s, p, unit_numerator=True, relative=relative).total
     generator = rotation + 200*s*s + 5000*s
     # Both masses and their rotation words depend only on the external
     # shape. Keep the Boolean histories until amplification has finished.
-    angle = rotation_cost(mass, p).total - kickback_cost(p).total
+    angle = rotation_cost(mass, p, relative=relative).total - kickback_cost(p).total
     update = 2 * (300*s + 100*(s+2)*(b+1+s))
     controlled = kickback_cost(p).total + 200*s
 
@@ -355,14 +361,14 @@ def direct_core(n, angle_bits, weight_bits, *, s=None, mass=None, one_line=True)
                       weights, tags, reflections, bookkeeping, 0)
 
 
-def direct_cost(n, epsilon=DEFAULT_EPSILON):
+def direct_cost(n, epsilon=DEFAULT_EPSILON, *, relative=False):
     """Upper bound for one-line input, row-word output and channel error epsilon."""
     epsilon = Fraction(epsilon)
     eta = full_qft_column_error(n, epsilon) / 2
     if n == 1:
         return direct_core(n, 1, 1)
     schedule = column_precision_schedule(n, eta)
-    core = direct_core(n, schedule.angle_bits + 2, schedule.weight_bits)
+    core = direct_core(n, schedule.angle_bits + 2, schedule.weight_bits, relative=relative)
     return replace(core, gradient=gradient_cost(core.angle_bits, epsilon).total)
 
 

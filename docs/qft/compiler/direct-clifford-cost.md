@@ -54,6 +54,29 @@ conventions. The [tests](../../../tests/test_direct_clifford_cost.py)
 cross-check the counter against the emitted finite circuit and simulate
 both columns, both controls and the complete gradient on small words.
 
+For the adjacent Young generators use $C_1(w,p)$, the same count with
+a public numerator one. Setting `unit_numerator=True` folds the entire
+first square root into constants. At $w=44,p=84$ this brings a generator
+rotation from 2,628,024 gates down to 2,023,876. The direct children
+and root actions of the grid get the same specialization.
+
+The optional `relative=True` mode prices each CCX in the CORDIC
+arithmetic at nine gates, four of them $T$ or $T^\dagger$. Use, in
+chronological order on the target,
+$H,T,C_b,T^\dagger,C_a,T,C_b,T^\dagger,H$ where $C_i$ is CNOT from $i$.
+On fixed controls this is the desired permutation up to basis phases.
+Indeed, between the Hadamards the cases $(a,b)=(0,0),(0,1)$ give the
+identity. For $a=1$ they give $X$ with an extra relative sign between
+its two nonzero entries when $b=1$, so conjugation by $H$ gives a
+diagonal for $b=0$ and an off-diagonal for $b=1$. The
+[lookup checks](../../../tests/test_shared_lookup_cost.py) verify the
+matrix. The Boolean tape then maps a basis input to its usual output
+times a scalar phase. The kickback leaves these wires unchanged.
+Use the physical **adjoint** of the tape after kickback so the phases
+cancel for every input, even with a nonideal gradient. The same applies
+when a branch word controls many kickbacks. All kickback gates and
+the other direct charges retain the exact CCX price.
+
 ### Preparation certificate
 
 Use bit $L-1-j$ for the state with relative phase $e^{-i\theta}$,
@@ -179,7 +202,7 @@ every clean computation unless a direction is explicitly specified.
 
 | Item | Charge per stage |
 | --- | ---: |
-| Generators | $c(m-1)[C(2s,p)+200s^2+5000s]$ |
+| Generators | $c(m-1)[C_1(2s,p)+200s^2+5000s]$ |
 | Branch angles and scans | $(K-1)[C(u,p)-H_p]+c[(K-1)(H_p+200s)+500sK]$ |
 | Weights | $2K(K-1)[300s+100(s+2)(b+1+s)]+54u(K-1)$ |
 | Tags and attenuation | $cD(H_p+200s)$ |
@@ -232,9 +255,9 @@ The following details explain the linear and quadratic allowances.
   For $|d|>1$ XOR the enabled negative-distance test into a fresh
   bit $f$, clear the test workspace and swap both coordinates on $f$.
   On this canonical pair compute $D'=|d|$, square it and materialize
-  separate $2s$-bit inputs $1,D'^2$. Apply $Z$ on $f$ controlled
+  the $2s$-bit denominator $D'^2$. Apply $Z$ on $f$ controlled
   on the enabled nonsingleton sector, then the same sector's
-  $C(2s,p)$ rotation targeting $f$. This is
+  $C_1(2s,p)$ rotation targeting $f$. This is
   $R_y(2\arccos(1/D'))Z$ in the ideal calculation. Clear the
   arithmetic while the canonical records are unchanged, swap on the
   new $f$ and XOR the enabled negative-distance test from the final

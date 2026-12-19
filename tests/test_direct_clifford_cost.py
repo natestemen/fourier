@@ -19,17 +19,22 @@ from reversible_gate_ir import BooleanBuilder, Circuit, Gate, basis_index  # noq
 
 
 @pytest.mark.parametrize("width,bits", [(1, 1), (3, 2), (7, 5)])
-def test_rotation_price_matches_the_full_emitted_arithmetic(width, bits):
+@pytest.mark.parametrize("unit", [True, False])
+def test_rotation_price_matches_the_full_emitted_arithmetic(width, bits, unit):
     c = Circuit()
     a, d = c.allocate(width), c.allocate(width)
     target, enable = c.allocate(2)
     gradient = c.allocate(bits + 2)
     b = BooleanBuilder(c)
-    word, _, _ = _compute(b, a, d, bits)
+    word, _, _ = _compute(b, (1,) if unit else a, d, bits)
     kickback_ry(c, word, target, enable, gradient)
     b.uncompute()
     plan = lower_circuit(c)
-    actual = rotation_cost(width, bits)
+    actual = rotation_cost(width, bits, unit_numerator=unit)
+    relaxed = rotation_cost(width, bits, unit_numerator=unit, relative=True)
+    ccx = sum(g.op == "ccx" for g in b.compute_gates)
+    assert actual.total - relaxed.total == 12*ccx
+    assert actual.t_count - relaxed.t_count == 6*ccx
     assert actual.total == plan.elementary_gate_count
     assert actual.t_count == plan.gate_counts["t"] + plan.gate_counts["tdg"]
 
@@ -160,7 +165,7 @@ def test_grouped_counts_match_the_per_level_schedule_and_fixed_width_interface()
     p, b, s, mass = 6, 9, 16, 19
     core = direct_core(n, p, b, s=s, mass=mass)
     assert core.generator_calls == sum((2*(isqrt(m-1)+1)+1)*(m-1) for m in range(2, n+1))
-    assert core.generator_rotation_gates == core.generator_calls * rotation_cost(2*s, p).total
+    assert core.generator_rotation_gates == core.generator_calls * rotation_cost(2*s, p, unit_numerator=True).total
     assert core.generators > core.generator_rotation_gates
     assert core.gradient == 0
     assert core.total - direct_core(n, p, b, s=s, mass=mass, one_line=False).total == (
