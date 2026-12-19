@@ -1,5 +1,9 @@
 # Clifford+T prices with a packed clock and smaller mass tables
 
+The [later comparison](seed-walk-cost.md) retains this clock and
+changes the child and walk circuits. It also gives the direct
+competitor an optional table of precomputed Young angles.
+
 18 December 2026. **Research estimate for one grid with direct
 children.** At channel error $10^{-6}$ the first sampled separation
 with standard gates is at $n=125{,}000$, down from $1{,}250{,}000$

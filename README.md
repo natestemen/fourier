@@ -10,7 +10,7 @@ many elementary gates it takes to do this coherently and erase the workspace.
 | Scope | Gate count | Where to start |
 | --- | --- | --- |
 | Standalone paper, all inputs | $O(n^{5/2}\Lambda^5)$ | [Direct induction proof](paper.tex) · [PDF](output/pdf/paper.pdf) |
-| Batched schedule without slabs, research draft | $O(n^{3/2}\Lambda^7)$ | [Staircase cut and recursion](docs/qft/routing/slab-free.md) · [Finite comparison](docs/qft/routing/slab-free.md#7-finite-sizes) |
+| Batched schedule without slabs, research draft | $O(n^{3/2}\Lambda^7)$ | [Staircase cut and recursion](docs/qft/routing/slab-free.md) · [Finite comparison](docs/qft/compiler/seed-walk-cost.md) |
 | Earlier batched theorem draft, all inputs | $O(n^{3/2}T^{54}\Lambda^7)$ | [Finite-gate bound](docs/qft/routing/finite-resources.md) · [Recurrence](docs/qft/routing/three-halves.md) |
 | Polylogarithmic displacement or residual size | Proposed quasilinear bounds | [Bounded displacement](docs/qft/growth/bandwidth.md) · [Small residual diagrams](docs/qft/growth/core.md) |
 
@@ -43,15 +43,20 @@ counts simultaneous changes of tableau index by decreasing band size.
 The [balanced exterior walk](docs/qft/compiler/balanced-boxes.md) reduces
 rotation counts at the cost of extra table arithmetic. The
 [adjacent-box walk](docs/qft/compiler/adjacent-boxes.md) removes that
-iteration. At channel error $10^{-6}$ the
-[packed one-grid Clifford+T estimate](docs/qft/compiler/packed-table-cost.md)
-first falls below the direct generator rotations alone in the sweep
-at $n=125{,}000$ with standard Toffolis and $175{,}000$ with phase
-cancellation. A streamed table gives a saving under both conventions
-at $250{,}000$. These comparisons use specific compilers with direct
-children. The streamed example still budgets about 120 million
-logical qubits for selected components alone. Independent proof review
-and compilation of the full recursive circuit remain open.
+iteration. At finite sizes the [comparison-coin walk](docs/qft/compiler/uniform-particle.md)
+eliminates computed particle rotations, and
+[projected inverse induction](docs/qft/compiler/packed-children.md)
+reduces amplification when a child has a prescribed tableau.
+
+At channel error $10^{-6}$ the [one-grid Clifford+T estimate](docs/qft/compiler/seed-walk-cost.md)
+first falls below the direct generator rotations alone at a sampled
+$n=22{,}500$ when both compilers can look up axial angles. With the
+earlier CORDIC generators, the corresponding samples are $6{,}000$
+with standard Toffolis and $7{,}500$ with phase cancellation. These
+are estimates for specific finite circuits with direct children.
+Even at $10{,}000$ the grid reserves over 50 million table qubits.
+Independent proof review and compilation of the full recursive circuit
+remain open.
 **A fixed power saving below
 $3/2$ on all inputs remains open.** The [rounded rectangle reduction](docs/qft/routing/rounded-target.md)
 specifies a sufficient next step.

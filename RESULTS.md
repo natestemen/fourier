@@ -839,6 +839,33 @@ The finite control budgets are analytical, the full workspace
 remains unpriced and these comparisons use a single grid with
 direct children. They do not establish a practical recursive QFT.
 
+## Finding 26. Projected inverse children and particle walks without computed rotations
+
+Half of the full-width children and every band change in the grid
+have a prescribed second tableau. The [projected inverse induction](docs/qft/compiler/packed-children.md)
+isolates its predecessor with a dimension-ratio normalization.
+Summing the public wave ceiling over possible boxes gives a proposed
+$\widetilde O(v^{9/4})$ gate bound for this promised transform.
+The unrestricted children still use direct induction.
+
+For finite exterior calls the [dyadic proposal](docs/qft/compiler/uniform-particle.md)
+uses [signed log residues](docs/qft/compiler/gap-logs.md) and
+comparison coins to correct a uniform-rank launch. At $K=141,d=15$
+the particle estimate falls from 3.36 billion gates to 86.1 million
+at the respective precisions of the five-chunk $10{,}000$ example.
+The [common-interval alternative](docs/qft/compiler/local-particle.md)
+uses fewer coin wires.
+
+The [revised finite sweep](docs/qft/compiler/seed-walk-cost.md)
+at channel error $10^{-6}$ gives its first sampled separation at
+$n=6{,}000$ with standard Toffolis or $7{,}500$ with phase cancellation
+when both algorithms use the previous CORDIC generators. A public
+table of axial angles speeds up direct induction substantially.
+With that option on both sides the first sampled separation moves
+to $22{,}500$ under both conventions. These one-grid budgets depend
+on analytical controls and do not determine the crossover of the
+full three-halves recursion.
+
 ## Open directions for the earlier constructions
 
 0. **New priority:** externally review the simpler direct-induction theorem

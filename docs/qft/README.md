@@ -33,12 +33,14 @@ compares selected rotation counts. The
 with two moment fields and a rank sampler. The
 [direct Clifford+$T$ counter](compiler/direct-clifford-cost.md)
 prices a separate direct-induction implementation with a shared phase
-gradient. The [packed grid comparison](compiler/packed-table-cost.md)
-uses a [fixed clock for occupied crossings](compiler/packed-pulses.md).
-At channel error $10^{-6}$ the first sampled advantage is at
-$n=125{,}000$ with standard Toffolis and $175{,}000$ with phase
-cancellation. The earlier [static grid](compiler/shared-table-cost.md)
-first separated at $1{,}250{,}000$ in both cases. These finite
+gradient. The [latest grid comparison](compiler/seed-walk-cost.md)
+at channel error $10^{-6}$ first separates at $n=22{,}500$ with
+axial lookups available to both algorithms. Keeping the normalized
+CORDIC generators gives a first sampled advantage at $6{,}000$
+with standard Toffolis and $7{,}500$ with phase cancellation.
+The [earlier packed grid](compiler/packed-table-cost.md) introduced a
+[fixed clock for occupied crossings](compiler/packed-pulses.md)
+in place of the [static grid](compiler/shared-table-cost.md). These finite
 compilers use direct children and substantial workspace. They charge
 [bounded-width residue tables](compiler/normalized-masses.md),
 [launch logic and reads](compiler/adjacent-launch-cost.md),
@@ -180,6 +182,9 @@ uv run pytest -q tests/test_color_cut.py tests/test_band_grid.py tests/test_skew
 uv run pytest -q tests/test_exterior_*.py tests/test_audit_*.py
 uv run pytest -q tests/test_three_halves_resources.py tests/test_carrier_resources.py \
   tests/test_exterior_resources.py tests/test_local_circuits.py
+uv run --no-sync pytest -q tests/test_gap_logs.py tests/test_axial_lookup.py \
+  tests/test_local_particle.py tests/test_uniform_particle.py \
+  tests/test_packed_children.py tests/test_seed_walk_cost.py
 ```
 
 The checks compare small representation matrices, track leakage and test

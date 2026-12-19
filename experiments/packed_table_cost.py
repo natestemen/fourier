@@ -93,20 +93,10 @@ def _bucket(v, k):
     return min(k, ((v+unit-1)//unit)*unit)
 
 
-@lru_cache(maxsize=16384)
-def _setup(n, m, cells, eps, relative, policy):
-    g = compare(n, m)
-    s = n.bit_length()+2
-    # Cell error is assigned per actual crossing, even when it spans ticks.
-    c = schedule(replace(g, cells=cells), eps)
-    k, d, b, p = c.mode_cap, c.bits, c.angle_bits, c.child_bits
-    children = sum(direct_core(v, p, c.weight_bits, s=s, mass=c.child_mass_bits,
-                               relative=relative, normalize=True, one_line=False).total
-                   for v in (g.width, g.width)+g.band_caps)*4*m
-    generator = best_rotation(2*s, b, unit_numerator=True, relative=relative).total
-    actions = c.generators*(generator + 200*s*s + 5000*s)
-    transfers = (extraction_cost(n, m).total +
-                 c.uniform*(kickback_cost(b).total + 500*s + 4*(b+1)))
+def signed_cost(g, c, relative, policy):
+    """Price all signed deletions on both boundaries of the two regions."""
+    n, m = g.n, g.chunks
+    k, d, b = c.mode_cap, c.bits, c.angle_bits
     # Cap the number of occupied intervals by the remaining public length.
     signed_tables = signed_tree = signed_peak = 0
     computed = best_rotation(2*b+6, b, relative=relative).total
@@ -126,6 +116,24 @@ def _setup(n, m, cells, eps, relative, policy):
             last = end
         signed_tables += 4*m*count*prefix
         signed_tree += 4*m*count*trees*branch
+    return signed_tables, signed_tree, signed_peak
+
+
+@lru_cache(maxsize=16384)
+def _setup(n, m, cells, eps, relative, policy):
+    g = compare(n, m)
+    s = n.bit_length()+2
+    # Cell error is assigned per actual crossing, even when it spans ticks.
+    c = schedule(replace(g, cells=cells), eps)
+    k, d, b, p = c.mode_cap, c.bits, c.angle_bits, c.child_bits
+    children = sum(direct_core(v, p, c.weight_bits, s=s, mass=c.child_mass_bits,
+                               relative=relative, normalize=True, one_line=False).total
+                   for v in (g.width, g.width)+g.band_caps)*4*m
+    generator = best_rotation(2*s, b, unit_numerator=True, relative=relative).total
+    actions = c.generators*(generator + 200*s*s + 5000*s)
+    transfers = (extraction_cost(n, m).total +
+                 c.uniform*(kickback_cost(b).total + 500*s + 4*(b+1)))
+    signed_tables, signed_tree, signed_peak = signed_cost(g, c, relative, policy)
     # Two run interfaces, original exact strip budgets, packed matching maps.
     boundary = boundary_cost(replace(g, cells=cells), c)
     table, peak, kind = _table(n, k, d, b, relative, policy)
