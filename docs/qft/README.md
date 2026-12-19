@@ -55,6 +55,12 @@ retains just one extra bit per butterfly.
 Both algorithms can use [base-four normalization](compiler/normalized-angles.md)
 to reduce the cost of probability rotations.
 
+Two finite particle circuits use [logarithms of squared residues](compiler/gap-logs.md).
+The [uniform-rank walk](compiler/uniform-particle.md) samples one side
+with dyadic weights and corrects the overlap by comparison coins.
+The [common-interval walk](compiler/local-particle.md) uses fewer coin
+wires and has a literal launch emitter.
+
 Read the [arbitrary-precision exterior circuit](compiler/exterior-resources.md),
 [local coordinate and sign circuits](induction/local-circuits.md) and
 [carrier and workspace analysis](routing/carrier-resources.md) to check the
