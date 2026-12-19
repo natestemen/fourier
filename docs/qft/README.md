@@ -280,6 +280,7 @@ circuit integration open to review.
   [point hooks](reductions/point-hook.md).
 - **Spin exchanges.** [Phase](spin/spin-phase.md), [padding](spin/spin-padding.md),
   [windows](spin/spin-window.md), [mixed spin](spin/mixed-spin.md),
+  [square spin transfer](spin/square-spin.md), [sparse shifted frame](spin/square-frame.md),
   [terminal exchange](spin/terminal-exchange.md), [hook batching](spin/hook-batch.md).
 - **Clifford products.** [Blade group](spin/blade-group.md),
   [weak readout](spin/blade-weak.md), [joint product](spin/blade-joint.md),

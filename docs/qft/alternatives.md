@@ -169,6 +169,13 @@ to the full QFT up to logarithms.
   involve only one shape on either side. They bypass the separate
   spin swap. Matching subgroups and short consecutive blocks have
   quasilinear constructions. The full basis changes remain open.
+* A [collective Clifford transfer](spin/square-spin.md) replaces
+  the square basis change by two applications of one fixed spin
+  swap. Its restriction to the square has modes of frequencies
+  $1,3,\ldots,2p-1$ at side $p$. A [sparse frame](spin/square-frame.md)
+  reduces the swap to shifted terminal exchanges. Fast exchanges
+  at every length would also supply the controlled action. The
+  staircase basis change and dense shifted exchanges remain open.
 * [An eight-exchange identity](spin/spin-window.md#1-fixed-terminal-exchanges-give-arbitrary-permutations)
   reduces the controlled action to fixed equal-half turns at the
   end of a staircase. A [circuit for separated cell groups](spin/terminal-exchange.md)

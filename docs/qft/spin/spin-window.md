@@ -15,6 +15,8 @@ error. Two assumptions at side $d$ suffice.
   the [two homogeneous changes of basis](mixed-spin.md)
   or the [complementary embedding and spin swap](spin-phase.md#7-swapping-out-the-implicit-spin-by-two-mask-calls).
   The latter requires an efficient implementation of (12) there.
+  The [square spin transfer](square-spin.md) instead uses the
+  staircase basis change and two applications of a fixed spin swap.
 * **Action.** Controlled action of a known permutation on those
   ordinary diagrams in $\widetilde O(d^2)$ gates. Section 1 shows
   that [fixed terminal half-exchanges](spin-phase.md#5-a-reduction-to-fixed-terminal-exchanges)
