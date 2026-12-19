@@ -1,0 +1,6 @@
+degree,logical_qubits,cx,one_qubit_gates,operator_residual,qiskit_version,numpy_version,seed_transpiler,optimization_level
+1,0,0,0,0.0,2.3.0,2.4.2,0,3
+2,1,0,1,1.5700924586837754e-16,2.3.0,2.4.2,0,3
+3,3,18,33,2.409310556321029e-14,2.3.0,2.4.2,0,3
+4,5,423,683,2.438515334754922e-12,2.3.0,2.4.2,0,3
+5,7,7289,11390,1.4538274473019029e-11,2.3.0,2.4.2,0,3

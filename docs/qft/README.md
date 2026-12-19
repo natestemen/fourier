@@ -21,6 +21,9 @@ $O(n^{3/2}T^{54}\Lambda^7)$ gates and $O(nT^{54}\Lambda^6)$ live qubits
 at diamond-norm error $\epsilon$. This is an analytic argument with
 large constants. Independent review and end-to-end synthesis remain open.
 
+For small circuit sizes, see [compact synthesis through degree five](compiler/compact-qft-resources.md)
+and the [nine-bit gate prototype](compiler/prototype-resources.md).
+
 The newer [schedule without slabs](routing/slab-free.md) proposes
 $O(n^{3/2}\Lambda^7)$ gates and $O(n\Lambda^6)$ live qubits.
 It changes all grid bands at one staircase cut. The proof prices
