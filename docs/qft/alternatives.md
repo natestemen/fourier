@@ -176,6 +176,12 @@ to the full QFT up to logarithms.
   reduces the swap to shifted terminal exchanges. Fast exchanges
   at every length would also supply the controlled action. The
   staircase basis change and dense shifted exchanges remain open.
+* For unrestricted inputs,
+  [two fixed mixed-spin couplings](spin/mixed-spin.md#7-two-fixed-spin-couplings-at-quasilinear-area-for-unrestricted-inputs)
+  suffice at sizes $n\log n+O(n)$ and $\tfrac12 n\log n+O(n)$
+  with natural logs. These areas are minimal for the respective
+  fixed prefix pads. Each coupling can have many output shapes.
+  Neither has a known quasilinear circuit.
 * [An eight-exchange identity](spin/spin-window.md#1-fixed-terminal-exchanges-give-arbitrary-permutations)
   reduces the controlled action to fixed equal-half turns at the
   end of a staircase. A [circuit for separated cell groups](spin/terminal-exchange.md)

@@ -155,3 +155,44 @@ def test_exact_packet_polar_including_projective_cocycle(shifted,xs):
     for t,v in zip(full,bare,strict=True):
         close(t @ u,u @ v)
     close(u @ u.T.conj(),np.eye(len(z)))
+
+
+@pytest.mark.parametrize("n", range(2, 26, 2))
+def test_fixed_envelopes_cover_every_ordinary_and_shifted_prefix(n):
+    from mixed_spin import spin_envelopes
+
+    def shapes(total, cap):
+        if total == 0:
+            yield ()
+        for a in range(1, min(total, cap)+1):
+            for suffix in shapes(total-a, a):
+                yield (a,)+suffix
+
+    ordinary, shifted = spin_envelopes(n)
+    assert not sum(ordinary) % 2 and not sum(shifted) % 2
+    assert sum(shifted) <= sum(ordinary)
+    assert all(x > y for x, y in zip(shifted, shifted[1:]))
+    max_ordinary = [0]*len(ordinary)
+    max_shifted = [0]*len(shifted)
+    for shape in shapes(n, n):
+        assert all(w <= ordinary[i] for i, w in enumerate(shape))
+        for i, w in enumerate(shape):
+            max_ordinary[i] = max(max_ordinary[i], w)
+        if len(set(shape)) == len(shape):
+            assert all(w <= shifted[i] for i, w in enumerate(shape))
+            for i, w in enumerate(shape):
+                max_shifted[i] = max(max_shifted[i], w)
+            # Build the suffix in row order. Every intermediate shape
+            # must stay strict, including creation of a new diagonal.
+            path = list(shape)
+            for i, length in enumerate(shifted):
+                if i == len(path):
+                    path.append(0)
+                while path[i] < length:
+                    path[i] += 1
+                    assert all(x > y for x, y in zip(path, path[1:]))
+            assert tuple(path) == shifted
+    for envelope, maxima in [(ordinary, max_ordinary), (shifted, max_shifted)]:
+        assert all(maxima)
+        maxima[0] += sum(maxima) % 2
+        assert envelope == tuple(maxima)

@@ -13,6 +13,8 @@ The new statements here are the circuit reduction, a simultaneous
 matching layer and restrictions on sparsity of the converters. The
 two homogeneous character identities are existing theorems. A fast
 implementation of the complete converters remains open.
+For unrestricted inputs, [§7](#7-two-fixed-spin-couplings-at-quasilinear-area-for-unrestricted-inputs)
+trades homogeneity for two fixed diagrams of quasilinear area.
 
 ## 1. The two maps
 
@@ -507,3 +509,98 @@ $g$ is two. Thus even a uniformly vanishing local defect can
 coexist with a constant whole-group error. The packet tests
 exercise windows crossing levels, the relative polar, and the
 cocycle cancellations in both conventions.
+
+## 7. Two fixed spin couplings at quasilinear area for unrestricted inputs
+
+The [square converter](square-spin.md) uses homogeneous representations
+for balanced inputs. For all input shapes there is an alternative
+with two fixed **inhomogeneous** couplings. Here the output may contain
+many distinct shapes. Neither fast coupling is known. The reduction
+avoids both a length-sensitive exchange assumption and a square pad
+of area $n^2$.
+
+Let $n$ be even, rounding the original size up by one if necessary
+as in the [signed orbit reduction](../reductions/phase-branches.md#5-one-signed-wedge-per-bit-with-no-tableau-sampler).
+Put $r=\lfloor(\sqrt{8n+1}-1)/2\rfloor$. Use two public diagrams
+$$
+ \Lambda_i=\lfloor n/i\rfloor\quad(1\le i\le n),\qquad
+ \Omega_i=\left\lfloor\frac{n-\binom i2}{i}\right\rfloor
+                  \quad(1\le i\le r).
+$$
+Round each total up to even by extending its first row as needed.
+Before rounding, $\Lambda_i$ is the largest possible ordinary
+row $i$, since $i\lambda_i\le n$ and the remainder after forming
+an $i$-row rectangle goes in row one. For strict shapes one has
+$i\sigma_i+\binom i2\le n$. Each bound is attained by starting
+with $i$ rows of consecutive lengths, the shortest of length
+$\Omega_i$, and adding the remainder to row one. No strict shape
+can have more than $r$ rows. The maxima themselves form a strict
+shape since a shape attaining the maximum in row $i+1$ has a
+strictly longer row $i$. Thus both pads have minimum even area
+for containment of all prefixes in their respective conventions.
+Summing gives
+$$
+ m=|\Lambda|=n\log n+O(n),\qquad
+ M=|\Omega|=\tfrac12 n\log n+O(n)
+$$
+with natural logs, using $r=\Theta(\sqrt n)$. The minimality here
+concerns one fixed diagram per type with unaltered prefix labels.
+
+Suppose the following two one-sided isometries and their adjoints
+on their images are available, at costs $C_1,C_2$.
+$$
+ [\Lambda]\otimes\overline A_m
+    \longrightarrow\bigoplus_{\tau\ {\rm strict}} V_\tau\otimes W_\tau,
+ \qquad
+ A_M\otimes V_\Omega
+    \longrightarrow\bigoplus_\nu[\nu]\otimes Y_\nu .
+$$
+The first arrow must supply the actual shifted tableau and spin
+convention of §2. In particular the target representation includes
+both associates when required. The copy spaces $W_\tau,Y_\nu$ are
+arbitrary and their gauges need no coordination. Both arrows must
+intertwine every generator on their respective inputs.
+
+Every strict shape of size $n$ can occur at the intermediate
+prefix for the full exterior coupling. Choose a spin constituent
+$D$ of $V_\sigma$. The ordinary representation $D\otimes A_n$
+has some constituent $[\lambda]$, hence $D$ occurs in
+$[\lambda]\otimes\overline A_n$ by tensor reciprocity. The
+disjoint shifted content spectra in §2 force that prefix label
+in any first arrow on this subspace. The full exterior encoding
+allows arbitrary states of the two spins.
+
+Encode an exterior mask as the two basic spins $X,Y$ of §3.
+Pad the input tableau to $\Lambda$, pad $Y$ with positive tail
+parity and use the first arrow. **Restrict back to the first $n$
+letters before padding again.** The shifted tableau has a strict
+prefix $\sigma$ of size $n$. The first $n/2$ spin qubits with
+that prefix carry $V_\sigma$ by (2), while all tail qubits, cells
+and original output labels are spectators. The choice of even
+$n$ avoids splitting a spin qubit. Store the prefix shape as
+invariant data and append fresh cells in row order to reach
+$\Omega$. Extending the rows from the top down preserves
+strictness since the row above has its final length. Append
+fresh spin qubits in the shifted convention. Pad $X$ with
+positive tail parity to $M$ and apply the second arrow.
+The ordinary output restricted to the first $n$ letters gives
+the required one-sided exterior coupling. In the reversed circuit
+the second call restores the exact padded input on the ideal image.
+Removing its new suffix restores the first output with all its
+original tails, so the first adjoint is used only on its own image.
+
+The working sizes are public and every prefix split or append uses
+reversible scans and sorting in $\widetilde O(n)$ gates. Using the
+signed orbit on the exterior masks directly needs
+$4(\lceil\log_2 n\rceil-1)$ uses of the combined coupling for $n\ge4$.
+Thus the full transform would cost
+$\widetilde O(n)+(C_1+C_2)\,4(\lceil\log_2 n\rceil-1)$, with
+individual clean errors a sufficiently small multiple of
+$\epsilon/\log(2n)$. The initial odd size can be handled by the
+same fixed-point embedding as in that reduction.
+Sizes one and two can be transformed directly.
+The [envelope checks](../../../tests/test_mixed_spin.py) enumerate
+all prefixes at even sizes through 24 and verify both minimal areas.
+The [reference](../../../experiments/mixed_spin.py)
+constructs the two envelopes only. No fast change of basis is inferred
+from diagram containment.

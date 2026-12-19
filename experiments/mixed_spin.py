@@ -1,4 +1,4 @@
-"""Dense checks for the two homogeneous spin basis changes.
+"""Dense homogeneous spin checks and fixed pads for unrestricted couplings.
 
 The projective generators use a redundant Clifford axis at every
 label, including diagonal labels with vanishing JM eigenvalue.
@@ -7,7 +7,7 @@ The tiny intertwiners use group averaging only for verification.
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations
-from math import factorial, prod, sqrt
+from math import factorial, isqrt, prod, sqrt
 
 import numpy as np
 
@@ -21,6 +21,18 @@ else:
 
 def double_staircase(p,q):
     return tuple(p+q-1-2*i for i in range(min(p,q)))
+
+
+def spin_envelopes(n):
+    """Even-size ordinary and strict pads for the two unrestricted couplings."""
+    if type(n) is not int or n < 2 or n % 2:
+        raise ValueError("positive even prefix required")
+    rows = (isqrt(8*n+1)-1)//2
+    ordinary = [n//i for i in range(1, n+1)]
+    shifted = [(n-i*(i-1)//2)//i for i in range(1, rows+1)]
+    for envelope in (ordinary, shifted):
+        envelope[0] += sum(envelope) % 2
+    return tuple(ordinary), tuple(shifted)
 
 
 def shifted_dimension(shape):
