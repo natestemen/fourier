@@ -535,9 +535,11 @@ synthesis, reversible arithmetic, coherent table reads, wiring and
 reflections. Even the $n=250{,}000$ balanced example has 125,605,025
 padded cells and about $2.28\times10^{13}$ selected angle slots.
 Actual comparisons require equal diamond error and gate charges for
-both complete circuits. The next useful measurement is the cost of
-building and repeatedly reading one shared table, including its inverse,
-relative to the direct column's rotation kernel.
+both complete circuits. The later
+[Clifford+$T$ comparison](../compiler/shared-table-cost.md) changes
+the sampler, prices setup and repeated reads, and separates the
+gate intervals of two concrete schedules at some sampled sizes.
+Its finite workspace and arithmetic choices differ from §6.
 
 ### What one grid buys asymptotically
 

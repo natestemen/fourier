@@ -114,7 +114,9 @@ the transported matching.
 ### Fixed-point padding and rank conversion
 
 Prepare the independent factorial digits of $g$ with inactive slots
-zero. Supply the public digit $i$ in each inactive slot by masked XOR.
+zero. If generated as zero-based labels, increment each live digit
+once into its $s$-bit slot, including the deterministic first digit.
+Supply the public digit $i$ in each inactive slot by masked XOR.
 Decode to one-line form by the inverse of the
 [direct input conversion](direct-clifford-cost.md#gate-ceilings).
 After the supported action, restore the digits by reversing this

@@ -33,7 +33,10 @@ compares selected rotation counts. The
 with two moment fields and a rank sampler. The
 [direct Clifford+$T$ counter](compiler/direct-clifford-cost.md)
 prices a separate direct-induction implementation with a shared phase
-gradient. The grid counter also charges
+gradient. A [one-grid gate comparison](compiler/shared-table-cost.md)
+finds a separated advantage at a sampled $n=1{,}250{,}000$ under two
+specific compiler choices. It uses very large workspace. The grid
+counter charges
 [bounded-width residue tables](compiler/normalized-masses.md),
 [launch logic and reads](compiler/adjacent-launch-cost.md),
 [open cells and wedges](compiler/open-cell-cost.md) and

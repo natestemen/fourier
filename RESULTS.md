@@ -785,6 +785,29 @@ cost metric. The recursive proof uses the separate sufficient split
 $2^{70}$. Neither result determines a practical gate crossover.
 The new schedule and balancing argument remain outside the Lean proof.
 
+## Finding 24. Two prefix moments replace the balancing iteration
+
+The [adjacent-box construction](docs/qft/compiler/adjacent-boxes.md)
+assigns each finite pair to its smallest neighboring dyadic boxes.
+An affine weight on each half allows sampling by rank using just
+two prefix fields. The [reversible table](docs/qft/compiler/normalized-masses.md)
+uses bounded mantissas, one final division per node and no
+iterative scaling. The [direct baseline](docs/qft/compiler/direct-clifford-cost.md)
+uses a single certified phase gradient, removes repeated validity
+sorts on the invariant subspaces and folds a constant square root.
+
+At channel error $10^{-6}$ the
+[finite comparison](docs/qft/compiler/shared-table-cost.md) rules
+out a saving at $n=250{,}000$ among the tested static grids. The
+gate intervals overlap at $10^6$. At $1{,}250{,}000$ a grid with
+12 chunks per axis has a proposed ceiling of $2.823\times10^{21}$
+Clifford+$T$ gates, below $2.914\times10^{21}$ for just the
+direct generator rotations. The separation survives phase cancellation
+on both sides. This is a comparison of specified templates with
+analytic control allowances. Neither a first crossing nor a speedup
+for the full recursive implementation follows. The finite grid
+reserves over 270 billion logical qubits just for its vertices.
+
 ## Open directions for the earlier constructions
 
 0. **New priority:** externally review the simpler direct-induction theorem
