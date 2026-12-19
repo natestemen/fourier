@@ -48,6 +48,12 @@ eliminates computed particle rotations, and
 [projected inverse induction](docs/qft/compiler/packed-children.md)
 reduces amplification when a child has a prescribed tableau.
 
+The [logical resource guide](docs/qft/compiler/qft-resources.md) compares
+small compiled circuits with two direct-induction schedules.
+The [per-degree table](data/qft_resources.csv) reports qubits, Toffolis
+and CNOTs through $n=10{,}000$ at channel error $10^{-6}$, including
+the cost of recomputing intermediate results to reduce workspace.
+
 At channel error $10^{-6}$ the [one-grid Clifford+T estimate](docs/qft/compiler/seed-walk-cost.md)
 first falls below the direct generator rotations alone at a sampled
 $n=22{,}500$ when both compilers can look up axial angles. With the

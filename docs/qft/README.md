@@ -23,6 +23,12 @@ large constants. Independent review and end-to-end synthesis remain open.
 
 For small circuit sizes, see [compact synthesis through degree five](compiler/compact-qft-resources.md)
 and the [nine-bit gate prototype](compiler/prototype-resources.md).
+The [resource guide](compiler/qft-resources.md) compares these with
+two direct schedules at a common channel-error target. The
+[per-degree CSV](../../data/qft_resources.csv) combines the
+[logical CNOT and Toffoli counts](compiler/direct-overhead.md) with
+[peak qubit budgets](compiler/direct-workspace.md) for every degree
+through 10,000 and selected larger sizes.
 
 The newer [schedule without slabs](routing/slab-free.md) proposes
 $O(n^{3/2}\Lambda^7)$ gates and $O(n\Lambda^6)$ live qubits.
