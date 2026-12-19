@@ -36,8 +36,8 @@ def emit(c, distance, v, bits, *, relative=False):
 
 
 @lru_cache(maxsize=16384)
-def price(v, bits, relative=False):
-    """Literal read, controlled kickback and erasure, excluding the sign."""
+def read_cost(v, bits, relative=False):
+    """Literal forward read after eliminating zero parity masks."""
     if v < 2:
         raise ValueError("a pair needs at least two boxes")
     cap = v-1
@@ -52,8 +52,14 @@ def price(v, bits, relative=False):
             for gap in range(base, min(base+cfg.group, start+size, v)):
                 mask |= angle(gap, bits)
             missing += bits+1-mask.bit_count()
-    fwd = cfg.gates.relative_total if relative else cfg.gates.total
-    return 2*(fwd-missing)+kickback_cost(bits).total
+    return replace(cfg.gates, cx=cfg.gates.cx-missing)
+
+
+def price(v, bits, relative=False):
+    """Literal read, controlled kickback and erasure, excluding the sign."""
+    counts = read_cost(v, bits, relative)
+    fwd = counts.relative_total if relative else counts.total
+    return 2*fwd+kickback_cost(bits).total
 
 
 @dataclass(frozen=True)

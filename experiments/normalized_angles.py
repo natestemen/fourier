@@ -8,10 +8,8 @@ from functools import lru_cache
 
 if __package__:
     from .exterior_angles import _angles, _scaled_root, _sum
-    from .reversible_gate_ir import Wire
 else:
     from exterior_angles import _angles, _scaled_root, _sum
-    from reversible_gate_ir import Wire
 
 
 def _leading(b, d):
@@ -89,30 +87,14 @@ def normalized_word(b, numerator, denominator, bits):
 
 
 @lru_cache(maxsize=256)
-def _arithmetic(width, bits, unit_numerator):
-    if __package__:
-        from .direct_clifford_cost import _CountingBuilder, _finite
-    else:
-        from direct_clifford_cost import _CountingBuilder, _finite
-    b = _CountingBuilder(2*width)
-    wires = tuple(Wire(i) for i in range(2*width))
-    a = (1,) if unit_numerator else wires[:width]
-    word = normalized_word(b, a, wires[width:], bits)
-    if len(set(word)) != bits+1 or not all(isinstance(t, Wire) for t in word):
-        raise ValueError("the rotation word must consist of independent wires")
-    return _finite(b.counts), b.counts["ccx"]
-
-
-@lru_cache(maxsize=256)
 def normalized_cost(width, bits, *, unit_numerator=False, relative=False):
     """Count one normalized rotation with a shared phase gradient."""
     if __package__:
-        from .direct_clifford_cost import GateCost, kickback_cost
+        from .direct_clifford_cost import GateCost, angle_tape, kickback_cost
     else:
-        from direct_clifford_cost import GateCost, kickback_cost
-    if type(width) is not int or width < 1:
-        raise ValueError("positive probability width required")
-    arithmetic, ccx = _arithmetic(width, bits, unit_numerator)
+        from direct_clifford_cost import GateCost, angle_tape, kickback_cost
+    tape = angle_tape(width, bits, unit_numerator, True)
+    arithmetic, ccx = tape.cost, tape.ccx
     kick = kickback_cost(bits)
     pairs = ccx if relative else 0
     return GateCost(2*(arithmetic.total-6*pairs)+kick.total,

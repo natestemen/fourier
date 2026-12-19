@@ -127,13 +127,18 @@ def kickback_ry(circuit, word, target, enable, gradient):
 
 
 @lru_cache(maxsize=128)
-def kickback_cost(bits):
-    """Count the signed controlled adder, including basis changes."""
+def kickback_counts(bits):
+    """Finite cost, CX and CCX of the controlled adder with basis changes."""
     if not isinstance(bits, int) or bits < 1:
         raise ValueError("positive angle precision required")
     c = Circuit()
     kickback_ry(c, c.allocate(bits+1), *c.allocate(2), c.allocate(bits+2))
-    return _finite(c.gate_counts)
+    counts = c.gate_counts
+    return _finite(counts), counts["cx"], counts["ccx"]
+
+
+def kickback_cost(bits):
+    return kickback_counts(bits)[0]
 
 
 class _CountingBuilder(BooleanBuilder):
@@ -152,6 +157,36 @@ class _CountingBuilder(BooleanBuilder):
         self.counts[method.__name__] += 1
 
 
+@dataclass(frozen=True)
+class AngleTape:
+    cost: GateCost
+    cx: int
+    ccx: int
+    scratch: int
+
+
+@lru_cache(maxsize=512)
+def angle_tape(width, bits, unit_numerator=False, normalized=False):
+    """One forward Boolean computation. Keep outputs and all intermediates."""
+    if type(width) is not int or width < 1:
+        raise ValueError("positive probability width required")
+    b = _CountingBuilder(2 * width)
+    inputs = tuple(Wire(i) for i in range(2 * width))
+    a, d = (1,) if unit_numerator else inputs[:width], inputs[width:]
+    if normalized:
+        if __package__:
+            from .normalized_angles import normalized_word
+        else:
+            from normalized_angles import normalized_word
+        word = normalized_word(b, a, d, bits)
+    else:
+        word, _, _ = _compute(b, a, d, bits)
+    if len(set(word)) != bits+1 or not all(isinstance(x, Wire) for x in word):
+        raise ValueError("CORDIC output must consist of distinct wires")
+    return AngleTape(_finite(b.counts), b.counts["cx"], b.counts["ccx"],
+                     b.next_wire - 2*width)
+
+
 @lru_cache(maxsize=128)
 def rotation_cost(width, bits, *, unit_numerator=False, relative=False):
     """Exact count for distinct width-bit A,B and a separate quantum enable.
@@ -161,18 +196,11 @@ def rotation_cost(width, bits, *, unit_numerator=False, relative=False):
     The gradient is shared. One forward use and one inverse use each cost
     this much, including all CORDIC and adder cleanup.
     """
-    if not isinstance(width, int) or width < 1:
-        raise ValueError("positive probability width required")
-    b = _CountingBuilder(2 * width)
-    inputs = tuple(Wire(i) for i in range(2 * width))
-    numerator = (1,) if unit_numerator else inputs[:width]
-    word, _, _ = _compute(b, numerator, inputs[width:], bits)
-    if len(set(word)) != bits + 1 or not all(isinstance(x, Wire) for x in word):
-        raise ValueError("CORDIC output must consist of distinct wires")
-    arithmetic, rotation = _finite(b.counts), kickback_cost(bits)
+    tape = angle_tape(width, bits, unit_numerator)
+    arithmetic, rotation = tape.cost, kickback_cost(bits)
     # The angle's entire Boolean computation only controls the kickback.
     # In the relative-phase version use its actual physical adjoint.
-    pairs = b.counts["ccx"] if relative else 0
+    pairs = tape.ccx if relative else 0
     return GateCost(2 * (arithmetic.total - 6*pairs) + rotation.total,
                     2 * (arithmetic.t_count - 3*pairs) + rotation.t_count)
 
@@ -240,7 +268,7 @@ def _state_error_squared(word, j):
 
 
 @lru_cache(maxsize=128)
-def gradient_cost(bits, epsilon=DEFAULT_EPSILON):
+def gradient_counts(bits, epsilon=DEFAULT_EPSILON):
     """Count a single preparation and adjoint with joint error <= epsilon/16.
 
     Synthesis is allowed to fail. No count is returned for any word whose
@@ -263,7 +291,11 @@ def gradient_cost(bits, epsilon=DEFAULT_EPSILON):
         if _state_error_squared(word, j) > tol**2:
             raise ArithmeticError(f"gradient certification failed on bit {j}")
         counts.update(g.op for g in word + _GRADIENT_BASIS)
-    return _finite({op: 2 * count for op, count in counts.items()})
+    return _finite({op: 2 * count for op, count in counts.items()}), 2*counts["cx"]
+
+
+def gradient_cost(bits, epsilon=DEFAULT_EPSILON):
+    return gradient_counts(bits, epsilon)[0]
 
 
 @dataclass(frozen=True)
@@ -369,14 +401,22 @@ def direct_core(n, angle_bits, weight_bits, *, s=None, mass=None, one_line=True,
                       weights, tags, reflections, bookkeeping, 0)
 
 
+def direct_widths(n, epsilon=DEFAULT_EPSILON):
+    """Public angle and weight precisions for the complete channel."""
+    eta = full_qft_column_error(n, epsilon) / 2
+    if n == 1:
+        return 1, 1
+    schedule = column_precision_schedule(n, eta)
+    return schedule.angle_bits + 2, schedule.weight_bits
+
+
 def direct_cost(n, epsilon=DEFAULT_EPSILON, *, relative=False, normalize=False):
     """Upper bound for one-line input, row-word output and channel error epsilon."""
     epsilon = Fraction(epsilon)
-    eta = full_qft_column_error(n, epsilon) / 2
+    p, b = direct_widths(n, epsilon)
     if n == 1:
-        return direct_core(n, 1, 1)
-    schedule = column_precision_schedule(n, eta)
-    core = direct_core(n, schedule.angle_bits + 2, schedule.weight_bits,
+        return direct_core(n, p, b)
+    core = direct_core(n, p, b,
                        relative=relative, normalize=normalize)
     return replace(core, gradient=gradient_cost(core.angle_bits, epsilon).total)
 
