@@ -172,7 +172,9 @@ to the full QFT up to logarithms.
 * A [collective Clifford transfer](spin/square-spin.md) replaces
   the square basis change by two applications of one fixed spin
   swap. Its restriction to the square has modes of frequencies
-  $1,3,\ldots,2p-1$ at side $p$. A [sparse frame](spin/square-frame.md)
+  $1,3,\ldots,2p-1$ at side $p$. The [rectangular extension](spin/rectangle-spin.md)
+  adds a parity term of weight $p(q-p)$ with the same call count.
+  A [sparse frame](spin/square-frame.md)
   reduces the swap to shifted terminal exchanges. Fast exchanges
   at every length would also supply the controlled action. The
   staircase basis change and dense shifted exchanges remain open.

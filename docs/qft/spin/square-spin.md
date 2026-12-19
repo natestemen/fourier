@@ -6,6 +6,8 @@ changes. For square padding the first one can be replaced by a
 Clifford selector on a shifted diagram. The selector also gives
 a way to transfer the relevant factor of the hidden copy register
 into accessible qubits, independent of the copy basis in the second map.
+The [rectangular extension](rectangle-spin.md) handles a nonzero
+last content and the additional orientation sign.
 
 Let $p$ be even, $m=p^2$, $R=(p^p)$ and
 $\beta=(2p-1,2p-3,\ldots,1)$. Take $k=2p$, $N=k(k+1)/2$,
