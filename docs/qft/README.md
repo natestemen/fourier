@@ -33,7 +33,10 @@ compares selected rotation counts. The
 with two moment fields and a rank sampler. The
 [direct Clifford+$T$ counter](compiler/direct-clifford-cost.md)
 prices a separate direct-induction implementation with a shared phase
-gradient.
+gradient. The grid counter also charges
+[launch logic and reads](compiler/adjacent-launch-cost.md),
+[open cells and wedges](compiler/open-cell-cost.md) and
+[the extraction wiring](compiler/extraction-cost.md).
 
 Read the [arbitrary-precision exterior circuit](compiler/exterior-resources.md),
 [local coordinate and sign circuits](induction/local-circuits.md) and
