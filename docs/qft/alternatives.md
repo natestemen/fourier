@@ -18,6 +18,12 @@ the main proof and the local compiler.
    equality or subgroup reflections. They do not bound arbitrary
    circuits. The [Hecke transport](reductions/hecke-barrier.md) implements
    a relative transform in a small deformation window only.
+   A [binary phase criterion](spin/binary-clock.md) gives a direct
+   search target on Young registers. For $N\equiv 5\pmod 8$, stabilizer
+   symmetry, two product identities and a nontrivial action on the
+   trivial shape determine the phase up to a scalar choice of basis
+   per shape. Inverse-polynomial operator errors suffice. A fast
+   reflection satisfying the identities remains open.
 2. A [one-sided Kronecker coupling](reductions/one-sided.md) of
    [one fixed square with itself](reductions/square-mask.md) of area $O(n)$
    also suffices, even with arbitrary coherent copy encodings.
