@@ -60,6 +60,10 @@ The [uniform-rank walk](compiler/uniform-particle.md) samples one side
 with dyadic weights and corrects the overlap by comparison coins.
 The [common-interval walk](compiler/local-particle.md) uses fewer coin
 wires and has a literal launch emitter.
+For children with a prescribed right tableau the
+[projected inverse](compiler/packed-children.md) uses a hook ratio
+to set the amplification schedule. This gives a proposed
+$\widetilde O(v^{9/4})$ bound at child capacity $v$ under that promise.
 
 Read the [arbitrary-precision exterior circuit](compiler/exterior-resources.md),
 [local coordinate and sign circuits](induction/local-circuits.md) and
