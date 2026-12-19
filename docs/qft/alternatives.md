@@ -178,6 +178,11 @@ to the full QFT up to logarithms.
   reduces the swap to shifted terminal exchanges. Fast exchanges
   at every length would also supply the controlled action. The
   staircase basis change and dense shifted exchanges remain open.
+  The [odd degrees](spin/swap-degrees.md) persist on the full space
+  as explicit alternating cycle sums. However, the [second insertion](spin/swap-words.md)
+  puts only $2^{p-pq}$ of its probability on the sector of the first
+  transfer. At bounded aspect ratio, any direct implementation by
+  adjacent tableau exchanges alone needs quadratically many exchanges.
 * For unrestricted inputs,
   [two fixed mixed-spin couplings](spin/mixed-spin.md#7-two-fixed-spin-couplings-at-quasilinear-area-for-unrestricted-inputs)
   suffice at sizes $n\log n+O(n)$ and $\tfrac12 n\log n+O(n)$

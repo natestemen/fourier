@@ -283,6 +283,8 @@ circuit integration open to review.
   [square spin transfer](spin/square-spin.md), [sparse shifted frame](spin/square-frame.md),
   [rectangular spin transfer](spin/rectangle-spin.md),
   [terminal exchange](spin/terminal-exchange.md), [hook batching](spin/hook-batch.md).
+- **Fixed Clifford swap.** [Odd degrees and cycles](spin/swap-degrees.md),
+  [prefix displacement and insertion weight](spin/swap-words.md).
 - **Clifford products.** [Blade group](spin/blade-group.md),
   [weak readout](spin/blade-weak.md), [joint product](spin/blade-joint.md),
   [correction](spin/blade-correction.md), [binary phase criterion](spin/binary-clock.md).
