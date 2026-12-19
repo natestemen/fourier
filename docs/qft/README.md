@@ -29,6 +29,8 @@ the resulting variable schedules. This revision is outside the Lean
 verification. An optional [balanced exterior walk](compiler/balanced-boxes.md)
 reduces amplification rounds. The [finite-size sweep](routing/slab-free.md#7-finite-sizes)
 compares selected rotation counts. The
+[adjacent-box launch](compiler/adjacent-boxes.md) replaces balancing
+with two moment fields and a rank sampler. The
 [direct Clifford+$T$ counter](compiler/direct-clifford-cost.md)
 prices a separate direct-induction implementation with a shared phase
 gradient.
