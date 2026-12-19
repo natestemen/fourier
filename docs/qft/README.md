@@ -44,6 +44,11 @@ counter charges
 
 The [streaming frontier](compiler/stream-frontier.md) replaces all
 but one vertex by edge differences addressed by the seed shapes.
+For residue tables, [streaming the products](compiler/stream-masses.md)
+reuses the scratch of a single row. A separate
+[integer convolution](compiler/fast-log-masses.md) prices distant
+contents using an area bound. Its [compact implementation](compiler/compact-log-masses.md)
+retains just one extra bit per butterfly.
 
 Read the [arbitrary-precision exterior circuit](compiler/exterior-resources.md),
 [local coordinate and sign circuits](induction/local-circuits.md) and
