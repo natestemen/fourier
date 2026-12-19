@@ -28,7 +28,10 @@ the recursive calls by band size and gives reversible routing for
 the resulting variable schedules. This revision is outside the Lean
 verification. An optional [balanced exterior walk](compiler/balanced-boxes.md)
 reduces amplification rounds. The [finite-size sweep](routing/slab-free.md#7-finite-sizes)
-compares selected rotation counts. The elementary-gate crossover is open.
+compares selected rotation counts. The
+[direct Clifford+$T$ counter](compiler/direct-clifford-cost.md)
+prices a separate direct-induction implementation with a shared phase
+gradient.
 
 Read the [arbitrary-precision exterior circuit](compiler/exterior-resources.md),
 [local coordinate and sign circuits](induction/local-circuits.md) and
