@@ -49,6 +49,8 @@ reuses the scratch of a single row. A separate
 [integer convolution](compiler/fast-log-masses.md) prices distant
 contents using an area bound. Its [compact implementation](compiler/compact-log-masses.md)
 retains just one extra bit per butterfly.
+Both algorithms can use [base-four normalization](compiler/normalized-angles.md)
+to reduce the cost of probability rotations.
 
 Read the [arbitrary-precision exterior circuit](compiler/exterior-resources.md),
 [local coordinate and sign circuits](induction/local-circuits.md) and

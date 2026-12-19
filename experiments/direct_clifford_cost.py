@@ -313,7 +313,8 @@ def _sort_cost(records, s):
     return comparators * (140 * (4*s + 4) + 120)
 
 
-def direct_core(n, angle_bits, weight_bits, *, s=None, mass=None, one_line=True, relative=False):
+def direct_core(n, angle_bits, weight_bits, *, s=None, mass=None, one_line=True,
+                relative=False, normalize=False):
     """Price a fixed-width direct subroutine with an existing gradient.
 
     The caller supplies the precision and error budget. To amortize CORDIC
@@ -331,11 +332,18 @@ def direct_core(n, angle_bits, weight_bits, *, s=None, mass=None, one_line=True,
     if n == 1:
         return DirectCost(1, p, b, 0, 0, 0, 0, 0, 0, 0, 10*s, 0)
 
-    rotation = rotation_cost(2*s, p, unit_numerator=True, relative=relative).total
+    if normalize:
+        if __package__:
+            from .normalized_angles import best_rotation as price
+        else:
+            from normalized_angles import best_rotation as price
+    else:
+        price = rotation_cost
+    rotation = price(2*s, p, unit_numerator=True, relative=relative).total
     generator = rotation + 200*s*s + 5000*s
     # Both masses and their rotation words depend only on the external
     # shape. Keep the Boolean histories until amplification has finished.
-    angle = rotation_cost(mass, p, relative=relative).total - kickback_cost(p).total
+    angle = price(mass, p, relative=relative).total - kickback_cost(p).total
     update = 2 * (300*s + 100*(s+2)*(b+1+s))
     controlled = kickback_cost(p).total + 200*s
 
@@ -361,14 +369,15 @@ def direct_core(n, angle_bits, weight_bits, *, s=None, mass=None, one_line=True,
                       weights, tags, reflections, bookkeeping, 0)
 
 
-def direct_cost(n, epsilon=DEFAULT_EPSILON, *, relative=False):
+def direct_cost(n, epsilon=DEFAULT_EPSILON, *, relative=False, normalize=False):
     """Upper bound for one-line input, row-word output and channel error epsilon."""
     epsilon = Fraction(epsilon)
     eta = full_qft_column_error(n, epsilon) / 2
     if n == 1:
         return direct_core(n, 1, 1)
     schedule = column_precision_schedule(n, eta)
-    core = direct_core(n, schedule.angle_bits + 2, schedule.weight_bits, relative=relative)
+    core = direct_core(n, schedule.angle_bits + 2, schedule.weight_bits,
+                       relative=relative, normalize=normalize)
     return replace(core, gradient=gradient_cost(core.angle_bits, epsilon).total)
 
 
