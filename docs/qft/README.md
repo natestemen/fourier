@@ -42,6 +42,9 @@ counter charges
 [open cells and wedges](compiler/open-cell-cost.md) and
 [the extraction wiring](compiler/extraction-cost.md).
 
+The [streaming frontier](compiler/stream-frontier.md) replaces all
+but one vertex by edge differences addressed by the seed shapes.
+
 Read the [arbitrary-precision exterior circuit](compiler/exterior-resources.md),
 [local coordinate and sign circuits](induction/local-circuits.md) and
 [carrier and workspace analysis](routing/carrier-resources.md) to check the
