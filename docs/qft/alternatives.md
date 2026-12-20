@@ -16,8 +16,11 @@ the main proof and the local compiler.
    and their [block extension](growth/tilted-blocks.md#6-the-remaining-gap)
    rule out certain ways of synthesizing this phase by a few
    equality or subgroup reflections. They do not bound arbitrary
-   circuits. The [Hecke transport](reductions/hecke-barrier.md) implements
-   a relative transform in a small deformation window only.
+   circuits. The [Hecke logarithm](reductions/hecke-packets.md)
+   and [random partition circuit](reductions/mean-field.md) give
+   quasilinear relative transport for $|t|\le Cn^{-1-\delta}$
+   for each fixed $C,\delta>0$. Reaching a known starting
+   transform is still open.
    A [binary phase criterion](spin/binary-clock.md) gives a direct
    search target on Young registers. For $N\equiv 5\pmod 8$, stabilizer
    symmetry, two product identities and a nontrivial action on the

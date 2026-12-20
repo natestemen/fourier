@@ -1,5 +1,10 @@
 # Local transport and an interpolation obstruction for the Hecke QFT
 
+The [local logarithm construction](hecke-packets.md) extends
+the quasilinear relative circuit to $|t|\le Cn^{-1-\delta}$ for
+any fixed $C,\delta>0$. The parameter-query obstruction below
+still applies under its original bounded-sensitivity assumption.
+
 15 December 2026. Let $F(t)$ be the orthogonal type-A Hecke Fourier
 matrix with generator eigenvalues $e^t,-e^{-t}$. At $t=0$ it is the
 ordinary Young QFT on $S_n$. There are two different conclusions.

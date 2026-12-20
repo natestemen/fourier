@@ -331,7 +331,8 @@ circuit integration open to review.
   [frontier](matching/threshold-frontier.md), [walk](matching/threshold-walk.md),
   [marked matchings](matching/matching-marks.md).
 - **Deformation.** [Hecke interpolation](reductions/hecke-barrier.md),
-  [short dense evolution](reductions/mean-field.md).
+  [short dense evolution](reductions/mean-field.md),
+  [local logarithm and wider transport](reductions/hecke-packets.md).
 - **Limits and error models.** [Routing lower bounds](reductions/routing-lower.md),
   [robust routing](reductions/robust-routing.md),
   [averaged error](reductions/average-upgrade.md).
