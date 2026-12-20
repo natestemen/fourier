@@ -198,7 +198,11 @@ remains open.
 A [three-letter test](reductions/hecke-sign.md)
 shows that continuing by the same interaction bounds on either or
 both ends requires a budget growing as $nT$ through parameter $T$
-at fixed arity. On [fat hooks](reductions/hecke-hooks.md) of
+at fixed arity. A [finite motion test](reductions/hecke-motion.md#5-all-the-way-to-the-crystal-endpoint)
+also rules out any permutation-preserving evolution with the same
+polylogarithmic arity and integrated budget at the endpoint, even
+after [changing the prefix basis](reductions/hecke-digits.md).
+These are limits of the simulation model. On [fat hooks](reductions/hecke-hooks.md) of
 polylogarithmic Durfee size, an absolute quasilinear circuit
 works over the entire real parameter range.
 
@@ -367,6 +371,7 @@ circuit integration open to review.
   [last-letter ranks](reductions/hecke-rank.md),
   [terminal dependence](reductions/hecke-tail.md),
   [two-sided sign test](reductions/hecke-sign.md),
+  [arbitrary bases within each shape](reductions/hecke-shapes.md),
   [finite motion bound](reductions/hecke-motion.md).
 - **Limits and error models.** [Routing lower bounds](reductions/routing-lower.md),
   [robust routing](reductions/robust-routing.md),

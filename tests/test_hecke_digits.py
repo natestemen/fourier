@@ -139,3 +139,33 @@ def test_moving_site(t):
         err = np.linalg.norm(young-s, 2)
         factor = 1+1/np.cosh(t)+abs(tanh(t))
         assert factor*off_size(op, words[:, i]) >= sqrt(mass)*(abs(tanh(t))-err)-1e-13
+        assert off_size(op, words[:, i+1]) >= sqrt(mass)*(1-1/np.cosh(t))/32-1e-13
+
+
+@pytest.mark.parametrize("t", [-8., -.35, 0., .2, 1., 3., 12.])
+def test_all_parameter_motion_witness(t):
+    """Use centered Young blocks so large Hecke words need never be multiplied."""
+    n = 5
+    size = factorial(n)
+    w = np.array(list(permutations(range(n))))
+    f = hb.fourier(n, 0.)
+    s = hb.regular(n, 3, 0.)[0]
+    # Evaluate b via the centered formula, avoiding cancellation at large |t|.
+    block = np.zeros((size, size))
+    labels = [(a, p, q) for a in hb.shapes(n) for p in hb.tableaux(a)
+              for q in hb.tableaux(a)]
+    for i, (a, p, q) in enumerate(labels):
+        content = hb.tableau_contents(q)
+        d = content[4]-content[3]
+        block[i, i] = tanh(t)/tanh(d*t) if t else 1/d
+        if abs(d) > 1:
+            k = labels.index((a, p, hb.swap(q, 3, 4)))
+            block[k, i] = sqrt(1-block[i, i]**2)
+    b = f.T @ block @ f
+    e = np.eye(size)-sum(weight_projector(n, 3, 0., sign) for sign in (1, -1))
+    for proj in [np.eye(size), e]:
+        c = 1/np.cosh(t)
+        bound = (c+(1-c)/16)*sqrt(np.trace(proj)/size)
+        assert off_size(b @ proj, w[:, 4]) >= bound-1e-13
+        np.testing.assert_allclose(off_size(s @ proj, w[:, 4]),
+                                   sqrt(np.trace(proj)/size), atol=1e-13)
