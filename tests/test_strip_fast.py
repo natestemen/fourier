@@ -5,15 +5,18 @@ nonconstant height choices. They do not test a tail probability bound.
 """
 from collections import Counter, defaultdict
 from fractions import Fraction as F
-from itertools import combinations, groupby
+from functools import lru_cache
+from itertools import combinations, groupby, permutations
 from math import ceil, log, pi, prod, sqrt
 from pathlib import Path
 from random import Random
 import sys
 
+import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
+from pieri_stream import skew_weight  # noqa: E402
 from skew_batch import exact_weight, intervals  # noqa: E402
 
 
@@ -329,3 +332,81 @@ def test_time_recursion_and_positive_conditional_tapes(d):
         assert 2*overlap*good+good == pytest.approx(1.)
         assert 2*overlap*bad-bad == pytest.approx(0.)
         live.remove(x)
+
+
+@lru_cache(maxsize=256)
+def _clean_step(start, live, bits, attempts, wrong_sign):
+    """Contract the conditional adjoint against the actual uniform tapes.
+
+    Use the small-strip branch of (6), with all proposal widths capped
+    at the epoch size. Keep the flag and every comparison-fraction basis
+    state explicitly in a slot. Different attempt slots are tensor factors
+    at a fixed first-success index, so no dense tape product is needed.
+    """
+    k = len(start)
+    names = intervals(start)
+    width = power_ceiling(2*(k+len(names)*k))
+    p = len(live)/width
+    size = width*(1 << bits)
+    outcome = np.full((width, 1 << bits), -1, dtype=int)
+    for i, (lo, hi) in enumerate(names):
+        x = next((v for v in live if lo <= v <= hi), None)
+        if x is not None:
+            threshold = round((1 << bits)*exact_weight(live, x)/k)
+            outcome[i*k:(i+1)*k, :threshold] = live.index(x)
+    outcome = outcome.ravel()
+    reject = outcome == -1
+    uniform = np.full(size, 1/sqrt(size))
+
+    # U|0> on the tape and flag, followed by the two reflections.
+    a = reject/(2*sqrt(1-p))
+    state = np.stack((np.sqrt(1-a*a), a))*uniform
+    flip = state.copy()
+    flip[1] *= -1
+    amplified = 2*np.sum(state*flip)*state-flip
+    if wrong_sign:
+        amplified *= -1
+    assert np.sum(amplified**2) == pytest.approx(1.)
+    # Projection onto clean flags after the X and rejection at this
+    # slot. Only equal first-success indices survive index erasure.
+    r = np.sum(uniform[reject]*amplified[1, reject])
+    out = {}
+    for i, x in enumerate(live):
+        allowed = outcome == i
+        if not np.any(allowed):
+            continue
+        success = np.sum(uniform[allowed])/sqrt(np.count_nonzero(allowed))
+        # Failure slots precede j. All later uniform factors contract to one.
+        out[x] = success*sum(sqrt(p*(1-p)**j)*r**j for j in range(attempts))
+    return out
+
+
+def _strip_error(d, sign, bits, attempts, wrong_sign=False):
+    # The joint unit vector includes all flags, indices and timeouts.
+    # Only its clean projection contributes to the overlap with the target.
+    overlap = 0.
+    for order in permutations(d):
+        physical = tuple(sign*x for x in order)
+        target = skew_weight(physical, sign)
+        if not target:
+            continue
+        amplitude = sign**sum(x > y for i, y in enumerate(physical) for x in physical[:i])
+        start = live = d
+        for x in order:
+            if len(live) == len(start)//2:
+                start = live
+            amplitude *= _clean_step(start, live, bits, attempts, wrong_sign).get(x, 0.)
+            live = tuple(a for a in live if a != x)
+        overlap += target*amplitude
+    assert overlap <= 1+1e-12
+    return sqrt(max(0., 2-2*overlap))
+
+
+@pytest.mark.parametrize("sign", (1, -1))
+@pytest.mark.parametrize("d", [(-3, 0), (0, 1, 4), (-5, -1, 0, 2), (0, 1, 4, 7, 8)])
+def test_finite_tape_adjoint_and_signed_word_amplitudes(d, sign):
+    coarse = _strip_error(d, sign, 4, 512)
+    fine = _strip_error(d, sign, 10, 512)
+    assert fine < .005 and fine < coarse
+    assert _strip_error(d, sign, 10, 2) > .5
+    assert _strip_error(d, sign, 10, 512, wrong_sign=True) > 1.

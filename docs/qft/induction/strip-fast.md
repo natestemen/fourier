@@ -381,7 +381,30 @@ already used directional contents. Summing over the geometric
 caps and taking a clean isometry hybrid proves the proposed
 quasilinear cost, including the adjoint on the ideal image.
 
+## 5. Finite comparison and cleanup checks
+
 The [reference checks](../../../tests/test_strip_fast.py) exercise
-the discrete martingale and its variance bounds, the height packing, scheduled
-code intervals, time recursion and conditional tape law. They do
-not compile a full fault-tolerant circuit.
+the discrete martingale and its variance bounds, the height packing,
+scheduled code intervals, time recursion and conditional tape law.
+For four small strips, both physical signs and 512 attempts per step,
+they also contract the conditional adjoint with the forward uniform
+tape. One attempt keeps every code, fraction and flag amplitude
+through the two reflections. At fixed word and first-success index
+the slots factor. Sum the products of their overlaps, then sum against
+the signed target amplitudes over all legal words. For overlap $a$
+with the clean target the joint vector error is $\sqrt{2-2a}$,
+including all orthogonal garbage and timeout components.
+
+| Directional contents | 4 fraction bits | 10 fraction bits |
+| --- | ---: | ---: |
+| $-3,0$ | 0.02228 | 0.000345 |
+| $0,1,4$ | 0.04334 | 0.000699 |
+| $-5,-1,0,2$ | 0.04901 | 0.000671 |
+| $0,1,4,7,8$ | 0.06484 | 0.001019 |
+
+Reversing the sign of the controlled reflection product gives
+error above 1.4 in all eight cases. These small instances use the
+capped branch of (6), exact rational thresholds before rounding
+and numerical rotations. The nonconstant envelopes are tested
+separately. This checks amplitudes and cleanup, with fault-tolerant
+synthesis and large-instance resource estimates still open.
