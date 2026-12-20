@@ -1,5 +1,9 @@
 # The exact loss at a two-color raising step
 
+The [collective row walk](row-walk.md) instead uses every odd
+raise and its adjoint, with the ordinary rotations of all the
+source colors. It gives a sharp success law for that algebra.
+
 The [normalized raising product](triangular-gauge.md#5-the-exact-normalization-of-every-partial-product)
 is an isometry after every step on the specified input. Here is
 a limit on turning those steps into separate gates. At pair $a<b$
