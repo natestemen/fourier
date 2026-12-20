@@ -364,8 +364,14 @@ $$
 Its square has a simple pole at $t=\pi\mathrm i/n$ since only
 the factor with $h=n$ vanishes there. This proves the upper
 bound. Thus the achieved window has the right scale for a
-Taylor expansion of this generator about zero. The argument
-leaves other real-axis continuation schemes open.
+Taylor expansion of this generator about zero. For continuation
+along the real axis, the [three-letter test](hecke-sign.md)
+also limits pointwise fits in the same mean-field normalization,
+including simultaneous input and output generators. Without
+normalization, the [prefix](hecke-arity.md) and
+[last-letter](hecke-rank.md) tests still constrain operators
+on relative ranks. On the input side, [short intervals](hecke-tail.md)
+miss part of the terminal generator even at fixed positive $t$.
 
 The [tests](../../../tests/test_hecke_uniform.py) check the
 reindexing of the marked commutator, the finite coefficient

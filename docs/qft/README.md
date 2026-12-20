@@ -188,7 +188,10 @@ of parameter from zero to $|t|\le c/n$, for an absolute small $c$.
 It uses a [time-dependent simulation](reductions/shared-partition.md)
 with polylogarithmic interaction size. To get the ordinary transform
 from this result one still needs an absolute transform somewhere
-in reach of the circuit.
+in reach of the circuit. A [three-letter test](reductions/hecke-sign.md)
+shows that continuing by the same interaction bounds on either or
+both ends requires a budget growing as $nT$ through parameter $T$
+at fixed arity.
 
 ## Which inputs get a faster transform?
 
@@ -346,6 +349,10 @@ circuit integration open to review.
   [coherent repair](reductions/sparse-repair.md),
   [local logarithm](reductions/hecke-packets.md),
   [uniform transport and Taylor radius](reductions/hecke-uniform.md).
+- **Continuation tests.** [Prefix fluctuations](reductions/hecke-arity.md),
+  [last-letter ranks](reductions/hecke-rank.md),
+  [terminal dependence](reductions/hecke-tail.md),
+  [two-sided sign test](reductions/hecke-sign.md).
 - **Limits and error models.** [Routing lower bounds](reductions/routing-lower.md),
   [robust routing](reductions/robust-routing.md),
   [averaged error](reductions/average-upgrade.md).
