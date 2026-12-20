@@ -8,7 +8,8 @@ with the spectator $W$, the fixed swap of the
 has a direct $\widetilde O(m)$ implementation. This is the first
 use of that swap, including arbitrary input copies. The later spin
 insertion can act outside this isotype. Its implementation does
-not follow from the result here.
+not follow from the result here. The [full two-row circuit](two-row-full-swap.md)
+handles insertion using a separate streaming change of basis.
 
 ## 1. The circuit
 

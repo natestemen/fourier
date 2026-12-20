@@ -18,7 +18,9 @@ $\widetilde O_p(m)$ gates. Thus a fast $B_R$ would suffice at
 fixed height even with a completely unknown gauge.
 
 The reduction applies on the full physical space, including the
-second spin insertion. It assumes a fast $B_R$ and its adjoint.
+second spin insertion. The [two-row carry](two-row-converter.md)
+supplies $B_R$ and its adjoint at height two. At greater heights
+these are circuit hypotheses.
 The cost of §5 grows rapidly with height. For balanced squares
 the [traced suffix construction](corner-blades.md) has a polynomial
 bound with fewer than a linear number of basis changes in $p$.
@@ -205,9 +207,9 @@ These two controlled axes need only a constant number of calls
 to $B_R$ and its inverse and $\widetilde O(m)$ further gates.
 Together with §§1–2 this implements the **entire** physical $U$
 on two-row rectangles, including arbitrary inputs outside the
-rectangular isotype, conditional only on the indicated basis
-change. The [isotype-only first use](two-row-swap.md) has no such
-basis-change requirement.
+rectangular isotype. The [integrated implementation](two-row-full-swap.md)
+uses the streaming basis change. The [isotype-only first use](two-row-swap.md)
+also has a shorter formula.
 
 ## 5. Implementing the canonical axes at fixed height
 

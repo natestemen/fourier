@@ -145,6 +145,14 @@ implementation of this experiment is still missing.
 
 ## Spin factorization and terminal exchanges
 
+**At height two the full fixed swap has a quasilinear circuit.**
+A [one-bit carry](spin/two-row-converter.md) implements the mixed
+change of basis on arbitrary ordinary two-row shapes. On $(q,q)$
+the uniform mode and the copy parity then give the
+[whole Clifford swap](spin/two-row-full-swap.md), including the
+insertion of an arbitrary spin. This part needs no shifted exchange
+oracle. The extension to growing height is open.
+
 The [balanced-sector reduction](spin/spin-window.md) combines the
 two needed operations. If one-sided exterior coupling and controlled
 permutation action on diagrams of side at most $D$ cost
@@ -168,7 +176,8 @@ to the full QFT up to logarithms.
   coupling. The ordinary rectangle and shifted staircase each
   involve only one shape on either side. They bypass the separate
   spin swap. Matching subgroups and short consecutive blocks have
-  quasilinear constructions. The full basis changes remain open.
+  quasilinear constructions. Both basis changes remain open at
+  general growing height.
 * A [collective Clifford transfer](spin/square-spin.md) replaces
   the square basis change by two applications of one fixed spin
   swap. Its restriction to the square has modes of frequencies

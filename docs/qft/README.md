@@ -286,6 +286,8 @@ circuit integration open to review.
 - **Fixed Clifford swap.** [Odd degrees and cycles](spin/swap-degrees.md),
   [prefix displacement and insertion weight](spin/swap-words.md),
   [two-row copy transfer](spin/two-row-swap.md),
+  [two-row carry](spin/two-row-converter.md),
+  [full two-row swap](spin/two-row-full-swap.md),
   [terminal corner circuit](spin/corner-swap.md),
   [full swap and copy gauge](spin/swap-gauge.md),
   [traced corner products](spin/corner-blades.md).

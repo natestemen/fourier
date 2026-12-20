@@ -21,6 +21,11 @@ $\epsilon$ in the analytic argument. Its packed routing and revised
 cost recurrence have not been verified in Lean. The [QFT guide](docs/qft/README.md) maps the proof,
 the compiler, the checks and the open problems.
 
+On the spin approach, a [two-row mixed transform](docs/qft/spin/two-row-converter.md)
+and a [full Clifford swap at height two](docs/qft/spin/two-row-full-swap.md)
+have quasilinear gate constructions. The [unrestricted reductions](docs/qft/alternatives.md#spin-factorization-and-terminal-exchanges)
+still require fast operations at growing height.
+
 The [Lean verification](lean/README.md) proves that a sweep of individual
 box crossings computes the full two-index Young QFT for every size.
 The [grouped grid](lean/Fourier/GridFourier.lean) also computes it with

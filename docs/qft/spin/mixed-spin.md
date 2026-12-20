@@ -12,7 +12,10 @@ rotated. No arbitrary mixed Kronecker multiplicity is prescribed.
 The new statements here are the circuit reduction, a simultaneous
 matching layer and restrictions on sparsity of the converters. The
 two homogeneous character identities are existing theorems. A fast
-implementation of the complete converters remains open.
+implementation of the complete converters at growing height remains open.
+The [two-row carry](two-row-converter.md) now implements the full
+first arrow at height two, giving the [whole fixed Clifford swap](two-row-full-swap.md)
+on this family.
 For unrestricted inputs, [§7](#7-two-fixed-spin-couplings-at-quasilinear-area-for-unrestricted-inputs)
 trades homogeneity for two fixed diagrams of quasilinear area.
 
