@@ -370,7 +370,8 @@ circuit integration open to review.
   [reversible RSK in three halves](reductions/hecke-rsk.md),
   [full QFT from the endpoint](reductions/hecke-carrier.md),
   [constant-error rectangle calls](reductions/hecke-accuracy.md),
-  [direct polar and QR factorizations](reductions/endpoint-fusion.md).
+  [direct polar and QR factorizations](reductions/endpoint-fusion.md),
+  [transpose and signed shuffles](reductions/endpoint-word.md).
 - **Continuation tests.** [Prefix fluctuations](reductions/hecke-arity.md),
   [last-letter ranks](reductions/hecke-rank.md),
   [terminal dependence](reductions/hecke-tail.md),
