@@ -175,6 +175,13 @@ random registers. With harmonic length capacities this reduces all
 conversions in an ordinary grid or panel frame to $\widetilde O(b)$.
 The interior mixed cells still pay for the corner list at each crossing.
 
+[Routing by a conserved count](routing/defect-routing.md) skips entire
+regions of a signed grid while preserving superpositions of hit locations.
+For an open grid the count is the remaining hits plus the overlap of
+the two chains in each row, counted with multiplicity. A bounded count
+gives $K^{2+o(1)}$ gates at inverse-polynomial error, even for $K$
+long strips on each side. The initial full grid has count $n$.
+
 For a rectangle of even area $m$ and height $p$ no larger than
 its width, the [compact mixed-spin carry](spin/shifted-readout.md)
 gives a gate bound of $m\,\operatorname{poly}(p,\log((m+2)/\epsilon))$.
