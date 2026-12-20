@@ -1,5 +1,8 @@
 # Locality of the Hecke logarithm and a wider transport interval
 
+The [uniform calculation](hecke-uniform.md) uses these pattern
+identities with a time-dependent generator to reach $|t|\le c/n$.
+
 Let $F_n(t)$ be the [orthogonal Hecke Fourier matrix](hecke-barrier.md#1-basis-trace-and-conventions)
 with real parameter $t$, and let
 $$

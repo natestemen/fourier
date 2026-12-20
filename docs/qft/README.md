@@ -182,6 +182,14 @@ unchanged. The [prime cyclic clock](spin/one-sided-clock.md)
 is an independent unrestricted reduction to one fixed involution
 in Young coordinates. A fast implementation remains open.
 
+The [Hecke construction](reductions/hecke-uniform.md) acts on
+**all permutations** in quasilinear gates for a relative change
+of parameter from zero to $|t|\le c/n$, for an absolute small $c$.
+It uses a [time-dependent simulation](reductions/shared-partition.md)
+with polylogarithmic interaction size. To get the ordinary transform
+from this result one still needs an absolute transform somewhere
+in reach of the circuit.
+
 ## Which inputs get a faster transform?
 
 | Promise | Proposed gate count | What is controlled |
@@ -336,7 +344,8 @@ circuit integration open to review.
   [short dense evolution](reductions/mean-field.md),
   [shared partitions](reductions/shared-partition.md),
   [coherent repair](reductions/sparse-repair.md),
-  [local logarithm and wider transport](reductions/hecke-packets.md).
+  [local logarithm](reductions/hecke-packets.md),
+  [uniform transport and Taylor radius](reductions/hecke-uniform.md).
 - **Limits and error models.** [Routing lower bounds](reductions/routing-lower.md),
   [robust routing](reductions/robust-routing.md),
   [averaged error](reductions/average-upgrade.md).

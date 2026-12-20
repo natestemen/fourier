@@ -2,7 +2,8 @@
 
 The [local logarithm construction](hecke-packets.md) extends
 the quasilinear relative circuit to $|t|\le Cn^{-1-\delta}$ for
-any fixed $C,\delta>0$. The parameter-query obstruction below
+any fixed $C,\delta>0$. The [uniform generator](hecke-uniform.md)
+extends it further to $|t|\le c/n$. The parameter-query obstruction below
 still applies under its original bounded-sensitivity assumption.
 
 15 December 2026. Let $F(t)$ be the orthogonal type-A Hecke Fourier
