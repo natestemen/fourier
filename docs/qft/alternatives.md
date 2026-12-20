@@ -151,13 +151,22 @@ implementation of this experiment is still missing.
 
 ## Spin factorization and terminal exchanges
 
-**At height two the full fixed swap has a quasilinear circuit.**
-A [one-bit carry](spin/two-row-converter.md) implements the mixed
+**The full fixed swap is quasilinear through slowly growing height.**
+The [higher-row carry](spin/higher-carry.md) gives the rectangular
+converter at [uniform gate cost](spin/carry-cost.md)
+$m\,2^{O(p^2)}\operatorname{polylog}((m+2)/\epsilon)$.
+Its [triangular copy frame](spin/triangular-gauge.md) gives the
+entire physical swap in two converter calls and $\widetilde O(m)$
+other gates for even height $p$. This is quasilinear for
+$p=O(\sqrt{\log\log(m+4)})$. The ordered raising product has
+exactly known normalization at every step. Its direct block
+implementation has exponentially small joint success amplitude.
+At height two a [one-bit carry](spin/two-row-converter.md) implements the mixed
 change of basis on arbitrary ordinary two-row shapes. On $(q,q)$
 the uniform mode and the copy parity then give the
 [whole Clifford swap](spin/two-row-full-swap.md), including the
 insertion of an arbitrary spin. This part needs no shifted exchange
-oracle. The extension to growing height is open.
+oracle. The extension to balanced rectangles is open.
 
 The [balanced-sector reduction](spin/spin-window.md) combines the
 two needed operations. If one-sided exterior coupling and controlled

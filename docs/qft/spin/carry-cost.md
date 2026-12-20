@@ -8,6 +8,8 @@ $$
 for $R=(q^p)$, $q\ge p$, $m=pq$ even. The power of the logarithm
 is absolute. The workspace beyond the path and spin is at most
 $2^{O(p^2)}\operatorname{polylog}((m+2)/\epsilon)$ for the stream.
+For even $p$ the [full physical swap](triangular-gauge.md) has the
+same gate bound and needs an additional $\widetilde O(m)$ qubits.
 
 Consequently **growing** height $p=O(\sqrt{\log\log(m+4)})$
 is allowed at quasilinear cost. This is a thin family. At the

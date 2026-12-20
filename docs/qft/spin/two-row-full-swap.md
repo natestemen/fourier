@@ -123,6 +123,7 @@ finite check of a gate construction, not a machine-checked proof.
 The height-two converter branches to at most two shifted shapes
 at every prefix. Growing rectangular height changes the intermediate
 multiplicities and the number of modes whose orientation must be
-fixed. No running time uniform in growing height follows. In
-particular a two-row spin swap does not supply the
+fixed. The [higher-row carry](higher-carry.md) and
+[triangular gauge](triangular-gauge.md) give a separate extension
+to slowly growing height. A two-row spin swap does not supply the
 [unrestricted mixed couplings](mixed-spin.md#7-two-fixed-spin-couplings-at-quasilinear-area-for-unrestricted-inputs).

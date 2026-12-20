@@ -19,11 +19,12 @@ fixed height even with a completely unknown gauge.
 
 The reduction applies on the full physical space, including the
 second spin insertion. The [two-row carry](two-row-converter.md)
-supplies $B_R$ and its adjoint at height two. At greater heights
-these are circuit hypotheses.
-The cost of §5 grows rapidly with height. For balanced squares
-the [traced suffix construction](corner-blades.md) has a polynomial
-bound with fewer than a linear number of basis changes in $p$.
+supplies $B_R$ and its adjoint at height two. The
+[higher-row carry](higher-carry.md) does so with a specific
+[triangular gauge](triangular-gauge.md) in which two calls suffice
+for the swap. The cost of §5 grows rapidly with height. For an
+arbitrary gauge on a square, the [improved frame schedule](fast-alignment.md)
+uses $\widetilde O(p^{2/3})$ calls.
 
 ## 1. Which axes must be matched?
 

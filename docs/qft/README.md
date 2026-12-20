@@ -164,6 +164,19 @@ total active length in the chosen encoding. At $D=O(K^{3/2})$ this is
 $\widetilde O(K^{59/24})$. A half-filled grid can still have
 $D=\Theta(K^2)$ in either encoding, leaving a cubic cost.
 
+## Progress toward quasilinear cost
+
+For a rectangle of area $m$ and even height $p$ no larger than
+its width, the [mixed-spin carry](spin/higher-carry.md) and the
+[full physical Clifford swap](spin/triangular-gauge.md) have
+[gate bound](spin/carry-cost.md)
+$m\,2^{O(p^2)}\operatorname{polylog}((m+2)/\epsilon)$.
+The swap uses only one forward and one inverse conversion.
+The carry still costs exponentially much by this estimate on
+balanced rectangles. The [prime cyclic clock](spin/one-sided-clock.md)
+is an independent unrestricted reduction to one fixed involution
+in Young coordinates. A fast implementation remains open.
+
 ## Which inputs get a faster transform?
 
 | Promise | Proposed gate count | What is controlled |
@@ -289,6 +302,7 @@ circuit integration open to review.
   [two-row carry](spin/two-row-converter.md),
   [higher-row carry](spin/higher-carry.md),
   [uniform height bound](spin/carry-cost.md),
+  [triangular copy axes and ordered raising product](spin/triangular-gauge.md),
   [full two-row swap](spin/two-row-full-swap.md),
   [terminal corner circuit](spin/corner-swap.md),
   [full swap and copy gauge](spin/swap-gauge.md),

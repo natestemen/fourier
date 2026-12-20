@@ -12,6 +12,8 @@ to operator error $\epsilon$. At even $p$ this supplies the missing
 basis change for the [fixed-height physical swap](swap-gauge.md).
 The [uniform compilation](carry-cost.md) refines the gate cost to
 $m\,2^{O(p^2)}\operatorname{polylog}((m+2)/\epsilon)$.
+The [triangular gauge argument](triangular-gauge.md) uses the
+specific phases below to decode the physical axes without calibration.
 
 The algorithm converts arbitrary intermediate ordinary shapes. Beyond
 the shifted path and the full spin, it uses at most $\binom p2$ carry
