@@ -172,6 +172,10 @@ alone loses exponential probability over a row. The
 to $1/3$ at the first row's last step on squares, and
 [omitting even one earlier color](spin/row-incidence.md)
 prevents exact transfer within that fixed active-color algebra.
+For the implemented graph walk, the [physical input spectrum](spin/row-gap.md)
+forces $\Omega(h)$ walk queries at step $h$ for clean error
+$o(h^{-1/4})$ in the specified filtering model. Improving the
+row price by a power calls for a different implementation.
 
 At height two a [one-bit carry](spin/two-row-converter.md) implements the mixed
 change of basis on arbitrary ordinary two-row shapes. On $(q,q)$

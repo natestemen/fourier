@@ -39,6 +39,10 @@ uses this circuit a constant number of times and gives a separate
 polynomial-height bound for the tableau conversion.
 At $p=\Theta(\sqrt m)$ even
 the displayed product bound itself is superlinear.
+The [spectral measure of the actual input](row-gap.md) shows that
+at high precision the filter needs order $h$ walk queries up to
+logarithms at step $h$. Cutting the cost further may require
+changing the block or the operations between queries.
 
 ## 1. The domain of a single step
 

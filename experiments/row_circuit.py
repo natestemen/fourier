@@ -6,7 +6,7 @@ positive square root of its Gram. This keeps the tests independent
 of how the penultimate weight space is stored.
 """
 from itertools import product
-from math import sqrt
+from math import prod, sqrt
 
 import numpy as np
 
@@ -94,6 +94,21 @@ def graph(column, h):
     odd = np.vstack([np.zeros((h, h)), np.eye(h)])
     joint = np.kron(odd.T.reshape(-1, 1), np.eye(n))/sqrt(h)
     return np.hstack([np.kron(np.eye(h), column), -joint])
+
+
+def source_resolvent(h, w, t):
+    """Closed form for the odd address compression of (LL* - tI)^(-1)."""
+    b = w+h
+    s = b-1
+    u = b-(s+h)*t/2
+    delta = (h-s)*t/2
+    lam = u*u-b-delta*delta-2*delta*(s-2*h)
+    parts = range(b-2, b-2*h-1, -2)
+    f = (prod(1+2*x/(lam-x*(x+1)) for x in parts)-1)/2
+    g = (1+s*f/h)/lam
+    n = s*((u-delta)*g-f/h)
+    d = 1-2*delta*h*g
+    return n/(n+d)
 
 
 def zero_test_overlap(x, length):

@@ -312,6 +312,7 @@ circuit integration open to review.
   [collective exterior row walk](spin/row-walk.md),
   [clean joint rows by graph reflection](spin/row-inverse.md),
   [exact loss from omitting colors](spin/row-incidence.md),
+  [gap and precision tradeoff on the row input](spin/row-gap.md),
   [polynomial-height carry and terminal cleanup](spin/shifted-readout.md),
   [full two-row swap](spin/two-row-full-swap.md),
   [terminal corner circuit](spin/corner-swap.md),
