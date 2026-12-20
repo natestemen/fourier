@@ -293,3 +293,43 @@ def test_two_corner_padding():
                     for t in tableaux(shape):
                         output = pad(shape, outer, t)
                         assert output[:n] == t and shape_of_word(output) == outer
+
+
+def cut_profile(part, d, t, refill=False):
+    """Least column budget after giving a child u positive names."""
+    h = d+1
+    lower = [h]*h
+
+    def price(lengths):
+        if refill:
+            return max(len(lengths), (sum(lengths)+t-1)//t)
+        return sum((x+t-1)//t for x in lengths)
+
+    for r in range(min(len(part), d)+1):
+        u = price(part[:r])
+        if u > d:
+            break
+        lower[u] = min(lower[u], price(transpose(part[r:])))
+    return tuple(np.minimum.accumulate(lower))
+
+
+@pytest.mark.parametrize('d', range(1, 9))
+def test_joint_cut_area(d):
+    for s in range(1, min((d+1)**2, 29)):
+        for part in partitions(s):
+            assert sum(cut_profile(part, d, 2*d+1)) <= s
+
+
+@pytest.mark.parametrize('d', range(3, 25))
+def test_uniform_cap_tight_for_separate_row_refinement(d):
+    h = d+1
+    m = h*h-1
+    boxes = m//2-(2*h-1)
+    tau = tuple(min(h, max(0, boxes-i*h)) for i in range(h-2))
+    left = (2*h-1,)+tuple(x for x in tau if x)
+    right = tuple(h-x for x in reversed(tau) if x < h)
+    assert sum(left) == m//2 and sum(right) == m-m//2
+    for t in (2*d, 2*d+1):
+        x = cut_profile(left, d, t)
+        y = cut_profile(right, d, t)
+        assert (min(a+b for a, b in zip(x, reversed(y))) <= d) == (t == 2*d+1)

@@ -7,6 +7,11 @@ Use a single representation on words of length $N=6k^2$ with
 * $3k$ positive and $3k$ negative letters,
 * exactly $k$ occurrences of **each** letter.
 
+This simple schedule explains the circuit. [Joint choice of
+cuts](#7-the-smallest-alphabet-by-choosing-both-cuts-together)
+reduces the alphabet to the minimum $\lfloor\sqrt m\rfloor$
+names of each sign with $2\lfloor\sqrt m\rfloor+1$ copies each.
+
 Adjacent position transpositions exchange the two letters, paying a
 minus sign just when they are equal and negative. Write $D$ for this
 action. The only primitive needed is an isometry $U_k$ with
@@ -376,3 +381,106 @@ padding, and a complete $S_4$ decoder using one ordinary subset
 and one exterior mask. The latter uses four distinct signed
 names. Its running tableau has at most two rows until the last
 coupling, when the four-row alternating representation appears.
+
+## 7. The smallest alphabet by choosing both cuts together
+
+We can replace $3k$ by exactly $d=\lfloor\sqrt m\rfloor$ names
+of each sign, with $t=2d+1$ occurrences per name. The oracle now
+has length $2d(2d+1)$. In §6 take $p=d$, using a constant bit
+for $d=1$. In particular the height required on the first factor
+in the two coupling families is at most $d$.
+
+### An area bound for the two cuts
+
+Write $h=d+1$. For each child $\lambda$ and each budget
+$0\le u\le d$ take as many initial rows as possible subject to
+$$
+              P(r)=\sum_{i\le r}\lceil\lambda_i/t\rceil\le u .
+$$
+Name those rows with positive letters and the columns below
+them with negative letters, refining as in §2. The remaining
+cost in negative names, capped at the failure value $h$, is
+$$
+        f_\lambda(u)=\min\left(h,
+              \sum_j\left\lceil(\lambda'_j-r)_+/t\right\rceil\right).
+$$
+Empty upper or lower parts are allowed, using just the seed
+on the other piece. We claim
+$$
+                   \sum_{u=0}^{h-1} f_\lambda(u)\le|\lambda|.     \tag{3}
+$$
+
+Charge first for the next row $i=r+1$ whenever it exists.
+It has $i\le h$. A row of length $L>t$ can be next at most
+$\lceil L/t\rceil$ times. Charge $h$ for each such occurrence,
+which fits in that row because $L\ge t(q-1)+1\ge hq$ for
+$q=\lceil L/t\rceil\ge2$. A row of length at most $t$ can
+be next only once. Charge it the first name in every remaining
+column, exactly its length before capping.
+
+The extra names on these short-row steps come only from columns
+of height $l>t$. Each such column incurs at most
+$h\lfloor(l-1)/t\rfloor\le l-h$ extra names over all budgets,
+by the same inequality for $q=\lceil l/t\rceil$. Pay these
+from the cells below row $h$, disjoint from every earlier
+charge. This proves (3).
+
+For the two shapes $\lambda,\mu$ we have
+$$
+ \sum_{u=0}^{d}\big(f_\lambda(u)+f_\mu(d-u)\big)
+                     \le m < h^2 .
+$$
+Some split therefore costs at most $h-1=d$ negative names.
+Choose the first such split under control of the child shapes.
+All the budgets and cuts can be computed together by prefix
+sums, sorted predecessor queries and a scan of $h$ columns per
+budget. If a remaining width exceeds $h$, return $h$ immediately.
+This uses $\widetilde O(m)$ gates. Retain the two shapes for
+uncomputation. The rest of the nine-call proof is unchanged.
+
+### Sharpness and scope
+
+For any signed alphabet with $p$ names of each sign, each prefix
+type $\sigma$ satisfies $\sigma_{p+1}\le p$. Indeed at a fixed
+suffix we can induce the positive letters first, giving at most
+$p$ rows, then add $p$ vertical strips. A size-$m$ diagram
+containing the $d$-by-$d$ square forces $p\ge d$. The same
+restriction persists with arbitrary spectator space.
+
+Even the diagonal version has a corresponding height limitation.
+For a first factor of height at most $p$, coupling to a single
+exterior mask of weight $j$ gives
+$$
+ [\alpha]\otimes\bigwedge^j\mathbb C^N
+  \simeq \operatorname{Ind}_{S_{N-j}\times S_j}^{S_N}
+       \left(\operatorname{Res}[\alpha]\otimes(1\boxtimes\mathrm{sgn})\right).
+$$
+This is the tensor identity for induction, since the mask is
+the induced character. In each restriction term both diagrams
+have height at most $p$. Twisting the second makes its width
+at most $p$. Its outer induction therefore adds at most $p$
+vertical strips, by embedding that second diagram in the
+induction of the signs of its columns. Again $\sigma_{p+1}\le p$,
+also on every prefix. A single final wedge after a height cap
+$o(\sqrt m)$ cannot expose all size-$m$ types in this way.
+This is a support restriction. It gives no lower bound on gates.
+
+For the **separate refinement of each row and column in §2**,
+the frequency $2d+1$ is also sharp uniformly over sizes at this
+$d\ge3$. Put $m=h^2-1$. Take a first child consisting of a
+row of length $2h-1$ above any diagram $\tau$ of size
+$\lfloor m/2\rfloor-(2h-1)$ inside the $h$-wide, $(h-2)$-high
+rectangle. Use its rotated rectangle complement as the other
+child. These sizes are balanced. At $t=2d$ the two cost lists
+with zeros appended are
+$$
+     (h,h,\tau_1,\ldots,\tau_{h-2}),\qquad
+     (h-\tau_{h-2},\ldots,h-\tau_1,0,0).
+$$
+Every opposite pair sums to $h$. Smaller frequencies can only
+increase costs. This second obstruction is specific to the rule
+that each long name splits into its own private subletters.
+
+The [checks](../../../tests/test_uniform_words.py) enumerate
+(3) on small diagrams and test the failing and succeeding
+frequencies on balanced child pairs through $d=24$.

@@ -177,8 +177,10 @@ known tableau lets the circuit use any coherent multiplicity
 basis. The word length can be $(2+o(1))m$ for a merge on $m$
 letters. The full two-index QFT inherits the exponent of this
 word circuit. The [binary mask version](routing/uniform-words.md#6-a-bounded-height-first-factor-and-two-kinds-of-binary-mask)
-uses two-row and balanced-hook couplings, both with a first
-factor of height $O(\sqrt m)$. Quasilinear synthesis remains open.
+uses two-row and balanced-hook couplings. By [choosing both cuts
+together](routing/uniform-words.md#7-the-smallest-alphabet-by-choosing-both-cuts-together)
+the first factor needs at most $\lfloor\sqrt m\rfloor$ rows.
+Quasilinear synthesis remains open.
 
 In a binary induction tree, the [physical multiplicity code](routing/tree-intertwiner.md)
 keeps the new copy records at a size-$s$ node in $O(s)$ qubits,
