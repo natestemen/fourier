@@ -351,11 +351,13 @@ circuit integration open to review.
   [coherent repair](reductions/sparse-repair.md),
   [local logarithm](reductions/hecke-packets.md),
   [uniform transport and Taylor radius](reductions/hecke-uniform.md),
-  [signed Hecke induction and fat hooks](reductions/hecke-hooks.md).
+  [signed Hecke induction and fat hooks](reductions/hecke-hooks.md),
+  [simultaneous prefix circuit](reductions/hecke-digits.md).
 - **Continuation tests.** [Prefix fluctuations](reductions/hecke-arity.md),
   [last-letter ranks](reductions/hecke-rank.md),
   [terminal dependence](reductions/hecke-tail.md),
-  [two-sided sign test](reductions/hecke-sign.md).
+  [two-sided sign test](reductions/hecke-sign.md),
+  [finite motion bound](reductions/hecke-motion.md).
 - **Limits and error models.** [Routing lower bounds](reductions/routing-lower.md),
   [robust routing](reductions/robust-routing.md),
   [averaged error](reductions/average-upgrade.md).
