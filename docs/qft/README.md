@@ -174,9 +174,11 @@ The [equal-frequency word reduction](routing/uniform-words.md)
 uses at most nine calls per binary merge to a single one-sided
 signed word transform or its adjoint. An explicit input with a
 known tableau lets the circuit use any coherent multiplicity
-basis. The word length can be $(2+o(1))m$ for a merge on $m$
-letters. The full two-index QFT inherits the exponent of this
-word circuit. The [binary mask version](routing/uniform-words.md#6-a-bounded-height-first-factor-and-two-kinds-of-binary-mask)
+basis. [Reusing partly filled letters](routing/word-refill.md)
+gives length $2m+O(\sqrt m)$ with $\lfloor\sqrt m\rfloor+2$
+names per sign at a merge of size $m$. The full two-index QFT
+inherits the exponent of this word circuit. The
+[binary mask version](routing/uniform-words.md#6-a-bounded-height-first-factor-and-two-kinds-of-binary-mask)
 uses two-row and balanced-hook couplings. By [choosing both cuts
 together](routing/uniform-words.md#7-the-smallest-alphabet-by-choosing-both-cuts-together)
 the first factor needs at most $\lfloor\sqrt m\rfloor$ rows.

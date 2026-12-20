@@ -11,6 +11,8 @@ This simple schedule explains the circuit. [Joint choice of
 cuts](#7-the-smallest-alphabet-by-choosing-both-cuts-together)
 reduces the alphabet to the minimum $\lfloor\sqrt m\rfloor$
 names of each sign with $2\lfloor\sqrt m\rfloor+1$ copies each.
+By [filling unused capacity](word-refill.md), two extra names
+per sign give length $2m+O(\sqrt m)$, still with nine calls.
 
 Adjacent position transpositions exchange the two letters, paying a
 minus sign just when they are equal and negative. Write $D$ for this

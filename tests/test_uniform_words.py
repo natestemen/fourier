@@ -333,3 +333,12 @@ def test_uniform_cap_tight_for_separate_row_refinement(d):
         x = cut_profile(left, d, t)
         y = cut_profile(right, d, t)
         assert (min(a+b for a, b in zip(x, reversed(y))) <= d) == (t == 2*d+1)
+
+
+@pytest.mark.parametrize('p', range(3, 10))
+def test_refilled_cut_area(p):
+    h = p+1
+    for s in range(1, min((p-1)**2, 29)):
+        for part in partitions(s):
+            assert sum(cut_profile(part, p, h, refill=True)) <= s+2*(h-1)
+    assert (p-1)**2-1+4*(h-1) < h*h

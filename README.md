@@ -38,7 +38,9 @@ are outside the Lean verification and the finite resource tables.
 The [recursive multiplicity construction](docs/qft/routing/uniform-words.md)
 reduces the unrestricted QFT to exposing one tableau of a signed
 word with equal letter frequencies. Each merge can use any coherent
-basis for repeated copies. A [physical encoding](docs/qft/routing/tree-intertwiner.md)
+basis for repeated copies. [Sharing letter capacity](docs/qft/routing/word-refill.md)
+brings the required word length to $2m+O(\sqrt m)$ at a merge
+of size $m$. A [physical encoding](docs/qft/routing/tree-intertwiner.md)
 stores all retained copy data in $O(n\log(2n))$ qubits over the tree.
 The cost of implementing the word transform is still open.
 
