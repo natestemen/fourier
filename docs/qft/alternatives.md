@@ -183,6 +183,12 @@ to the full QFT up to logarithms.
   puts only $2^{p-pq}$ of its probability on the sector of the first
   transfer. At bounded aspect ratio, any direct implementation by
   adjacent tableau exchanges alone needs quadratically many exchanges.
+  For the first use, a [direct two-row circuit](spin/two-row-swap.md)
+  uses the uniform axis and parity. A [square circuit](spin/corner-swap.md)
+  takes $\widetilde O(p)$ controlled reflections about the rectangular
+  isotype and $\widetilde O(p^2)$ other gates. The query exponent
+  is optimal when access is restricted to those reflections and
+  the terminal corner and spin axis.
 * For unrestricted inputs,
   [two fixed mixed-spin couplings](spin/mixed-spin.md#7-two-fixed-spin-couplings-at-quasilinear-area-for-unrestricted-inputs)
   suffice at sizes $n\log n+O(n)$ and $\tfrac12 n\log n+O(n)$
