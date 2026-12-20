@@ -166,14 +166,19 @@ $D=\Theta(K^2)$ in either encoding, leaving a cubic cost.
 
 ## Progress toward quasilinear cost
 
-For a rectangle of area $m$ and even height $p$ no larger than
-its width, the [mixed-spin carry](spin/higher-carry.md) and the
-[full physical Clifford swap](spin/triangular-gauge.md) have
-[gate bound](spin/carry-cost.md)
-$m\,2^{O(p^2)}\operatorname{polylog}((m+2)/\epsilon)$.
-The swap uses only one forward and one inverse conversion.
-The carry still costs exponentially much by this estimate on
-balanced rectangles. The [prime cyclic clock](spin/one-sided-clock.md)
+For a rectangle of even area $m$ and height $p$ no larger than
+its width, the [compact mixed-spin carry](spin/shifted-readout.md)
+gives a gate bound of $m\,\operatorname{poly}(p,\log((m+2)/\epsilon))$.
+The [joint raising circuit](spin/row-inverse.md) costs
+$\widetilde O(mp^3)$ on explicit colors. Its use at the endpoint
+can also [stay in compact coordinates](spin/shifted-readout.md#an-endpoint-using-only-compact-registers)
+at cost polynomial in $p$ and the logarithms. At even height the
+[full physical Clifford swap](spin/triangular-gauge.md) takes one
+forward and one inverse conversion plus $\widetilde O(m)$ gates.
+This gives quasilinear cost for polylogarithmic heights. At
+$p=\Theta(\sqrt m)$ the explicit raising circuit's estimate is
+$\widetilde O(m^{5/2})$. The unrestricted QFT exponent remains
+unchanged. The [prime cyclic clock](spin/one-sided-clock.md)
 is an independent unrestricted reduction to one fixed involution
 in Young coordinates. A fast implementation remains open.
 
@@ -301,12 +306,13 @@ circuit integration open to review.
   [two-row copy transfer](spin/two-row-swap.md),
   [two-row carry](spin/two-row-converter.md),
   [higher-row carry](spin/higher-carry.md),
-  [uniform height bound](spin/carry-cost.md),
+  [cost of the dense carry](spin/carry-cost.md),
   [triangular copy axes and ordered raising product](spin/triangular-gauge.md),
   [two-color success limit](spin/pair-filter.md),
   [collective exterior row walk](spin/row-walk.md),
   [clean joint rows by graph reflection](spin/row-inverse.md),
   [exact loss from omitting colors](spin/row-incidence.md),
+  [polynomial-height carry and terminal cleanup](spin/shifted-readout.md),
   [full two-row swap](spin/two-row-full-swap.md),
   [terminal corner circuit](spin/corner-swap.md),
   [full swap and copy gauge](spin/swap-gauge.md),

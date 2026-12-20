@@ -1,4 +1,8 @@
-# Uniform cost of the rectangular carry
+# Uniform cost of the dense rectangular carry
+
+The [compact alternative](shifted-readout.md) achieves polynomial
+dependence on height by changing the internal representation. The
+bound here prices the original dense matrices.
 
 The [local carry](higher-carry.md) can be compiled with gate bound
 $$

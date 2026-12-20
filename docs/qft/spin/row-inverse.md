@@ -34,8 +34,10 @@ are restricted to this color algebra.
 
 This removes the exponential height factor for the **explicit
 raising product**. The input is a colored determinant tensor
-and the output a colored highest vector. The associated tableau
-conversions are separate operations. At $p=\Theta(\sqrt m)$ even
+and the output a colored highest vector. The [compact carry](shifted-readout.md)
+uses this circuit a constant number of times and gives a separate
+polynomial-height bound for the tableau conversion.
+At $p=\Theta(\sqrt m)$ even
 the displayed product bound itself is superlinear.
 
 ## 1. The domain of a single step

@@ -10,8 +10,11 @@ $$
 and its inverse cost $m\,\mathrm{poly}_p(\log(m/\epsilon))$ gates
 to operator error $\epsilon$. At even $p$ this supplies the missing
 basis change for the [fixed-height physical swap](swap-gauge.md).
-The [uniform compilation](carry-cost.md) refines the gate cost to
+The [dense compilation](carry-cost.md) refines the gate cost to
 $m\,2^{O(p^2)}\operatorname{polylog}((m+2)/\epsilon)$.
+The [compact implementation](shifted-readout.md) of the same
+frame gives $m\,\operatorname{poly}(p,\log((m+2)/\epsilon))$
+gates, quasilinear for polylogarithmic height.
 The [triangular gauge argument](triangular-gauge.md) uses the
 specific phases below to decode the physical axes without calibration.
 
@@ -20,7 +23,7 @@ the shifted path and the full spin, it uses at most $\binom p2$ carry
 bits and row counts. Intermediate legal states can occupy a proper
 subspace of the carry times spin. At the rectangle the carry is fixed
 and every spin state is legal. The procedure below uses dense matrices
-whose order depends strongly on $p$. The uniform bound allows
+whose order depends strongly on $p$. The dense bound allows
 $p=O(\sqrt{\log\log(m+4)})$ at quasilinear cost. The balanced case
 and the staircase converter remain open.
 

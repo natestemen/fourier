@@ -151,19 +151,28 @@ implementation of this experiment is still missing.
 
 ## Spin factorization and terminal exchanges
 
-**The full fixed swap is quasilinear through slowly growing height.**
-The [higher-row carry](spin/higher-carry.md) gives the rectangular
-converter at [uniform gate cost](spin/carry-cost.md)
-$m\,2^{O(p^2)}\operatorname{polylog}((m+2)/\epsilon)$.
-Its [triangular copy frame](spin/triangular-gauge.md) gives the
-entire physical swap in two converter calls and $\widetilde O(m)$
-other gates for even height $p$. This is quasilinear for
-$p=O(\sqrt{\log\log(m+4)})$. The ordered raising product has
-exactly known normalization at every step. Its direct block
-implementation has exponentially small joint success amplitude.
-The [optimal two-color filter](spin/pair-filter.md) loses a
-probability tending to $1/3$ at the first row's last step on
-squares. A joint operation could still bypass this loss.
+**The full fixed swap is quasilinear at polylogarithmic height.**
+For even area $m=pq$, $p\le q$, the
+[compact carry](spin/shifted-readout.md) implements the rectangular
+converter in $m\,\operatorname{poly}(p,\log((m+2)/\epsilon))$ gates.
+It replaces the [dense carry](spin/carry-cost.md) by paired ordinary
+patterns and fermion occupations. The [triangular copy frame](spin/triangular-gauge.md)
+gives the entire physical swap in two converter calls and
+$\widetilde O(m)$ other gates for even height $p$.
+
+The [joint row circuit](spin/row-inverse.md) handles all the
+ordered raises in $\widetilde O(mp^3)$ gates on explicit colors.
+The [compact endpoint](spin/shifted-readout.md#an-endpoint-using-only-compact-registers)
+can omit the expansion into $m$ colors, with a different polynomial
+dependence on $p$.
+It uses the even and odd raises into the target color and a
+coherent address for the source. The [odd row walk](spin/row-walk.md)
+alone loses exponential probability over a row. The
+[two-color filter](spin/pair-filter.md) loses a probability tending
+to $1/3$ at the first row's last step on squares, and
+[omitting even one earlier color](spin/row-incidence.md)
+prevents exact transfer within that fixed active-color algebra.
+
 At height two a [one-bit carry](spin/two-row-converter.md) implements the mixed
 change of basis on arbitrary ordinary two-row shapes. On $(q,q)$
 the uniform mode and the copy parity then give the
@@ -194,8 +203,8 @@ to the full QFT up to logarithms.
   coupling. The ordinary rectangle and shifted staircase each
   involve only one shape on either side. They bypass the separate
   spin swap. Matching subgroups and short consecutive blocks have
-  quasilinear constructions. Both basis changes remain open at
-  general growing height.
+  quasilinear constructions. Quasilinear cost at balanced height
+  remains open for both basis changes.
 * A [collective Clifford transfer](spin/square-spin.md) replaces
   the square basis change by two applications of one fixed spin
   swap. Its restriction to the square has modes of frequencies

@@ -5,9 +5,8 @@ physical swap costs two calls to the rectangular converter (one
 forward and one inverse) and $\widetilde O(m)$ other gates, **uniformly
 in the height**. Here $p$ is even, $q\ge p$, $m=pq$, $c=q-p$ and
 $\beta_i=q+p+1-2i$. The result covers the whole physical space,
-including spin insertion. With the [uniform carry cost](carry-cost.md)
-this is quasilinear up to $p=O(\sqrt{\log\log(m+4)})$. At larger
-heights the converter itself still has an expensive local gate.
+including spin insertion. With the [compact carry](shifted-readout.md)
+this is quasilinear at any polylogarithmic height.
 The result removes the extra cost of learning an
 [arbitrary copy gauge](swap-gauge.md) for this choice of converter.
 
@@ -343,9 +342,8 @@ input subspace. Amplification at an intermediate step would need
 a usable reflection about that image or another way to reset the
 failure component. Multiplying the blocks directly gives clean
 amplitude $\prod_{a<b}\sqrt{s/(s+t)}=\exp(-\Theta(p^2))$
-since $t\le s<2t$. The two endpoint conversions between explicit
-colors and tableau registers also require circuits. Thus the
-short product alone gives no quasilinear gate bound.
+since $t\le s<2t$. The [compact carry](shifted-readout.md)
+handles the conversion to tableau registers and the terminal cleanup.
 The [optimal two-color filter](pair-filter.md) shows that even
 unlimited use of the pair's $E,Q$ algebra cannot achieve a clean
 step at all pairs.
