@@ -192,8 +192,10 @@ in reach of the circuit. The [rectangle construction](reductions/hecke-carrier.m
 would convert $4(\lfloor\log_2 n\rfloor+1)+1$ relative calls at
 sizes $n,2n$ and $t=-\Theta(\log(n/\epsilon))$ into a full QFT.
 It handles the [signed RSK endpoint](reductions/hecke-crystal.md)
-using those same calls. Quasilinear transport to this parameter
-remains open.
+using those same calls. A [precision variant](reductions/hecke-accuracy.md)
+needs only constant error at size $2n$, with more repetitions,
+and permits an arbitrary basis on the second index. Quasilinear
+transport to this parameter remains open.
 
 A [three-letter test](reductions/hecke-sign.md)
 shows that continuing by the same interaction bounds on either or
@@ -366,7 +368,8 @@ circuit integration open to review.
   [simultaneous prefix circuit](reductions/hecke-digits.md).
 - **Crystal endpoint.** [Operator error and signs](reductions/hecke-crystal.md),
   [reversible RSK in three halves](reductions/hecke-rsk.md),
-  [full QFT from the endpoint](reductions/hecke-carrier.md).
+  [full QFT from the endpoint](reductions/hecke-carrier.md),
+  [constant-error rectangle calls](reductions/hecke-accuracy.md).
 - **Continuation tests.** [Prefix fluctuations](reductions/hecke-arity.md),
   [last-letter ranks](reductions/hecke-rank.md),
   [terminal dependence](reductions/hecke-tail.md),

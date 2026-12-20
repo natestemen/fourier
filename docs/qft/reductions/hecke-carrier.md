@@ -15,6 +15,11 @@ on the permutation, either tableau or the shape. The hypothesis is
 open. In particular, the [known short interval](hecke-uniform.md)
 does not meet it.
 
+With more repetitions the [precision variant](hecke-accuracy.md)
+allows constant error and arbitrary input-dependent phases for
+the block motions on the padded words. Only the final size-$n$
+step needs accuracy scaling with $\epsilon$.
+
 The idea is to move a hidden Young carrier into the first labels of
 a larger tableau. A rectangle reveals only its first few columns,
 which suffices because one can also replace those columns coherently.
