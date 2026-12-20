@@ -302,6 +302,7 @@ circuit integration open to review.
 - **Short intervals and the recurrence.** [Collective spin](routing/square-batch.md),
   [uniform interval action](routing/skew-uniform.md),
   [three-halves recurrence](routing/three-halves.md).
+- **Route panels.** [Near rectangles, holes and saturated row cuts](routing/ribbon-fuse.md).
 - **Open rectangles.** [Complement](routing/open-window.md),
   [rounding](routing/open-round.md), [compressed virtual sweep](routing/grid-fuse.md),
   [sufficient target](routing/rounded-target.md).
