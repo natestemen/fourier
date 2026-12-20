@@ -355,6 +355,7 @@ circuit integration open to review.
   [Gaussian tests](recoupling/square-gaussian.md),
   [panels](recoupling/square-panel.md),
   [recoupling](recoupling/square-recoupling.md),
+  [shared hits and two independent multiplicity maps](routing/recursive-frames.md),
   [trees](recoupling/recoupling-tree.md),
   [generator limits](recoupling/generator-barrier.md).
 - **Solve special crossed transforms.** [Pieri](recoupling/crossed-pieri.md),
