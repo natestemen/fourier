@@ -170,6 +170,14 @@ $1/4$, giving $\widetilde O(K^{19/8})$ at $D=K^{3/2}$.
 
 ## Progress toward quasilinear cost
 
+The [equal-frequency word reduction](routing/uniform-words.md)
+uses at most nine calls per binary merge to a single one-sided
+signed word transform or its adjoint. An explicit input with a
+known tableau lets the circuit use any coherent multiplicity
+basis. The word length can be $(2+o(1))m$ for a merge on $m$
+letters. The full two-index QFT inherits the exponent of this
+word circuit. Quasilinear synthesis remains open.
+
 In a binary induction tree, the [physical multiplicity code](routing/tree-intertwiner.md)
 keeps the new copy records at a size-$s$ node in $O(s)$ qubits,
 including the padding to fixed carriers of area $\Theta(s\log(2s))$.

@@ -12,8 +12,9 @@ The underlying one-sided [binary induction and padding](../spin/blade-group.md#1
 and [four-use decoder](../reductions/one-sided.md#3-four-uses-remove-all-opaque-multiplicities)
 are existing reductions. We give a physical copy convention, a
 bounded-arity compressor and a pair of fixed-histogram word
-transforms sufficient to implement this convention. The packing
-and unpadding overhead here is quasilinear
+transforms sufficient to implement this convention. The separate
+[single-histogram reduction](uniform-words.md) allows opaque
+copies. The packing and unpadding overhead here is quasilinear
 under [signed strip preparation](../induction/strip-fast.md).
 The fast word transforms are hypotheses. The register bound
 does not prove that the merge takes quasilinear gates.

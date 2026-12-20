@@ -35,6 +35,13 @@ defect $O(K)$. A fully active balanced grid still has a cubic budget
 in $K$ in the worst case at $n=K^2$. These improvements
 are outside the Lean verification and the finite resource tables.
 
+The [recursive multiplicity construction](docs/qft/routing/uniform-words.md)
+reduces the unrestricted QFT to exposing one tableau of a signed
+word with equal letter frequencies. Each merge can use any coherent
+basis for repeated copies. A [physical encoding](docs/qft/routing/tree-intertwiner.md)
+stores all retained copy data in $O(n\log(2n))$ qubits over the tree.
+The cost of implementing the word transform is still open.
+
 On the spin approach, a [two-row mixed transform](docs/qft/spin/two-row-converter.md)
 and a [full Clifford swap at height two](docs/qft/spin/two-row-full-swap.md)
 have quasilinear gate constructions. The [unrestricted reductions](docs/qft/alternatives.md#spin-factorization-and-terminal-exchanges)
