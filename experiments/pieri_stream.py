@@ -14,10 +14,12 @@ from math import comb, factorial, prod, sqrt
 import numpy as np
 
 if __package__:
+    from .hecke_hooks import interlacing
     from .streaming_induction import (
         add_row, addable_rows, removable_rows, remove_row, tableaux, young_transversal,
     )
 else:
+    from hecke_hooks import interlacing
     from streaming_induction import (
         add_row, addable_rows, removable_rows, remove_row, tableaux, young_transversal,
     )
@@ -60,7 +62,7 @@ def add_content(shape, row):
 
 
 @lru_cache(maxsize=None)
-def fused_block(inner, outer, sign):
+def fused_block(inner, outer, sign, t=0.):
     """Signed local map between an old removable row or star and a new row.
 
     For sign - the skew eigenvector gauge is increasing content order.
@@ -72,7 +74,7 @@ def fused_block(inner, outer, sign):
     x = np.array([add_content(outer, q) for q in rows])
     y = np.array([inner[p-1]-p for p in cols])
     assert len(x) == len(y)+1 and np.all(x[:-1] > y) and np.all(y > x[1:])
-    a = a_matrix_from_contents(x, y)
+    a = interlacing(x, y, t) if t else a_matrix_from_contents(x, y)
     if sign == -1:
         d = difference(inner, outer)
         a *= np.array([(-1)**sum(int(c > q) for c in d) for q in x])[:, None]
@@ -80,29 +82,29 @@ def fused_block(inner, outer, sign):
     return rows, (STAR,) + cols, a
 
 
-def step(original, emitted, letter, sign):
+def step(original, emitted, letter, sign, t=0.):
     """A prefix pair and one annotated symbol determine the entire transition."""
     inner = original if not letter else add_row(original, letter)
     if not contains(emitted, inner):
         yield inner, add_row(emitted, letter), letter, 1.
         return
-    rows, cols, a = fused_block(inner, emitted, sign)
+    rows, cols, a = fused_block(inner, emitted, sign, t)
     for q, amp in zip(rows, a[:, cols.index(letter)]):
         yield inner, add_row(emitted, q), q, amp
 
 
 @lru_cache(maxsize=4096)
-def stream_column(word, subset, sign):
+def stream_column(word, subset, sign, t=0.):
     n = len(word)+len(subset)
     if tuple(sorted(set(subset))) != subset or any(not 1 <= j <= n for j in subset):
         raise ValueError("need a sorted subset")
     pending = {((), (), ()): 1.}
     letters = iter(word)
-    for t in range(1, n+1):
-        letter = STAR if t in subset else next(letters)
+    for pos in range(1, n+1):
+        letter = STAR if pos in subset else next(letters)
         output = defaultdict(float)
         for (old, emitted, q), amp in pending.items():
-            for new, end, row, factor in step(old, emitted, letter, sign):
+            for new, end, row, factor in step(old, emitted, letter, sign, t):
                 output[new, end, q+(row,)] += factor*amp
         pending = output
     return {(end, q): a for (_, end, q), a in pending.items()}

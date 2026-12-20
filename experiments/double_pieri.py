@@ -15,11 +15,13 @@ from math import sqrt
 import numpy as np
 
 if __package__:
+    from .hecke_hooks import skew_weight as hecke_weight
     from .exterior_window import exterior
     from .pieri_stream import difference, skew_weight, strip_paths
     from .signed_tile import fast_tile, tile_bases
     from .streaming_induction import fourier_basis
 else:
+    from hecke_hooks import skew_weight as hecke_weight
     from exterior_window import exterior
     from pieri_stream import difference, skew_weight, strip_paths
     from signed_tile import fast_tile, tile_bases
@@ -74,15 +76,16 @@ def orbit_basis(left, right):
     return tuple(orbits), matrix
 
 
-def chains(runs):
-    """Expand a chain of signed strips in the ordinary left/right path basis."""
+def chains(runs, t=0.):
+    """Expand a chain of signed strips in the left/right path basis."""
     state = {((), ()): 1.}
     for size, sign in runs:
         updated = {}
         for (chain, word), amp in state.items():
             base = chain[-1] if chain else ()
             for end, suffix, contents in strip_paths(base, size, sign):
-                updated[chain+(end,), word+suffix] = amp*skew_weight(contents, sign)
+                weight = hecke_weight(contents, sign, t) if t else skew_weight(contents, sign)
+                updated[chain+(end,), word+suffix] = amp*weight
         state = updated
     out = defaultdict(dict)
     for (chain, word), amp in state.items():

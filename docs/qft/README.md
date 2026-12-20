@@ -191,7 +191,9 @@ from this result one still needs an absolute transform somewhere
 in reach of the circuit. A [three-letter test](reductions/hecke-sign.md)
 shows that continuing by the same interaction bounds on either or
 both ends requires a budget growing as $nT$ through parameter $T$
-at fixed arity.
+at fixed arity. On [fat hooks](reductions/hecke-hooks.md) of
+polylogarithmic Durfee size, an absolute quasilinear circuit
+works over the entire real parameter range.
 
 ## Which inputs get a faster transform?
 
@@ -348,7 +350,8 @@ circuit integration open to review.
   [shared partitions](reductions/shared-partition.md),
   [coherent repair](reductions/sparse-repair.md),
   [local logarithm](reductions/hecke-packets.md),
-  [uniform transport and Taylor radius](reductions/hecke-uniform.md).
+  [uniform transport and Taylor radius](reductions/hecke-uniform.md),
+  [signed Hecke induction and fat hooks](reductions/hecke-hooks.md).
 - **Continuation tests.** [Prefix fluctuations](reductions/hecke-arity.md),
   [last-letter ranks](reductions/hecke-rank.md),
   [terminal dependence](reductions/hecke-tail.md),
