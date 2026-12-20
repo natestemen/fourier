@@ -84,8 +84,13 @@ def test_second_index_freedom(n):
     opaque = f.T @ copy @ crystal
     assert np.linalg.norm(transport-opaque, 2) > 1.
     check_close(crystal @ opaque.conj().T, copy.conj().T @ f)
+    locations = np.array([g.index(0) for g in permutations(range(n))])
+    stays = locations[:, None] == locations
+    assert np.max(np.sum(stays * abs(opaque)**2, axis=0)) <= .5+1e-13
     for i in range(n-1):
         left = hb.regular(n, i, 0., True)[0]
         action = transport.T @ left @ transport
+        if i == 0:
+            check_close(abs(action), np.eye(d))
         check_close(left @ opaque, opaque @ action)
         check_close(opaque.conj().T @ left @ opaque, action)

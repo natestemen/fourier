@@ -157,6 +157,38 @@ the singular value bound. This certificate is used only for
 analysis. There is no twirl or polar circuit to implement.
 The mean retains a worst case over input vectors.
 
+## 4. Why freeing the second index still requires a different circuit
+
+For $N\ge2$ even the single relation (3) at $g=(1\,2)$ forces
+substantial motion, regardless of the second-index basis. In
+RSK word coordinates $A_{(1\,2)}$ is diagonal with entries
+$\pm1$. The first two entries of a standard tableau are in
+the same row or column, so the Young generator has no
+off-diagonal term. Thus **every** basis word sent through
+$V_N^0$ gives a left swap eigenvector. Its distribution is
+invariant under exchanging values 1 and 2. These values cannot
+occupy the same position, so the probability of finding value
+1 at its original position is at most $1/2$.
+
+The [motion estimate](hecke-motion.md#1-upper-bound-for-arbitrary-paths)
+also holds for the location of a fixed **value**. Indeed in a
+column indexed by word $x$ use position $i=x^{-1}(1)$ in the
+same support count. Every changed location requires a second
+changed position. Deleting all such entries amounts to pinching
+by the orthogonal projectors for the location of 1, so it
+preserves anti-Hermiticity and the same Duhamel comparison
+applies. Hence a normalized subset evolution on permutations
+within operator error $\delta$ of any solution of (3) needs
+$$
+      \int\gamma(z)L(z)^{3/2}\,dz
+                 \ge (1/\sqrt2-\delta)\sqrt{N-1}.
+$$
+This permits arbitrary interaction strengths within the blocks
+that keep value 1 in place. A direct circuit can instead exchange
+1 and 2 coherently by sorting. The estimate explains why the
+normalization used in the short-time simulation cannot suffice
+on its own, even with the second index free.
+
 The [checks](../../../tests/test_hecke_accuracy.py) use unknown
 phases, a coherent rotation with large operator error but small
 individual column errors, and a freely mixed second index.
