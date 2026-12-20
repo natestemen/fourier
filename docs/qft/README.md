@@ -158,10 +158,11 @@ The [local access calculation](routing/skinny-bands.md#1-scales) uses
 per-block hit counts. Rescanning the entire matching table at each crossing
 would exceed the claimed access budget.
 
-The [complement](routing/open-window.md) and [open rounding](routing/open-round.md)
-give a proposed $\widetilde O(K^2+KD(D/K^2)^{1/12})$ cost when $D$ caps the
-total active length in the chosen encoding. At $D=O(K^{3/2})$ this is
-$\widetilde O(K^{59/24})$. A half-filled grid can still have
+Using the [complement](routing/open-window.md) and [open rounding](routing/open-round.md),
+the [compressed virtual sweep](routing/grid-fuse.md) gives a proposed
+$\widetilde O(K^2+KD(D/K^2)^{1/6})$ cost when $D$ caps the
+active length per axis in the chosen encoding. At $D=O(K^{3/2})$ this is
+$\widetilde O(K^{29/12})$. A half-filled grid can still have
 $D=\Theta(K^2)$ in either encoding, leaving a cubic cost.
 
 ## Progress toward quasilinear cost
@@ -301,7 +302,8 @@ circuit integration open to review.
   [uniform interval action](routing/skew-uniform.md),
   [three-halves recurrence](routing/three-halves.md).
 - **Open rectangles.** [Complement](routing/open-window.md),
-  [rounding](routing/open-round.md), [sufficient target](routing/rounded-target.md).
+  [rounding](routing/open-round.md), [compressed virtual sweep](routing/grid-fuse.md),
+  [sufficient target](routing/rounded-target.md).
 
 ### What can be done with a promise on the input?
 
