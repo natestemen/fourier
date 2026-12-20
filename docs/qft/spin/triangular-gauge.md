@@ -316,6 +316,11 @@ ratio for $\ell=b-a$ and $\ell-1$ proves (6).
 
 ### What is still missing in the circuit
 
+The [joint row circuit](row-inverse.md) resolves the successive
+amplification problem below by including the even raises and
+all earlier colors of the row. It gives $\widetilde O(mp^3)$
+gates for (6) in the explicit color tensor.
+
 At the input to factor $(a,b)$ the two counts are $s=q+b-2a$
 and $t=q-a+1$. The normalized block
 $Q_{ab}/\sqrt{s+t}$ is a contraction, since $Q_{ab}^2=0$ and

@@ -1,5 +1,9 @@
 # A collective exterior walk for one row
 
+The [joint inverse circuit](row-inverse.md) includes even raises
+into the target color. It escapes the restriction below and
+achieves a clean full row at polynomial cost.
+
 Consider a full row of the [ordered raising product](triangular-gauge.md#5-the-exact-normalization-of-every-partial-product).
 Use $d+1$ active colors $0,1,\ldots,d$ and a determinant input of
 width $w\ge d+1$, with arbitrary multiplicity, spin and reference.
