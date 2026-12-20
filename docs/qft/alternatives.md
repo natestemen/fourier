@@ -20,8 +20,11 @@ the main proof and the local compiler.
    and [shared partition circuit](reductions/shared-partition.md)
    give quasilinear relative transport for $|t|\le c/n$ with
    sufficiently small absolute $c$. The Taylor radius of this
-   generator is exactly $\pi/n$. Reaching a known starting
-   transform is still open.
+   generator is exactly $\pi/n$. The [rectangle construction](reductions/hecke-carrier.md)
+   reduces the full QFT to $O(\log n)$ calls to relative transport
+   at a [large negative parameter](reductions/hecke-crystal.md).
+   It would also implement both directions of RSK. The gap between
+   the two parameter scales remains open.
    A [binary phase criterion](spin/binary-clock.md) gives a direct
    search target on Young registers. For $N\equiv 5\pmod 8$, stabilizer
    symmetry, two product identities and a nontrivial action on the

@@ -188,7 +188,14 @@ of parameter from zero to $|t|\le c/n$, for an absolute small $c$.
 It uses a [time-dependent simulation](reductions/shared-partition.md)
 with polylogarithmic interaction size. To get the ordinary transform
 from this result one still needs an absolute transform somewhere
-in reach of the circuit. A [three-letter test](reductions/hecke-sign.md)
+in reach of the circuit. The [rectangle construction](reductions/hecke-carrier.md)
+would convert $4(\lfloor\log_2 n\rfloor+1)+1$ relative calls at
+sizes $n,2n$ and $t=-\Theta(\log(n/\epsilon))$ into a full QFT.
+It handles the [signed RSK endpoint](reductions/hecke-crystal.md)
+using those same calls. Quasilinear transport to this parameter
+remains open.
+
+A [three-letter test](reductions/hecke-sign.md)
 shows that continuing by the same interaction bounds on either or
 both ends requires a budget growing as $nT$ through parameter $T$
 at fixed arity. On [fat hooks](reductions/hecke-hooks.md) of
@@ -353,6 +360,8 @@ circuit integration open to review.
   [uniform transport and Taylor radius](reductions/hecke-uniform.md),
   [signed Hecke induction and fat hooks](reductions/hecke-hooks.md),
   [simultaneous prefix circuit](reductions/hecke-digits.md).
+- **Crystal endpoint.** [Operator error and signs](reductions/hecke-crystal.md),
+  [full QFT from the endpoint](reductions/hecke-carrier.md).
 - **Continuation tests.** [Prefix fluctuations](reductions/hecke-arity.md),
   [last-letter ranks](reductions/hecke-rank.md),
   [terminal dependence](reductions/hecke-tail.md),
