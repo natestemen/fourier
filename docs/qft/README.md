@@ -185,6 +185,18 @@ the two chains in each row, counted with multiplicity. A bounded count
 gives $K^{2+o(1)}$ gates at inverse-polynomial error, even for $K$
 long strips on each side. The initial full grid has count $n$.
 
+For a closed $K$-by-$K$ grid with **every margin $K/2$**, the
+[change of split on pairs](routing/pair-polar.md) converts each
+pair of V runs to one long and one short run on suitable
+representation sectors. If the paired types are
+$(2^{e_i},1^{K-2e_i})$ with $\sum_i e_i\le E$, the proposed
+clean cost is $\widetilde O(K^2+KE)$, including coherent
+identification of the sectors. It uses a [frontier indexed from
+both ends](routing/two-ends.md). At $E=O(K)$ this is quasilinear
+in area. Some terminal shapes force quadratic charge even with
+arbitrary run lengths, so this does not improve the unrestricted
+QFT exponent.
+
 For a rectangle of even area $m$ and height $p$ no larger than
 its width, the [compact mixed-spin carry](spin/shifted-readout.md)
 gives a gate bound of $m\,\operatorname{poly}(p,\log((m+2)/\epsilon))$.

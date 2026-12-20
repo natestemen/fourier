@@ -21,15 +21,18 @@ $\epsilon$ in the analytic argument. Its packed routing and revised
 cost recurrence have not been verified in Lean. The [QFT guide](docs/qft/README.md) maps the proof,
 the compiler, the checks and the open problems.
 
-The newest [signed strip circuit](docs/qft/induction/strip-fast.md)
+The [signed strip circuit](docs/qft/induction/strip-fast.md)
 prepares any length-$H$ strip in $\widetilde O(H)$ gates in the
 analytic model. For interior crossings, [routing by a conserved count](docs/qft/routing/defect-routing.md)
 gives $K^{2+o(1)}$ gates at inverse-polynomial error on some grids with
 $K$ long runs per side. [Bounded-side rounding](docs/qft/routing/boxed.md)
 speeds up short permutations and grids with unequal active lengths.
 [Row and column covers](docs/qft/routing/cover.md) give a separate
-two-index bound on restricted Fourier inputs. A fully active balanced
-grid still has a cubic budget in $K$ at $n=K^2$. These improvements
+two-index bound on restricted Fourier inputs. For grids with every
+margin $K/2$, [changing the split of paired runs](docs/qft/routing/pair-polar.md)
+gives a proposed quasilinear circuit on sectors with total pair
+defect $O(K)$. A fully active balanced grid still has a cubic budget
+in $K$ in the worst case at $n=K^2$. These improvements
 are outside the Lean verification and the finite resource tables.
 
 On the spin approach, a [two-row mixed transform](docs/qft/spin/two-row-converter.md)
