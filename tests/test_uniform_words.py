@@ -217,3 +217,79 @@ def test_color_slots():
                 pos = sum((x+t-1)//t for x in part[:k])
                 neg = sum((x+t-1)//t for x in transpose(part[k:]))
                 assert pos <= k+n//t and neg <= k+n//t
+
+
+def mask_data(word):
+    letters = tuple(abs(x) for x in word)
+    mask = tuple(i for i, x in enumerate(word) if x < 0)
+    return letters, mask, parity(tuple(letters[i] for i in mask))
+
+
+@pytest.mark.parametrize('p,t', [(2, 2), (3, 1)])
+def test_unsigned_word_and_exterior_mask(p, t):
+    uniform = tuple(range(1, p+1))*t + tuple(range(-p, 0))*t
+    for w in words(uniform):
+        a, flags, u = mask_data(w)
+        assert tuple(-x if i in flags else x for i, x in enumerate(a)) == w
+        for j, (x, y) in enumerate(zip(w, w[1:])):
+            b, target, v = mask_data(w[:j]+(y, x)+w[j+2:])
+            assert b == a[:j]+(a[j+1], a[j])+a[j+2:]
+            swap = {j: j+1, j+1: j}
+            assert target == tuple(sorted(swap.get(i, i) for i in flags))
+            assert u*(-1 if x < 0 and y < 0 else 1) == v*(-1 if x == y < 0 else 1)
+
+
+def combine_mask(current, ids, wedge):
+    from experiments.phase_branches import opaque_wedge_frame
+    from experiments.one_sided import slice_cg
+
+    output = {}
+    for old, v in current.items():
+        n = sum(old)
+        cg = opaque_wedge_frame(old) if wedge else slice_cg(n, old)
+        for shape, f in cg.items():
+            op = f.reshape(len(f), f.shape[1], len(v), -1)
+            data = np.einsum('abcg,cdg->abdg', op[:, :, :, ids], v)
+            output.setdefault(shape, []).append(data.reshape(len(f), -1, len(ids)))
+    return {s: np.concatenate(entries, axis=1) for s, entries in output.items()}
+
+
+def test_two_masks_expose_both_indices_with_unrestricted_final_height():
+    # All four names occur once, so this tiny test is the regular module.
+    data = [mask_data(w) for w in words((-2, -1, 1, 2))]
+    pairs = tuple(combinations(range(4), 2))
+    bits = [pairs.index(tuple(i for i, x in enumerate(a) if x == 2)) for a, _, _ in data]
+    signs = [pairs.index(mask) for _, mask, _ in data]
+    phase = np.array([u for _, _, u in data])
+    partial = combine_mask({(4,): phase[None, None]}, bits, False)
+    assert max(map(len, partial)) == 2
+    full = combine_mask(partial, signs, True)
+    assert (1, 1, 1, 1) in full
+    # A word lists the preimage labels by position, hence starts in inverse order.
+    group = tuple(permutations(range(4)))
+    inv = [group.index(tuple(np.argsort(g))) for g in group]
+    full = {shape: f[:, :, inv] for shape, f in full.items()}
+    np.testing.assert_allclose(decode(4, full), reference(4), atol=1e-11)
+
+
+def test_two_corner_padding():
+    from experiments.one_sided import pad
+
+    for k in range(1, 17):
+        n, p = 6*k*k, 3*k
+        a = tuple(n >> (i.bit_length()-1) for i in range(1, p+1))
+        m = max(sum(a), 2*n+n//2)
+        a = (a[0]+m-sum(a),)+a[1:]
+        b = (n, n)+(1,)*(m-2*n)
+        assert sum(a) == sum(b) == m and len(a) == p and len(set(b)) == 2
+        assert len(set(a)) <= p.bit_length()
+        assert all(i*x >= n-n % i for i, x in enumerate(a, 1))
+        for s in ((n,), (n//2, n//2), (n//2+1,)+(1,)*(n//2-1), (n//2,)+(1,)*(n//2)):
+            assert len(s) <= len(b) and all(x <= y for x, y in zip(s, b))
+        if k == 1:
+            for part in partitions(n):
+                shape = tuple(part)
+                for outer in ([a] if len(shape) <= p else [])+([b] if len(shape) <= 2 else []):
+                    for t in tableaux(shape):
+                        output = pad(shape, outer, t)
+                        assert output[:n] == t and shape_of_word(output) == outer

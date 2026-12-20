@@ -274,3 +274,105 @@ test uses the same six-position equal-frequency oracle at every
 node, including both possible shapes of the size-two child.
 The public uniform cap is checked separately. No fast synthesis
 of the word intertwiner is assumed in these numerical checks.
+
+## 6. A bounded-height first factor and two kinds of binary mask
+
+The equal frequencies give a second formulation in terms of
+**diagonal** Kronecker coupling. For the basic histogram take
+$p=3k$, $t=k$, $N=2pt$. The following two families together
+suffice. For both, the first factor $[\alpha]$ has **at most
+$p$ rows**. Allow arbitrary coherent superpositions of these
+shapes, and require an ordinary one-sided extractor with its
+adjoint on the image. The second factor is either
+
+* a two-row representation $[N-j,j]$, $0\le j\le N/2$, or
+* the one balanced hook $[N/2+1,1^{N/2-1}]$.
+
+There is no height promise on the final output. The generic
+[two-row](../reductions/one-sided.md#4-binary-labels-and-a-fixed-kronecker-pair)
+and [hook](../reductions/phase-branches.md#5-one-signed-wedge-per-bit-with-no-tableau-sampler)
+reductions each use a single kind of mask with arbitrary first
+shape. Using both lets us cap that height throughout. The tree
+is essential to this proof. One direct word on $p$ ordinary
+letters would miss the alternating representation at $N>p$.
+
+**Separating the sign.** Write $a_i=|w_i|$ and let $X$ list
+the positions of negative letters. The isometry is
+$$
+ |w\rangle \longmapsto
+ (-1)^{\#\{i<j:\ i,j\in X,\ a_i>a_j\}} |a\rangle|X\rangle.
+$$
+The first factor is a positive word with $2t$ copies of each
+name. The second transforms as $\bigwedge^{N/2}\mathbb C^N$.
+Indeed for two adjacent negative letters the wedge contributes
+a minus sign. Exactly when their names differ, the inversion
+phase also changes. In all other cases the order of the
+negative subsequence is unchanged. Thus the original signed
+action is exactly the diagonal action on this image. The map
+is computed and inverted by sorting, parity and bit operations.
+
+**Extract the ordinary word first.** Encode its names by distinct
+binary strings of length $b=\lceil\log_2 p\rceil$. Each bit is
+one subset of fixed cardinality. Use the
+[two-letter transform](../growth/hook-recursion.md#1-the-signed-word-transform)
+on each subset, then couple into the running carrier, leaving
+all copies and old shape flags untouched. The first bit supplies
+the initial carrier directly. Every partial bit string takes
+at most $p$ values. The representation on the processed bits
+therefore embeds in $(\mathbb C^p)^{\otimes N}$, and horizontal
+Pieri gives at most $p$ rows. This holds for every superposition
+entangled with the unprocessed bits and mask. In particular
+branches outside the height bound have zero ideal amplitude.
+Applying the bound to the *full tensor product* of independent
+subset registers could give an incorrect promise.
+
+**Use the wedge last.** The [adjacent-mode converter](../reductions/phase-branches.md#2-coupling-an-exterior-register-with-just-one-hook-oracle)
+splits the exterior register into a hook and its transpose in
+$\widetilde O(N)$ gates. One hook call suffices by the signed
+tableau transpose on the other branch, transposing the resulting
+output back. This is the only step allowed to produce a tall
+carrier. The whole extractor takes $b-1$ two-row calls and one
+hook call. Its adjoint reverses the same circuit. One may set
+$b=1$ and use a constant bit for $p=1$.
+
+### Just one padded pair
+
+At a given size all the preceding diagonal calls can use the
+same pair. Put
+$$
+ a_i=\left\lfloor N/2^{\lfloor\log_2 i\rfloor}\right\rfloor
+ \quad(1\le i\le p),\qquad
+ M=\max\left(\sum_i a_i,5N/2\right),
+$$
+$$
+ A=(a_1+M-\textstyle\sum_i a_i,a_2,\ldots,a_p),
+ \qquad B=(N,N,1^{M-2N}).
+$$
+The first has $p$ rows and at most $1+\lfloor\log_2 p\rfloor$
+corners. The second has two corners. The size is $M=O(N\log(2p))$
+since every dyadic block costs at most $N$. Indeed
+$\alpha_i\le\lfloor N/i\rfloor\le a_i$ and $B$ contains every
+required two-row shape and **both** hooks. Thus one can also
+skip the transpose trick. Pad both tableaux in row order, couple
+once, then expose the $N$-prefix of the output, keeping all
+other registers as copies, exactly as in the
+[fixed-pair padding argument](../reductions/one-sided.md#4-binary-labels-and-a-fixed-kronecker-pair).
+All prefix and suffix conversions cost $\widetilde O(N)$.
+
+If that fixed coupling costs $G(M,\delta)$, substitute
+$b G(M,\delta)+\widetilde O(N)$ for $C$ in (1), with the
+error divided over the additional calls. The converse follows
+by [coherent group extraction](../reductions/one-sided.md#5-converse-and-exact-remaining-task).
+The few corners describe the two input diagrams only. For
+example $A$ contains every size-$N$ shape of height at most
+$p$, including staircases with $\Theta(\sqrt N)$ corners
+after adjusting the first row to reach $N$. Thus an algorithm
+charging for each corner of every intermediate tableau has
+no new worst-case gate bound from this padding alone.
+
+The [tests](../../../tests/test_uniform_words.py) check the
+inversion phase including repeated negative letters, dyadic
+padding, and a complete $S_4$ decoder using one ordinary subset
+and one exterior mask. The latter uses four distinct signed
+names. Its running tableau has at most two rows until the last
+coupling, when the four-row alternating representation appears.
