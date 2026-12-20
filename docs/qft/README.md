@@ -197,6 +197,18 @@ needs only constant error at size $2n$, with more repetitions,
 and permits an arbitrary basis on the second index. Quasilinear
 transport to this parameter remains open.
 
+There is also a [direct QR formula](reductions/endpoint-fusion.md)
+for the signed endpoint $F_n(0)^T C_n$ on permutation words.
+It uses weighted transpositions on both sides. The
+[short QR circuit](reductions/endpoint-window.md) takes quasilinear
+gates through time $1/(96n^2)$. Reaching error $1/4$ requires
+time at least $(\log 2)/2$, beyond the first Taylor series.
+A different [fixed-pair reduction](reductions/endpoint-pair.md)
+needs only two column readings of the same public shape per scale
+and allows arbitrary bases of the multiplicities. The missing
+step is an efficient word-to-word intertwiner on that subspace.
+The unrestricted gate bound remains $\widetilde O(n^{3/2})$.
+
 A [three-letter test](reductions/hecke-sign.md)
 shows that continuing by the same interaction bounds on either or
 both ends requires a budget growing as $nT$ through parameter $T$
@@ -371,6 +383,7 @@ circuit integration open to review.
   [full QFT from the endpoint](reductions/hecke-carrier.md),
   [constant-error rectangle calls](reductions/hecke-accuracy.md),
   [direct polar and QR factorizations](reductions/endpoint-fusion.md),
+  [short QR circuit and prefix constraints](reductions/endpoint-window.md),
   [transpose and signed shuffles](reductions/endpoint-word.md),
   [singular recording factors and frame bounds](reductions/endpoint-gauge.md),
   [one fixed pair of column readings](reductions/endpoint-pair.md).
