@@ -235,6 +235,7 @@ works over the entire real parameter range.
 | --- | --- | --- |
 | [Small displacement](growth/bandwidth.md) | $\widetilde O(n(b+1)^4)$ | Every input permutation moves each point by at most $b$. Crossings of block boundaries are allowed. |
 | [Small residual diagram](growth/core.md) | $\widetilde O(n\sqrt{R+1})$ | Delete a fixed number of top rows and left columns. At most $R$ boxes remain. The inverse works on all such labels, the forward transform on their preimage. |
+| [Row and column cover](routing/cover.md) | $nd\,n^{o(1)}$ at inverse-polynomial error | The diagram can be covered by $d$ rows and columns combined. Includes both indices and a separate skew action guarantee. |
 | [Prefix extension](growth/fourier-extension.md) | $\widetilde O(n)$ | Start in the Fourier basis on $m$ letters. The added points are fixed in the permutation basis. |
 
 The first two bounds are quasilinear for polylogarithmic $b$ or $R$,
@@ -316,7 +317,7 @@ circuit integration open to review.
   [Young subgroups](growth/young-subgroup-extension.md),
   [tilted blocks](growth/tilted-blocks.md), [bandwidth](growth/bandwidth.md).
 - **Restrict diagrams.** [Hook recursion](growth/hook-recursion.md),
-  [residual boxes](growth/core.md).
+  [residual boxes](growth/core.md), [cover-sensitive recursion](routing/cover.md).
 
 ### Can a whole square be factored?
 
