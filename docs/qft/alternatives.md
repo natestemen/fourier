@@ -161,6 +161,9 @@ other gates for even height $p$. This is quasilinear for
 $p=O(\sqrt{\log\log(m+4)})$. The ordered raising product has
 exactly known normalization at every step. Its direct block
 implementation has exponentially small joint success amplitude.
+The [optimal two-color filter](spin/pair-filter.md) loses a
+probability tending to $1/3$ at the first row's last step on
+squares. A joint operation could still bypass this loss.
 At height two a [one-bit carry](spin/two-row-converter.md) implements the mixed
 change of basis on arbitrary ordinary two-row shapes. On $(q,q)$
 the uniform mode and the copy parity then give the

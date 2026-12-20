@@ -341,6 +341,9 @@ amplitude $\prod_{a<b}\sqrt{s/(s+t)}=\exp(-\Theta(p^2))$
 since $t\le s<2t$. The two endpoint conversions between explicit
 colors and tableau registers also require circuits. Thus the
 short product alone gives no quasilinear gate bound.
+The [optimal two-color filter](pair-filter.md) shows that even
+unlimited use of the pair's $E,Q$ algebra cannot achieve a clean
+step at all pairs.
 
 The [direct tensor reference](../../../experiments/triangular_gauge.py)
 checks (6) and the final axis against polynomial JM projectors,

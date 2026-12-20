@@ -303,6 +303,7 @@ circuit integration open to review.
   [higher-row carry](spin/higher-carry.md),
   [uniform height bound](spin/carry-cost.md),
   [triangular copy axes and ordered raising product](spin/triangular-gauge.md),
+  [two-color success limit](spin/pair-filter.md),
   [full two-row swap](spin/two-row-full-swap.md),
   [terminal corner circuit](spin/corner-swap.md),
   [full swap and copy gauge](spin/swap-gauge.md),
