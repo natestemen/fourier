@@ -1,5 +1,9 @@
 # Coherent random partitions for a short dense evolution
 
+The [shared partition extension](shared-partition.md) covers a
+larger interaction budget, time dependence and growing arity.
+It uses the cancellation in §2 below.
+
 Consider $n$ labeled sites, each holding $O(\log n)$ bits. For
 fixed $R$, let $H_e$ be a skew-Hermitian operator on each nonempty subset
 $e$ of at most $R$ sites, extended by identity on the other sites.

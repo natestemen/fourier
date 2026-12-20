@@ -334,6 +334,8 @@ circuit integration open to review.
   [marked matchings](matching/matching-marks.md).
 - **Deformation.** [Hecke interpolation](reductions/hecke-barrier.md),
   [short dense evolution](reductions/mean-field.md),
+  [shared partitions](reductions/shared-partition.md),
+  [coherent repair](reductions/sparse-repair.md),
   [local logarithm and wider transport](reductions/hecke-packets.md).
 - **Limits and error models.** [Routing lower bounds](reductions/routing-lower.md),
   [robust routing](reductions/robust-routing.md),
