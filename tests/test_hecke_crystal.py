@@ -1,5 +1,6 @@
 """Dense checks of the signed RSK endpoint and the one-index construction."""
 from collections import defaultdict
+from functools import lru_cache
 from itertools import permutations
 from math import exp, factorial, sqrt
 from pathlib import Path
@@ -15,6 +16,7 @@ from streaming_induction import (  # noqa: E402
 )
 
 
+@lru_cache(maxsize=None)
 def _block(shape, q):
     """Equation (3), including the limiting signed matrix when q is zero."""
     def beta(s):
@@ -178,3 +180,31 @@ def test_one_index_and_bell_split(n):
                 j = inverse.index(_reading(i))
                 expected[:, j] = sign * crystal[labels.index((p, i))] / sqrt(len(paths))
             np.testing.assert_allclose(split, expected, atol=1e-14)
+
+
+@pytest.mark.parametrize("m", range(2, 6))
+def test_endpoint_tangent_moves_every_position(m):
+    # Zero-based versions of the two involutions in section 6.
+    g = (0,) + tuple(range(m, 2*m-1)) + tuple(range(1, m)) + (2*m-1,)
+    h = tuple(range(m, 2*m)) + tuple(range(m))
+    assert all(x != y for x, y in zip(g, h, strict=True))
+    for word in (g, h):
+        assert tuple(word[i] for i in word) == tuple(range(2*m))
+        assert [i for i in range(1, 2*m) if word[i-1] > word[i]] == [m]
+    r = (1,)*m + (2,)*(m-1)
+    assert _rsk(g) == (r + (1,),)*2
+    assert _rsk(h) == (r + (2,),)*2
+
+    # Keep the recording prefix that can reach the target entry.
+    q = .01
+    target = r + (2,)
+    states = {(): 1.}
+    for j, v in enumerate(g):
+        k = sum(a < v for a in g[:j])
+        updated = defaultdict(float)
+        for path, amp in states.items():
+            for (out, y), coeff in _scan(path, k, q).items():
+                if y == target[j]:
+                    updated[out] += amp * coeff
+        states = updated
+    assert (-1)**m * states[target] / q == pytest.approx(-1., abs=1e-3)

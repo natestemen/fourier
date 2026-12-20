@@ -237,3 +237,44 @@ The [dense checks](../../../tests/test_hecke_crystal.py) compare the
 growth rule with independently multiplied generators, verify the
 two endpoint gauges, and test the split with its explicitly
 decodable reference path.
+
+## 6. An endpoint derivative can change every position
+
+Use $q$ as the parameter and let $U(q)=C_n^T F_n(\log q)$,
+extended by $U(0)=I$. The right derivative exists since the
+local entries in §2 are powers of $q$ with nonnegative exponents
+times factors analytic at zero. For $n=2m$ and $m\ge2$ take
+$$
+ \begin{aligned}
+ g&=(1,m+1,\ldots,2m-1,2,\ldots,m,2m),\\
+ h&=(m+1,\ldots,2m,1,\ldots,m).
+ \end{aligned}
+$$
+These one-line words are involutions. Both have just the descent
+$m$ on both sides, yet $g(i)\ne h(i)$ for every $i$. Their entry
+satisfies
+$$
+                         U'(0)_{h,g}=-1.                       \tag{5}
+$$
+
+Indeed, let $g_0$ omit the final $2m$ of $g$. Its increasing
+second run $2,\ldots,m$ bumps the larger entries of the first row
+in order. Thus both its tableaux are the row-major tableau $R$
+of $\lambda=(m,m-1)$. The two tableaux of $h$ are obtained from
+$R$ by appending $2m$ in row 2. Since $g$ ends with its largest
+letter, (2) has the identity transversal and gives exactly
+$$
+ U(q)_{h,g}=(-1)^m\sqrt{r_{(2,m)}(\lambda)}\,
+                  F_{n-1}(\log q)_{\lambda,R,R\,;\,g_0}.
+$$
+The square root is $q(1+O(q^2))$ by §2, and the remaining factor
+tends to $(-1)^{m-1}$. This proves (5).
+
+In particular every sum of operators each preserving the letters
+outside a proper subset of positions has operator distance at least
+one from this derivative. Their entries may otherwise depend on
+the whole permutation, with no coefficient bound. This matrix
+element is invisible to commutation with the diagonal ascent signs
+on either side. The test concerns a specific derivative at $q=0$.
+It gives no lower bound on a product of gates implementing a
+finite transport.
