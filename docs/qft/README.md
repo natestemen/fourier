@@ -170,6 +170,12 @@ $1/4$, giving $\widetilde O(K^{19/8})$ at $D=K^{3/2}$.
 
 ## Progress toward quasilinear cost
 
+In a binary induction tree, the [physical multiplicity code](routing/tree-intertwiner.md)
+keeps the new copy records at a size-$s$ node in $O(s)$ qubits,
+including the padding to fixed carriers of area $\Theta(s\log(2s))$.
+The tree retains $O(n\log(2n))$ qubits of copy data in total.
+This excludes temporary work inside the word transforms.
+
 Within the three-halves algorithm, [signed strip preparation](induction/strip-fast.md)
 now has a proposed $\widetilde O(H)$ circuit for any $H$ boxes,
 including the inverse on the signed subspace. The deletion schedule
