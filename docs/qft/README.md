@@ -317,6 +317,7 @@ circuit integration open to review.
   [dense list against any word](routing/single-hole.md).
 - **Open rectangles.** [Complement](routing/open-window.md),
   [rounding](routing/open-round.md), [compressed virtual sweep](routing/grid-fuse.md),
+  [positive cut slacks and batched moment queries](routing/dense-flow.md),
   [sufficient target](routing/rounded-target.md).
 
 ### What can be done with a promise on the input?
