@@ -320,6 +320,7 @@ circuit integration open to review.
   [positive cut slacks and batched moment queries](routing/dense-flow.md),
   [exact factorization at tight cuts](routing/partial-dual.md),
   [tracking particles and holes in separate runs](routing/two-ends.md),
+  [paired square output frame](routing/dense-carrier.md),
   [sufficient target](routing/rounded-target.md).
 
 ### What can be done with a promise on the input?
