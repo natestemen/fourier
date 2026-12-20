@@ -287,6 +287,8 @@ circuit integration open to review.
   [prefix displacement and insertion weight](spin/swap-words.md),
   [two-row copy transfer](spin/two-row-swap.md),
   [two-row carry](spin/two-row-converter.md),
+  [higher-row carry](spin/higher-carry.md),
+  [uniform height bound](spin/carry-cost.md),
   [full two-row swap](spin/two-row-full-swap.md),
   [terminal corner circuit](spin/corner-swap.md),
   [full swap and copy gauge](spin/swap-gauge.md),

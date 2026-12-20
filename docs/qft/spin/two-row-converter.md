@@ -12,8 +12,9 @@ a trailing zero. In particular at $\lambda=(q,q)$ this gives the
 entire first mixed basis change $B_R$ of
 [the two-map reduction](mixed-spin.md#1-the-two-maps), independent
 of any staircase or terminal exchange assumption. It goes beyond
-the [first use of the swap](two-row-swap.md). It leaves the second
-mixed basis change and larger heights open.
+the [first use of the swap](two-row-swap.md). The
+[higher-row construction](higher-carry.md) extends the first
+converter. The second mixed basis change remains open in general.
 
 We work in the basic difference convention
 $v_i=(\gamma_{i+1}-\gamma_i)/\sqrt2$. The
