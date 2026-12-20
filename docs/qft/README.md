@@ -361,6 +361,7 @@ circuit integration open to review.
   [signed Hecke induction and fat hooks](reductions/hecke-hooks.md),
   [simultaneous prefix circuit](reductions/hecke-digits.md).
 - **Crystal endpoint.** [Operator error and signs](reductions/hecke-crystal.md),
+  [reversible RSK in three halves](reductions/hecke-rsk.md),
   [full QFT from the endpoint](reductions/hecke-carrier.md).
 - **Continuation tests.** [Prefix fluctuations](reductions/hecke-arity.md),
   [last-letter ranks](reductions/hecke-rank.md),
