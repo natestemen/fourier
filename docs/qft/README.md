@@ -164,6 +164,9 @@ $\widetilde O(K^2+KD(D/K^2)^{1/6})$ cost when $D$ caps the
 active length per axis in the chosen encoding. At $D=O(K^{3/2})$ this is
 $\widetilde O(K^{29/12})$. A half-filled grid can still have
 $D=\Theta(K^2)$ in either encoding, leaving a cubic cost.
+When the terminal diagram fits in an $O(K)$-side square,
+[bounded-side rounding](routing/boxed.md) improves the power to
+$1/4$, giving $\widetilde O(K^{19/8})$ at $D=K^{3/2}$.
 
 ## Progress toward quasilinear cost
 
@@ -308,6 +311,7 @@ circuit integration open to review.
   [elongated bands](routing/skinny-bands.md).
 - **Short intervals and the recurrence.** [Collective spin](routing/square-batch.md),
   [uniform interval action](routing/skew-uniform.md),
+  [bounded-side action and open grid](routing/boxed.md),
   [three-halves recurrence](routing/three-halves.md).
 - **Route panels.** [Near rectangles, holes and saturated row cuts](routing/ribbon-fuse.md).
 - **Open rectangles.** [Complement](routing/open-window.md),
