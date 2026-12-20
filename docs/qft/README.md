@@ -372,7 +372,8 @@ circuit integration open to review.
   [constant-error rectangle calls](reductions/hecke-accuracy.md),
   [direct polar and QR factorizations](reductions/endpoint-fusion.md),
   [transpose and signed shuffles](reductions/endpoint-word.md),
-  [singular recording factors and frame bounds](reductions/endpoint-gauge.md).
+  [singular recording factors and frame bounds](reductions/endpoint-gauge.md),
+  [one fixed pair of column readings](reductions/endpoint-pair.md).
 - **Continuation tests.** [Prefix fluctuations](reductions/hecke-arity.md),
   [last-letter ranks](reductions/hecke-rank.md),
   [terminal dependence](reductions/hecke-tail.md),
