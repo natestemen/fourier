@@ -166,6 +166,14 @@ $D=\Theta(K^2)$ in either encoding, leaving a cubic cost.
 
 ## Progress toward quasilinear cost
 
+Within the three-halves algorithm, [signed strip preparation](induction/strip-fast.md)
+now has a proposed $\widetilde O(H)$ circuit for any $H$ boxes,
+including the inverse on the signed subspace. The deletion schedule
+uses a martingale to allocate attempts and conditionally erases the
+random registers. With harmonic length capacities this reduces all
+conversions in an ordinary grid or panel frame to $\widetilde O(b)$.
+The interior mixed cells still pay for the corner list at each crossing.
+
 For a rectangle of even area $m$ and height $p$ no larger than
 its width, the [compact mixed-spin carry](spin/shifted-readout.md)
 gives a gate bound of $m\,\operatorname{poly}(p,\log((m+2)/\epsilon))$.
@@ -271,7 +279,8 @@ circuit integration open to review.
 - **Prepare signed chains.** [Chain oracle](induction/chain-oracle.md),
   [skew batching](induction/skew-batching.md),
   [calendar](induction/skew-calendar.md),
-  [short chains](induction/skew-short-chains.md).
+  [short chains](induction/skew-short-chains.md),
+  [quasilinear conversion for all strips](induction/strip-fast.md).
 - **Compile the exterior transform.** [Circuit](compiler/exterior-compiler.md),
   [angles](compiler/exterior-angle-compiler.md),
   [mass arithmetic](compiler/exterior-mass-compiler.md),
