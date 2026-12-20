@@ -290,7 +290,8 @@ circuit integration open to review.
   [full two-row swap](spin/two-row-full-swap.md),
   [terminal corner circuit](spin/corner-swap.md),
   [full swap and copy gauge](spin/swap-gauge.md),
-  [traced corner products](spin/corner-blades.md).
+  [traced corner products](spin/corner-blades.md),
+  [faster alignment and restricted query bounds](spin/fast-alignment.md).
 - **Clifford products.** [Blade group](spin/blade-group.md),
   [weak readout](spin/blade-weak.md), [joint product](spin/blade-joint.md),
   [correction](spin/blade-correction.md), [binary phase criterion](spin/binary-clock.md),

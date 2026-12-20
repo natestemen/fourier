@@ -208,8 +208,10 @@ to the full QFT up to logarithms.
   requires aligning the $p$ Clifford directions on the copies.
   [Tracing a terminal product](spin/corner-blades.md) gives a wedge
   of the chosen corner directions with an explicit coefficient.
-  This yields a full square swap with $\widetilde O(p^{5/6})$
-  calls to the square change of basis and its inverse.
+  [Prescribing the intermediate frames](spin/fast-alignment.md)
+  reduces the basis-change count from $\widetilde O(p^{5/6})$
+  to $\widetilde O(p^{2/3})$ for a square. The matching query
+  lower bound applies only to the specified access to the copies.
 * For unrestricted inputs,
   [two fixed mixed-spin couplings](spin/mixed-spin.md#7-two-fixed-spin-couplings-at-quasilinear-area-for-unrestricted-inputs)
   suffice at sizes $n\log n+O(n)$ and $\tfrac12 n\log n+O(n)$

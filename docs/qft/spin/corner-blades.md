@@ -1,5 +1,9 @@
 # Recovering many Clifford directions in one terminal product
 
+The [improved frame schedule](fast-alignment.md) retains the
+selectors below and replaces §4 to reduce the call count to
+$\widetilde O(p^{2/3})$.
+
 This is a full-space reduction for a **square**, including the
 insertion call. It uses an arbitrary unitary mixed basis change
 $B_R$ of [the gauge construction](swap-gauge.md). The new ingredient
