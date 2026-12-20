@@ -180,6 +180,17 @@ forces $\Omega(h)$ walk queries at step $h$ for clean error
 $o(h^{-1/4})$ in the specified filtering model. Improving the
 row price by a power calls for a different implementation.
 
+The [two mixed couplings](spin/thin-coupling.md) both admit
+quasilinear circuits at polylogarithmic height. At fixed size,
+even unlimited successive spin pairs with shifted length capped
+at $p$ only reach ordinary shapes with Durfee side at most $p$.
+The [compact stream bound](spin/stream-bound.md) gives another
+restriction. On a balanced rectangle of area $m$, exposing the
+actual fermionic occupation bits at intervals of at most $B=o(m)$
+letters costs $\Omega(m^2/B)$ gates, even for small constant error
+at each boundary. This leaves circuits that skip those boundaries
+or change the representation open.
+
 At height two a [one-bit carry](spin/two-row-converter.md) implements the mixed
 change of basis on arbitrary ordinary two-row shapes. On $(q,q)$
 the uniform mode and the copy parity then give the

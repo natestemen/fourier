@@ -20,6 +20,10 @@ The resulting converter has exactly the copy convention of the
 physical swap has the same bound. In particular polylogarithmic
 heights give quasilinear cost. A square still has $p=\sqrt m$.
 This argument does not give a quasilinear unrestricted QFT.
+The [two mixed couplings](thin-coupling.md) also have polynomial
+height cost. The [checkpoint lower bound](stream-bound.md)
+quantifies the cost of exposing the occupations at intermediate
+steps on balanced rectangles.
 
 ## 1. A leading coefficient with an inverse-polynomial bound
 

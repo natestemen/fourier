@@ -314,6 +314,8 @@ circuit integration open to review.
   [exact loss from omitting colors](spin/row-incidence.md),
   [gap and precision tradeoff on the row input](spin/row-gap.md),
   [polynomial-height carry and terminal cleanup](spin/shifted-readout.md),
+  [thin spin couplings and exact shape support](spin/thin-coupling.md),
+  [cost of materializing intermediate carries](spin/stream-bound.md),
   [full two-row swap](spin/two-row-full-swap.md),
   [terminal corner circuit](spin/corner-swap.md),
   [full swap and copy gauge](spin/swap-gauge.md),
