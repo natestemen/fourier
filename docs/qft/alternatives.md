@@ -24,6 +24,12 @@ the main proof and the local compiler.
    trivial shape determine the phase up to a scalar choice of basis
    per shape. Inverse-polynomial operator errors suffice. A fast
    reflection satisfying the identities remains open.
+   The [prime cyclic clock](spin/one-sided-clock.md) instead needs
+   one accessible Young index. At prime $p>n$ of order $O(n)$
+   its minimal realization reduces the full transform to
+   $16\lceil\log_2 p\rceil$ calls to one fixed matching involution
+   of a second action, with a diagonal clock on the copies. The
+   involution in the first action's Young basis remains open.
 2. A [one-sided Kronecker coupling](reductions/one-sided.md) of
    [one fixed square with itself](reductions/square-mask.md) of area $O(n)$
    also suffices, even with arbitrary coherent copy encodings.

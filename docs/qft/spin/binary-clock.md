@@ -1,5 +1,8 @@
 # A binary phase specified by two product identities
 
+The [prime cyclic variant](one-sided-clock.md) uses only one
+accessible Young index and a second, inequivalent action.
+
 The [Majorana commutator](spin-phase.md#2-the-phase-commutator-and-the-scope-of-the-factorization)
 produces a binary phase. Here one can search for a reflection directly
 in ordinary Young coordinates, without specifying any of its matrix

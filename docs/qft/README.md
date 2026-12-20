@@ -293,7 +293,8 @@ circuit integration open to review.
   [traced corner products](spin/corner-blades.md).
 - **Clifford products.** [Blade group](spin/blade-group.md),
   [weak readout](spin/blade-weak.md), [joint product](spin/blade-joint.md),
-  [correction](spin/blade-correction.md), [binary phase criterion](spin/binary-clock.md).
+  [correction](spin/blade-correction.md), [binary phase criterion](spin/binary-clock.md),
+  [prime cyclic clock](spin/one-sided-clock.md).
 - **Vacuum tests.** [Coherence](spin/vacuum-coherence.md),
   [radial symmetry](spin/vacuum-radial.md), [response](spin/vacuum-response.md),
   [synthesis](spin/vacuum-synthesis.md).
