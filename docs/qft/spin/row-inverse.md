@@ -28,6 +28,9 @@ kernel of a matrix between
 the last two levels of a first-color count. One reflection about
 this kernel does the transfer, without testing the prepared prefix
 or applying the rectangular converter recursively.
+The [multicolor loss formula](row-incidence.md) explains why the
+active set includes every earlier color when the other operations
+are restricted to this color algebra.
 
 This removes the exponential height factor for the **explicit
 raising product**. The input is a colored determinant tensor

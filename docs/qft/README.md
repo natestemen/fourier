@@ -306,6 +306,7 @@ circuit integration open to review.
   [two-color success limit](spin/pair-filter.md),
   [collective exterior row walk](spin/row-walk.md),
   [clean joint rows by graph reflection](spin/row-inverse.md),
+  [exact loss from omitting colors](spin/row-incidence.md),
   [full two-row swap](spin/two-row-full-swap.md),
   [terminal corner circuit](spin/corner-swap.md),
   [full swap and copy gauge](spin/swap-gauge.md),
