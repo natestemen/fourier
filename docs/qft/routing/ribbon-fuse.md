@@ -47,6 +47,12 @@ without either promise and the Fourier grid itself remain.
 In particular these savings do not establish a smaller
 unrestricted QFT exponent.
 
+The [bounded-side refinement](#8-using-the-bounded-side-action)
+reduces the balanced reversal and the one-short-list V/V charge
+to $\widetilde O(b^{4/3})$ at $t=\sqrt b$ or $u=\sqrt b$.
+For an [arbitrary other word](single-hole.md) the corresponding
+improved bound is $\widetilde O(b^{11/8})$.
+
 ## 1. A rectangular reversal is a signed basis permutation
 
 Let $B=(W^H)$, $L=WH$, and $w_L(j)=L+1-j$. On an ordinary
@@ -604,3 +610,38 @@ letters, comparing the sum with the full physical exchange. The
 cut checks include interleaved physical rows and the $K=4$
 instance of the half-filled family. Mixed cases check both full
 and partial reductions by §7.
+
+## 8. Using the bounded-side action
+
+Assume both physical sides are $O(\sqrt b)$ throughout this section.
+With the [bounded-side circuit](boxed.md#2-controlled-action-with-no-loss-of-the-frame-constraint)
+the following stronger costs apply to the same transformations.
+
+| Operation | Gate bound up to logarithms |
+| --- | --- |
+| §2 reversal in a rectangle missing at most $t$ cells | $b+b\min(t,b^{1/6}t^{1/3})$ |
+| §4 V/V exchange with one shortened side of length at most $u$ | $b+b\min(u,b^{1/6}u^{1/3})$ |
+| §§4, 6 V/V exchange with total shortened length at most $d$ | $b+\min(d^2,b^{1/6}d^{4/3})$ |
+| §7 H/V after deleting long V runs, at most $u$ holes left | $b+\min(bu,b^{5/4}u^{1/4})$ |
+
+For the first row, replace the extra row-one padding of §2 by
+upper-right square padding just once. The real rectangle is
+translated by a common shift, so its reversal still uses (1).
+On the second row the shortened chains fit in an $O(\sqrt b)$
+square by the content shifts of §3. For either row let $v$ be
+the positive length cap $t$ or $u$. There are $O(1+b/v)$ windows
+of width at most $2v$, each now costing
+$\widetilde O(\min(v^2,b^{1/6}v^{4/3}))$. All conversions together
+cost $\widetilde O(b)$ by [fast strip preparation](../induction/strip-fast.md).
+Use the deterministic map at $v=0$.
+
+For the third row use the same action once, or at all the
+harmonic capacities $d/i$ in §6. Both exponents $2$ and $4/3$
+give convergent rank sums. The last row uses the
+[dense-list exchange](single-hole.md) in the remaining frame.
+The mixed H list may be expanded at the interface. This accounts
+for the extra changes of carrier in that result.
+
+For example the two rectangular carriers in §4 have $u\le K$
+at $b=\Theta(K^2)$. The second row then gives
+$\widetilde O(K^{8/3})$ in place of $\widetilde O(K^{11/4})$.
