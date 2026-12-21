@@ -34,7 +34,9 @@ The more useful feature is the **number** of corrections across all
 rounds, only $O(N\log^2(2N))$. Each needs two scalar content tests,
 independent of the multiplicity convention. Section 5 puts the tests
 on the original word wires and reduces all their routing to **one**
-physical permutation. A [short exchange schedule](content-pulses.md)
+physical permutation. A [two-phase correction](cut-phase-pair.md)
+replaces the walk below if the angles are computed jointly.
+A [short exchange schedule](content-pulses.md)
 implements the ordered tests with simultaneous Hamiltonian access.
 Their collective bounded-arity compilation remains open.
 

@@ -7,6 +7,10 @@ cleanup fit in polylogarithmic integrated time. The associated
 program has quasilinear length. The conversion to a quasilinear
 elementary-gate circuit is open.
 
+The [two-phase version](cut-phase-pair.md) removes the
+selector walk from every crossing, with quasilinear
+arithmetic for all the angles combined.
+
 ## 1. Resource convention and result
 
 For a signed word of length $N$ let $D$ be the position action and

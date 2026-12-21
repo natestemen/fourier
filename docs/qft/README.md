@@ -195,6 +195,8 @@ The [exchange schedule](routing/content-pulses.md) implements
 both label readout and cleanup in polylogarithmic integrated
 time **if many pair exchanges can run simultaneously at unit
 strength per pair**. Its control list has quasilinear length.
+After readout, [two scalar phases per crossing](routing/cut-phase-pair.md)
+suffice. All correction angles together cost quasilinear gates.
 The cost of compiling the collective evolutions into elementary
 gates remains open.
 
