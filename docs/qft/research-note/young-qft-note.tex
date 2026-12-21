@@ -1,0 +1,177 @@
+% Compile twice with pdflatex from here or from the repository root.
+% The figure is included. To redraw it, run python3 run-pairs.py with ReportLab.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=0.91in,right=0.91in,top=0.96in,bottom=0.85in,
+            headheight=22pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,newtxmath}
+\usepackage[scale=0.97]{sourcesans}
+\usepackage{microtype,xcolor,graphicx,fancyhdr}
+\graphicspath{{docs/qft/research-note/}}
+\definecolor{Ink}{HTML}{15334A}
+\definecolor{Body}{HTML}{182D3C}
+\definecolor{Teal}{HTML}{006F65}
+\definecolor{Line}{HTML}{B8CCCF}
+\definecolor{Mist}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,urlcolor=Teal,linkcolor=Teal]{hyperref}
+\hypersetup{pdftitle={Two-sided batching for the quantum Fourier transform on Sn},
+  pdfsubject={From the five-halves gate bound to a proposed three-halves bound},
+  pdfkeywords={quantum Fourier transform, symmetric group, Young tableaux}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{Teal}\textls[95]{RESEARCH NOTE}}
+\fancyhead[R]{\sffamily\small\color{Ink}Working draft\enspace\textperiodcentered\enspace 21 December 2026}
+\fancyfoot[L]{\sffamily\small\color{Ink}Quantum Fourier transform on the symmetric group}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Teal}\thepage\enspace/\enspace 2}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height 0.6pt\hfill}\vskip-0.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\soft}{\tilde{O}}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{Ink}\fontsize{25}{28}\selectfont #1\par}}
+\newcommand{\topic}[1]{\par\addvspace{10pt}{\sffamily\bfseries\color{Teal}\fontsize{14}{16}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\color{Ink}\bfseries #1}}
+\begin{document}
+\color{Body}
+\raggedbottom
+\titleline{Two-sided batching for the QFT on \(S_n\)}
+{\large
+We propose reducing the gate count for the full quantum Fourier transform on the
+symmetric group from \(\soft(n^{5/2})\) to \(\soft(n^{3/2})\). We group positions and images of
+a permutation together, leaving \(O(n)\) top-level crossings of \(\soft(\sqrt n)\) gates each.\par}
+
+\topic{Where the \(5/2\) comes from}
+For a permutation \(g\), the transform in Young's orthogonal basis has amplitudes
+\[
+  \langle\lambda,P,Q\mid F_n\mid g\rangle
+      =\sqrt{d_\lambda/n!}\;\rho_\lambda(g)_{P,Q}.
+\]
+Here \(\lambda\) is a partition of \(n\), and \(\rho_\lambda\) is its irreducible representation of
+dimension \(d_\lambda\). The output includes \emph{both} standard Young tableaux \(P,Q\).
+Each records a path to \(\lambda\) that adds one box at a time.
+
+Rajakumar, Rathore and Zhou~[1] build \(F_m\) from \(F_{m-1}\). A register stores the
+image of the new letter. Applying up to \(m-1\) adjacent transpositions in Young's
+basis can leave this label entangled with the output. Their erasure step gives
+every one of the \(m\) labels the same amplitude \(\Theta(1/\sqrt m)\) on the clean
+state. Oblivious amplitude amplification brings that amplitude to one, at a total cost of
+\[
+   \sum_{m=2}^{n}
+      \underbrace{\soft(m)}_{\text{gates per attempt}}\;\times\;
+      \underbrace{\Theta(\sqrt m)}_{\text{amplification rounds}}
+     =\soft(n^{5/2}).
+\]
+Even a single pass through those rotations at each level would still use
+\(\Theta(n^2)\) rotation slots. To get below quadratic, we reorganize the induction itself.
+
+\topic{How two symmetries compress a grid}
+Draw a dot at \((g(i),i)\) for every position \(i\). We can organize induction as a sweep
+of this grid. Each cell updates a Young diagram, and the two outgoing boundaries
+give \(P\) and \(Q\). A sweep one letter at a time visits \(n^2\) cells.
+
+We divide each axis into blocks. For each block we use a smaller QFT and a controlled
+permutation to save its tableau index coherently. We substitute a known tableau
+of the same shape. Filling by rows gives \emph{symmetric runs} (a swap within a row
+acts by \(+1\)). Filling by columns gives \emph{alternating runs} (a swap within a column
+acts by \(-1\)). We pair runs of opposite signs and restore the indices after the sweep.
+
+\lead{Each run pair admits at most one match.}
+If it contained two, swapping their endpoints on both sides would leave the
+matching fixed and multiply its amplitude by \(-1\). That amplitude must vanish.
+One bit now records occupancy. Symmetry fixes the relative phases of the possible placements.
+
+\vspace{5pt}
+\begin{minipage}[c]{0.48\linewidth}
+  \includegraphics[width=0.98\linewidth]{run-pairs.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\linewidth}
+  \sffamily\color{Ink}\raggedright
+  \textbf{Two blocks of 16 letters.}
+  If both shapes are \(4\times4\) squares, four rows meet four columns.
+  The \(16^2=256\) possible letter pairs become \(4^2=16\) run pairs.
+  Dots show a partial matching. The shaded square becomes one occupied cell.
+\end{minipage}
+
+\vspace{8pt plus 1fill}
+{\color{Line}\hrule height 0.55pt}\vspace{4pt}
+{\small\raggedright
+[1] Joel Rajakumar, Dikshant Rathore and Leo Zhou.
+\emph{An efficient quantum Fourier transform over the symmetric group}.
+\href{https://arxiv.org/abs/2612.17325}{arXiv:2612.17325} (2026), Theorem 1.1 and \S4.
+They count one- and two-qubit gates at operator error \(\epsilon\).
+Synthesis and conversion to channel error preserve the exponent.
+Tildes hide powers of \(\log(n/\epsilon)\).\par}
+\newpage
+
+\titleline{Why the savings survive recursion}
+\topic{Counting crossings for arbitrary shapes}
+A tall block can have as many rows as boxes. Group rows \(2^j,\ldots,2^{j+1}-1\)
+into band \(j\) of height \(h_j\) and width \(v_j\). When band \(j\) of block \(X\) meets
+band \(k\) of \(Y\), use rows of \(X\) against columns of \(Y\) for \(j\le k\), and reverse the
+roles for \(j>k\). The number of crossings for \(j\le k\) satisfies
+\[
+  \sum_{j\le k} h_j(X)\,v_k(Y)
+      \ \le\ \sum_k 2^{k+1} v_k(Y)
+      \ \le\ 4|Y|.
+\]
+Indeed, \(h_j\le 2^j\). For \(k>0\), the \(2^{k-1}\) rows ending at row \(2^k\) have width
+at least \(v_k\). These intervals and row one are disjoint. The region \(j>k\) adds at
+most \(2|X|\) crossings. With \(j\) decreasing and \(k\) increasing, we sweep \(j>k\) first
+and switch all bands at one staircase. For fixed block count the total is \(O(n)\).
+
+\topic{What one crossing costs}
+With the neighboring shapes fixed, we encode the old shape and occupancy bit
+as a subset \(I\) of \(K\) possible boundary choices, and the new shape as a subset \(J\).
+The choices arise at corners. A diagram with \(c\) distinct row lengths has at least
+\(c(c+1)/2\) boxes, so \(K=O(\sqrt n)\). This is where the new square root enters.
+
+The signed sum over orders reduces to a determinant. After removing forced
+choices and accounting for basis signs, the amplitude for \(|I|=|J|=r\) is
+\[
+    \langle J\mid \textstyle\bigwedge^r A\mid I\rangle=\det A[J,I],
+    \qquad A_{xy}=\frac{\alpha_x\beta_y}{x-y},\quad A_{x*}=\alpha_x.
+\]
+The coordinates \(x,y\) interlace and the weights make \(A\) orthogonal. The star
+column encodes a match. We antisymmetrize the \(r\) labels, apply \(A\) to each
+and undo the encoding. Grouping coordinate pairs by separation gives a block
+encoding of this Cauchy matrix with logarithmic normalization. The particles
+share one weight table, batch lookups by reversible sorting and amplify separately.
+This costs \(\soft(K+1)\) gates for the exterior power, including cleanup.
+
+\topic{Paying for the temporary tableaux}
+Index changes require smaller QFTs and permutations of \(b\) consecutive labels in
+a diagram of area at most \(N\). Paying \(b\sqrt N\) leaves no room for repeated calls.
+In an auxiliary induction, we round row lengths down to multiples of a common
+step. A shared prefix cancels against its inverse, leaving fewer active corners.
+The resulting permutation cost is
+\[
+  \soft\bigl(b\sqrt N\,(b/N)^{1/5}\bigr)=\soft\bigl(N^{3/10}b^{6/5}\bigr).
+\]
+For \(M\) equal pieces, the sum of these costs scales by \(M(1/M)^{6/5}=M^{-1/5}\).
+Within a piece of size \(w\), the \(i\)th largest band has at most \(w/i\) boxes.
+Since \(\sum_{i\ge1}i^{-6/5}\) converges, a large fixed \(M\) absorbs repeated calls.
+The joint recurrence charges both full-width permutations that undo the band
+ordering. All recursive calls stay outside local amplification.
+
+\vfill
+\begingroup
+\setlength{\fboxsep}{10pt}
+\colorbox{Mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+  \color{Ink}
+  \lead{Proposed bound.}
+  Set \(\Lambda=2+\lceil\log_2(n+1)\rceil+\lceil\log_2(1/\epsilon)\rceil\) for
+  \(0<\epsilon\le 1/2\). The analysis counts arithmetic, rotations and cleanup
+  at diamond-norm error at most \(\epsilon\), with no free memory lookups.
+  \[
+     O(n^{3/2}\Lambda^7)\ \text{Clifford+}T\text{ gates}
+     \qquad\text{and}\qquad
+     O(n\Lambda^6)\ \text{live qubits}.
+  \]
+  \small
+  This asymptotic proof takes \(M=2^{70}\). Lean verifies the ungrouped transform and key determinant
+  identities. Independent review and end-to-end synthesis of the revised circuit remain open.
+\end{minipage}}
+\endgroup
+\end{document}
