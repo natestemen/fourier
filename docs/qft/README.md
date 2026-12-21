@@ -184,6 +184,13 @@ together](routing/uniform-words.md#7-the-smallest-alphabet-by-choosing-both-cuts
 the first factor needs at most $\lfloor\sqrt m\rfloor$ rows.
 Quasilinear synthesis remains open.
 
+[Sorting the hidden tableau](routing/tableau-reset.md) cleans up
+a copied Young index without choosing a basis for any repeated
+representation. The construction uses $O(N\log^2(2N))$ block
+exchanges on $N$ positions. A square needs at least order
+$\sqrt N$ parallel rounds with constant direct overlaps, so a
+new full-word scan per round still costs too much.
+
 In a binary induction tree, the [physical multiplicity code](routing/tree-intertwiner.md)
 keeps the new copy records at a size-$s$ node in $O(s)$ qubits,
 including the padding to fixed carriers of area $\Theta(s\log(2s))$.
