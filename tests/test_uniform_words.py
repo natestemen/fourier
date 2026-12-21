@@ -46,7 +46,7 @@ def frames(content):
 
 
 @lru_cache(None)
-def prefix(content, uniform):
+def prefix(content, uniform, extractor=frames):
     """Compress the physical, uniformly padded oracle to a prefix on its image."""
     assert len(set(uniform.count(x) for x in uniform)) == 1
     suffix = list(uniform)
@@ -55,7 +55,7 @@ def prefix(content, uniform):
     ids = [words(uniform).index(w+tuple(suffix)) for w in words(content)]
     groups = {}
     n = len(content)
-    for shape, u in frames(uniform).items():
+    for shape, u in extractor(uniform).items():
         for tail in sorted({t[n:] for t in tableaux(shape)}):
             ix = [i for i, t in enumerate(tableaux(shape)) if t[n:] == tail]
             old = shape_of_word(tableaux(shape)[ix[0]][:n])
@@ -178,7 +178,7 @@ def test_equal_subletter_shuffle_requires_negative_parity(negative):
 
 
 @lru_cache(None)
-def recursive(n, uniform=None):
+def recursive(n, uniform=None, extractor=frames):
     if n == 1:
         return {(1,): np.ones((1, 1, 1), dtype=complex)}
     a, b = (n+1)//2, n//2
@@ -187,9 +187,9 @@ def recursive(n, uniform=None):
     x = [shuffles(a, b).index(t[0]) for t in digits]
     i, j = [left.index(t[1]) for t in digits], [right.index(t[2]) for t in digits]
     blocks = {}
-    oracle = frames if uniform is None else lambda c: prefix(c, uniform)
-    for mu, u in recursive(a, uniform).items():
-        for nu, v in recursive(b, uniform).items():
+    oracle = extractor if uniform is None else lambda c: prefix(c, uniform, extractor)
+    for mu, u in recursive(a, uniform, extractor).items():
+        for nu, v in recursive(b, uniform, extractor).items():
             for s, h in merge(mu, nu, oracle).items():
                 z = h.reshape(len(h), h.shape[1], -1, len(u), len(v))
                 data = np.einsum('ijgab,acg,bdg->ijcdg', z[:, :, x], u[:, :, i], v[:, :, j])
@@ -342,3 +342,24 @@ def test_refilled_cut_area(p):
         for part in partitions(s):
             assert sum(cut_profile(part, p, h, refill=True)) <= s+2*(h-1)
     assert (p-1)**2-1+4*(h-1) < h*h
+
+
+def test_one_physical_pulse_program_for_every_call():
+    from experiments.content_pulses import word_extractor
+
+    # Compress zero directions of the physical word for the dense test only.
+    # Use the very same copy isometry at every tableau and verify no loss.
+    uniform = (-1, 1, 3)*2
+    physical = {}
+    for shape, f in word_extractor(uniform).items():
+        u, s, _ = np.linalg.svd(f[0])
+        basis = u[:, s > 1e-10]
+        physical[shape] = basis.conj().T @ f
+        np.testing.assert_allclose(basis @ physical[shape], f, atol=1e-11)
+
+    def only_fixed_histogram(content):
+        assert content == uniform
+        return physical
+
+    full = recursive(3, uniform, only_fixed_histogram)
+    np.testing.assert_allclose(decode(3, full), reference(3), atol=1e-11)

@@ -191,6 +191,13 @@ exchanges on $N$ positions. A square needs at least order
 $\sqrt N$ parallel rounds with constant direct overlaps, so a
 new full-word scan per round still costs too much.
 
+The [exchange schedule](routing/content-pulses.md) implements
+both label readout and cleanup in polylogarithmic integrated
+time **if many pair exchanges can run simultaneously at unit
+strength per pair**. Its control list has quasilinear length.
+The cost of compiling the collective evolutions into elementary
+gates remains open.
+
 In a binary induction tree, the [physical multiplicity code](routing/tree-intertwiner.md)
 keeps the new copy records at a size-$s$ node in $O(s)$ qubits,
 including the padding to fixed carriers of area $\Theta(s\log(2s))$.

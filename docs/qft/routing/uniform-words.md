@@ -271,6 +271,12 @@ families. It does not make a fast circuit for this position
 action automatic. In particular, a sequential implementation
 still sees intermediate diagrams with many corners.
 
+The [direct extraction program](content-pulses.md) uses
+simultaneous exchange Hamiltonians to read the index and
+return its physical carrier to row reading. The operator
+identity allows unrestricted copies. The time bound assumes
+collective interactions whose gate cost is unknown.
+
 [Finite checks](../../../tests/test_uniform_words.py) construct
 small intertwiners with complex copy gauges, verify the column
 and row seeds and their interleaving, check an actual equal-count

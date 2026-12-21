@@ -6,8 +6,8 @@ not implementations of the conditional prefix-phase primitive.
 
 from dataclasses import dataclass
 from functools import lru_cache
-from itertools import product
-from math import prod, sqrt
+from itertools import permutations, product
+from math import prod
 
 import numpy as np
 
@@ -132,6 +132,20 @@ def local_reset(shape, move):
     p = cut(shape, move.start, len(move.a), sum(contents(move.a)))
     q = cut(shape, move.start, len(move.b), sum(contents(move.b)))
     return g @ sign_of_sum(p, g.T @ q @ g)
+
+
+def words_and_generators(content):
+    words = tuple(sorted(set(permutations(content))))
+    index = {w: i for i, w in enumerate(words)}
+    ops = []
+    for j in range(len(content)-1):
+        g = np.zeros((len(words),)*2)
+        for i, w in enumerate(words):
+            x, y = w[j:j+2]
+            v = w[:j]+(y, x)+w[j+2:]
+            g[index[v], i] = -1 if x == y < 0 else 1
+        ops.append(g)
+    return words, tuple(ops)
 
 
 def pair_sum(generators, positions):

@@ -42,7 +42,10 @@ basis for repeated copies. [Sharing letter capacity](docs/qft/routing/word-refil
 brings the required word length to $2m+O(\sqrt m)$ at a merge
 of size $m$. A [physical encoding](docs/qft/routing/tree-intertwiner.md)
 stores all retained copy data in $O(n\log(2n))$ qubits over the tree.
-The cost of implementing the word transform is still open.
+The [direct readout and cleanup](docs/qft/routing/content-pulses.md)
+use polylogarithmic integrated exchange time in a model allowing
+many simultaneous swaps at unit strength per pair. Their
+elementary-gate cost is still open.
 
 On the spin approach, a [two-row mixed transform](docs/qft/spin/two-row-converter.md)
 and a [full Clifford swap at height two](docs/qft/spin/two-row-full-swap.md)

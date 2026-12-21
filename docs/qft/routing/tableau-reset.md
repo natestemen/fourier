@@ -34,8 +34,9 @@ The more useful feature is the **number** of corrections across all
 rounds, only $O(N\log^2(2N))$. Each needs two scalar content tests,
 independent of the multiplicity convention. Section 5 puts the tests
 on the original word wires and reduces all their routing to **one**
-physical permutation. Implementing the ordered tests collectively is
-the unresolved step.
+physical permutation. A [short exchange schedule](content-pulses.md)
+implements the ordered tests with simultaneous Hamiltonian access.
+Their collective bounded-arity compilation remains open.
 
 ## 1. A positive block overlap with no multiplicity alignment
 
@@ -95,10 +96,13 @@ $\{a,-a\}$. A one-dimensional span works as well.
 
 Here is a direct finite implementation. On an extra bit define
 $S$ to select $2P-I$ or $2P'-I$ and $W=(X\otimes I)S$ with
-$X$ the bit flip. Then
+$X$ the bit flip. Initialize the selector in $|+\rangle$. Then
 $$
-           (W+W^\dagger)/2=I\otimes H .
+           (W+W^\dagger)/2=X\otimes H .
 $$
+The real part acts as $H$ on this selector state. Its sign
+returns the selector to $|+\rangle$, even though an individual
+walk step can entangle it with the word.
 Each eigenphase $\phi$ of $W$ on the needed subspace has
 $|\cos\phi|\ge\sqrt{3}/2$. Perform $O(\log(1/\eta))$
 coherent Hadamard tests with independent ancillas on this same

@@ -11,7 +11,7 @@ from experiments.seed_both import reference
 from experiments.streaming_induction import partitions, tableaux, young_generator
 from experiments.tableau_reset import (
     Move, cells, contents, cut, exchange, local_reset, physical_reset,
-    sign_of_sum, sort_schedule,
+    sign_of_sum, sort_schedule, words_and_generators,
 )
 
 
@@ -96,20 +96,6 @@ def test_two_nontrivial_internal_orders():
             k = ix.index(basis.index(expected))
             assert abs(u[k, i]-sqrt(g.probability)) < 1e-13
             np.testing.assert_allclose(fixed[:, i], np.eye(len(ix))[:, k], atol=1e-13)
-
-
-def words_and_generators(content):
-    words = tuple(sorted(set(permutations(content))))
-    index = {w: i for i, w in enumerate(words)}
-    ops = []
-    for j in range(len(content)-1):
-        g = np.zeros((len(words),)*2)
-        for i, w in enumerate(words):
-            x, y = w[j:j+2]
-            v = w[:j]+(y, x)+w[j+2:]
-            g[index[v], i] = -1 if x == y < 0 else 1
-        ops.append(g)
-    return words, tuple(ops)
 
 
 @pytest.mark.parametrize("content", [
