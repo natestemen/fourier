@@ -15,68 +15,71 @@
 \begin{document}
 \maketitle
 
-I think you can do the quantum Fourier transform over $S_n$ in
-$\softO(n^{3/2})$ gates. To fix conventions, the map I want is
+Rajakumar, Rathore, and Zhou recently gave a circuit for the quantum
+Fourier transform over $S_n$ using $\softO(n^{5/2})$ gates.\footnote{J. Rajakumar,
+D. Rathore, and L. Zhou, \emph{An efficient quantum Fourier transform over
+the symmetric group}, \href{https://arxiv.org/abs/2612.17325}{arXiv:2612.17325},
+Theorem 1.1 and \S4.}
+Here's a sketch of how one might bring this down to $\softO(n^{3/2})$
+by grouping letters on both sides of the permutation.
+
+In Young's orthogonal basis the transform is
 \[
   \langle \lambda,P,Q \mid F_n \mid g\rangle
     = \sqrt{\frac{d_\lambda}{n!}}\,\rho_\lambda(g)_{P,Q},
 \]
-where $\rho_\lambda$ is Young's orthogonal representation of dimension
-$d_\lambda$. In particular, I want both standard tableaux $P$ and $Q$.
-I'll suppress logs in $n/\epsilon$ until the end.
+where $d_\lambda=\dim\rho_\lambda$ and both standard tableaux $P,Q$ of
+shape $\lambda$ are part of the output. We'll suppress logarithms in
+$n/\epsilon$ until the end.
 
-Rajakumar, Rathore, and Zhou recently got $\softO(n^{5/2})$.\footnote{J. Rajakumar,
-D. Rathore, and L. Zhou, \emph{An efficient quantum Fourier transform over
-the symmetric group}, \href{https://arxiv.org/abs/2612.17325}{arXiv:2612.17325},
-\S4. They adjust the overlap slightly so the amplification is exact.}
-At the $S_{m-1}\subset S_m$ step you need to know where $m$ went.
-The annoying thing is that at the end of the step you still know where $m$
-went. You'd like to erase $j=g(m)$ without measuring it. Projecting onto
-$m^{-1/2}\sum_{j=1}^m\ket j$ works with probability $1/m$, so they use
-$\Theta(\sqrt m)$ rounds of oblivious amplitude amplification. Each
-round costs $\softO(m)$ gates, giving $\sum_{m\le n}\softO(m)\sqrt m
-=\softO(n^{5/2})$.
+The induction step $S_{m-1}\subset S_m$ uses $j=g(m)$ to select a coset
+representative. At the end of the step the register holding $j$ is still
+there, possibly entangled with the output. Projecting it onto
+$m^{-1/2}\sum_{j=1}^m\ket j$ would erase it with probability $1/m$.
+Rajakumar et al.\ use $\Theta(\sqrt m)$ rounds of oblivious amplitude
+amplification, each costing $\softO(m)$ gates. Summing over $m$ gives
+$\softO(n^{5/2})$.
 
-Suppose we could erase $j$ for free. We'd still have a string of $m-1$
-controlled adjacent transpositions at step $m$, or $\binom n2$ in all.
-So let's insert a bunch of letters at once. And since replacing $g$ by
-$g^{-1}$ just interchanges $P$ and $Q$, why not do this on both sides?
+Suppose for a moment that we could erase $j$ for free. We'd still have
+$m-1$ controlled adjacent transpositions at step $m$, or $\binom n2$
+in all. This suggests inserting several letters at once. And since
+replacing $g$ by $g^{-1}$ just interchanges $P$ and $Q$, why limit
+ourselves to one side?
 
 \paragraph{The square case.}
-Draw the permutation matrix of $g$. Take a block of $b$ rows and a block
-of $b$ columns. Suppose for now that $b=d^2$ and both copies of $S_b$
-act in the irrep indexed by the $d\times d$ square. Fill one tableau by
-rows and the other by columns. This gives $d$ sets of letters on each
-side. Within a set, transpositions act by $+1$ on one side and $-1$
-on the other.
+Take $b$ rows and $b$ columns of the permutation matrix of $g$. Suppose
+for now that $b=d^2$ and both copies of $S_b$ act in the irrep indexed
+by the $d\times d$ square. Fill one tableau by rows and the other by
+columns. This partitions the letters on each side into $d$ sets of size
+$d$. Within a set, transpositions act by $+1$ on one side and $-1$ on
+the other.
 
-Pick one set on each side. How many ones can there be in the corresponding
-$d\times d$ submatrix? If there are two, say $g(i)=a$ and $g(i')=a'$,
-then
+How many ones can lie in the $d\times d$ submatrix corresponding to a
+pair of these sets? If there are two, say $g(i)=a$ and $g(i')=a'$, then
 \[
                      (a\,a')\,g\,(i\,i')=g.
 \]
 The two transpositions together change the sign of the amplitude of $g$,
-so it has to vanish. All we have to remember is whether there's a one.
-Symmetry fixes the signed superposition over its possible positions.
-We've gone from $b^2$ cells to $d^2=b$.
+so it must vanish. One bit per submatrix therefore suffices. The signs
+determine the superposition over placements of the ones. This leaves
+$d^2=b$ cells in place of $b^2$.
 
-Why do we get to choose the tableaux? Let $D$ be either $S_b$ action.
+Why can we choose the tableaux? Let $D$ be either $S_b$ action.
 On any copy of $\rho_\mu$, Schur orthogonality gives
 \[
  (F_b\otimes I)\frac{1}{\sqrt{b!}}\sum_{\pi\in S_b}
    \ket\pi D(\pi)\ket t_\mu
    = \frac{1}{\sqrt{d_\mu}}\sum_u\ket{\mu,u,t}\ket u_\mu .
 \]
-So $t$ is sitting there in its own register. Swap it for the tableau
-you want and run the circuit backwards. Put $t$ back when you're done.
-You never have to figure out which copy of $\rho_\mu$ you're in.
+The index $t$ factors out of the sum. We can swap it for a prescribed
+tableau of shape $\mu$, run the circuit backwards, and restore $t$ after
+the sweep. This works simultaneously on every copy of $\rho_\mu$.
 
 \newpage
-\paragraph{What does a big cell cost?}
-One way to do ordinary induction is to sweep the permutation matrix
-a column at a time. Put a partition at each lattice point, with as many
-boxes as there are ones to its northwest. Locally the change of basis is
+\paragraph{The cost of a cell.}
+Ordinary induction sweeps the permutation matrix one column at a time.
+Each vertex carries a partition whose size counts the ones to its
+northwest. The local change of basis is
 \[
   \begin{array}{ccc}
     \kappa & \longrightarrow & S\\
@@ -91,62 +94,61 @@ where $R,S$ are fixed and $s$ is the bit in the cell. The bottom and
 right edges give the two tableaux. Grouping letters replaces single boxes
 by horizontal and vertical strips.
 
-The part I like is what happens to $U$. For fixed $R,S$, the strips
-amount to choosing subsets of corners. Write $I$ for the incoming
-choice (including a special symbol $*$ if $s=1$) and $J$ for the outgoing
-one. After removing forced choices and up to signs from ordering the bases,
+With $R,S$ fixed, encode the incoming and outgoing strips by subsets of
+corners $I$ and $J$, respectively. Include $*$ in $I$ if $s=1$. Summing
+over the possible orders of the boxes gives a determinant. After removing
+forced choices and accounting for the signs from ordering the bases,
 \[
  U_{J,I}=\det A[J,I],\qquad
  A_{xy}=\frac{\alpha_x\beta_y}{x-y},\qquad A_{x*}=\alpha_x.
 \]
-Here $x$ and $y$ are interlacing lists of contents and the weights make
-$A$ orthogonal. So if $|I|=r$, we just need $\bigwedge^r A$. Antisymmetrize
+The contents $x,y$ interlace and the weights make $A$ orthogonal.
+Thus on subsets of size $r$ the map is $\bigwedge^r A$. Antisymmetrize
 the $r$ registers, apply $A$ to each, and undo the antisymmetrization.
 
-If $A$ is $K\times K$, I'd like to pay $\softO(K)$ for \emph{all} $r$
-applications of $A$. This is where the Cauchy denominator helps. Grouping
-pairs $(x,y)$ by distance gives a block encoding with logarithmic
+How much does this cost for a $K\times K$ matrix $A$? Grouping the Cauchy
+entries by distance $|x-y|$ gives a block encoding with logarithmic
 normalization. We compute the weights once, sort the lookup requests
-for all $r$ registers together, and amplify separately. This gives
-$\softO(K)$ gates including uncomputation. A partition with $c$ corners
-has at least $\binom{c+1}2$ boxes, so $K=O(\sqrt n)$.
+for all $r$ registers together, and amplify separately. This costs
+$\softO(K)$ gates in total, including uncomputation. A partition with
+$c$ corners has at least $\binom{c+1}2$ boxes, so $K=O(\sqrt n)$.
 
-\paragraph{What if the diagrams aren't square?}
-Group rows $2^j,\ldots,2^{j+1}-1$ into a band of height $h_j$ and width
-$w_j$. For shapes $X,Y$, cross rows of band $j$ of $X$ with columns of
-band $k$ of $Y$ if $j\le k$. The number of cells is bounded by
+\paragraph{Arbitrary shapes.}
+For each of the two shapes $X,Y$, group rows $2^j,\ldots,2^{j+1}-1$ into
+a band of height $h_j$ and width $w_j$. For $j\le k$, pair rows of band
+$j$ of $X$ with columns of band $k$ of $Y$. The number of cells is at most
 \[
   \sum_{j\le k} h_j(X)w_k(Y)
     \le \sum_k 2^{k+1}w_k(Y) \le 4|Y|.
 \]
 For the last inequality, rows $2^{k-1}+1,\ldots,2^k$ have length at least
 $w_k$ for $k\ge 1$. For $j>k$ reverse the roles. Taking $j$ in decreasing
-order and $k$ in increasing order lets each band switch just once. That's
-$O(n)$ cells at $\softO(\sqrt n)$ gates apiece for a fixed number of blocks.
+order and $k$ in increasing order lets each band switch just once.
+For a fixed number of blocks this gives $O(n)$ cells at $\softO(\sqrt n)$
+gates apiece.
 
 \paragraph{The recursion.}
-I was a little quick about ``put $t$ back.''
-On the output side this involves permuting $b$ consecutive labels in a
-tableau of size at most $N$. A cost of $b\sqrt N$ looks fine at $b=N$,
-but $M$ calls on $b/M$ letters already use up the whole budget.
-The estimate I get for these permutations is
+Restoring $t$ on the output side requires permuting $b$ consecutive
+labels in a tableau of size at most $N$. A cost of $b\sqrt N$ looks
+fine at $b=N$, but $M$ calls on $b/M$ letters already exhaust that
+budget. The estimate we use is
 \[
  \softO\bigl(b\sqrt N\,(b/N)^{1/5}\bigr)=\softO(N^{3/10}b^{6/5}).
 \]
-For $b^8\le N^3$ even $b^2$ swaps suffice. Otherwise I round row lengths
+For $b^8\le N^3$ even $b^2$ swaps suffice. Otherwise we round row lengths
 down to multiples of $\lceil\sqrt N(b/N)^{2/5}\rceil$ in an auxiliary
 induction. A common prefix cancels, leaving an exchange within $b$
 deletions of the rounded shape, where there are only
 $O(\sqrt N(b/N)^{1/5})$ corners.
 
-Now those $M$ calls cost a fraction $M^{-1/5}$ of the budget. Changing
-tableaux band by band costs at most another factor of $\zeta(6/5)$,
-since the $i$th largest band has size at most $b/i$. This lets us pay
-for the repeated changes of tableau by taking $M$ large enough.
+Now the $M$ calls cost a fraction $M^{-1/5}$ of the original budget.
+Changing tableaux band by band costs at most another factor of
+$\zeta(6/5)$, since the $i$th largest band has size at most $b/i$.
+So a sufficiently large constant $M$ absorbs the repeated calls.
 
-For diamond norm error $0<\epsilon\le 1/2$ I get $O(n^{3/2}\log^7(n/\epsilon))$
-Clifford+$T$ gates and $O(n\log^6(n/\epsilon))$ qubits. To give you an
-idea of how asymptotic this is, I took $M=2^{70}$. Parts of the algebra
-are in Lean. I haven't compiled the whole circuit or had anyone
-independently check the gate count.
+For diamond norm error $0<\epsilon\le 1/2$ the count is
+$O(n^{3/2}\log^7(n/\epsilon))$ Clifford+$T$ gates and
+$O(n\log^6(n/\epsilon))$ qubits. For a sense of the constants, the proof takes $M=2^{70}$.
+Parts of the algebra are in Lean. Full circuit synthesis and an
+independent check of the gate count are still open.
 \end{document}
