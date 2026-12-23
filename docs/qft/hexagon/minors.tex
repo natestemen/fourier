@@ -1,0 +1,299 @@
+\section{A determinant for a cell}\label{sec:minors}
+
+By reflection put $\cV$ on the rows and $\cH$ on the columns.
+The four strips in \eqref{eq:valley} are then
+\[
+ R/\kappa,\ T/S\quad\text{vertical},\qquad
+ S/\kappa,\ T/R\quad\text{horizontal}.
+\]
+Choose $l\ge\max(\ell(R),\ell(S))$ and pad with zeros. Set
+\begin{equation}\label{eq:nodes}
+ x_i=S_i+1-i\quad(1\le i\le l+1),\qquad
+ y_i=R_i-i\quad(1\le i\le l).
+\end{equation}
+The inequalities $x_i\ge y_i\ge x_{i+1}$ are necessary. Indeed, write
+$\kappa_i=R_i-e_i$ and $T_i=S_i+f_i$, where $e_i,f_i\in\{0,1\}$.
+The remaining requirements are
+$S_i\ge\kappa_i\ge S_{i+1}$ and $T_i\ge R_i\ge T_{i+1}$, besides the
+sizes. They give the following complete list of constraints.
+\begin{itemize}
+\item If $x_i=y_i$, then $e_i=f_i=1$. Call these common contents $F$.
+\item If $y_i=x_{i+1}$, then $e_i=f_{i+1}=0$. Delete this blocked pair.
+\item All other choices are free subject to size.
+\end{itemize}
+Here the input subset $P$ consists of the selected $y_i$ and, if
+$s=1$, the symbol $*$. The output subset $Q$ consists of the selected
+$x_i$. Both have size $h$. This use of $P,Q$ as local subsets is
+confined to the two minor formulas.
+
+Remove both kinds of equalities to obtain strict lists $X,Y$ with
+$|X|=|Y|+1$. Let $U_0$ be $A(X,Y)$ from \eqref{eq:cauchy} with a
+unit wire reinserted at each common content in $F$. In particular
+the finite labels on each side are still in increasing order.
+
+\begin{theorem}[Mixed cell]\label{thm:minor}
+In the normalized bases above,
+\begin{equation}\label{eq:minor}
+ U_{T,(\kappa,s)}=\det U_0[Q,P].
+\end{equation}
+Equivalently, put $[B<C]=|\{(b,c)\in B\times C:b<c\}|$, with $*$
+larger than all finite contents. Up to the input and output signs
+$(-1)^{[P\setminus F<F]}$ and $(-1)^{[Q\setminus F<F]}$, the map is
+$\bigwedge^{h-|F|} A(X,Y)$. Also $|X|\le 1+$ the number of distinct
+positive row lengths of $S$.
+\end{theorem}
+
+A free $y_i$ requires $S_i\ge R_i>S_{i+1}$, proving the size assertion.
+The signs move the selected unit wires to the front of their respective
+lists. To see what the determinant assertion says, take $R=S=(2,1)$
+and $h=k=2$. Then $X=(-2,0,2)$ and $Y=(-1,1)$. In our column order,
+\[
+ A=\begin{pmatrix}
+ -3/4&-1/4&\sqrt{6}/4\\
+ \sqrt{6}/4&-\sqrt{6}/4&1/2\\
+ 1/4&3/4&\sqrt{6}/4
+ \end{pmatrix}.
+\]
+The column of the cell indexed by $\{-1,1\}$ has no match. The two
+columns indexed by $\{-1,*\}$ and $\{1,*\}$ each have one. They
+belong to the same three-dimensional matrix $\bigwedge^2 A$, so the
+match bit must be available for interference.
+
+\subsection{One row against a horizontal strip}
+
+First leave the rows ungrouped. Denote the two neighbors by
+$\lambda,\nu$ in place of $R,S$, and let $q$ be the content of the
+new box appended to $\nu$. A marked row has input $*$, and an old row
+has input the last box $p$ of $\lambda$. The total number of inserted
+letters through this row is $k=|\nu|+1-|\lambda|$. For $k=0$ the
+column step is empty and the row passes through.
+
+\begin{lemma}\label{lem:one}
+If $\lambda\subseteq\nu$, use $B=\nu/\lambda$ and the rational function
+\[
+ f_{\lambda,B}(z)=f_\lambda(z)\prod_{d\in B}\frac{z-d}{z-d-1}
+                 =f_\nu(z)\prod_{d\in B}\left(1+\frac1{z-d}\right).
+\]
+The row transform is the matrix \eqref{eq:cauchy} for this function
+after cancellation, with a star column. If $\lambda\not\subseteq\nu$,
+the missing box passes straight through with coefficient $+1$.
+\end{lemma}
+\begin{proof}
+The second equality follows from \eqref{eq:update}. Telescoping along
+each row gives \eqref{eq:nodes} with $\lambda,\nu$ in place of $R,S$.
+Here $x_i>y_i\ge x_{i+1}$. A surviving $y_i$ means
+$\lambda_i>\nu_{i+1}$ and a surviving $x_i$ means $i=1$ or
+$\nu_i<\lambda_{i-1}$. These are exactly the allowed removals and
+additions. The new squared weights are
+\begin{align*}
+ (\alpha'_q)^2&=\alpha_\nu(q)^2\prod_{d\in B}(1+1/(q-d)),\\
+ (\beta'_p)^2&=\beta_\lambda(p)^2\prod_{d\in B}(1-1/(p-d)).
+\end{align*}
+For a mark, \eqref{eq:overlap} gives $\sqrt k\,\alpha_\nu(q)$
+times the last-box coefficient of \eqref{eq:strip}. This is $\alpha'_q$.
+
+For an old letter put $m=|\lambda|$, $N=m+k$, and
+$v=s_{N-1}\cdots s_m$ with $s_i=(i,i+1)$. The prefactor of
+\eqref{eq:overlap} is $\alpha_\nu(q)\beta_\lambda(p)$. Its remaining
+matrix element is
+\[
+ H=\bra{v_+(B+p),q}\rho(v)\ket{p,v_+(B+q)}.
+\]
+The notation $B+p$ here means adjoining the indicated box.
+With $J_i=\sum_{j<i}(j,i)$, the group algebra identity
+\[
+                  J_Nv-vJ_m=\sum_{j=m}^{N-1}(j,N)v
+\]
+gives $(q-p)H$ upon taking this matrix element. All $k$ summands have
+equal matrix elements, since both vectors after transport are symmetric
+on positions $m,\ldots,N-1$. For $j=m$ the permutation $(m,N)v$
+fixes $m$ and acts in the symmetric tail of the ket. The resulting
+overlap is the product of the first-$p$ and last-$q$ coefficients
+through the common unit vector on $B$. By \eqref{eq:strip} these are
+$\beta'_p/(\sqrt k\,\beta_\lambda(p))$ and
+$\alpha'_q/(\sqrt k\,\alpha_\nu(q))$. This proves the ordinary entry.
+
+In the remaining case $p$ must also be the emitted box. It is
+incomparable with all boxes of $\nu/\kappa$. To move it through them
+one must take the off-diagonal term at every swap. The product is
+$\prod_{d\in\nu/\kappa}\sqrt{1-(p-d)^{-2}}$ independently of their
+order. Its reciprocal is $\alpha_\nu(p)\beta_\lambda(p)$ by
+\eqref{eq:update} and $\beta_{\kappa+p}(p)=1/\alpha_\kappa(p)$.
+\end{proof}
+
+\subsection{Summing over orders}
+
+\begin{proof}[Proof of Theorem~\ref{thm:minor}]
+First fix a legal order $q=(q_1,\ldots,q_h)$ of the output boxes.
+Since it is vertical, $q_b-q_a\ne 1$ for $a<b$. Put
+\[
+ L_q=\prod_{a<b}(1-1/(q_b-q_a))^{-1/2}.
+\]
+Expand the row run in the incoming basis and apply
+Lemma~\ref{lem:one} to successive individual rows. This is allowed by
+order independence, or by splitting the rectangle into one-row
+rectangles with the same column character. In the incoming order $p$,
+a star in position $t$ contributes $(-1)^{h-t}/\sqrt h$ times the
+coefficient of the unmarked order. Hence the permutation sign is
+relative to star last.
+
+For the moment interpret all coordinates as strictly interlacing reals
+and omit blocked pairs. Consider the formal summand
+\begin{equation}\label{eq:W}
+ \frac{\sgn(p)}{\sqrt{h!}}L_q
+ \prod_{j=1}^h A_{q_jp_j}
+ \prod_{\substack{a<b\\p_b\ne *}}\left(1+\frac1{q_a-p_b}\right).
+\end{equation}
+The sum over all orders $p$ is a determinant. After the weights
+are factored out its row functions on finite columns are
+\[
+ G_j(y)=\frac1{q_j-y}\prod_{a<j}\left(1+\frac1{q_a-y}\right).
+\]
+By partial fractions this is a triangular change from the rows
+$1/(q_a-y)$, $a\le j$, with diagonal entry
+$\prod_{a<j}(1-1/(q_j-q_a))$. Multiplying by $-y$ and sending
+$y$ to $-\infty$ gives the same change on the column of ones.
+The product of the diagonal entries is $L_q^{-2}$. The sum of
+\eqref{eq:W} is consequently $\det A[q,P]/(\sqrt{h!}\,L_q)$ with
+rows in the presented order.
+
+We check that this formal computation specializes to the physical
+sum. This matters, since some orders in the determinant need not be
+tableau paths. Multiply all finite coordinates by $1+\delta$, and
+increase each forced row coordinate by a further $\delta^2$, for
+$\delta>0$ small. Upon taking $\delta\downarrow0$ a forced pair
+$x,y$ contributes a unit wire. Indeed its squared weights are
+asymptotic to $(x-y)c$ and $(x-y)/c$ with $c>0$, by cancellation
+of the remaining factors. The off-pair entries go to zero. The
+following two tests apply to the terms of \eqref{eq:W}.
+\begin{enumerate}
+ \item Each forced output must occur no later than its matching input.
+ The two weights together are $O(\delta^2)$ and the only possible
+ compensating pole is at a simultaneous entry or an earlier-output,
+ later-input factor.
+ \item If $y=x+1$ before perturbation, output $x$ cannot occur strictly
+ before input $y$. The corresponding mixed factor tends to zero.
+\end{enumerate}
+A violation makes the term vanish, since each forced pair has at
+most one compensating pole and the other denominators are bounded
+away from zero. These tests also hold for every physical path.
+A forced box still absent on arrival has to pass through immediately.
+For the second test a unit gap of selected labels is a neighboring
+gap $y_i-x_{i+1}=1$. While that old letter is pending, the upper row
+has length $R_i-1=S_{i+1}$ and cannot support emission of the lower
+box in a horizontal strip. A detour there would reverse two equal
+old rows. An illegal old order reverses consecutive boxes of a
+column, with $y_i-y_{i+1}=1$. The intervening $x_{i+1}$ must equal
+$y_{i+1}$, as equality to $y_i$ would block it. The lower box is
+therefore forced and a reversal violates one of the two tests.
+
+For a remaining order, the lists at step $j$ have the earlier $q_a$
+increased by one and the future finite $p_b$ decreased by one, with
+the current pair unchanged. This follows from the two prefix shapes
+in Lemma~\ref{lem:one}. The same-row inequalities can only improve.
+A neighboring inequality can fail only if both sides of a unit gap
+have moved, excluded by the second test. At a neighboring equality
+neither currently selected label is involved. An unremoved same-row
+equality is precisely a simultaneous forced pair, giving the detour.
+Thus after perturbation the step matrices converge to the required
+entries, with unused equalities cancelled.
+
+For completeness, in the squared row residue at $q_j$ each future
+finite $p_b$ contributes $1+1/(q_j-p_b)$ relative to the unshifted
+weight. Each earlier $q_a$ contributes $(1-1/(q_j-q_a))^{-1}$.
+In the squared column weight at a finite $p_j$, the corresponding
+factors are $1+1/(q_a-p_j)$ and $(1-1/(p_b-p_j))^{-1}$.
+All of this follows by substitution in \eqref{eq:cauchy}.
+The column-only factors cancel against \eqref{eq:strip} for the
+old letters. The row-only factors give $L_q$, and the two square
+roots of each positive mixed factor give exactly the product in
+\eqref{eq:W}. One can do this cancellation before taking the limit,
+using the perturbed product in \eqref{eq:strip} only on legal orders.
+This proves the identification of summands.
+
+Finally the sign from reordering $q$ into increasing order turns
+$1/(\sqrt{h!}\,L_q)$ into $v_-(q)$. Factoring out this normalized
+output vector gives \eqref{eq:minor}. Empty steps use the unique
+unchanged path and the empty minor is one.
+\end{proof}
+
+\begin{example}\label{ex:forced}
+Take $R=(2,1,1,1)$, $S=(2,1,1)$ and $h=3$. The content $-1$ is blocked
+and $-3$ is forced. The free lists are $X=(-4,0,2)$ and $Y=(-2,1)$.
+For $P=\{-3,-2,1\}$ and $Q=\{-4,-3,0\}$ the free minor is
+$1/\sqrt3$, but the cell entry is $-1/\sqrt3$. Moving the forced
+wire to the front costs one swap on the output side.
+\end{example}
+
+\section{Exchanging two strips}\label{sec:ribbon}
+
+We also need to apply a block permutation inside a tableau. This time
+$\kappa,T$ in \eqref{eq:valley} stay fixed and the middle shape changes
+from $R$ to $S$. Exchange a vertical run of $h$ letters followed by a
+horizontal run of $k$ letters, preserving internal orders. The matrix
+element is the overlap in \eqref{eq:overlap} with $s=0$, without its
+positive prefactor.
+
+There is no $2\times2$ square in $T/\kappa$. In such a square the
+right box in each row would have to be horizontal, contradicting the
+column condition. Hence the components are ribbons with consecutive
+contents $[L_i,U_i]$, read from southwest to northeast by right and
+up steps. Indeed repeated content in a skew diagram forces a square.
+Consecutive contents must be neighbors, so distinct intervals are
+separated by at least one missing integer. Order the intervals increasingly.
+
+Let $P_0$ be the targets of up steps and $Q_0$ their sources, identified
+with their contents. In the vertical-first order each up target must
+be vertical and each right target horizontal. In the other order
+the same conditions hold on sources. These local conditions also
+suffice, by checking neighboring boxes along rows and columns.
+Thus the two vertical sets are
+\[
+  P=P_0\cup L_J,\qquad Q=Q_0\cup U_I,\qquad
+  |I|=|J|=v=h-|P_0|,
+\]
+where a subscript selects the indicated component endpoints.
+
+\begin{proposition}\label{prop:ribbon}
+Let $B$ be the square matrix \eqref{eq:cauchy} on $x'_i=U_i+1$,
+$y'_i=L_i$. The stable exchange has entry
+\begin{equation}\label{eq:ribbon}
+ (-1)^{\binom h2-\binom v2+[Q_0<P_0]+[Q_0<L_J]+[U_I<P_0]}
+          \det B[I,J].
+\end{equation}
+The reverse exchange is its transpose.
+\end{proposition}
+\begin{proof}
+Use the lists of \eqref{eq:nodes} before deleting equalities, now
+denoted $X_0,Y_0$. By the Cauchy determinant formula and
+\eqref{eq:cauchy}, the square of the finite-column minor in
+Theorem~\ref{thm:minor} is
+\[
+ \frac{\prod_{q\in Q,\,y\in Y_0\setminus P}|q-y|\,
+       \prod_{p\in P,\,x\in X_0\setminus Q}|p-x|}
+      {\prod_{q\in Q,\,x\in X_0\setminus Q}|q-x|\,
+       \prod_{p\in P,\,y\in Y_0\setminus P}|p-y|}.
+\]
+Tied labels are either both selected or both unselected, so the
+same formula holds by continuity. In an unselected output row the
+node is $T_i+1-i$, and in an unselected input row it is
+$\kappa_i-i$. Consequently $X_0\setminus Q$ is a fixed list plus
+$U_i+1$ for $i\notin I$, and $Y_0\setminus P$ a fixed list plus
+$L_j-1$ for $j\notin J$. Complete each numerator product over
+optional endpoints to all endpoints and divide by the selected ones.
+The only joint dependence on $I,J$ is
+$\prod_{i\in I,j\in J}|U_i+1-L_j|^{-2}$. All completed optional
+factors are nonzero by separation. The prefactor in
+\eqref{eq:overlap} also separates for fixed lengths. The same joint
+product occurs in $|\det B[I,J]|^2$. Hence the absolute values differ
+only by positive row and column scalings.
+
+The sign of a Cauchy minor on increasing lists is
+$(-1)^{\binom h2+[Q<P]}$, with selected ties approached from above.
+The comparisons $U_i<L_j$ agree with $U_i+1<L_j$. Removing the
+minor sign of $B$ leaves exactly the exponent in \eqref{eq:ribbon},
+a sum of an input and an output phase. Both matrices are orthogonal,
+since the stable permutation conjugates the run subgroups.
+If $O=D_1 U D_2$ with $O,U$ orthogonal and $D_i$ positive diagonal,
+then $D_1^2U=UD_2^{-2}$. Every nonzero entry has scaling one.
+\end{proof}

@@ -1,0 +1,269 @@
+\section{Counting gates and qubits}\label{sec:cost}
+
+A count of cells on one input does not yet bound the size of a circuit.
+The order of the bands, their lengths, and even the number of runs can
+all be in superposition. We spell out the layout used in the count.
+
+\subsection{A circuit for the variable layouts}
+
+In a Fourier call put $C=O(1+\sqrt b)$, with the constant chosen to
+cover the neighboring shapes. In an exchange above the direct cutoff
+use $C=O(1+Z)$ for the mixed pairs, with a constant covering
+Lemma~\ref{lem:plateau}. The exceptional virtual rectangles have
+their own public dimensions and use the $O(\sqrt N)$ bound. Give
+each real run of full length $h$ a bank of $\min(h,C)$ interval
+records. Use its full length even when some positions are pending.
+A subdivision into pieces uses the corresponding piece lengths.
+The record capacities are fixed by the saved shapes and the selected
+operation, independently of any strip amplitude.
+
+The total of the full lengths is at most $b$ on either side of a
+conversion. Lemma~\ref{lem:area} and the extreme-group count imply
+$O_M(b)$ crossings and $O_M(b)$ deletion steps over all ordinary
+merges in a call. Each step requests $O(C)$ records. For a strip
+conversion its full length determines the number of steps, with a
+mask when no old letters remain. Keep one working list and one slot
+per emitted box. Clear the original list from the emitted word.
+The adjoint performs compression. One may run on compact intervals
+by sorting their endpoints and coalescing adjacent intervals.
+Counts and shuffles that depend on the matching are cleared before
+the next cell mixes it.
+
+To specify the schedule, list the bands of each saved shape, expand
+their rows or columns by sorted prefix ranks, and enumerate the
+$O_M((1+\log b)^2)$ possible band pairs. For every prescribed merge,
+expand the products of run counts into the actual pairs using prefix
+sums. An incoming run crosses the appropriate suffix of the previously
+sorted list in reverse order. Within each Fourier region use column
+order. The participating rows of a column form an interval, whose
+endpoints follow from the two sorted lists of band keys. Padding the
+result to a constant times $b$ uses a public bound, including when
+there are many empty bands.
+
+Moving the vertex of Section~\ref{sec:storage} also has a linear
+schedule. If a column starts at processed height $a$ and finishes at
+$c$, cross $c-a$ preceding rows. Between consecutive crossings step
+back across the changed column edge. From its final position pass
+$c-a'$ rows to the next column of starting height $a'$. Here $c\ge a'$
+by northwest closure. These counts telescope, including the initial
+and final walks, to at most $3e+r+s$ events for $e$ cells, $r$ rows
+and $s$ columns. An empty column takes one step. Each walk is an
+expansion of consecutive ranges. Thus all event descriptions consist
+of a bounded number of intervals of named records and an operation
+type. They are generated from unchanged permutations, lengths and
+shape data by $O_M(bD^4)$ gates. At a virtual cut the active lengths
+are obtained from the unchanged pending columns. The ordinary schedule
+there is generated afresh from the saved active shapes.
+
+\begin{lemma}[Routing a sequence of operations]\label{lem:routing}
+Consider a bank of $s$ records, $e$ events and at most $k$ records
+requested at each event. Each request is given by a bounded number of
+intervals, independent of mutable payloads. Assume $s\ge k$ by padding.
+With $O(D)$-bit names and records and $\log(se+2)=O(D)$, the routing
+costs $O((s+ek)D^5)$ gates and $O(sD^4)$ additional live qubits,
+apart from the descriptions and the event circuits.
+\end{lemma}
+\begin{proof}
+Divide time into groups of $m$ consecutive events, for the largest
+power of two $m\le s/k$. Pad the last group with empty operations.
+Within a group bisect the time interval. At a node of $a$ events,
+expand and deduplicate at most $ak$ names by sorting. Using a sorted
+join, move their union to the front of the available bank. Give the
+first $ak$ positions to each half in succession. A child needs at most
+half as many distinct records. At a leaf move the requested records
+into clean operand slots in the prescribed order, apply the operation,
+and swap back. Unrequested records are never used as zero padding.
+Reverse the gathering swaps, controlled only by their names, when
+returning from a node. A record shared by both halves then has its
+updated value in the second half. Unused operand slots are blank on
+the ideal output.
+
+The root scans $s<2mk$ records. At each depth the sum of available
+bank lengths is $O(mk)$, with $O(D^4)$ gates per record allowing
+for interval expansion. There are $O(D)$ depths. The live arrays
+on one recursion path decrease geometrically after the first step.
+Recompute request lists from the event descriptions one group at a
+time. This gives the two bounds. Since the switches use only unchanged
+control data the proof applies by direct sum to superposed schedules.
+\end{proof}
+
+Apply Lemma~\ref{lem:routing} with $s,e=O_M(b)$ and $k=O(C)$.
+The exceptional rectangles can instead use a fixed array for the
+virtual strips and $O_M(b/Z)$ real pieces of capacity $\cl Z$.
+Their lengths and the corresponding pending table fit in $O_M(Z^2)$
+records. The active subwords can be gathered and returned by sorting.
+The two exceptional exchanges are done serially. If the two input
+lists have public lengths $b_1,b_2$, then their active subsequences
+are padded separately to $b_1,b_2$. Empty choices execute the same
+schedule. No iteration count is inferred from a measurement.
+
+\subsection{Local charges}
+
+At each rank in \eqref{eq:rankcost}, a bounded number of scans through
+the parent word suffices to gather the interval and calculate the
+parameters in \eqref{eq:ranks}. The number of ranks per batch is
+$O(D)$. Including the uniform digits of the extraction gives at most
+$O_M(bD^7)$ additional gates. The controls are uncomputed after use
+from the saved data or the transported matching. In particular the
+parent retains no copy of a child's pre-action tableau.
+
+The following table gives bounds excluding recursive calls, with
+$D$ the same root precision parameter throughout. For $B_N(b)$ the
+two virtual rectangles and the ordinary merges of their active words
+are included, but the extractions within those merges are counted
+as children.
+\[
+\begin{array}{lcc}
+\toprule
+\text{Operation}&\text{Gates}&\text{Live qubits}\\
+\midrule
+ F(b)&O_M(b^{3/2}D^7)&O_M(bD^6)\\
+ B_N(b)&O_M(bZD^7)&O_M(Z^2D^6)\\
+ G_N(b),\ P_N(b)\text{ bisections}&O(bD^6)&O(bD^6)\\
+\bottomrule
+\end{array}
+\]
+Indeed each ordinary event uses the bounds in Section~\ref{sec:storage}
+and its scratch is reused. The virtual rectangles were counted after
+Lemma~\ref{lem:plateau}. Below the direct cutoff $b^2\le bZ\le Z^2$,
+so even the full switch history of a direct adjacent sort fits.
+For widths $b<M$ take direct bases throughout. The finitely many
+Fourier bases may, for example, be implemented by two-level rotations
+of the real matrix \eqref{eq:fourier}, controlled on the retained
+size. Their constants depend only on $M$. They can also be generated
+by the one-column construction of Lemma~\ref{lem:cut}. Use the empty
+identity at size zero. All circuit patterns depend on capacities and
+precision alone. Inactive children receive size zero or an identity
+permutation, without adding a control to every gate of every descendant.
+
+\subsection{A simultaneous induction}\label{sec:contract}
+
+Take $M=2^{70}$, $q=6/5$, and give calls the weights
+\begin{equation}\label{eq:weights}
+ \begin{aligned}
+ W(F(b))&=4b^{3/2}, & W(P_N(b))&=N^{3/10}b^q,\\
+ W(G_N(b))&=N^{3/10}b^q/20, &
+ W(B_N(b))&=N^{3/10}b^q/100 .
+ \end{aligned}
+\end{equation}
+Each invocation of an adjoint counts separately. We verify that the
+sum of child weights is at most $39/40$ of its parent.
+
+\paragraph{Stable exchange.}
+For each block, saving and restoring use four extractions. Three
+batches of changes cost at most $3\cdot2\cdot6$ more in units of
+$w^q$ by \eqref{eq:rankcost}. This gives $40$ for each child type.
+Count the primary exchange and both active exchanges, even if some
+are empty. The number of block slots per exchange times $w$ is at
+most $b+2w$. A Fourier child of capacity $v\le w$ weighs at most
+$4(v/N)^{3/10}\le4/1024$ times the corresponding action child.
+Since $w/b\le1/M$, the fraction is at most
+\[
+  100\cdot120(1+2/M)(1+4/1024)M^{-1/5}<0.736.
+\]
+The floor in $w$ is why we bound the product of the number of slots
+and $w$ rather than the number of slots alone.
+
+\paragraph{Fourier transform.}
+Each block turns once, so the corresponding charge is $4+2\cdot6=16$
+per child type. There are two axes and the ambient area cap of an
+action is $2b$. Using $2^{3/10}<5/4$ and $v^{3/2}\le b^{3/10}v^q$,
+the fraction including the two full-width undoings is at most
+\[
+       \frac{2(5/4)}4
+       +2\cdot16(1+1/M)\bigl(1+(5/4)/4\bigr)M^{-1/5}<0.628 .
+\]
+Only a Fourier parent can call a full-width permutation action.
+
+\paragraph{Bisections.}
+Above the base the larger child has relative size at most $0.51$.
+The two relative $q$ powers sum to at most $0.51^{1/5}<7/8$.
+A permutation adds two gathers of its own width, costing $2/20$.
+A gather adds an exchange of relative width at most $0.51$, costing
+at most $(20/100)0.51^q<1/10$. These bounds give $39/40$ in both
+cases. In particular the proof of \eqref{eq:short} does not invoke
+a Fourier bound for the same width.
+
+\subsection{Precision and the final count}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For the ideal action use induction in width and, at equal width, in
+the order exchange, gather, permutation, Fourier transform.
+Lemma~\ref{lem:index} and stable transport justify every restoration.
+Proposition~\ref{prop:ribbon} handles the mixed exchanges and
+\eqref{eq:cancel} the exceptional ones. The bisections are identities
+of permutations. For the Fourier step, the two regions of
+Section~\ref{sec:bands} implement the original cut maps in their
+respective bases by Theorem~\ref{thm:minor}. Their product with the
+index changes and the two final relabelings is \eqref{eq:fourier}
+by Lemma~\ref{lem:cut}.
+
+The total weight over the entire circuit tree is at most
+$4n^{3/2}/(1-39/40)=160n^{3/2}$. Each positive-capacity call weighs
+at least $1/100$. Count all padded operations. In a call with $R$
+local approximation slots, take $R\ge1$ and set the tolerance per
+slot to
+\begin{equation}\label{eq:precision}
+       2^{-\cl{\log_2(1/\eps)}-15-\cl{(3/2)\log_2 n}-\cl{\log_2 R}} .
+\end{equation}
+A slot may be a whole exterior transform, a single strip deletion,
+a generator, a uniform digit, or a direct base. Internal amplification
+and its cleanup belong to the exterior slot. The same estimate for
+a strip deletion follows from its mass formula and a sum of the
+binary-tree rotation errors. All these slot counts are polynomial
+in $n$ with $M$ fixed, independent of precision. Thus the $L$ of
+Proposition~\ref{prop:exterior} and the corresponding arithmetic
+width parameters are $O(D)$.
+
+Replace slots in a telescoping sum with the ideal operations earlier
+in time and physical unitaries later in time. Each difference is then
+evaluated only on its promised input. For an ideal isometry $V$ with
+physical implementation $\widehat V$, the error of $\widehat V^\dagger$
+on $Vx$ is $\|Vx-\widehat Vx\|$. This justifies the same allocation
+on inverse slots. All estimates are operator bounds with auxiliary
+registers included, so they also hold with an unchanged reference.
+With at most $16000 n^{3/2}$ calls, \eqref{eq:precision} gives total
+error less than $\eps/2$. Expanding the difference of the two
+isometric channels on an arbitrary input and tracing out work costs
+at most twice this error in diamond norm.
+
+Every local gate count in the table is at most a fixed constant
+times its weight times $D^7$. Summation gives the gate bound. Siblings
+reuse workspace. At any width $b$ the memory of a waiting parent or
+current call is at most $O_M((2n)^{3/5}b^{2/5}D^6)$, since
+$N\le2n$ and $Z^2=N^{3/5}b^{2/5}$. After a bounded number of
+same-width calls the width decreases by a constant factor.
+Summing this geometric series along one path gives $O(nD^6)$ qubits.
+
+Finally all sorting networks, public caps, and loop lengths can be
+generated using integer operations on the public parameters. Powers
+in the cutoff and rounding tests can be compared by raising to
+fixed integer powers. Synthesis of the public binary angles takes
+polynomial time in $D$ per word \cite{sk}. The classical time to
+emit the circuit with wire indices is $n^{3/2}\poly(D)$.
+\end{proof}
+
+\section{Discussion}
+
+The two square roots in the comparison with~\cite{rrz} have different
+origins. In one-letter induction the square root is the cost of
+amplifying a small overlap. In the batched circuit it bounds the
+number of independent corners at a crossing. Staircase diagrams show
+that this latter count can actually be of order $\sqrt n$.
+This observation alone says nothing about the gate complexity of
+several consecutive crossings taken together.
+
+The bound is asymptotic. In particular, the sufficient subdivision in
+Section~\ref{sec:contract} gives no useful estimate of the first size
+at which the circuit would be cheaper than one-letter induction.
+The argument gives approximate finite-gate circuits even though the
+identities underlying the construction are exact.
+
+\paragraph{Preparation and verification.}
+OpenAI's Codex was used extensively in developing the arguments,
+writing the manuscript, and preparing computational checks.
+Parts of the algebra, including the ordinary sweep and signed minor
+identities, have also been formalized in Lean. The proof above is
+a mathematical argument. The end-to-end gate and space bounds have
+not been formally verified, and the complete recursive circuit has
+not been synthesized or independently reviewed.

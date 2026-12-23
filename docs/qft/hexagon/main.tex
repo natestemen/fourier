@@ -1,0 +1,185 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Two-sided induction for the quantum Fourier transform over the symmetric group},
+ pdfauthor={Nate Stemen},pdfkeywords={symmetric group, quantum Fourier transform, Young tableaux, exterior powers}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\F}{\mathcal F}
+\newcommand{\softO}{\widetilde O}
+\newcommand{\eps}{\epsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\SYT}{\operatorname{SYT}}
+\newcommand{\cH}{\mathrm H}
+\newcommand{\cV}{\mathrm V}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\title{Two-sided induction for the quantum Fourier transform\\over the symmetric group}
+\author{Nate Stemen}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a circuit for the quantum Fourier transform over $S_n$ in
+Young's orthogonal basis using $O(n^{3/2}\log^7(n/\epsilon))$
+Clifford+$T$ gates and $O(n\log^6(n/\epsilon))$ qubits at diamond
+norm error $\epsilon$. This reduces the exponent of $n$ in the gate
+bound of Rajakumar, Rathore, and Zhou from $5/2$ to $3/2$.
+The construction groups positions and images of a permutation
+simultaneously. At a crossing, one set of letters transforms by the
+trivial character and the other by the sign character. We show that
+the change of basis is an exterior power of a weighted Cauchy
+matrix. The one-particle transforms share the
+computation of the weights and the routing of their lookup requests.
+To bound the cost of restoring both tableau indices, we also give a
+circuit for permuting a short interval of labels in a much larger
+tableau. The gate count includes all data access.
+\end{abstract}
+
+\section{Introduction}
+
+At the $S_{m-1}\subset S_m$ step of the usual Fourier transform, the
+image $j$ of the new letter selects a coset representative. The circuit
+then has to erase $j$. Rajakumar, Rathore, and Zhou~\cite[Theorem~1.1
+and \S4]{rrz} do this in $\Theta(\sqrt m)$ rounds of oblivious amplitude
+amplification, each costing $\softO(m)$ gates. Summing over $m$ gives
+$\softO(n^{5/2})$.
+
+Suppose for a moment that we could erase $j$ for free. There would
+still be $m-1$ controlled adjacent transpositions at step $m$, or
+$\binom n2$ altogether. This suggests inserting several letters at a
+time. Since replacing a permutation by its inverse just exchanges the
+two tableau indices, it makes sense to try this on both sides.
+
+Write $\SYT(\lambda)$ for the standard tableaux of shape $\lambda$,
+and $\rho_\lambda$ for Young's real orthogonal representation of degree
+$d_\lambda=|\SYT(\lambda)|$. Our convention is
+\begin{equation}\label{eq:fourier}
+ \F_n\ket g=\sum_{\lambda\vdash n}\sqrt{\frac{d_\lambda}{n!}}
+       \sum_{P,Q\in\SYT(\lambda)}\rho_\lambda(g)_{P,Q}\ket{\lambda,P,Q}.
+\end{equation}
+The input is a permutation in one-line notation. A tableau is the list
+of box coordinates in label order. In particular a subinterval of the
+list is a standard filling of a skew diagram.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge1$, $0<\eps\le1/2$, and
+$D=2+\cl{\log_2(n+1)}+\cl{\log_2(1/\eps)}$.
+There is a uniform circuit for \eqref{eq:fourier} with
+\[
+  O(n^{3/2}D^7)\ \text{Clifford+$T$ gates}
+  \qquad\text{and}\qquad O(nD^6)\ \text{live qubits}.
+\]
+On the valid input subspace its isometry, including all work registers,
+is within $\eps/2$ in operator norm of the ideal isometry with clean
+workspace. The channel obtained by discarding workspace is within
+$\eps$ in diamond norm. The adjoint has the corresponding guarantees
+on the ideal output subspace.
+\end{theorem}
+
+We allow gates between arbitrary pairs of qubits. All data access,
+including access to a table in superposition, is charged. Tildes hide
+fixed powers of $D$. The constants in this argument are large. For
+example, the sufficient number of subdivisions used in
+Section~\ref{sec:cost} is $2^{70}$.
+
+\paragraph{A square example.}
+Take $b$ rows and $b$ columns of the permutation matrix. For the moment
+suppose $b=d^2$ and both local representations have shape $(d^d)$.
+Use a row-reading tableau on one side and a column-reading tableau on
+the other. Each side now consists of $d$ sets of size $d$. Within a set,
+transpositions act by $+1$ on the first side and $-1$ on the second.
+How many ones can occur in a submatrix indexed by a pair of sets?
+If $g(i)=a$ and $g(i')=a'$ are two such ones, then
+\[
+                       (a\,a')\,g\,(i\,i')=g .
+\]
+The two transpositions together reverse the sign of the coefficient of
+$g$, so that coefficient vanishes. One bit per pair of sets suffices.
+Given the bits, the characters determine the superposition over placements.
+Thus $b^2$ individual cells become $d^2=b$ larger cells.
+
+For a fixed number of blocks per axis the same count, once extended
+to arbitrary shapes, gives $O(n)$ cells. Each costs $\softO(\sqrt n)$
+gates because the relevant one-particle labels come from corners of
+a diagram of at most $n$ boxes. The more delicate question is whether
+the savings survive the changes of tableau. First, why do we get to
+choose the tableaux at all?
+
+\begin{lemma}[Changing an index]\label{lem:index}
+Let $D_0$ be a unitary representation of $S_a$ and $J$ an isometric
+copy of $\rho_\mu$ in it. The isometry
+\[
+  E=\left(\F_a\otimes I\right)\frac{1}{\sqrt{a!}}
+        \sum_{\pi\in S_a}\ket\pi\otimes D_0(\pi)
+\]
+satisfies
+\begin{equation}\label{eq:extract}
+ E J\ket t=d_\mu^{-1/2}\sum_u\ket{\mu,u,t}\otimes J\ket u .
+\end{equation}
+Consequently a prescribed change of tableau within a shape can be made
+simultaneously in all copies using $E$ and $E^\dagger$.
+\end{lemma}
+\begin{proof}
+Substitution of \eqref{eq:fourier} gives \eqref{eq:extract} by real Schur
+orthogonality. Copy the shape, save $t$, insert a prescribed tableau of
+that shape, and apply $E^\dagger$. The state just before the adjoint is
+in the image of $E$. To change between known tableaux one may simply
+exchange their names in the last index. If a later operation intertwines
+the action with another copy, the same formula holds there, with $J$
+replaced by its transport. This also proves restoration for entangled
+multiplicity spaces.
+\end{proof}
+
+This is the index form of generalized phase estimation
+\cite[\S8.1]{harrow}. The two actions on the input, $g\mapsto ag$ and
+$g\mapsto gb^{-1}$, become $\rho_\lambda(a)$ on $P$ and
+$\rho_\lambda(b)$ on $Q$. Index changes therefore call smaller Fourier
+transforms and, on the output side, controlled permutations of tableau
+labels. For $b$ labels in an ambient diagram of size $O(N)$, the
+useful bound will be $\softO(b\sqrt N\,(b/N)^{1/5})$. Splitting
+the interval into $M$ pieces saves a factor $M^{1/5}$ in the sum of
+the smaller bounds. That factor pays for using the changes repeatedly.
+
+\paragraph{Outline and related work.}
+Beals~\cite{beals} gave the subgroup-chain construction. See also
+Moore, Rockmore, and Russell~\cite{mrr} for the general framework,
+Kawano and Sekigawa~\cite{ks} for circuits over $S_n$, and Bruinsma,
+Grinko, and Ozols~\cite[Theorems~1.1 and 1.2]{bgo} for revised counts
+and a cubic bound up to logarithms. We use the ordinary induction
+transform of~\cite[\S5]{bgo}. Our use of amplification is local to a
+weighted Cauchy matrix. No recursive Fourier call is amplified.
+
+Sections~\ref{sec:grid}--\ref{sec:ribbon} derive two different minor
+formulas. In the first the two neighboring shapes are fixed. In the
+second it is the endpoints of a skew tableau that are fixed.
+Section~\ref{sec:compile} gives the common circuit. Sections~\ref{sec:bands}
+and~\ref{sec:actions} construct the recursion, and Section~\ref{sec:cost}
+counts its calls, routing, and precision. The mathematical identities
+use exact real matrices throughout.
+
+\input{grid}
+\input{minors}
+\input{circuits}
+\input{recursion}
+\input{bounds}
+\input{references}
+\end{document}

@@ -1,0 +1,261 @@
+\section{Induction on a grid}\label{sec:grid}
+
+The layout is that of a growth diagram in the sense of Fomin~\cite{fomin}.
+Here each local rule is a change of orthonormal basis, so that paths
+with different intermediate shapes can interfere. Rows index images
+and columns index positions. A one in the permutation matrix will be
+called a match. The coordinate of a box in row $i$ and
+column $j$ is $(i,j)$, and its content is $j-i$. We use the branching
+rule, the hook formula, and the Young--Jucys--Murphy eigenvalues in
+their usual conventions \cite{vo,sagan}. In particular, on two
+successive contents $p,q$, the adjacent transposition has diagonal
+entry $1/(q-p)$ and off-diagonal entry $\sqrt{1-(q-p)^{-2}}$ when
+the other order is legal. All off-diagonal entries are nonnegative.
+The same matrices act on a skew interval, independently of the filling
+before it.
+
+\subsection{One letter on each side}\label{sec:single}
+
+For two finite strictly interlacing lists define
+\begin{equation}\label{eq:cauchy}
+ f(z)=\frac{\prod_{y\in Y}(z-y)}{\prod_{x\in X}(z-x)},\qquad
+ \alpha_x^2=\Res_{z=x} f(z),\quad \beta_y^2=-1/f'(y),\qquad
+ A_{xy}=\frac{\alpha_x\beta_y}{x-y}.
+\end{equation}
+Use positive square roots. There are two cases, written in increasing
+order.
+\begin{align*}
+ &x_1<y_1<x_2<\cdots<y_{K-1}<x_K
+       &&\text{with one further column } A_{x*}=\alpha_x,\\
+ &y_1<x_1<y_2<\cdots<y_K<x_K
+       &&\text{with no further column.}
+\end{align*}
+In either case $A$ is orthogonal. Indeed $f(z)$ is a constant plus
+$\sum_x\alpha_x^2/(z-x)$. Take divided differences at its zeros and
+differentiate at a single zero. In the first case the constant is zero
+and $\sum_x\alpha_x^2=1$. We order finite labels increasingly and put
+$*$ last. Lists indexed instead by diagram rows will be decreasing.
+
+For a partition $\nu$, take $X$ and $Y$ to be the addable and removable
+contents, respectively. Write $f_\nu$ for $f$. Its residues are
+Kerov's transition probabilities \cite[\S\S2--3]{kerov}.
+With $l\ge\ell(\nu)$,
+\begin{equation}\label{eq:hook}
+ f_\nu(z)=\frac{\prod_{i=1}^l(z-\nu_i+i)}
+                  {\prod_{i=1}^{l+1}(z-\nu_i-1+i)},\quad
+ \alpha_\nu(q)^2=\frac{d_{\nu+q}}{(|\nu|+1)d_\nu},\quad
+ \beta_\nu(p)^2=\frac{|\nu|d_{\nu-p}}{d_\nu}.
+\end{equation}
+Here $\nu+q$ or $\nu-p$ uses the unique box of that content at the
+indicated corner. Cancel equal factors for the first equality. The
+remaining two follow by taking the ratio in
+$d_\nu=|\nu|!\prod_{i<j}(a_i-a_j)/\prod_i a_i!$ with
+$a_i=\nu_i+l-i$ and enough zero rows. In particular
+\begin{equation}\label{eq:update}
+ \frac{f_{\nu+q}(z)}{f_\nu(z)}
+   =\frac{(z-q)^2}{(z-q-1)(z-q+1)} .
+\end{equation}
+
+A cut is the southeast boundary of a northwest-closed set of cells.
+It carries the matching still to be processed, and a path of partitions
+from one empty endpoint to the other. At the start both coordinate
+axes are empty paths. At the end the bottom and right edges record
+the two standard tableaux in \eqref{eq:fourier}. A row step read downwards or a
+column step read rightwards adds a box unless its position is still
+matched, in which case it is flat. Each vertex has as many boxes as
+there are processed matches in its northwest rectangle. Only the current
+path is retained. At an available cell the local operation is
+\begin{equation}\label{eq:valley}
+ \begin{array}{ccc}
+ \kappa &\longrightarrow&S\\
+ \downarrow&s&\downarrow\\
+ R&\longrightarrow&T
+ \end{array}
+ \qquad
+ \ket{\kappa,s}\ \longmapsto\ \sum_T U_{T,(\kappa,s)}\ket T ,
+\end{equation}
+where $s$ records the match at the cell. The neighbors $R,S$ stay fixed.
+If an endpoint is matched farther on, the flat step passes through
+unchanged. Otherwise, when $R=S$, the input is either $*$ for a match
+or the removable box $R/\kappa$, and the output is the addable box
+$T/S$. Use \eqref{eq:cauchy} for $f_R$. When $R\ne S$ and both
+steps are active the only possibility is $T=R\cup S$, with coefficient
+$+1$.
+
+\begin{lemma}\label{lem:cut}
+The completed sweep is \eqref{eq:fourier}. The operation up to any cut
+is independent of the order of its cells. Suppose consecutive rows of
+the cut all have the same processed width. A permutation $\pi$ of these
+rows acts by relabeling their pending endpoints and by the Young action
+on the active subword of the permutation
+\begin{equation}\label{eq:ranks}
+          \operatorname{rank}_{\pi U}\,\pi\,\operatorname{rank}_U^{-1},
+\end{equation}
+where $U$ is the ordered set of active positions and ranks start at one.
+The same rule holds for columns of equal processed height.
+\end{lemma}
+
+\begin{proof}
+First sweep whole columns. At the start of a column, the new image is
+a marked position in the ordered list of images seen so far, including
+the new one. Rows matched to later columns pass through. On the other
+rows this is ordinary one-letter Fourier induction
+\cite[\S5]{bgo}. For clarity, the coefficient for inserting the new
+letter at image $i$ into a path of shape $\lambda\vdash m-1$, to reach
+$\mu\vdash m$, is
+\[
+ \sqrt{\frac{d_\mu}{m\,d_\lambda}}\,
+ \bra{P'}\rho_\mu((i\,\,i+1\,\cdots\,m))\ket{P,\mu/\lambda}.
+\]
+The other tableau just acquires its last box. This follows by applying
+$\F_m$ to the coset representative times the inverse Fourier sum in
+$S_{m-1}$ and using orthogonality there.
+
+Here is a direct check of the factorization into cells. At the last
+row a mark contributes $\alpha_\lambda(q)$ by \eqref{eq:hook}.
+Otherwise write $p$ for the last old letter and $q$ for the last
+output. Factor the cycle as the shorter cycle fixing $m$, followed on
+the right by $(m-1,m)$, and restrict at the penultimate output shape.
+When the two neighbors coincide the diagonal coefficient $1/(q-p)$
+is multiplied by the ratio of induction normalizations,
+$\alpha_\lambda(q)\beta_\lambda(p)$. On a detour the off-diagonal
+coefficient $\sqrt{1-(q'-p)^{-2}}$, with $q'$ the other added box,
+cancels the reciprocal factor in that ratio by \eqref{eq:update}.
+This proves the rule by induction from the first row. In particular
+there is no phase on the detour.
+
+Every local operation has an inverse on the indicated path basis.
+Two available cells have disjoint steps. A shared vertex is unchanged,
+and a pending edge joining their positions makes the corresponding
+steps inactive. Thus the cells commute, and exchanging consecutive
+incomparable cells proves order independence.
+
+At a cut after $z$ complete columns, fix the images in the remaining
+columns. On the complement the partial map is just $\F_z$ in increasing
+ranks. Left multiplication on these ranks gives \eqref{eq:ranks}.
+For a band of width $z$ at a general cut, pass from the straight cut
+to the given one via their intersection. All changed cells are outside
+the band. A column matched into the band passes through them regardless
+of the name of its partner. Other operations ignore the band except
+for unchanged end shapes. This transports the action to the required cut.
+Reflecting the grid exchanges the two tableaux, since the rule is
+symmetric and the matrices are real. This proves the column assertion.
+\end{proof}
+
+\subsection{Runs of one sign}
+
+Write $\cH$ for the trivial character ($\sigma=+1$) and $\cV$ for the
+alternating character ($\sigma=-1$). A run is a consecutive set of
+letters in one of these character spaces. A horizontal strip has at most
+one box per column, and a vertical strip at most one per row.
+
+\begin{lemma}\label{lem:strip}
+On a skew interval of $k$ boxes the character space is one-dimensional
+for a strip of the indicated type and zero otherwise. With contents
+$c_1,\ldots,c_k$ in a legal order its unit vector has coefficients
+\begin{equation}\label{eq:strip}
+ v_\sigma(c_1,\ldots,c_k)
+ =\sigma^{\inv(c)}\sqrt{\frac1{k!}
+      \prod_{a<b}\left(1+\frac{\sigma}{c_b-c_a}\right)} .
+\end{equation}
+Inversions refer to increasing content. We also write $v_\sigma(B)$
+for this vector on the strip $B$.
+\end{lemma}
+\begin{proof}
+Adjacent incomparable swaps connect the legal orders, and the ratios
+in \eqref{eq:strip} are the eigenvector ratios of the two-by-two
+Young matrices. A forbidden adjacency in a row or column can be made
+consecutive in a linear extension and forces the coefficient there to
+vanish. Connectivity then forces every coefficient to vanish.
+In the allowed case contents are distinct. Every illegal order reverses
+a consecutive pair in a chain, giving a zero factor. To normalize, sum
+the product over all orders and multiply by the Vandermonde.
+The result is the antisymmetrization of
+$\prod_{a<b}(c_b-c_a+\sigma)$. Its degree and leading part give
+$k!$ times the Vandermonde.
+\end{proof}
+
+Consider a region between two cuts whose incident row and column runs
+have opposite signs at each crossing. The cuts do not split runs.
+Fix the still pending matches outside the region. Their endpoints are
+holes, and the character on permutations of the remaining positions
+is unchanged. On each pair of incident runs there is at most one
+match by the transposition argument in the introduction. For a fixed
+table of bits the stabilizer on the old positions imposes
+Lemma~\ref{lem:strip}. On each run the remaining state is the normalized
+signed shuffle of those old positions with the distinct pending partners.
+Use the reference order with old positions first, then partners in
+order of consumption. The choices at the two ends are independent,
+since no pair has more than one match.
+
+This convention is compatible with processing just one cell. If a run
+has $m=a+s+f$ available positions with $a$ old, $s\in\{0,1\}$ in the
+current cell and $f$ in future cells, the placement count factors as
+\[
+ \frac{m!}{a!}=\frac{m!}{(a+s)!}\binom{a+s}{s}.
+\]
+The corresponding permutations compose, so their signs multiply.
+The future placements and $a+s$ are unchanged controls. In particular
+the current mark is last in the reference order. This proves by
+induction that it suffices to compress once at entry to a region and
+expand once at exit. The original outside matches are retained, but
+no extra copy of an internal bit survives its cell.
+
+\subsection{The open cell}
+
+Write $h,k$ for the active row and column lengths including a possible
+match $s$. Let $a=h-s$, $c=k-s$, $r=|\kappa|$ and $m=r+a+c+s$.
+Then $|R|=r+a$, $|S|=r+c$, and $|T|=m$. Write $\tau,\sigma$ for
+the row and column signs. The case we need is $\tau=-1$, $\sigma=+1$
+or its reflection. Let $w_{a,c}$ exchange consecutive groups of $a,c$
+letters after the first $r$, preserving internal order and fixing the
+last $s$ letters. In matrix elements a comma denotes concatenation of
+successive skew vectors, with a common earlier tableau suppressed.
+
+\begin{lemma}\label{lem:open}
+The normalized coefficient of \eqref{eq:valley} on the two character
+spaces is
+\begin{align}
+ U_{T,(\kappa,s)}
+  &=\left(\frac{d_Td_\kappa}{d_Rd_S}
+       \frac{h!k!\,|R|!\,|S|!}{m!\,s!\,a!\,c!\,r!}\right)^{1/2}
+       \label{eq:overlap}\\[-2pt]
+  &\quad{}\cdot
+  \big\langle v_\sigma(S/\kappa),v_\tau(T/S)\big|
+   \rho_T(w_{a,c})
+  \big|v_\tau(R/\kappa),v_\sigma(T/R)\big\rangle .\notag
+\end{align}
+This matrix is orthogonal. Interchanging the axes gives the same
+coefficient, with their labels exchanged.
+\end{lemma}
+\begin{proof}
+The preceding placement argument and Lemma~\ref{lem:cut} identify
+orthonormal bases of the same character subspace on the two sides of
+the rectangle. To compute their overlap complete the rectangle to
+the last $h$ rows and $k$ columns of a permutation of $m$ letters.
+The outside paths to $S$ and $R$ can be chosen arbitrarily. Use the
+permutation taking the ordered groups $[r,a,c,s]$ to $[r,c,a,s]$.
+Apply the two character projectors and normalize by $\sqrt{h!k!/s!}$,
+the square root of the orbit size.
+
+Test the outside paths on a common tableau of shape $\kappa$ followed
+by $v_\sigma(S/\kappa)$ and $v_\tau(R/\kappa)$ respectively. Before
+projection the partial transform of the representative consists of
+$\F_r$ on the identity and ordered additions of $a$ and $c$ letters
+on the two sides. Each addition has identity representative, so its
+new letters agree with the corresponding outside path. The tests
+select that valley with coefficient
+\[
+ \sqrt{\frac{d_\kappa}{r!}}\,
+ \sqrt{\frac{d_R r!}{d_\kappa |R|!}}\,
+ \sqrt{\frac{d_S r!}{d_\kappa |S|!}} .
+\]
+The canonical mark is last on both sides. Projecting and normalizing
+therefore multiplies this by
+$\sqrt{h!k!/(s!\binom hs\binom ks)}=\sqrt{a!c!}$.
+In the completed transform the same tests and the prescribed outgoing
+vectors give the displayed matrix element times
+$\sqrt{d_T h!k!/(m!s!)}$. Division proves \eqref{eq:overlap}.
+Reflection inverts $w_{a,c}$ and exchanges bra and ket, which does
+not change the real scalar.
+\end{proof}

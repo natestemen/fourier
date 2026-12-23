@@ -1,0 +1,364 @@
+\section{Batching both axes}\label{sec:bands}
+
+Use $F(b)$ for a Fourier circuit with public capacity $b$. Its size
+$a\le b$ can be an unchanged quantum input. A shorter permutation
+fixes the remaining positions, and inactive output records are blank.
+Use $P_N(b)$ for the controlled action of a permutation on $b$ successive
+labels of a tableau of area at most $N-b$. The unused $b$ boxes in
+this convention allow for temporary padding. The permutation is an
+input and is returned unchanged. A physical word can consist of just
+the $b$ box records. Adjacent Young matrices see only their two
+arguments.
+
+Fix a large integer $M$. For $b\ge M$ let $w=\fl{b/M}$ and cut
+each axis into consecutive blocks of capacity $w$. Empty positions
+are allowed in the last blocks. For each block save its shape and
+tableau index by Lemma~\ref{lem:index}. In a shape $\nu$, band $j$
+consists of the complete rows
+\[
+                          2^j\le i<2^{j+1}.
+\]
+Give these bands consecutive labels in increasing order of $j$.
+Within each band we may fill either by rows ($\cH$, one run per row)
+or by columns ($\cV$, one run per column). These choices give standard
+tableaux. Indeed the other bands occupy complete preceding or following
+rows. With them fixed the available fillings form one copy of the
+straight representation of the band translated to the origin. The
+translation shifts all contents equally. Consequently a band can
+change from one filling to the other by a smaller index change.
+The operation on a transported band is the conjugate by its stable
+move, by \eqref{eq:extract}.
+
+\begin{lemma}[Band counts]\label{lem:area}
+For two blocks with shapes $X,Y$, the following prescription uses at
+most $4|Y|+2|X|$ pairs of runs. For $j\le k$, pair the rows of
+band $j$ of $X$ with the columns of band $k$ of $Y$. For $j>k$
+interchange rows and columns.
+\end{lemma}
+\begin{proof}
+Let $h_j,v_j$ be the height and width of a band, zero when empty.
+Then $h_j\le2^j$ and $v_j=\nu_{2^j}$. For $j>0$ charge
+$2^{j-1}v_j$ to the rows in $(2^{j-1},2^j]$. Together with row one
+these intervals are disjoint, so $\sum_j2^jv_j\le2|\nu|$. Hence
+\[
+  \sum_{j\le k}h_j(X)v_k(Y)\le\sum_k 2^{k+1}v_k(Y)\le4|Y|.
+\]
+The strict inequality in the other triangle gives the factor two.
+\end{proof}
+
+\paragraph{A single cut.}
+Stably group the image bands by decreasing $j$ and the domain bands
+by increasing $k$. On the input these are relabelings of a permutation.
+For example, with four band indices the pairs of orientations,
+image first, are
+\[
+\begin{array}{c|cccc}
+ j\backslash k &0&1&2&3\\ \hline
+ 3&\cV\cH&\cV\cH&\cV\cH&\cH\cV\\
+ 2&\cV\cH&\cV\cH&\cH\cV&\cH\cV\\
+ 1&\cV\cH&\cH\cV&\cH\cV&\cH\cV\\
+ 0&\cH\cV&\cH\cV&\cH\cV&\cH\cV
+\end{array}
+\]
+Each entry represents all pairs of blocks with those two band indices.
+The region $j>k$ is northwest closed. Use $\cV$ on image bands and
+$\cH$ on domain bands throughout that region. At its boundary each
+band has constant processed width or height. Expand to the ordinary
+cut, switch all bands by Lemmas~\ref{lem:cut} and~\ref{lem:index},
+and process $j\le k$ in the other orientation. Within each region
+the compression of Section~\ref{sec:grid} keeps just the incident
+table and the exterior matching. In particular a pair which will
+only meet after the switch need not yet have opposite signs.
+
+The two sorting permutations are undone on the output by \emph{two}
+calls to $P_{2b}(b)$. The shape controls are still present. Once the
+bands have returned to the original blocks, each block is in the
+known final filling of its shape. Restore its saved tableau directly
+from that filling. To see this, commute each index change through the
+stable relabelings by \eqref{eq:extract}, and through the sweep by
+Lemma~\ref{lem:cut}. Within the original shape they are just changes
+of independent band fillings. This proves the ideal Fourier identity
+on every initial vector, including superpositions of shapes.
+
+\paragraph{Cost of an index change.}
+One use of $E$ or $E^\dagger$ on an interval of capacity $v$ calls
+at most one $F(v)$ and one $P_N(v)$. On the initial permutation a
+relabeling suffices for the latter. At a cut use \eqref{eq:ranks}.
+Gather active positions in increasing order, compute their induced
+permutation from the matching and controlling permutation, act on the
+active word, and scatter in the new rank order. Erase the old controls
+before relabeling the pending endpoints, or recover them with the
+inverse permutation. Two bands on different axes can share a pending
+edge. Their actions commute, but the matching used in a call is always
+the current one. Its old value is never retained through an index change.
+
+For a shorter active word, append boxes to the first row of its outer
+endpoint and extend the permutation by fixed points. These boxes are
+preserved by the ideal action. For $v\le b/2$ the area bound is
+$N-b+v\le N-v$. In the Fourier circuit take $N=2b$, with only the
+two final undoings at width $b$.
+
+For later use, endpoints of an isolated skew word can be completed
+from the unordered set of its boxes. On each changed row take the
+rightmost occupied column as the outer length and subtract the occupied
+count for the inner length. Fill an unchanged gap on both sides with
+the next changed row's outer length, or zero below the last one.
+Indeed the inner length just above a gap was at least the common
+length in the gap, which in turn was at least the next outer length.
+Thus both diagrams are partitions, the area did not increase, and
+all physical box coordinates are unchanged. Long gaps are encoded by
+their endpoints. Such data can be erased from the same unordered set
+after an action.
+
+\paragraph{Widths of the calls.}
+When several bands of the same block change index, sort them by
+decreasing area, breaking ties by their original index. Use one pair
+of extractions per rank $i$, with capacity $v_i=\fl{w/i}$.
+Include empty bands through the public band count. If the sorted
+sizes are $a_{(i)}$, then
+\begin{equation}\label{eq:rankcost}
+ a_{(i)}\le v_i,\qquad
+ \sum_i v_i^{6/5}\le
+ w^{6/5}\left(1+\int_1^\infty x^{-6/5}\,dx\right)=6w^{6/5}.
+\end{equation}
+Only the order of calls is changed. No permutation of the representation
+is hidden in this sort. The intervals may be disjoint and far apart.
+A batched lookup finds the selected interval from the saved shape and
+the known band order. A full scan of the current word per rank is
+affordable. Charging a width-$w$ recursive call for every band would
+instead introduce a logarithm in the recursive coefficient.
+
+\section{Permutations of a short interval}\label{sec:actions}
+
+If the cost of $P_N(b)$ were proportional to $b\sqrt N$, even $M$
+calls of width $b/M$ would use up the whole budget. The estimate we
+will prove simultaneously with the Fourier bound is
+\begin{equation}\label{eq:short}
+     P_N(b)=O(N^{3/10}b^{6/5}D^7)
+       =O\bigl(b\sqrt N\,(b/N)^{1/5}D^7\bigr)
+\end{equation}
+in gates. What matters is the exponent of $b$ at \emph{fixed} $N$.
+
+\subsection{From arbitrary permutations to stable exchanges}
+
+Use $G_N(b)$ for the permutation gathering the even positions before
+the odd ones, in zero-based order and stably within each class. Use
+$B_N(b)$ for the stable exchange of two adjacent lists with given
+lengths summing to $b$. The operations here are actions on a Young
+representation. A physical sort of the box records would implement a
+different operation.
+
+Pair adjacent positions at both input and output of the specified
+permutation $g$. Each input position is an edge joining its input pair
+to its output pair. If $b$ is odd add a dummy edge fixing the last
+position of the extended permutation. Define the two involutions on
+edges by $s(i)=i\mathbin{\mathrm{xor}}1$ and
+$t(i)=g^{-1}(g(i)\mathbin{\mathrm{xor}}1)$. Each component is an
+alternating even cycle, allowing a double edge. The two orbits of
+$st$ in it are its two color classes. Give the dummy the least rank.
+Color the class of smaller minimum rank lower and the other upper.
+Both neighbors of the dummy are then upper. The dummy is used only
+to compute the controls.
+
+All orbit minima are computable by doubling. Starting with
+$p_i=st(i)$ and the rank $a_i$, replace
+$(p_i,a_i)$ by $(p_{p_i},\min(a_i,a_{p_i}))$ in fresh arrays.
+After $\cl{\log_2(b+1)}$ batched joins we have the minima. Switch
+within pairs at the input, gather the upper edges, act recursively
+on the two contiguous groups, undo the gather, and switch at the
+output. The child permutations send $\fl{i/2}$ to $\fl{g(i)/2}$
+within the selected color. Every switch and child control is erased
+from $g$. The two widths are $\cl{b/2},\fl{b/2}$, and two gathers
+are used. The additional local work is $O(bD^4)$.
+
+For a gather split at $a=2\fl{b/4}$. Recursive gathers give
+$E_1,O_1,E_2,O_2$. Exchange $O_1,E_2$ by one $B_N(\cl{b/2})$.
+Use adjacent generators for bounded widths. In particular the costs
+of the two sorts of bisection have no recursive controls depending
+on an intermediate tableau.
+
+\subsection{A stable exchange when the number of corners is small}
+\label{sec:ordinary}
+
+Assume for now that all shapes on the interval have $O(C)$ corners
+for every ordering between its endpoints. Subdivide both lists into
+blocks of capacity $w=\fl{b/M}$ as before. A list may have shorter
+actual length than its specified capacity, with empty final blocks.
+Save each block index and fill its bands. In each list sort bands
+by increasing key $j$, preserving the original order for equal keys.
+Here are the stable moves needed to exchange the two lists.
+\begin{enumerate}
+\item Collect the left list by appending one block at a time to the
+sorted part. Use $\cV$ on the sorted part and $\cH$ on the incoming
+block. A merge crosses precisely the strict inversions. Turn the
+new block to $\cV$ afterwards. Collect the right list from its far end,
+prepending $\cV$ to accumulated $\cH$ and turning the new block
+to $\cH$. A first block can start in its desired orientation.
+\item Merge the two collected lists, left $\cV$ against right $\cH$.
+Writing $A_j,B_j$ for equal-key groups gives
+$A_0 B_0 A_1 B_1\cdots$. Change the left-origin bands to $\cH$
+and the right-origin ones to $\cV$. Move the $B$ groups left in
+increasing order over the remaining $A$ groups of smaller or equal key.
+\item Undo collection on the new left by reversing an appending
+collection, and on the new right by reversing a prepending collection.
+These undo the same stable sorts, regardless of their original
+implementation. Restore each saved index from its final filling.
+\end{enumerate}
+Each crossing is a ribbon exchange of Proposition~\ref{prop:ribbon}.
+In a strict inversion the larger key is vertical and the smaller
+horizontal. In the second part of step 2 the vertical key is at least
+as large as the horizontal one. Thus Lemma~\ref{lem:area} applies
+in every merge. A pair of blocks meets a bounded number of times.
+There are $O_M(b)$ mixed crossings and at most three batches of
+index changes per block. Subscripts $M$ on big-O constants allow
+dependence on the fixed split. The recursive coefficients will be
+counted separately. The words are expanded before each change of
+indices, and the compressed runs between changes follow their
+identities through the exchanges.
+
+For a bound on corners it suffices to consider the shapes visible
+between calls. Each child index operation preserves its endpoints.
+Temporary padded shapes inside a child are charged to that child.
+
+\subsection{The two extreme groups}
+
+Put $r=b/N$ and set
+\begin{equation}\label{eq:scales}
+       Z=\sqrt N\,r^{1/5},\qquad
+       L=\sqrt N\,r^{2/5},\qquad W=\sqrt N\,r^{-1/5}.
+\end{equation}
+Use ceilings for capacities. If $b^8\le N^3$, $b\le Z$ and the direct
+$O(b^2)$ adjacent word suffices up to logarithms. Otherwise
+\begin{equation}\label{eq:balance}
+ \sqrt b\le Z\le b,\quad L\sqrt N=Z^2,\quad N/W=Z,\quad
+ W/L\le Z,\quad \sqrt{bW/L}=Z .
+\end{equation}
+
+For the general $B_N(b)$ use the preceding algorithm with a modification.
+The public bounds on height and width in band $j$ are
+$H_j=2^j$ and $V_j=\fl{w/2^j}$. Combine all bands with $V_j\ge Z$
+into a single low key, permanently horizontal. Combine all those with
+$H_j\ge Z$ into a high key, permanently vertical. The groups are
+disjoint since $H_jV_j\le w<Z^2$. Other keys are unchanged.
+These fixed orientations agree with all strict inversions, because
+a low key is never larger and a high key never smaller. In a collection
+a fixed extreme is simply omitted from the turns.
+
+In step 2 there are now two exceptional ties. Exchange the two low
+groups by one horizontal--horizontal operation, and the two high groups
+by one vertical--vertical operation, as described below. The other
+ties use the ordinary rule. In each extreme, split every run into
+consecutive pieces of length at most $\cl Z$ using its known length
+in the saved filling. Each piece still transforms by its restricted
+character. Its parent order will be preserved. Expand again without
+keeping a record of the intermediate subdivision into skew strips.
+
+There are at most $2w/Z$ original low runs per block by summing
+$H_j$, and at most $2w/Z$ high runs by summing $V_j$. Subdivision
+adds at most $w/Z$ pieces per group. Thus there are $O_M(b/Z)$
+extreme pieces, and the middle keys have $O_M(Z)$ runs of either
+orientation by geometric summation. Middle lengths are at most
+$\cl Z$ in either orientation. There are still $O_M(b)$ ordinary
+mixed pairs, by Lemma~\ref{lem:area} for middle pairs and
+$b/Z\le Z$ for the extremes. Every such pair uses $O(Z)$ records
+by its lengths, even in a diagram with many more corners.
+
+\subsection{Cancelling a prefix}\label{sec:virtual}
+
+Consider the horizontal tie, consisting of two groups with a total
+of $d\le b$ letters. Denote its actual endpoints by $\kappa,\mu$.
+If necessary use the gap completion of Section~\ref{sec:bands}.
+The following construction is an application of Lemma~\ref{lem:cut}
+to an auxiliary Fourier transform of size $|\mu|$. Almost all of this
+transform cancels.
+
+Let $l=\cl L$, and set
+\begin{equation}\label{eq:round}
+  \lambda_i=l\fl{\mu_i/l},\qquad
+  \lambda_i^{(j)}=\min(\mu_i,\lambda_i+j),\quad 0\le j\le l .
+\end{equation}
+Use an auxiliary image tableau with a fixed prefix ending at $\lambda$
+and the normalized alternating vectors of the successive vertical strips
+$\lambda^{(j)}/\lambda^{(j-1)}$. Use the given skew interval as the
+last $d$ letters of the domain tableau, with any fixed earlier filling
+of $\kappa$. These are legitimate vectors at common final shape $\mu$.
+The two long prefixes are used only to prove the identity.
+
+Factor the auxiliary grid as $U=VP$, with $V$ just the last rectangle
+of the suffix rows against the $d$ domain positions. For a permutation
+$g$ of these positions let $R(g)$ be the input right action.
+Lemma~\ref{lem:cut} gives
+\begin{equation}\label{eq:cancel}
+        U R(g) U^\dagger
+           = V R_{\mathrm{cut}}(g) V^\dagger,\qquad
+        R_{\mathrm{cut}}(g)=P R(g)P^\dagger .
+\end{equation}
+On the left this is precisely the required skew Young action with
+the auxiliary image vector unchanged. On the right the two outside
+paths are spectators. The incoming rectangle for $V$ has an old
+suffix chain from some $\xi$ to $\kappa$, the active right word
+from $\xi$ to $\lambda$, and a table of pending matches. To compute
+$V^\dagger$ and $V$ use the mixed cells with the $l$ virtual vertical
+strips and the $O_M(b/Z)$ real horizontal pieces. Intermediate
+shapes need not equal $\mu$.
+
+At this cut $g$ stably exchanges the two real groups $A,B$.
+Move the pending columns with their runs and apply
+\begin{equation}\label{eq:pendingsign}
+                     (-1)^{\sum_i n_{iA}n_{iB}},
+\end{equation}
+where $n_{iA}$ and $n_{iB}$ count their respective hits in suffix
+strip $i$. Indeed the order of partners in each negative row changes
+by just these inversions. In a positive column the old slots followed
+by the ordered distinct partners have no further phase. The active
+part of \eqref{eq:ranks} is a stable exchange of the two active
+subsequences. Their lengths are determined by the column sums, so the
+operation is independent of a particular placement in the signed
+shuffle. Expand these subsequences to ordinary words and use one
+instance of Section~\ref{sec:ordinary} with the original block capacity
+$w$ and the original two side capacities. Recompress in their new
+order and apply $V$. The old suffix chain is unchanged by the middle
+action. Equation~\eqref{eq:cancel} restores the auxiliary vector,
+including its phase. The compressed auxiliary suffix can therefore
+be cleared from the final endpoints. This construction uses neither
+an inverse Fourier transform on a large prefix nor a test of its
+intermediate final shape.
+
+\begin{lemma}\label{lem:plateau}
+Every shape in the active exchange has $O(Z)$ corners.
+\end{lemma}
+\begin{proof}
+Every such shape $\theta$ is contained in $\lambda$ with
+$|\lambda|-|\theta|\le d\le b$. At most $N/W$ rows of $\lambda$
+have length greater than $W$. Its shorter positive rows have at most
+$W/l$ different lengths. If $d_i$ boxes have been removed from a
+plateau, $s$ distinct resulting lengths require at least $\binom s2$
+deletions. Sum $1+\sqrt{2d_i}$ over the short plateaus and apply
+Cauchy--Schwarz. The bound is
+\[
+              N/W+W/l+\sqrt{2bW/l}=O(Z)
+\]
+by \eqref{eq:balance}. This holds for every ordering of the active
+letters, including during a change of filling.
+\end{proof}
+
+Computing the compact suffix in \eqref{eq:round} takes a scan of
+$O(\sqrt N)$ plateaus per step. The two sweeps use
+$O_M(Lb/Z)$ cells of cost $O(\sqrt N D^7)$ each, hence
+$O_M(bZD^7)$ gates by \eqref{eq:balance}. Their virtual chain has
+$O(L\sqrt N)=O(Z^2)$ records, even if the number of virtual boxes
+is much larger. The physical pieces use $O_M(b)$ records. At the
+cut the active exchange has $O_M(b)$ mixed pairs at cost $O(ZD^7)$
+each. Its index changes will be counted as children of the same
+$B_N(b)$, without a further same-sign exchange at this level.
+
+For the vertical tie, transpose the expanded skew word and multiply
+by the sign of its order relative to lexicographic order of the
+original box coordinates. If $J$ is this signed transpose then
+$J\rho(g)=\sgn(g)\rho^{\rm t}(g)J$. For an adjacent generator the
+diagonal entry negates under content reversal and the two orders in
+the off-diagonal term have opposite parity. This proves the identity
+also on forced pairs. Apply the horizontal construction in the
+transposed coordinates, include $(-1)^{d_A d_B}$ for exchanged
+lengths $d_A,d_B$, and use $J^\dagger$ on return. All signs here
+can be computed by counting sorting swaps on distinct keys.

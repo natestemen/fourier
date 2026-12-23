@@ -1,0 +1,37 @@
+# Hexagon submission
+
+Upload [young-qft-hexagon.zip](../../../output/pdf/young-qft-hexagon.zip) at [Hexagon](https://hexagonmath.org/submit). The archive contains a single pdfLaTeX file, `main.tex`, with the bibliography included. The [PDF](../../../output/pdf/young-qft-hexagon.pdf) is for review.
+
+## Title
+
+Two-sided induction for the quantum Fourier transform over the symmetric group
+
+## Contributor and subjects
+
+- The manuscript byline is Nate Stemen. Confirm the contributor list and ORCID iDs before deposit.
+- Suggested primary subject is Representation Theory (math.RT). A secondary subject is Data Structures and Algorithms (cs.DS).
+- Suggested keywords are quantum Fourier transform, symmetric group, Young tableaux, exterior powers, and quantum circuits.
+
+## Abstract
+
+```text
+We give a circuit for the quantum Fourier transform over $S_n$ in Young's orthogonal basis using $O(n^{3/2}\log^7(n/\epsilon))$ Clifford+$T$ gates and $O(n\log^6(n/\epsilon))$ qubits at diamond norm error $\epsilon$. This reduces the exponent of $n$ in the gate bound of Rajakumar, Rathore, and Zhou from $5/2$ to $3/2$. The construction groups positions and images of a permutation simultaneously. At a crossing, one set of letters transforms by the trivial character and the other by the sign character. We show that the change of basis is an exterior power of a weighted Cauchy matrix. The one-particle transforms share the computation of the weights and the routing of their lookup requests. To bound the cost of restoring both tableau indices, we also give a circuit for permuting a short interval of labels in a much larger tableau. The gate count includes all data access.
+```
+
+## AI use
+
+The [text-generation category](https://hexagonmath.org/search?advanced=1) that best describes this draft is **Primarily AI-generated**. The manuscript includes the following disclosure.
+
+> OpenAI's Codex was used extensively in developing the arguments, writing the manuscript, and preparing computational checks. Parts of the algebra, including the ordinary sweep and signed minor identities, have also been formalized in Lean. The proof above is a mathematical argument. The end-to-end gate and space bounds have not been formally verified, and the complete recursive circuit has not been synthesized or independently reviewed.
+
+Answer the human-understanding question according to the contributors’ own review. The computational checks cover components of the construction. They do not establish the end-to-end bound.
+
+## Before depositing
+
+The parts most worth checking are the limiting argument for common contents in Theorem 3.1, the independent reflections and shared lookups in Proposition 5.1, the cancellation of the auxiliary prefix in Section 7.4, and the count of padded recursive calls in Section 8.
+
+Review the citations and the correctness of the argument, confirm that you have authority to distribute the work, and choose the license. [Hexagon’s submission terms](https://hexagonmath.org/about) explain which parts of a published record remain public after withdrawal.
+
+## Revising the paper
+
+The editable source starts at [main.tex](main.tex). Compile it with pdfLaTeX from this directory until the references settle. After edits, a fresh ZIP can contain the seven TeX files in this directory at the archive root. Exclude build products and these notes.
