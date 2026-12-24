@@ -1,16 +1,4 @@
-"""Factorizations of orthogonal matrices into two-level rotations.
-
-Three decompositions, in increasing order of structure exploited:
-
-- `givens_factor`: the generic triangularization into k(k−1)/2 plane
-  rotations — the O(k²) baseline every other method is measured against.
-- `cs_factor`: the cosine–sine decomposition A = (U₁⊕U₂)·CS(θ)·(V₁ᵀ⊕V₂ᵀ),
-  which matches Givens in gate count but has O(k) parallel depth, and is the
-  entry point of the (open) O(k log k) recursion.
-- `wei_di_fit`: the provably optimal 2-qubit synthesis of O(4) matrices —
-  3 CNOT + 6 Ry for det = −1 (Wei & Di, arXiv:1203.0722), which covers every
-  4-addable A-matrix.
-"""
+"""Givens, cosine–sine and Wei–Di factorizations of orthogonal matrices."""
 
 from dataclasses import dataclass
 
@@ -299,9 +287,8 @@ def wei_di_fit(X: npt.NDArray[np.float64], restarts: int = 40, seed: int = 0) ->
     """Numerically extract Wei–Di parameters for X ∈ O(4).
 
     Global search (differential evolution) plus `restarts` local refinements,
-    over both CNOT orientations.  A residual below ~1e-15 means the circuit
-    reproduces X to machine precision; every 4-addable A-matrix tested to date
-    does (report.md, Finding 5).
+    over both CNOT orientations. The returned residual measures how closely
+    the fitted circuit reproduces X.
     """
     rng = np.random.default_rng(seed)
     det_fix = bool(np.linalg.det(X) < 0)

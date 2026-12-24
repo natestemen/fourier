@@ -1,13 +1,4 @@
-"""Circuit decompositions of A-matrices from the symmetric-group branching rule.
-
-The public API is small; each module's docstring carries the math:
-
-- `fourier.diagrams` — enumerating Young diagrams by addable-cell count
-- `fourier.amatrix` — A-matrix construction and its Cauchy structure
-- `fourier.decompositions` — Givens, cosine–sine, and Wei–Di factorizations
-- `fourier.weyl` — Weyl-chamber invariants, leakiness, block-rotation form
-- `fourier.circuits` — Qiskit realizations and compiler gate-count benchmarks
-"""
+"""Young diagrams and branching matrices for the symmetric-group QFT."""
 
 from .amatrix import (
     CauchyForm,

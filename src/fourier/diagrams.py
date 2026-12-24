@@ -1,10 +1,4 @@
-"""Enumeration of Young diagrams / integer partitions.
-
-The number of addable cells of a diagram is the quantity that matters
-throughout this project: a diagram with k addable cells has a k×k A-matrix
-(see `fourier.amatrix`).  A partition has k addable cells iff it has exactly
-k−1 distinct part sizes, which is what these generators exploit.
-"""
+"""Integer partitions and Young diagrams for symmetric-group branching."""
 
 from collections.abc import Generator
 
@@ -78,6 +72,5 @@ def diagrams_with_addable_cells(
 
 
 def staircase(k: int) -> YoungDiagram:
-    """The staircase partition (k, k−1, …, 1) — the unique diagram whose
-    Cauchy core is Toeplitz (see `fourier.amatrix`)."""
+    """Return the staircase (k, k−1, …, 1) with k+1 addable cells."""
     return YoungDiagram(list(range(k, 0, -1)))

@@ -12,7 +12,7 @@ SWAP = np.array(
 
 
 def test_weyl_a_is_pi_over_4_for_all_small_4addable():
-    """Finding 1: every 4-addable A-matrix sits on the a = π/4 Weyl face."""
+    """Check the a = π/4 face through size 14."""
     count = 0
     for yd in diagrams_with_addable_cells(4, 14):
         a, _, _ = weyl_coordinates(a_matrix(yd))
@@ -28,7 +28,7 @@ def test_leakiness_reference_gates():
 
 
 def test_amatrices_are_not_leaky():
-    """Finding 1 (continued): despite a = π/4, A-matrices are non-leaky."""
+    """Check both leakiness ranks through size 12."""
     for yd in diagrams_with_addable_cells(4, 12):
         U = a_matrix(yd).astype(complex)
         assert leakiness_rank(U, "left")[0] == 3

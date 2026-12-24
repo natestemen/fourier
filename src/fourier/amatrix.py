@@ -13,18 +13,8 @@ Convention (this module is the single source of truth for it):
   where f(·) counts standard Young tableaux, m = |λ|+1, and c is the cell
   content x − y.
 
-Structural facts (all verified in tests/test_amatrix.py):
-
-- A(λ) is orthogonal; for k = 4 its eigenvalues are {+1, −1, e^{iθ}, e^{−iθ}},
-  so det A = −1.
-- Addable and removable contents strictly interlace on the integer line:
-  ac[0] > rc[0] > ac[1] > rc[1] > … > ac[k−1].
-- Cauchy factorization:  A[:,1:] = diag(α)·C·diag(β)  with
-  C[i,j] = 1/(ac[i] − rc[j]) a Cauchy matrix and α = A[:,0].
-- Displacement rank 1:  diag(ac)·C − C·diag(rc) = 1·1ᵀ, which is what makes
-  the fast (O(k log² k)) mat-vec of `CauchyForm.matvec_fast` possible.
-- For the staircase partition (k, k−1, …, 1) the Cauchy core is Toeplitz,
-  so the mat-vec drops to O(k log k) via FFT (`CauchyForm.matvec_toeplitz`).
+Addable and removable contents strictly interlace. The nonconstant
+columns are a row- and column-scaled Cauchy matrix on these two lists.
 """
 
 from dataclasses import dataclass

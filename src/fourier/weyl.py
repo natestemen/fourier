@@ -1,9 +1,8 @@
 """Two-qubit gate invariants of 4×4 A-matrices.
 
-The headline fact (report.md, Finding 1): every 4-addable A-matrix has Weyl
-coordinate a = π/4 — the maximally-entangling face of the Weyl chamber that
-also contains CNOT and CZ — while (b, c) vary continuously over the family.
-This module collects the tools used to establish and probe that fact:
+The examples in tests/test_weyl.py lie on the a = π/4 face of the Weyl
+chamber, which also contains CNOT and CZ. The other two coordinates vary
+across the family.
 
 - `weyl_coordinates`: the (a, b, c) KAK invariants, numerically via Qiskit.
 - `kak_vector_symbolic`: the exact k-vector via Tucci's magic-basis SVD
