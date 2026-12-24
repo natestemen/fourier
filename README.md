@@ -10,7 +10,7 @@ many elementary gates it takes to do this coherently and erase the workspace.
 | Scope | Gate count | Where to start |
 | --- | --- | --- |
 | Standalone paper, all inputs | $O(n^{5/2}\Lambda^5)$ | [Direct induction proof](paper.tex) · [PDF](output/pdf/paper.pdf) |
-| Batched schedule without slabs, research draft | $O(n^{3/2}\Lambda^7)$ | [Staircase cut and recursion](docs/qft/routing/slab-free.md) · [Finite comparison](docs/qft/compiler/seed-walk-cost.md) |
+| Batched schedule without slabs, research draft | $O(n^{3/2}\Lambda^7)$ | [Manuscript](docs/qft/hexagon/main.tex) · [Staircase cut and recursion](docs/qft/routing/slab-free.md) · [Finite comparison](docs/qft/compiler/seed-walk-cost.md) |
 | Earlier batched theorem draft, all inputs | $O(n^{3/2}T^{54}\Lambda^7)$ | [Finite-gate bound](docs/qft/routing/finite-resources.md) · [Recurrence](docs/qft/routing/three-halves.md) |
 | Polylogarithmic displacement or residual size | Proposed quasilinear bounds | [Bounded displacement](docs/qft/growth/bandwidth.md) · [Small residual diagrams](docs/qft/growth/core.md) |
 
@@ -19,7 +19,9 @@ $\Lambda=T+\lceil\log_2(1/\epsilon)\rceil$. The revised schedule
 uses $O(n\Lambda^6)$ live qubits at diamond-norm error at most
 $\epsilon$ in the analytic argument. Its packed routing and revised
 cost recurrence have not been verified in Lean. The [QFT guide](docs/qft/README.md) maps the proof,
-the compiler, the checks and the open problems.
+the compiler, the checks and the open problems. The [two-page note](docs/qft/research-note/young-qft-note.tex)
+sketches the construction. The [build instructions](docs/qft/hexagon/submission.md)
+cover the full manuscript and its source archive.
 
 The [signed strip circuit](docs/qft/induction/strip-fast.md)
 prepares any length-$H$ strip in $\widetilde O(H)$ gates in the
@@ -118,27 +120,34 @@ interests remain outstanding.
 
 ## Run the checks
 
-Use Python 3.13 and [uv](https://docs.astral.sh/uv/). The current dependency
-list requires SSH access to the private `flagsynth` repository during sync.
-Only [one scaling experiment](experiments/flagsynth_scaling.py) uses it.
+Use Python 3.13 and [uv](https://docs.astral.sh/uv/). The lockfile
+pins the public [Young diagram library](https://github.com/natestemen/yungDiagram)
+to the revision used for the branching checks.
 
 ```sh
-uv sync
-uv run pytest -q
+uv sync --locked
+uv run --locked python -m pytest -q
 latexmk -pdf -outdir=output/pdf paper.tex
 ```
 
-The last command rebuilds the paper and requires a TeX installation.
+The last command rebuilds the direct-induction paper and requires TeX.
+The [batched paper](docs/qft/hexagon/submission.md) has a separate build.
 The [QFT guide](docs/qft/README.md#checks) lists focused test commands.
 The [Lean build and axiom audit](lean/README.md#build-and-inspect) run
 separately with Lake.
 
-## Other research in this repository
+The default environment covers the full Python test suite. Only the
+optional `fourier.circuits.bqskit_counts` adapter needs `bqskit[ext]`.
+For a script that calls it, use `uv run --with 'bqskit[ext]' python script.py`.
 
-- [A-matrices and experiment inventory](docs/a-matrices.md) covers local
-  branching matrices, their structure and synthesis.
-- [Results](RESULTS.md) summarizes the findings. [Decomposition methods](NEW_METHODS.md)
-  gives the historical derivations and precision audits.
+## Research notes
+
+- [Results and evidence](RESULTS.md) connects each QFT construction to its
+  proof, numerical checks or compiled circuit. The [induction notes](NEW_METHODS.md)
+  give the derivations and precision audits.
+- [Branching matrices](docs/a-matrices.md) covers the local reference
+  calculations, exact parity split, approximate ULV factorization and
+  coherent overlap encoding used in the streaming proof.
 - [Alternative QFT reductions](docs/qft/alternatives.md) covers crossed
   recoupling, spin, matching and lower bounds.
 - [Graph-isomorphism measurements](docs/graph-isomorphism.md) tracks the

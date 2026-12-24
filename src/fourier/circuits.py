@@ -102,8 +102,7 @@ def transpiled_counts(
 
 
 def bqskit_counts(qc: QuantumCircuit, optimization_level: int = 3) -> dict[str, int]:
-    """Gate counts after BQSKit compilation (imported lazily — BQSKit is a
-    heavy dependency and slow to load)."""
+    """Gate counts after compilation with the optional bqskit[ext] package."""
     from bqskit import compile as bqskit_compile
     from bqskit.ext import bqskit_to_qiskit, qiskit_to_bqskit
 
