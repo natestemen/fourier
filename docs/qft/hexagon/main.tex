@@ -4,8 +4,9 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
 \usepackage[hidelinks]{hyperref}
 \usepackage{bookmark}
-\hypersetup{pdftitle={Two-sided induction for the quantum Fourier transform over the symmetric group},
- pdfauthor={Nate Stemen},pdfkeywords={symmetric group, quantum Fourier transform, Young tableaux, exterior powers}}
+\hypersetup{
+ pdftitle={A quantum Fourier transform over S\_n in \~O(n\textasciicircum(3/2)) gates},
+ pdfkeywords={symmetric group, quantum Fourier transform, Young tableaux, exterior powers}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -30,8 +31,8 @@
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
 
-\title{Two-sided induction for the quantum Fourier transform\\over the symmetric group}
-\author{Nate Stemen}
+\title{A quantum Fourier transform over $S_n$ in $\widetilde{O}(n^{3/2})$ gates}
+\author{}
 \date{December 2026}
 
 \begin{document}
@@ -41,9 +42,10 @@
 We give a circuit for the quantum Fourier transform over $S_n$ in
 Young's orthogonal basis using $O(n^{3/2}\log^7(n/\epsilon))$
 Clifford+$T$ gates and $O(n\log^6(n/\epsilon))$ qubits at diamond
-norm error $\epsilon$. This reduces the exponent of $n$ in the gate
-bound of Rajakumar, Rathore, and Zhou from $5/2$ to $3/2$.
-The construction groups positions and images of a permutation
+norm error $\epsilon$. For fixed error, this reduces the gate exponent
+from $5/2$ to $3/2$. The earlier circuit of Rajakumar, Rathore, and
+Zhou has a sharper space bound of $(3/2)n\log_2 n+O(n)$ qubits.
+Our construction groups positions and images of a permutation
 simultaneously. At a crossing, one set of letters transforms by the
 trivial character and the other by the sign character. We show that
 the change of basis is an exterior power of a weighted Cauchy
@@ -56,9 +58,9 @@ tableau. The gate count includes all data access.
 
 \section{Introduction}
 
-At the $S_{m-1}\subset S_m$ step of the usual Fourier transform, the
-image $j$ of the new letter selects a coset representative. The circuit
-then has to erase $j$. Rajakumar, Rathore, and Zhou~\cite[Theorem~1.1
+At the $S_{m-1}\subset S_m$ step of the algorithm of Beals~\cite{beals},
+the image $j$ of the new letter selects a coset representative. The
+circuit then has to erase $j$. Rajakumar, Rathore, and Zhou~\cite[Theorem~1.1
 and \S4]{rrz} do this in $\Theta(\sqrt m)$ rounds of oblivious amplitude
 amplification, each costing $\softO(m)$ gates. Summing over $m$ gives
 $\softO(n^{5/2})$.
@@ -95,11 +97,67 @@ $\eps$ in diamond norm. The adjoint has the corresponding guarantees
 on the ideal output subspace.
 \end{theorem}
 
-We allow gates between arbitrary pairs of qubits. All data access,
-including access to a table in superposition, is charged. Tildes hide
-fixed powers of $D$. The constants in this argument are large. For
-example, the sufficient number of subdivisions used in
-Section~\ref{sec:cost} is $2^{70}$.
+We allow gates between arbitrary pairs of qubits and charge for all
+data access, including access to a table in superposition. Tildes hide
+fixed powers of $D$.
+
+\paragraph{Comparison with previous work.}
+We count elementary gates for time and peak live qubits for space,
+including data and scratch registers. Table~\ref{tab:costs} concerns
+the full transform~\eqref{eq:fourier} on $n!$ inputs. The quantum
+character transform~\cite{qct,rz} acts on the smaller space of class
+functions, of dimension equal to the number of partitions of $n$.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Construction and source of bound & Gates & Total qubits\\
+\midrule
+Kawano--Sekigawa, revised~\cite[Thm.~1.2]{bgo}
+ & $\softO(n^{7/2})$ & $\softO(n^{3/2})$\\
+Beals, optimized~\cite[Thm.~1.1]{bgo}
+ & $\softO(n^3)$ & $\softO(n^{3/2})$\\
+Rajakumar--Rathore--Zhou~\cite[Thm.~1.1]{rrz}
+ & $\softO(n^{5/2})$ & $\tfrac32 n\log_2 n+O(n)$\\
+This work, Theorem~\ref{thm:main}
+ & $O(n^{3/2}\log^7 n)$ & $O(n\log^6 n)$\\
+\bottomrule
+\end{tabular*}
+\caption{Upper bounds for the full $S_n$ Fourier transform at fixed
+or inverse-polynomial error. The first three rows count one- and
+two-qubit gates. The last row includes synthesis over Clifford+$T$.
+Each row uses the register encoding of the cited construction.}
+\label{tab:costs}
+\end{table}
+
+Bruinsma, Grinko, and Ozols~\cite[\S1.1 and \S6]{bgo} give both of
+the first two bounds. They count the elementary gates in a corrected
+version of the Kawano--Sekigawa circuit~\cite{ks13,ks}. For Beals's
+algorithm, their choice of coset representatives reduces the
+$\softO(n^4)$ bound from the general analysis of Moore, Rockmore, and
+Russell~\cite{mrr} to $\softO(n^3)$. The table gives the qubit bounds
+as stated. Rajakumar, Rathore, and Zhou~\cite[\S1.1]{rrz} point out
+that the $\softO(m)$-qubit induction step~\cite[Lemma~4.5]{bgo}
+suggests $\softO(n)$ qubits may suffice for the second circuit.
+
+For general $\eps$, Rajakumar, Rathore, and Zhou bound the gate count
+by $O(n^{5/2}\poly(D))$ and the qubit count by
+$\tfrac32 n\log_2 n+O(n)+\poly(D)$~\cite[Theorem~1.1 and Appendix~B]{rrz}.
+They store one tableau by contents and the other by ranks among
+removable boxes. Their error is in operator norm. Taking it to be
+$\eps/2$ gives diamond norm error at most $\eps$ by the argument in
+Section~\ref{sec:precision}. Bruinsma, Grinko, and Ozols use diamond
+norm directly~\cite[\S6]{bgo}.
+
+Compared with~\cite{rrz} at fixed error, we save a factor of $n$ up
+to logarithms in the gate bound and lose a factor of $\log^5 n$ in
+the qubit bound. Encoding the input alone requires
+$\cl{\log_2(n!)}=n\log_2 n-O(n)$ qubits. These bounds give little
+guidance about a crossover in practice. The proof in
+Section~\ref{sec:contract} uses $2^{70}$ subdivisions.
 
 \paragraph{A square example.}
 Take $b$ rows and $b$ columns of the permutation matrix. For the moment
@@ -149,8 +207,9 @@ replaced by its transport. This also proves restoration for entangled
 multiplicity spaces.
 \end{proof}
 
-This is the index form of generalized phase estimation
-\cite[\S8.1]{harrow}. The two actions on the input, $g\mapsto ag$ and
+This is Harrow's generalized phase estimation identity
+\cite[Eq.~(8.7)]{harrow}, with the two Fourier indices interchanged
+by convention. The two actions on the input, $g\mapsto ag$ and
 $g\mapsto gb^{-1}$, become $\rho_\lambda(a)$ on $P$ and
 $\rho_\lambda(b)$ on $Q$. Index changes therefore call smaller Fourier
 transforms and, on the output side, controlled permutations of tableau
@@ -159,19 +218,16 @@ useful bound will be $\softO(b\sqrt N\,(b/N)^{1/5})$. Splitting
 the interval into $M$ pieces saves a factor $M^{1/5}$ in the sum of
 the smaller bounds. That factor pays for using the changes repeatedly.
 
-\paragraph{Outline and related work.}
-Beals~\cite{beals} gave the subgroup-chain construction. See also
-Moore, Rockmore, and Russell~\cite{mrr} for the general framework,
-Kawano and Sekigawa~\cite{ks} for circuits over $S_n$, and Bruinsma,
-Grinko, and Ozols~\cite[Theorems~1.1 and 1.2]{bgo} for revised counts
-and a cubic bound up to logarithms. We use the ordinary induction
-transform of~\cite[\S5]{bgo}. Our use of amplification is local to a
-weighted Cauchy matrix. No recursive Fourier call is amplified.
-
+\paragraph{Outline.}
+The starting point is the one-letter embedding matrix of Bruinsma,
+Grinko, and Ozols~\cite[Definition~5.16]{bgo}, from their treatment
+of the Kawano--Sekigawa recursion by Mackey theory. For the general
+induction framework see~\cite{toolbox}.
 Sections~\ref{sec:grid}--\ref{sec:ribbon} derive two different minor
 formulas. In the first the two neighboring shapes are fixed. In the
 second it is the endpoints of a skew tableau that are fixed.
-Section~\ref{sec:compile} gives the common circuit. Sections~\ref{sec:bands}
+Section~\ref{sec:compile} gives the common circuit. Only the
+one-particle maps are amplified. Sections~\ref{sec:bands}
 and~\ref{sec:actions} construct the recursion, and Section~\ref{sec:cost}
 counts its calls, routing, and precision. The mathematical identities
 use exact real matrices throughout.

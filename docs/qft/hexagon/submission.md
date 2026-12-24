@@ -4,18 +4,20 @@ Upload [young-qft-hexagon.zip](../../../output/pdf/young-qft-hexagon.zip) at [He
 
 ## Title
 
-Two-sided induction for the quantum Fourier transform over the symmetric group
+```text
+A quantum Fourier transform over $S_n$ in $\widetilde{O}(n^{3/2})$ gates
+```
 
 ## Contributor and subjects
 
-- The manuscript byline is Nate Stemen. Confirm the contributor list and ORCID iDs before deposit.
+- The manuscript has no byline. [Hexagon records contributors separately](https://hexagonmath.org/about) using ORCID iDs. Confirm the contributor list before deposit.
 - Suggested primary subject is Representation Theory (math.RT). A secondary subject is Data Structures and Algorithms (cs.DS).
 - Suggested keywords are quantum Fourier transform, symmetric group, Young tableaux, exterior powers, and quantum circuits.
 
 ## Abstract
 
 ```text
-We give a circuit for the quantum Fourier transform over $S_n$ in Young's orthogonal basis using $O(n^{3/2}\log^7(n/\epsilon))$ Clifford+$T$ gates and $O(n\log^6(n/\epsilon))$ qubits at diamond norm error $\epsilon$. This reduces the exponent of $n$ in the gate bound of Rajakumar, Rathore, and Zhou from $5/2$ to $3/2$. The construction groups positions and images of a permutation simultaneously. At a crossing, one set of letters transforms by the trivial character and the other by the sign character. We show that the change of basis is an exterior power of a weighted Cauchy matrix. The one-particle transforms share the computation of the weights and the routing of their lookup requests. To bound the cost of restoring both tableau indices, we also give a circuit for permuting a short interval of labels in a much larger tableau. The gate count includes all data access.
+We give a circuit for the quantum Fourier transform over $S_n$ in Young's orthogonal basis using $O(n^{3/2}\log^7(n/\epsilon))$ Clifford+$T$ gates and $O(n\log^6(n/\epsilon))$ qubits at diamond norm error $\epsilon$. For fixed error, this reduces the gate exponent from $5/2$ to $3/2$. The earlier circuit of Rajakumar, Rathore, and Zhou has a sharper space bound of $(3/2)n\log_2 n+O(n)$ qubits. Our construction groups positions and images of a permutation simultaneously. At a crossing, one set of letters transforms by the trivial character and the other by the sign character. We show that the change of basis is an exterior power of a weighted Cauchy matrix. The one-particle transforms share the computation of the weights and the routing of their lookup requests. To bound the cost of restoring both tableau indices, we also give a circuit for permuting a short interval of labels in a much larger tableau. The gate count includes all data access.
 ```
 
 ## AI use

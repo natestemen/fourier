@@ -38,7 +38,7 @@ $*$ last. Lists indexed instead by diagram rows will be decreasing.
 
 For a partition $\nu$, take $X$ and $Y$ to be the addable and removable
 contents, respectively. Write $f_\nu$ for $f$. Its residues are
-Kerov's transition probabilities \cite[\S\S2--3]{kerov}.
+Kerov's transition probabilities \cite[Lemma~4.3, Eq.~(4.4)]{kerov}.
 With $l\ge\ell(\nu)$,
 \begin{equation}\label{eq:hook}
  f_\nu(z)=\frac{\prod_{i=1}^l(z-\nu_i+i)}
@@ -80,7 +80,8 @@ unchanged. Otherwise, when $R=S$, the input is either $*$ for a match
 or the removable box $R/\kappa$, and the output is the addable box
 $T/S$. Use \eqref{eq:cauchy} for $f_R$. When $R\ne S$ and both
 steps are active the only possibility is $T=R\cup S$, with coefficient
-$+1$.
+$+1$. These coefficients are exactly the embedding operation
+of~\cite[Eq.~(64) and Theorem~5.17]{bgo}, by \eqref{eq:hook}.
 
 \begin{lemma}\label{lem:cut}
 The completed sweep is \eqref{eq:fourier}. The operation up to any cut
@@ -100,7 +101,7 @@ First sweep whole columns. At the start of a column, the new image is
 a marked position in the ordered list of images seen so far, including
 the new one. Rows matched to later columns pass through. On the other
 rows this is ordinary one-letter Fourier induction
-\cite[\S5]{bgo}. For clarity, the coefficient for inserting the new
+\cite[\S\S3.3 and 4.2]{bgo}. For clarity, the coefficient for inserting the new
 letter at image $i$ into a path of shape $\lambda\vdash m-1$, to reach
 $\mu\vdash m$, is
 \[

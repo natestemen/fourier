@@ -184,7 +184,7 @@ at most $(20/100)0.51^q<1/10$. These bounds give $39/40$ in both
 cases. In particular the proof of \eqref{eq:short} does not invoke
 a Fourier bound for the same width.
 
-\subsection{Precision and the final count}
+\subsection{Precision and the final count}\label{sec:precision}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 For the ideal action use induction in width and, at equal width, in
@@ -239,7 +239,9 @@ Finally all sorting networks, public caps, and loop lengths can be
 generated using integer operations on the public parameters. Powers
 in the cutoff and rounding tests can be compared by raising to
 fixed integer powers. Synthesis of the public binary angles takes
-polynomial time in $D$ per word \cite{sk}. The classical time to
+polynomial time in $D$ per word \cite{sk}. For the finite-precision
+implementation of Solovay--Kitaev see~\cite[\S4.3, Theorem~4.5]{mw}.
+The classical time to
 emit the circuit with wire indices is $n^{3/2}\poly(D)$.
 \end{proof}
 
@@ -253,11 +255,12 @@ that this latter count can actually be of order $\sqrt n$.
 This observation alone says nothing about the gate complexity of
 several consecutive crossings taken together.
 
-The bound is asymptotic. In particular, the sufficient subdivision in
-Section~\ref{sec:contract} gives no useful estimate of the first size
-at which the circuit would be cheaper than one-letter induction.
-The argument gives approximate finite-gate circuits even though the
-identities underlying the construction are exact.
+The logical resource estimates in~\cite[Appendix~B]{rrz} count
+Toffoli-class gates and list fixed-angle rotations separately. A
+comparison at a particular $n$ would require the corresponding counts
+for the recursive circuit at the same accuracy. Theorem~\ref{thm:main}
+only bounds the asymptotic cost. The identities underlying the
+construction are exact, and the finite-gate circuits are approximate.
 
 \paragraph{Preparation and verification.}
 OpenAI's Codex was used extensively in developing the arguments,
