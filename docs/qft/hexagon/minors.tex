@@ -192,9 +192,12 @@ increased by one and the future finite $p_b$ decreased by one, with
 the current pair unchanged. This follows from the two prefix shapes
 in Lemma~\ref{lem:one}. The same-row inequalities can only improve.
 A neighboring inequality can fail only if both sides of a unit gap
-have moved, excluded by the second test. At a neighboring equality
-neither currently selected label is involved. An unremoved same-row
-equality is precisely a simultaneous forced pair, giving the detour.
+have moved, excluded by the second test. An original neighboring
+equality is blocked. A new one involves either two moved labels or
+one label moved across a unit gap. In the latter case selecting the
+other label now would violate the second test. Thus neither label is
+currently selected. An unremoved same-row equality is precisely a
+simultaneous forced pair, giving the detour.
 Thus after perturbation the step matrices converge to the required
 entries, with unused equalities cancelled.
 

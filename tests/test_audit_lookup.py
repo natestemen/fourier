@@ -4,6 +4,7 @@ from pathlib import Path
 from random import Random
 import sys
 
+import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
@@ -47,6 +48,52 @@ def test_exhaustive_coherent_addresses_and_clean_work():
     tables = [(x, y) for x, y in product(rows, repeat=2)
               if x[0] != y[0] or x[2] or y[2]]
     assert verify(Lookup(2, 2, 1, 1), product(tables, product(rows, repeat=2))) == 3584
+
+
+@pytest.mark.parametrize("degree", [0, 1, 2])
+@pytest.mark.parametrize("hit", [0, 1])
+def test_shared_lookup_inside_individual_reflections(degree, hit):
+    """Two slots, each (source, prefix, flag). Only source zero is valid."""
+    circuit = Lookup(1, 2, 2, 1)
+    hadamard = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+    identity = np.eye(2)
+    prefix = np.kron(np.kron(identity, hadamard), identity)
+    joint = np.zeros((64, 64))
+    # The shared table is {(source=0, prefix=hit): 1}. Form the entire
+    # operator on signals, including invalid sources and nonzero flags.
+    for keys in product(range(4), repeat=2):
+        wires = [0] * circuit.width
+        row, = circuit.table
+        wires[row.key[0]] = hit
+        wires[row.data[0]] = 1
+        for i, query in enumerate(circuit.queries):
+            wires[query.key[0]] = keys[i] & 1
+            wires[query.key[1]] = keys[i] >> 1
+            wires[query.inactive] = int(i >= degree)
+        read = circuit.simulate(wires)
+        rotations = [hadamard if read[q.data[0]] else identity for q in circuit.queries]
+        # The flag rotations leave both address and answer wires intact.
+        indices = [8*(2*keys[0]+a) + 2*keys[1]+b for a, b in product(range(2), repeat=2)]
+        joint[np.ix_(indices, indices)] = np.kron(*rotations)
+        assert circuit.simulate(read) == wires
+
+    def active_product(local):
+        return np.kron(*(local if i < degree else np.eye(8) for i in range(2)))
+
+    launch = joint @ active_product(prefix)
+    # Independently form the local unitary using direct addressing.
+    flag = np.eye(8)
+    block = slice(2*hit, 2*hit+2)
+    flag[block, block] = hadamard
+    local = flag @ prefix
+    np.testing.assert_allclose(launch, active_product(local), atol=1e-14, rtol=0)
+    # Conjugate the product of local tests. The reference needs just
+    # the clean column of each local launch, never its other columns.
+    clean = np.diag([1] + [-1]*7)
+    reflection = 2*np.outer(local[:, 0], local[:, 0]) - np.eye(8)
+    for sign in (1, -1):
+        actual = launch @ active_product(sign*clean) @ launch.T
+        np.testing.assert_allclose(actual, active_product(sign*reflection), atol=1e-14, rtol=0)
 
 
 @pytest.mark.parametrize("t,q", [(0, 3), (2, 0), (1, 5), (5, 3), (7, 9), (11, 8)])

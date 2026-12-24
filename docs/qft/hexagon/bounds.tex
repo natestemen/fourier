@@ -53,13 +53,15 @@ of a bounded number of intervals of named records and an operation
 type. They are generated from unchanged permutations, lengths and
 shape data by $O_M(bD^4)$ gates. At a virtual cut the active lengths
 are obtained from the unchanged pending columns. The ordinary schedule
-there is generated afresh from the saved active shapes.
+there is generated afresh from the saved active shapes. Reverse each
+such computation before releasing its saved shapes or changing the
+pending columns that determined its lengths.
 
 \begin{lemma}[Routing a sequence of operations]\label{lem:routing}
-Consider a bank of $s$ records, $e$ events and at most $k$ records
-requested at each event. Each request is given by a bounded number of
-intervals, independent of mutable payloads. Assume $s\ge k$ by padding.
-With $O(D)$-bit names and records and $\log(se+2)=O(D)$, the routing
+Consider a bank of $s$ records and $e\ge1$ events, each requesting
+at most $k$ distinct records. Each request is given by a bounded number
+of intervals, independent of mutable payloads. Take $s\ge k\ge1$ by
+padding. With $O(D)$-bit names and records and $\log(se+2)=O(D)$, the routing
 costs $O((s+ek)D^5)$ gates and $O(sD^4)$ additional live qubits,
 apart from the descriptions and the event circuits.
 \end{lemma}
@@ -67,35 +69,42 @@ apart from the descriptions and the event circuits.
 Divide time into groups of $m$ consecutive events, for the largest
 power of two $m\le s/k$. Pad the last group with empty operations.
 Within a group bisect the time interval. At a node of $a$ events,
-expand and deduplicate at most $ak$ names by sorting. Using a sorted
-join, move their union to the front of the available bank. Give the
-first $ak$ positions to each half in succession. A child needs at most
-half as many distinct records. At a leaf move the requested records
-into clean operand slots in the prescribed order, apply the operation,
-and swap back. Unrequested records are never used as zero padding.
-Reverse the gathering swaps, controlled only by their names, when
-returning from a node. A record shared by both halves then has its
-updated value in the second half. Unused operand slots are blank on
-the ideal output.
+expand at most $ak$ requests and deduplicate their names by sorting.
+By a sorted join gather the named records into the first $ak$
+positions of the available bank. Both children use this entire prefix,
+in time order. Each covers $a/2$ events and can therefore gather its
+own union into $ak/2$ positions. Only the capacity halves. The two
+unions may even coincide with the parent's union.
 
-The root scans $s<2mk$ records. At each depth the sum of available
-bank lengths is $O(mk)$, with $O(D^4)$ gates per record allowing
-for interval expansion. There are $O(D)$ depths. The live arrays
-on one recursion path decrease geometrically after the first step.
-Recompute request lists from the event descriptions one group at a
-time. This gives the two bounds. Since the switches use only unchanged
-control data the proof applies by direct sum to superposed schedules.
+At a leaf move the requested records into clean operand slots in the
+prescribed order, apply the operation, and swap back. Unrequested
+records are never used as zero padding. Unused operand slots are blank
+on the ideal output. On return from a node reverse only the gathering
+swaps and their control computation. The names are unchanged, so any
+record shared by the two halves retains its update for the second half.
+
+The root scans $s<2mk$ records. Every other node of $a$ events scans
+$2ak$ records. At each depth the sum of available bank lengths is
+$O(mk)$, with $O(D^4)$ gates per record allowing for interval
+expansion. There are $O(D)$ depths and $\cl{e/m}$ groups, so the gate
+bound follows from $\cl{e/m}mk\le ek+s$. Recompute request lists
+one group at a time. The array lengths on a live path sum to at most
+$s+mk+mk/2+\cdots\le3s$, giving the space bound. Since the switches
+use only unchanged control data the proof applies by direct sum to
+superposed schedules.
 \end{proof}
 
 Apply Lemma~\ref{lem:routing} with $s,e=O_M(b)$ and $k=O(C)$.
 The exceptional rectangles can instead use a fixed array for the
 virtual strips and $O_M(b/Z)$ real pieces of capacity $\cl Z$.
-Their lengths and the corresponding pending table fit in $O_M(Z^2)$
-records. The active subwords can be gathered and returned by sorting.
+The pending table has $O_M(Lb/Z)$ bits, which fit in $O_M(Z^2)$
+space since $L\le Z$ and $b\le Z^2$ in \eqref{eq:balance}.
+The active subwords can be gathered and returned by sorting.
 The two exceptional exchanges are done serially. If the two input
 lists have public lengths $b_1,b_2$, then their active subsequences
-are padded separately to $b_1,b_2$. Empty choices execute the same
-schedule. No iteration count is inferred from a measurement.
+are padded separately to $b_1,b_2$ with blank slots. These add no
+boxes to the active shapes. Empty choices execute the same schedule.
+No iteration count is inferred from a measurement.
 
 \subsection{Local charges}
 
@@ -104,7 +113,8 @@ the parent word suffices to gather the interval and calculate the
 parameters in \eqref{eq:ranks}. The number of ranks per batch is
 $O(D)$. Including the uniform digits of the extraction gives at most
 $O_M(bD^7)$ additional gates. The controls are uncomputed after use
-from the saved data or the transported matching. In particular the
+from the saved data or the transported matching. Release the temporary
+arrays at each rank before proceeding to the next. In particular the
 parent retains no copy of a child's pre-action tableau.
 
 The following table gives bounds excluding recursive calls, with
@@ -123,9 +133,11 @@ as children.
 \bottomrule
 \end{array}
 \]
-Indeed each ordinary event uses the bounds in Section~\ref{sec:storage}
-and its scratch is reused. The virtual rectangles were counted after
-Lemma~\ref{lem:plateau}. Below the direct cutoff $b^2\le bZ\le Z^2$,
+The bisection allowance includes the $O(bD^5)$ gates for the switches
+and their controls. Each ordinary event uses the bounds in
+Section~\ref{sec:storage} and its scratch is reused. The virtual
+rectangles were counted after Lemma~\ref{lem:plateau}. Below the
+direct cutoff $b^2\le bZ\le Z^2$,
 so even the full switch history of a direct adjacent sort fits.
 For widths $b<M$ take direct bases throughout. The finitely many
 Fourier bases may, for example, be implemented by two-level rotations
@@ -207,8 +219,9 @@ slot to
        2^{-\cl{\log_2(1/\eps)}-15-\cl{(3/2)\log_2 n}-\cl{\log_2 R}} .
 \end{equation}
 A slot may be a whole exterior transform, a single strip deletion,
-a generator, a uniform digit, or a direct base. Internal amplification
-and its cleanup belong to the exterior slot. The same estimate for
+a generator, a uniform digit, or a direct base. Count each controlled
+Young switch, forward or inverse, as a generator slot. Internal
+amplification and its cleanup belong to the exterior slot. The same estimate for
 a strip deletion follows from its mass formula and a sum of the
 binary-tree rotation errors. All these slot counts are polynomial
 in $n$ with $M$ fixed, independent of precision. Thus the $L$ of
@@ -223,26 +236,35 @@ on $Vx$ is $\|Vx-\widehat Vx\|$. This justifies the same allocation
 on inverse slots. All estimates are operator bounds with auxiliary
 registers included, so they also hold with an unchanged reference.
 With at most $16000 n^{3/2}$ calls, \eqref{eq:precision} gives total
-error less than $\eps/2$. Expanding the difference of the two
-isometric channels on an arbitrary input and tracing out work costs
+error at most $(16000/2^{15})\eps<\eps/2$. Expanding the difference
+of the two isometric channels on an arbitrary input and tracing out work costs
 at most twice this error in diamond norm.
 
 Every local gate count in the table is at most a fixed constant
 times its weight times $D^7$. Summation gives the gate bound. Siblings
-reuse workspace. At any width $b$ the memory of a waiting parent or
-current call is at most $O_M((2n)^{3/5}b^{2/5}D^6)$, since
-$N\le2n$ and $Z^2=N^{3/5}b^{2/5}$. After a bounded number of
-same-width calls the width decreases by a constant factor.
-Summing this geometric series along one path gives $O(nD^6)$ qubits.
+reuse workspace. At width $b$ the memory of a waiting parent or current
+call is bounded by $c_M(2n)^{3/5}b^{2/5}D^6$ for a common constant
+$c_M$, since $N\le2n$ and $Z^2=N^{3/5}b^{2/5}$. The longest chain
+at one width is $F,P,G$. Each strict decrease takes the width to at
+most $0.51$ times its previous value. Thus along any live path the
+qubit count is at most
+\[
+       3c_M 2^{3/5} nD^6 \sum_{j\ge0} 0.51^{2j/5}
+                    <21c_M nD^6 .
+\]
 
 Finally all sorting networks, public caps, and loop lengths can be
 generated using integer operations on the public parameters. Powers
 in the cutoff and rounding tests can be compared by raising to
 fixed integer powers. Synthesis of the public binary angles takes
-polynomial time in $D$ per word \cite{sk}. For the finite-precision
-implementation of Solovay--Kitaev see~\cite[\S4.3, Theorem~4.5]{mw}.
-The classical time to
-emit the circuit with wire indices is $n^{3/2}\poly(D)$.
+polynomial time in $D$ per word \cite{sk}. In the finite-precision
+recursion of~\cite[\S4.3, pp.~38--40]{mw}, five recursive calls
+emit gates and one computes an approximation without emitting gates.
+Since the number of correct bits grows by a factor $3/2$ up to an
+additive constant, the word length for $p$ bits is
+$O(p^{\log_{3/2}5})=O(p^4)$ as used in Section~\ref{sec:primitives}.
+The classical time to emit the circuit with wire indices is
+$n^{3/2}\poly(D)$.
 \end{proof}
 
 \section{Discussion}

@@ -96,7 +96,10 @@ For a shorter active word, append boxes to the first row of its outer
 endpoint and extend the permutation by fixed points. These boxes are
 preserved by the ideal action. For $v\le b/2$ the area bound is
 $N-b+v\le N-v$. In the Fourier circuit take $N=2b$, with only the
-two final undoings at width $b$.
+two final undoings at width $b$. In each of these, pad an output
+tableau of size $a\le b$ by $b-a$ first-row boxes, so the area is
+exactly $b=2b-b$. An inactive action can use the one-row tableau
+and the identity permutation.
 
 For later use, endpoints of an isolated skew word can be completed
 from the unordered set of its boxes. On each changed row take the
@@ -170,7 +173,11 @@ on the two contiguous groups, undo the gather, and switch at the
 output. The child permutations send $\fl{i/2}$ to $\fl{g(i)/2}$
 within the selected color. Every switch and child control is erased
 from $g$. The two widths are $\cl{b/2},\fl{b/2}$, and two gathers
-are used. The additional local work is $O(bD^4)$.
+are used. Computing and erasing the controls costs $O(bD^4)$ gates
+by the doubling procedure. The $O(b)$ input and output switches
+also apply controlled adjacent Young generators. Each costs $O(D^5)$
+gates by Section~\ref{sec:primitives}, giving $O(bD^5)$ local gates
+in all. The inverse has the same cost.
 
 For a gather split at $a=2\fl{b/4}$. Recursive gathers give
 $E_1,O_1,E_2,O_2$. Exchange $O_1,E_2$ by one $B_N(\cl{b/2})$.
@@ -315,15 +322,20 @@ by the ordered distinct partners have no further phase. The active
 part of \eqref{eq:ranks} is a stable exchange of the two active
 subsequences. Their lengths are determined by the column sums, so the
 operation is independent of a particular placement in the signed
-shuffle. Expand these subsequences to ordinary words and use one
+shuffle. Expand only these real subsequences to ordinary words and use one
 instance of Section~\ref{sec:ordinary} with the original block capacity
 $w$ and the original two side capacities. Recompress in their new
 order and apply $V$. The old suffix chain is unchanged by the middle
-action. Equation~\eqref{eq:cancel} restores the auxiliary vector,
-including its phase. The compressed auxiliary suffix can therefore
-be cleared from the final endpoints. This construction uses neither
-an inverse Fourier transform on a large prefix nor a test of its
-intermediate final shape.
+action. In the two compressed encodings, \eqref{eq:cancel} reads
+\[
+       V_{BA}R_{\mathrm{cut}}(g)=R_{\mathrm{out}}(g)V_{AB},
+\]
+where $R_{\mathrm{out}}(g)$ acts on the real word. Keep the endpoint
+data fixed throughout $V_{AB}^\dagger$, the cut action and $V_{BA}$,
+using a separate moving vertex. The auxiliary suffix stays compressed
+and returns to its prescribed state, including its phase. The final
+unordered real boxes recover the endpoints, so both the suffix and
+the saved data can be erased.
 
 \begin{lemma}\label{lem:plateau}
 Every shape in the active exchange has $O(Z)$ corners.

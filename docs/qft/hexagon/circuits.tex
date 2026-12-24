@@ -159,9 +159,11 @@ their dyadic box sums are retained during the walks.
 
 \subsection{The one-particle map}\label{sec:walk}
 
-Use a common list of descriptors consisting of the width and signed
-offset above, two extra descriptors for distance-one singletons, and
-one for the star when present. Pad to a power of two $J=O(d+1)$.
+Reserve four signed offsets at each of $d$ dyadic widths, two
+descriptors for distance-one singletons, and one for the star.
+Let $J$ be the least power of two at least $4d+3$. Unused descriptors,
+including the star when absent, give misses. Thus the descriptor
+capacity and the number of amplification steps are public.
 At each descriptor a box has at most one partner on either side.
 For a matched rectangle $B\times C$ write
 \[
@@ -190,9 +192,9 @@ contributes to each pair, giving
 \[
              L_0^\dagger R_0=(\sin\theta)A.
 \]
-The flags for absent or invalid labels can be chosen to make the
-valid-to-invalid cross blocks vanish. A launch preserves its source,
-using only occupied partners on a successful branch.
+The source spaces of $L_0,R_0$ consist only of valid labels.
+Each launch preserves its source and uses only occupied partners
+on a successful branch.
 
 For unit input $q$ the vectors $u=L_0Aq$ and
 $u'=(R_0q-\sin\theta\,u)/\cos\theta$ are orthonormal. In this plane
@@ -202,8 +204,7 @@ $u'=(R_0q-\sin\theta\,u)/\cos\theta$ are orthonormal. In this plane
 increases the angle from $u'$ towards $u$ by $2\theta$.
 Start with $R_0 q$, repeat the product $t$ times and undo the left
 launch. Since $(2t+1)\theta=\pi/2$, the clean output is $Aq$ with
-positive phase. A reflection is implemented by conjugating the signed
-zero test on the non-source wires by the launch circuit.
+positive phase.
 
 \paragraph{Doing all particles together.}
 Antisymmetrize the sorted input labels by preparing a uniform permutation,
@@ -214,25 +215,65 @@ Apply the one-particle transform to each occupied slot. Reverse
 antisymmetrization on the output. The matrix on increasing subsets is
 $\det A[Q,P]$ by the alternating expansion. The vacuum is fixed.
 
-Each particle has its own descriptor, flags and reflections. At fixed
-table data these walks are a tensor product. A single reflection on
-simultaneous success would give a different map. During a launch,
-descend the partner box one bit at a time using the two child masses,
-as in the state preparation of Grover and Rudolph~\cite{gr}.
-For each depth, answer all particle queries at once by a sorted join.
-Uncompute the lookup before changing the prefix it used. Repeated
-addresses are allowed. The last flag uses the actual gap and the two
-box masses, obtainable on the same schedule. Temporary arithmetic
-and the sort decisions are reversed. Uncompute the table once at
-the end.
+\paragraph{Reflections with shared workspace.}
+Fix the lists, the finite table and the degree. Each of the $K$
+signal registers contains both labels, a descriptor and its own flags.
+Let $H$ denote the shared temporary space. For either launch we
+construct a finite circuit $\widehat U$ satisfying
+\begin{equation}\label{eq:parallel-launch}
+ \widehat U\bigl(\ket{\psi}\otimes\ket{0}_H\bigr)
+   =\left(\bigotimes_{i=1}^K\widehat U_i\right)\ket{\psi}
+       \otimes\ket{0}_H
+\end{equation}
+for every joint signal state, even with nonzero flags. Each
+$\widehat U_i$ is unitary on the full local register and is the
+identity in a disabled slot.
+
+Indeed, a batched read of a table $T$ acts on each request as
+$\ket{a,r}\mapsto\ket{a,r\mathbin{\mathrm{xor}}T(a)}$, with zero
+for a missing key. Sort copies of the keys with their slot numbers,
+route the answers back, add them by exclusive or, and reverse the
+calculation. This works for arbitrary answer bits and repeated keys.
+In the binary descent of the partner box~\cite{gr}, the two child
+masses are queried using only the retained source, the descriptor
+and the preceding prefix. The bit being rotated is absent from the
+key. Compute the angle, rotate that bit, then reverse the arithmetic
+and the reads before changing any key. The last rotation uses both
+labels and the descriptor for the gap and box masses, leaving its
+target flag out of the controls. Use fixed defaults on invalid strings
+and empty prefixes. The sign and the remaining flag operations are
+local. Thus each layer restores $H$ and acts separately on the slots
+on every basis input, proving \eqref{eq:parallel-launch} by linearity.
+
+The zero-$H$ subspace is finite dimensional, so the adjoint restricts
+there to the product of the local adjoints as well. For each occupied
+slot let $\Pi_i$ test that its source is valid and all its other
+signal wires are zero. Membership is another batched read, erased
+after applying the phase. Use $S_i=2\Pi_i-I$ on the right and
+$S_i=I-2\Pi_i$ on the left, with $S_i=I$ in disabled slots. On
+$H=0$ we obtain
+\[
+ \widehat U\bigl((\textstyle\bigotimes_i S_i)\otimes I_H\bigr)
+       \widehat U^\dagger
+ \big|_{H=0}
+   =\bigotimes_i\bigl(\widehat U_i S_i\widehat U_i^\dagger\bigr).
+\]
+These are the individual range reflections, since the range in slot
+$i$ is the image of $\Pi_i$ under $\widehat U_i$. Taking the direct
+sum over the unchanged controls allows coherent tables and degrees.
+Uncompute the table once after all the walks.
 
 \begin{proof}[Proof of Proposition~\ref{prop:exterior}]
 There are $O(L)$ launch layers per walk and $O(L)$ levels per launch.
-Each level costs $O(KL^5)$ gates by Section~\ref{sec:primitives}.
-The flag rotation also fits this bound, by computing its squared
-amplitude to $O(L)$ bits and applying the same angle algorithm.
-All launch scratch can be reused. Table construction, permutation
-preparation, and reversal then give the stated gate and space bounds.
+Even if each join includes all $O(K(d+1))$ nonempty prefix records
+of $O(L)$ bits, it costs $O(KL^4)$ gates by
+Section~\ref{sec:primitives}. The rotations cost $O(KL^5)$ gates
+per level, including the flag step with its squared amplitude
+computed to $O(L)$ bits. The signed tests fit the same bound.
+Only $O(KL^2)$ table bits are retained. Each level releases its
+scratch, and the $O(KL^6)$ work qubits for table construction
+can be reused. Including permutation preparation and reversal gives
+$O(KL^7)$ gates and $O(KL^6)$ live qubits.
 
 Here are more details on errors in this argument. Relative error
 $\delta<1/4$ in both positive child masses changes the normalized
@@ -245,14 +286,16 @@ bits as needed. The fixed-point errors are thus at most
 $2^{-c_1L}$ per elementary rotation for any prescribed constant $c_1$
 by increasing the constants in the precision. For a launch these
 bounds hold in operator norm on its input space by direct sum over
-the retained source and table. If two isometries differ by $\xi$,
-their range projectors differ by at most $2\xi$, so each signed
-reflection costs at most $4\xi$ in error. This avoids a promise
-about work registers halfway through a reflection. The number of
-rotation and reflection slots is polynomial in $K,L$. Summing their
-errors gives at most $\eta$. The same argument with the actual
-adjoint applies on the ideal image. Section~\ref{sec:cost} explains
-the common precision for the whole circuit.
+the retained source and table. If each local launch isometry has
+error at most $\xi$, its range projector has error at most $2\xi$.
+By \eqref{eq:parallel-launch} the product of signed reflections
+therefore has error at most $4v\xi$ on the whole signal space.
+The first launch and final inverse cost at most $v\xi$ each, the
+latter evaluated on the ideal image. Telescoping gives
+$(8t+2)v\xi$ for the walks. Since $t=O(L)$ and each launch uses
+$O(L)$ rotations per particle, the precision above suffices for
+total error $\eta$ including both changes of permutation basis.
+Section~\ref{sec:cost} gives the common precision for the circuit.
 \end{proof}
 
 \subsection{Local storage and conversion}\label{sec:storage}
