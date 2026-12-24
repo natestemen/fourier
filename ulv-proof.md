@@ -1,7 +1,8 @@
 # Proof draft: near-linear approximate Givens factorizations of A-matrices
 
-*Companion to `ulv-note.md`.  Status: complete modulo the two bookkeeping
-points flagged in §7; constants not optimized.  July 2026.*
+*July 2026 draft. The argument assumes whole-group merging (§5).
+The [numerical implementation](experiments/ulv_circuit.py) uses a different
+regrouping rule. Section 7 identifies an outstanding error estimate.*
 
 ## 1. Statement
 
@@ -17,7 +18,7 @@ for an absolute constant C.  In particular, for any family of diagrams with
 |λ| ≤ poly(k) — e.g. staircases, or any shapes with polynomially bounded
 parts — N = O(k · log k · (log k + log 1/ε)), versus k(k−1)/2 exactly.
 
-The witnessing factorization is the ULV elimination of `ulv-note.md`; the
+The proposed construction uses [ULV elimination](ulv-note.md) with whole-group merging. The
 proof bounds its truncation ranks (§4), shows the bound survives the
 recursion (§5), and accounts errors and rotation counts (§6).
 
@@ -110,8 +111,7 @@ Cauchy matrices gives the same product form with constant ~1/π² and no √k;
 it predicts r*(10⁻³) ≈ 6–7 at L ≈ 500, matching the measured ranks 6–9.
 The elementary bound above is ~10× looser in the constant but
 self-contained.  The dyadic-Taylor approximant is itself an explicit
-piecewise-polynomial basis in x — an alternative certificate for the
-formula-basis variant of `experiments/ulv_explicit_basis.py`.
+piecewise-polynomial basis in x.
 
 ## 5. Lemma 3 (persistence through the recursion)
 
@@ -207,17 +207,9 @@ bound.
 
 ## 9. Remarks
 
-1. **Worst case.**  The bound depends on the shape only through log L.
-   Empirically the staircase (L = 2k − 2, the densest packing) is the
-   worst case among all shapes tested, consistent with the proof: larger
-   gaps only increase separations, and L enters logarithmically.
-2. **ε → 0.**  r*(δ) → k/2 as δ → 0 recovers the dense count, matching
-   the empirical exact-genericity of A-matrices.
-3. **Measured vs proved constants.**  The theorem's constants are loose
-   (the elementary Lemma 2 costs ~10× over Zolotarev); the implementation
-   achieves 45,328 rotations at k = 1024, δ = 10⁻⁴ — about 2.8·k·r*
-   with the *measured* r* ≈ 13 — so the practical constant is small.
-4. The proof certifies the SVD-based algorithm; the piecewise-polynomial
-   approximant of Lemma 2 doubles as an explicit basis, so the same bound
-   (with the same form, slightly larger constants) covers the formula-only
-   variant.
+1. The rank bound depends on shape through the content span L. The
+   staircase has the minimum span 2k − 2. The measured counts also depend
+   on the compression schedule.
+2. As ε decreases the estimated ranks may reach the block size. At that
+   point the dense rotation bound applies. This gives no lower bound on
+   the number of rotations required for exact synthesis.

@@ -1,9 +1,7 @@
 """ULV factorization of A(λ) into explicitly counted Givens rotations.
 
-Question: can the HSS structure of A-matrices (RESULTS.md §9) be converted
-into an *actual* rotation sequence with sub-quadratic count?
-
-Answer (RESULTS.md §10): yes.  This script factors A ≈ Lᵀ·D·Rᵀ where L, R
+The algorithm uses the low numerical ranks of off-diagonal blocks in a
+hierarchically semiseparable matrix. It factors A ≈ Lᵀ·D·Rᵀ where L, R
 are explicit products of Givens rotations and D = diag(±1), by an
 orthogonal-ULV elimination:
 
@@ -20,15 +18,21 @@ orthogonal-ULV elimination:
 Expected result (δ = 1e-4, b = 32): rotation counts ≈ 10.1k / 21.3k / 45.3k
 at k = 256 / 512 / 1024 versus k(k−1)/2 = 32.6k / 130.8k / 523.8k — i.e.
 31% / 16% / 8.7% of the dense count, with per-doubling growth ≈ 2.1 (near
-linear), at operator error ≈ 1e-4.  Both prior exact negatives (RESULTS.md
-§7, §8) are untouched: this is an ε-approximate factorization.
+linear), at operator error ≈ 1e-4.
+See ulv-note.md for the measured counts and ulv-proof.md for the draft bound.
 """
 
 import argparse
+import csv
+from pathlib import Path
 
 import numpy as np
 
-from fourier.amatrix import random_content_a_matrix, staircase_a_matrix
+from fourier.amatrix import (
+    _a_matrix_from_contents_log,
+    random_content_a_matrix,
+    staircase_a_matrix,
+)
 from fourier.decompositions import givens_factor
 
 
@@ -144,19 +148,66 @@ def factorization_error(M_final):
     return float(np.linalg.norm(M_final - np.diag(np.sign(np.diag(M_final))), 2))
 
 
+def replay(table, sizes):
+    """Recompute the selected rows of a saved sweep without rewriting it."""
+    path = Path(__file__).resolve().parents[1] / "data" / f"ulv_{table}.csv"
+    with path.open(newline="") as stream:
+        rows = [row for row in csv.DictReader(stream) if int(row["k"]) in sizes]
+    missing = set(sizes) - {int(row["k"]) for row in rows}
+    if missing:
+        raise ValueError(f"No {table} rows for sizes {sorted(missing)}")
+
+    for row in rows:
+        k = int(row["k"])
+        if row["kind"] == "staircase":
+            matrix = staircase_a_matrix(k)
+        elif table == "accuracy":
+            matrix = random_content_a_matrix(k, np.random.default_rng(11 * k))
+        else:
+            rng = np.random.default_rng(int(row["seed"]))
+            profile = row["profile"]
+            if profile == "heavy":
+                gaps = rng.geometric(0.15, size=2 * k - 2)
+            else:
+                gaps = rng.integers(1, {"u3": 4, "u10": 11}[profile], size=2 * k - 2)
+            seq = np.r_[0.0, np.cumsum(gaps)][::-1]
+            matrix = _a_matrix_from_contents_log(seq[::2], seq[1::2])
+
+        leaf = int(row.get("leaf", 32))
+        delta = float(row.get("delta", 1e-4))
+        _, final, count, _ = ulv_factor(matrix, b=leaf, delta=delta)
+        error = factorization_error(final)
+        case = (f"profile={row['profile']} seed={row['seed']}" if table == "scaling"
+                else f"{row['kind']} leaf={leaf} delta={delta:g}")
+        print(f"k={k} {case} rotations={count} (saved {row['rotations']}) "
+              f"error={error:.5g} (saved {float(row['error']):.5g})")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sizes", type=int, nargs="+", default=[64, 128, 256, 512, 1024])
-    parser.add_argument("--leaf", type=int, default=32)
-    parser.add_argument("--delta", type=float, default=1e-4)
+    parser.add_argument("--sizes", type=int, nargs="+")
+    parser.add_argument("--replay", choices=("scaling", "accuracy"),
+                        help="use saved inputs and parameters for the selected sizes")
+    parser.add_argument("--leaf", type=int)
+    parser.add_argument("--delta", type=float)
     parser.add_argument("--ranks", action="store_true", help="print per-level leaf ranks")
     args = parser.parse_args()
 
+    if args.replay:
+        if args.leaf is not None or args.delta is not None or args.ranks:
+            parser.error("--replay uses saved settings and cannot take --leaf, --delta or --ranks")
+        replay(args.replay, args.sizes or [512])
+        return
+
+    if args.leaf is None:
+        args.leaf = 32
+    if args.delta is None:
+        args.delta = 1e-4
     rng = np.random.default_rng(1)
     print(f"leaf b = {args.leaf}, truncation δ = {args.delta}")
     print(f"{'target':>10} {'k':>5} {'rotations':>10} {'k(k-1)/2':>9} {'ratio':>6} {'err':>9}")
     prev = {}
-    for k in args.sizes:
+    for k in args.sizes or [64, 128, 256, 512, 1024]:
         for label, A in [
             ("staircase", staircase_a_matrix(k)),
             ("generic", random_content_a_matrix(k, rng)),

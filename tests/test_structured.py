@@ -134,6 +134,8 @@ def test_staircase_parity_factorization(k):
         np.eye(factorization.minus_block.shape[0]),
         atol=3e-12,
     )
+    p, q = (k + 1) // 2, k // 2
+    assert factorization.rotation_count == k - 1 + p * (p - 1) // 2 + q * (q - 1) // 2
     if k >= 4:
         assert factorization.rotation_count < k * (k - 1) // 2
 
