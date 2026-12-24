@@ -2,6 +2,7 @@ __pycache__/
 .venv/
 *.egg-info/
 .pytest_cache/
+/data/plots/
 /output/pdf/*
 !/output/pdf/paper.pdf
 /tmp/pdfs/paper-review/
