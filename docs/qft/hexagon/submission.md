@@ -1,6 +1,12 @@
 # Hexagon submission
 
-Upload [young-qft-hexagon.zip](../../../output/pdf/young-qft-hexagon.zip) at [Hexagon](https://hexagonmath.org/submit). The archive contains a single pdfLaTeX file, `main.tex`, with the bibliography included. The [PDF](../../../output/pdf/young-qft-hexagon.pdf) is for review.
+The [manuscript](main.tex) is split into sections for editing. From the repository root, run the [build script](build.py) with Python 3 and pdfLaTeX installed.
+
+```sh
+python3 docs/qft/hexagon/build.py
+```
+
+Review `output/pdf/young-qft-hexagon.pdf` and upload `output/pdf/young-qft-hexagon.zip` at [Hexagon](https://hexagonmath.org/submit). The ZIP contains one file, `main.tex`, including the bibliography. The identical source is saved as `output/pdf/young-qft-hexagon.tex`. All three files are generated locally.
 
 ## Title
 
@@ -36,4 +42,4 @@ Review the citations and the correctness of the argument, confirm that you have 
 
 ## Revising the paper
 
-The editable source starts at [main.tex](main.tex). Compile it with pdfLaTeX from this directory until the references settle. After edits, a fresh ZIP can contain the seven TeX files in this directory at the archive root. Exclude build products and these notes.
+Edit the section files included by [main.tex](main.tex), then rerun the build. It compiles the combined source in a temporary directory so the PDF can be checked against the exact file in the ZIP.

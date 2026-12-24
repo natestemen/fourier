@@ -12,8 +12,14 @@ with a reference. Gate counts use bounded-arity operations and charge for
 indexed access. Tildes suppress fixed powers of logarithms of size and inverse
 error.
 
-The [standalone paper](../../paper.tex) gives a direct-induction proof with
-exponent $5/2$. The separate [finite-gate theorem draft](routing/finite-resources.md)
+The [two-page note](research-note/young-qft-note.tex) sketches the move from
+one-letter induction to batching. The [full manuscript](hexagon/main.tex)
+gives the revised proof, including the gate and workspace bounds.
+The [Hexagon submission notes](hexagon/submission.md) explain how to build
+the PDF and source archive.
+
+The [direct-induction paper](../../paper.tex) gives a proof with
+exponent $5/2$. The earlier [finite-gate theorem draft](routing/finite-resources.md)
 develops the [three-halves recurrence](routing/three-halves.md) with explicit
 precision and memory bounds. For $T=2+\lceil\log_2(n+1)\rceil$ and
 $\Lambda=T+\lceil\log_2(1/\epsilon)\rceil$ it gives
