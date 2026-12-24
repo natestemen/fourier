@@ -58,21 +58,20 @@ accordingly. The [numerical regression](../tests/test_decompositions.py)
 checks the four blocks of the standard half split for the eight-addable
 staircase. All four fail. This rules out relying on closure under that split.
 
-## Approximate rotations and coherent cost
+## Coherent overlap encoding
 
-- [ULV elimination](../ulv-note.md) uses low numerical ranks to reduce
-  rotation counts at a chosen truncation threshold. The [proof draft](../ulv-proof.md)
-  describes the error accounting. The measurements count plane rotations
-  and exclude coherent angle generation.
-- [Whole-group compression](../experiments/ulv_core_transforms.py) and
-  [sequential elimination](../experiments/quasiseparable_core.py) use
-  different schedules. See the [replay checks](../tests/test_core_transforms.py)
-  and [recorded sequential counts](../data/quasiseparable_core.csv).
-- [Balanced overlap encoding](../NEW_METHODS.md#10-general-balanced-overlap-encoding-why-the-total-can-be-near-linear)
-  addresses input-dependent preparation and uncomputation in the streaming
-  argument. [Dense checks](../experiments/coherent_overlap_encoding.py)
-  test the identity. [Interval arithmetic](../experiments/certified_multipole.py)
-  checks the numerical ingredients. A complete fast implementation remains open.
+The streaming argument uses [balanced overlap encoding](../NEW_METHODS.md#10-general-balanced-overlap-encoding-why-the-total-can-be-near-linear)
+for input-dependent preparation and uncomputation.
+[Dense checks](../experiments/coherent_overlap_encoding.py) test the identity.
+[Interval arithmetic](../experiments/certified_multipole.py) checks the
+numerical ingredients. A complete fast implementation remains open.
+
+In the batched QFT, the [exterior-power circuit](qft/hexagon/circuits.tex)
+prepares two states whose overlap gives a scaled entry of the weighted
+Cauchy matrix. The particles share the weight table and apply the
+amplification steps independently.
+
+## Checks
 
 Run the focused checks from the repository root.
 
@@ -81,7 +80,7 @@ uv run --locked python -m pytest -q tests/test_amatrix.py tests/test_structured.
   tests/test_decompositions.py tests/test_coherent_overlap_encoding.py \
   tests/test_log_weight_multipole.py tests/test_certified_multipole.py \
   tests/test_precision_budget.py tests/test_streaming_induction.py \
-  tests/test_circuits.py tests/test_core_transforms.py tests/test_weyl.py \
+  tests/test_circuits.py tests/test_weyl.py \
   tests/test_projective_transport.py tests/test_staircase_lift.py \
   tests/test_rectangular_staircase_probe.py tests/test_hilbert_block_encoding.py \
   tests/test_structured_qr_probe.py

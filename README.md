@@ -145,9 +145,8 @@ For a script that calls it, use `uv run --with 'bqskit[ext]' python script.py`.
 - [Results and evidence](RESULTS.md) connects each QFT construction to its
   proof, numerical checks or compiled circuit. The [induction notes](NEW_METHODS.md)
   give the derivations and precision audits.
-- [Branching matrices](docs/a-matrices.md) covers the local reference
-  calculations, exact parity split, approximate ULV factorization and
-  coherent overlap encoding used in the streaming proof.
+- [Branching matrices](docs/a-matrices.md) covers the reference constructors,
+  exact parity split and coherent overlap encoding used in the streaming proof.
 - [Alternative QFT reductions](docs/qft/alternatives.md) covers crossed
   recoupling, spin, matching and lower bounds.
 - [Graph-isomorphism measurements](docs/graph-isomorphism.md) tracks the

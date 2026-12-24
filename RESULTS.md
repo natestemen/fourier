@@ -47,8 +47,8 @@ uses direct children. Compiling the entire recursive circuit remains open.
 
 ## Supporting work
 
-[Branching matrices](docs/a-matrices.md) collects the exact parity split,
-the cosine–sine counterexample, approximate ULV counts and the overlap
+[Branching matrices](docs/a-matrices.md) covers the reference constructors,
+the exact parity split, the cosine–sine counterexample and coherent overlap
 encoding. [Induction methods](NEW_METHODS.md) retains the precision
 arguments, one-box transport and permutation conversion.
 [Alternative reductions](docs/qft/alternatives.md) and [graph-isomorphism measurements](docs/graph-isomorphism.md)

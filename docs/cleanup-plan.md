@@ -1,10 +1,10 @@
 # Repository cleanup
 
 The [branching matrix guide](a-matrices.md) lists the retained results
-and [RESULTS.md](../RESULTS.md) indexes the QFT work. The cleanup keeps
-the public Python interfaces, their tests and the input tables for
-replaying ULV experiments. The earlier synthesis sweeps, figures and
-longer derivations remain in Git at `33b8169`.
+and [RESULTS.md](../RESULTS.md) indexes the QFT work. The reference
+constructors and their tests remain in the Python package and test suite.
+Earlier synthesis sweeps, figures and longer derivations are available
+in Git at `33b8169`.
 
 ## Remaining code organization
 
