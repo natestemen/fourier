@@ -25,9 +25,8 @@ Use one package-qualified import style per migrated group. Remove per-file `sys.
 
 | Research line | What belongs on the active reading path |
 |---|---|
-| Young QFT | The [QFT guide](qft/README.md) links the [two-page note](qft/research-note/young-qft-note.tex) and the [batched manuscript](qft/hexagon/main.tex). Distinguish the [direct-induction paper](../paper.tex) and its [PDF](../output/pdf/paper.pdf) from the proposed [three-halves schedule](qft/routing/slab-free.md), the [finite comparison](qft/compiler/seed-walk-cost.md) and the [formal verification](../lean/README.md). |
+| Young QFT | The [QFT guide](qft/README.md) links the [manuscript](qft/hexagon/main.tex), [PDF](../output/pdf/young-qft-hexagon.pdf), [finite comparison](qft/compiler/seed-walk-cost.md) and [formal verification](../lean/README.md). |
 | Next results | Lead with the [rounded rectangle target](qft/routing/rounded-target.md), the gate cost of [collective phases](qft/routing/cut-phase-pair.md), and end-to-end compiler validation. Keep the earlier [six-band audit](qft/routing/five-thirds-audit.md) because later proofs still use its error accounting. Review alternatives by the precise bottleneck they settle or expose. |
-| Earlier proofs | Compare `simple-qft-theorem.tex` section by section with `paper.tex`. Move any unique arguments before retiring the predecessor. Keep `subcubic-qft-theorem.tex` for the distinct streaming route and `qft-optimality-audit.tex` for restricted lower bounds. |
 | Graph isomorphism | Preserve this separate result line. Move the 16 root `gi-*.md` files and `amr-journal-audit.md` under `docs/gi/` with [the guide](graph-isomorphism.md) as index. Update relative links together. Keep the 29 scripts, 36 test modules and 8 audit JSONs associated with it. Several audits record literal source paths and hashes. Update replay code before any source moves. |
 | Lean | Keep all 815 tracked files. All 808 modules under `lean/Fourier/` are reachable from the library and audit roots. Preserve the distinction between verified ideal identities and conditional gate bounds. Build caches are local and ignored. |
 

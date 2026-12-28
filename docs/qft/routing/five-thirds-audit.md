@@ -114,15 +114,15 @@ $\sum_i(x_i-y_i)\le D$, by expansion at infinity and disjointness.
 Differentiate at the zeros on the respective sides. Integer separation
 gives $\beta_j^{-2}=\sum_i\alpha_i^2/(y_j-x_i)^2\le D$ and likewise
 $\alpha_i^{-2}\le D$. Each squared weight is in $[D^{-1},D]$.
-For the star case the [residue lemma](../../../subcubic-qft-theorem.tex)
+For the star case the [interlacing bounds](../../../NEW_METHODS.md#135-closing-the-finite-precision-core)
 gives $1/D\le\alpha_i\le1$ and $1\le\beta_j\le D$.
 All positive mass-tree nodes therefore have an inverse-polynomial
 lower bound after normalization.
 
 Use signed charges $+1$ at zeros and $-1$ at poles and exclude self
 terms. The log potentials give the log squared weights at poles and
-their negatives at zeros. The fixed-schedule potential lemma of the
-same draft applies unchanged for either list length. Its common
+their negatives at zeros. The [integer moment calculation](../compiler/exterior-resources.md#3-integer-moments-for-the-residue-masses)
+applies unchanged for either list length. Its common
 dyadic denominators for each moment, polylogarithmically many
 far terms per target and final rounding are important. Forming
 unrounded long products of distinct large rationals at every query
@@ -221,7 +221,7 @@ and $|u|\le3/4$ gives constant slack for its signed rotation.
 The needed constant $1/\nu$ can be computed to absolute accuracy
 $O(\rho/J)$ by the sine series at a small public argument. The
 arctangent and controlled-rotation constructions in the
-[arithmetic draft](../../../subcubic-qft-theorem.tex) give polynomial bit
+[synthesis analysis](../compiler/exterior-resources.md#probability-rotations-and-synthesis) give polynomial bit
 cost in the logarithms, with relative phases preserved using a
 synthesized rotation and its actual circuit inverse. Choose
 $\rho$ a sufficiently small multiple of

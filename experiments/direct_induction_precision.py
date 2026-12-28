@@ -1,8 +1,7 @@
 r"""Finite-precision certificate for direct-induction branching states.
 
-This module is an exact-rational audit, not a quantum-circuit compiler.  It
-supplies the missing elementary arithmetic lemma behind the direct-induction
-``O(n**(5/2) polylog(n/epsilon))`` route in ``alternative_qft_probe.py``.
+This exact-rational reference checks the rounded branching weights and
+angles used in the finite circuit estimates.
 
 Let integer contents strictly interlace as
 
@@ -68,7 +67,7 @@ record after state preparation, coherently across shape sectors.
 
 The exact Fraction arctangent series below is a reference enclosure, not the
 bounded-word reversible implementation: its rational denominators may grow.
-The theorem uses fixed-point Horner evaluation with rounding at each step and
+The bounded-word schedule uses fixed-point Horner evaluation with rounding at each step and
 O(log c) guard bits for c requested fractional bits. Likewise, a c-bit angle
 word means c controlled fixed rotations, each synthesized to its allocated
 share of the error; it is not an uncharged variable-angle primitive.

@@ -8,8 +8,7 @@ their Clifford+T lowering is a separate pass, never counted as free T gates.
 
 The intended validation sizes are M=2 and M=3. Compilation itself is not a
 large-n benchmark and the deliberately straightforward bit-blasting retains
-substantial arithmetic history. The standalone theorem, not a small-size
-fit to these counts, supplies the asymptotic bound.
+substantial arithmetic history.
 """
 
 from __future__ import annotations

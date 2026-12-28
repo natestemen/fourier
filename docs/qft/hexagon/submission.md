@@ -6,7 +6,7 @@ The [manuscript](main.tex) is split into sections for editing. From the reposito
 python3 docs/qft/hexagon/build.py
 ```
 
-Review `output/pdf/young-qft-hexagon.pdf` and upload `output/pdf/young-qft-hexagon.zip` at [Hexagon](https://hexagonmath.org/submit). The ZIP contains one file, `main.tex`, including the bibliography. The identical source is saved as `output/pdf/young-qft-hexagon.tex`. All three files are generated locally.
+Review `output/pdf/young-qft-hexagon.pdf` and upload `output/pdf/young-qft-hexagon.zip` at [Hexagon](https://hexagonmath.org/submit). The ZIP contains one file, `main.tex`, including the bibliography. The identical source is saved as `output/pdf/young-qft-hexagon.tex`. The [PDF](../../../output/pdf/young-qft-hexagon.pdf) is tracked in the repository. The ZIP and flattened source are generated locally.
 
 ## Title
 

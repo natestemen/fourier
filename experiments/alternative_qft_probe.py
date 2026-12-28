@@ -8,9 +8,8 @@ postselected success block.
 Representation-theoretic source: Bruinsma--Grinko--Ozols,
 https://arxiv.org/html/2608.28569v2, Definition 3.6 and Eq. (19) for the
 induction entries, Lemma 2.4 for dimension ratios, and Appendix A.2.3 for
-the cached Young-generator implementation. The direct erasure/amplification
-combination below is a research construction and is not attributed to that
-paper. Numerical tests are not a proof of a uniform finite-gate bound.
+the cached Young-generator implementation. The amplification check uses
+the full clean input and output spaces of this numerical reference.
 
 Construction and equal-dimensional promises
 -----------------------------------------
@@ -48,37 +47,6 @@ Arbitrary unitary extensions away from I do not matter: W R_I W^dagger is the
 reflection through im(WI). If ||W_tilde I-WI||<=eta, the full clean-output
 error is at most (4r+1)*eta, because the two image projectors differ by <=2eta.
 This bound does NOT assume that the full unitary extensions are close.
-
-Gate accounting, separate from this dense verifier
--------------------------------------------------
-For k addable corners, k(k-1)/2<=M-1, so k=O(sqrt(M)). Extract the integer
-corner contents by a fixed scan/sort. The residue expression for every
-alpha_mu^2 has O(k) factors; computing all k coefficients by logarithmic
-fixed-precision arithmetic costs O(k^2 polylog(M/eta))=O(M polylog(M/eta)).
-Integer interlacing bounds alpha_mu below by an inverse polynomial, so O(log M
-+ log(1/eta)) working precision, with ordinary guard bits, suffices. Controlled
-state preparation and its inverse include erasure of coefficients/angles.
-
-Build the tableau-column cache by sorting (row,label) records, computing each
-within-row rank, and restoring label order: O(M polylog M) gates. Adjacent
-Young generators update both row and column records, cost polylog(M/eta)
-each, and maintain the cache. In descending j=M-1,...,1, apply generator s_j
-controlled by i<=j. This implements all canonical t_i with M-1 gates, NOT
-sum_i(M-i) gates. Rebuild/uncompute the cache from the final tableau. Thus W
-costs O(M polylog(M/eta)), including coherent arithmetic and scratch cleanup;
-the full reflections have the same bound. An induction costs
-O(M^(3/2) polylog(M/eta)), and summing outer M gives O(n^(5/2) polylog(n/eps)).
-Common eta=eps/O(n^(3/2)) suffices. This matches, rather than beats, exponent
-5/2 and uses O(n polylog(n/eps)) workspace under straightforward reversible
-implementations. No QRAM, postselection, or precomputed diagram oracle occurs.
-
-After amplification, once per OUTER induction, compute mu from the resulting
-tableau Q by the same row histogram, compute the unique added row a=mu\lambda,
-and append a to the retained right path. Reconstruct lambda=mu-box(a) and erase
-the old external lambda register; promote mu to the endpoint control. This
-costs O(M polylog M), not an inner-loop charge, and is included in the bound.
-The endpoint is not inferred from Q's last symbol: Q may have a different
-penultimate shape. Approximation errors compose using ideal valid prefixes.
 
 Two exact architecture obstructions
 ----------------------------------

@@ -6,7 +6,7 @@ review. The accompanying programs check components numerically. They do
 not compile the construction or establish priority.
 
 **Claim under review.** In the bounded-arity, no-QRAM model of
-[the manuscript](../../../paper.tex), the construction below gives cost
+[the batched QFT](../hexagon/main.tex), the construction below gives cost
 $M\,\mathrm{polylog}(n/\epsilon)$ per order-$M$ induction, hence
 $\widetilde O(n^2)$ elementary gates and $\widetilde O(n)$ live
 qubits for the full approximate QFT. Here and below logs can use
@@ -22,18 +22,13 @@ coordinate vectors. Both sets have nested approximating spaces. There
 is no sequence of standalone updates $A_{j+1}A_j^T$ and no need to
 cancel transforms across different path slots.
 
-**Related work.** [Rajakumar, Rathore and Zhou, arXiv:2612.17325v1](https://arxiv.org/abs/2612.17325v1)
-report a $\widetilde O(n^{5/2})$ construction with near-linear qubits
-using oblivious amplification to erase an ancilla. This is an important
-comparison for the existing manuscript. In the construction here, the
-only amplification is inside a cut, with polylogarithmic normalization
-from the grouped Cauchy expansion in §5.
+Amplification occurs only within a cut. The grouped Cauchy expansion
+in §5 gives polylogarithmic normalization.
 
 ## 1. One induction as a product of swaps
 
 Use the convention of [Bruinsma, Grinko and Ozols, §5 and Appendix B.2.3,
-especially (147)–(148)](https://arxiv.org/html/2608.28569v2#A2.SS2.SSS3)
-and [the streaming derivation](../../../subcubic-qft-theorem.tex). A tableau is
+especially (147)–(148)](https://arxiv.org/html/2608.28569v2#A2.SS2.SSS3). A tableau is
 a word of signed box contents, column minus row, in order of insertion.
 Equal contents are ordered northwest to southeast. For a path starting
 at the empty shape, occurrence number $j$ of content $c$ is in row
@@ -57,7 +52,7 @@ $$
 Here $\alpha_x^2$ is the residue of $f_L$ at $x$ and
 $\beta_y^2=-1/f'_L(y)$. These are positive and
 $1/N\le\alpha_x\le1$, $1\le\beta_y\le N$ by interlacing
-and column normalization (see the residue lemma in the streaming draft).
+and column normalization (see the [interlacing bounds](../../../NEW_METHODS.md#135-closing-the-finite-precision-core)).
 Star differs from content zero.
 
 Initialize input $(i,P)$ at $(i-1,P)$ in the star column. This is one
@@ -215,7 +210,7 @@ $$
 $$
 Obtain all these potentials at once. Double coordinates to an integer
 grid, compensating the log by $\log 2$. Use the same first-separated
-dyadic interactions as in [the log-potential lemma](../../../subcubic-qft-theorem.tex).
+dyadic interactions as in [the log-potential lemma](../compiler/exterior-resources.md#3-integer-moments-for-the-residue-masses).
 A target and a source interact at the first scale where their boxes
 are non-neighbors. Their box indices then differ by $2$ or $3$ in
 absolute value. Adjacent distinct singletons are evaluated directly,
@@ -321,7 +316,7 @@ changes the padded unit vector by $O(\sqrt{\xi})$. Use exact dyadic
 squared-mass trees, fixed angle zero on zero-mass branches and a sign
 phase. Nonzero masses then have inverse at most exponential in the word
 length, so angle computation via square roots and range-reduced
-arctangent needs only polynomial bit cost (as in the streaming draft).
+arctangent needs only polynomial bit cost (see [angle synthesis](../compiler/exterior-resources.md#probability-rotations-and-synthesis)).
 This avoids dividing by a possibly tiny monomial norm.
 
 ## 5. Applying all the crossing columns in near-linear cost
@@ -562,7 +557,7 @@ node and boundary errors, giving $O(n^2\tau)$ clean error (increase
 the fixed safety constant if needed). The estimates are on isometries,
 so tensoring with a reference does not change them, and channel error
 is at most twice the clean error. The restricted lower bounds in the
-[optimality audit](../../../qft-optimality-audit.tex) charge separate fresh
+[modular lower bounds](../reductions/modular-lower.tex) charge separate fresh
 local transforms or separate amplified induction blocks. This algorithm
 does neither. It does not establish optimality of the quadratic exponent.
 
@@ -627,5 +622,4 @@ all failure sectors. The numerical programs deliberately use dense or
 explicit classical references. They cannot certify the asymptotic
 argument. The most useful independent review would check the restriction
 to local controls at each time cut, the conditioning and precision
-recurrence, and the cost of the rectangular block encoding. The current
-paper and its finite-gate prototype are unchanged.
+recurrence, and the cost of the rectangular block encoding.

@@ -78,9 +78,10 @@ Use exact zero-child decisions. The desired amplitudes are the square
 roots of the relative counts by telescoping down the tree. For a target
 digit error $\tau$, assign operator error at most $\tau/(2m)$ apiece
 to the angle arithmetic and rotation at each of the $m=O(D)$ levels.
-The [bounded-word angle calculation](../../../paper.tex) uses
-$O(D)$ bits including guards, $O(D^3)$ arithmetic gates and $O(D^5)$
-synthesis gates per level. The count including all $m$ levels is
+The [probability rotation](../compiler/exterior-angle-compiler.md)
+with $O(D)$ input and precision bits uses $O(D^2)$ arithmetic gates
+and $O(D^5)$ gates per level including [synthesis](../compiler/exterior-resources.md#probability-rotations-and-synthesis).
+The count including all $m$ levels is
 $O(D^6)$ for the **whole digit**, charged one error allowance. Use
 the exact circuit adjoint for unpreparation. Controlled rotations use
 the phase-cancelling pair of a half-angle word and its actual inverse.

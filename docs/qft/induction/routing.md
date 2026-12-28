@@ -43,7 +43,7 @@ The local dependencies for routing are the following.
 * We use the signed skew vector and last-box preparation of
   [the batched-induction note, §2](batched-induction.md), with
   the near-linear interlacing arithmetic of the
-  [streaming draft](../../../subcubic-qft-theorem.tex).
+  [residue calculation](../compiler/exterior-resources.md#3-integer-moments-for-the-residue-masses).
 
 Section 6 states the additional full-transform recurrence needed to
 close the argument. Under these inputs the simultaneous bounds are

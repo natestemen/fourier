@@ -79,7 +79,7 @@ $$
        \Pi_z\rho_\mu((t,\ldots,a)^{-1})|Q\rangle .
 $$
 These are orthonormal columns of the adjoint of the
-[ordinary induction matrix](../../../paper.tex). Their codomain
+[ordinary induction matrix](../hexagon/grid.tex). Their codomain
 can be strictly larger than their domain.
 
 Choose an odd $c\ge3$ with $c\ge(11/7)\sqrt R$ and put

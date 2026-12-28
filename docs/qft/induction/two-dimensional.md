@@ -293,7 +293,7 @@ data are in superposition.
 
 **One-particle block encoding.** Compute the residues once, in
 $\widetilde O(K)$ gates, using the signed log-potential algorithm of
-[the interlacing draft](../../../subcubic-qft-theorem.tex). Interlacing and
+[the residue calculation](../compiler/exterior-resources.md#3-integer-moments-for-the-residue-masses). Interlacing and
 integer gaps keep the nonzero products polynomially bounded above and
 below. For example on either side of a pole, pairing successive
 distances in their alternating order puts the ratio between inverse

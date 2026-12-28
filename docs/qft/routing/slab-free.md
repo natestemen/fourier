@@ -364,16 +364,11 @@ apart from children.
 | Gather or action bisection | $O(bD^6)$ | $O(bD^6)$ |
 
 The controlled adjacent implementation at $b^8\le N^3$ fits since
-$b^2\le bZ$. Below the fixed threshold use the earlier direct bases,
-with constants depending on $M$. A variable-size direct Fourier
-circuit may also execute each successive induction level only under
-the retained size test, using one controlled template per level.
-Convert one-line permutations by rank digits, blanking the unused
-fixed digits. Restore the padded coordinates on output. Each ideal
-size sector sees a prefix of exactly the direct induction, so there
-is no relative phase from unexecuted levels. Synthesize controlled
-rotations with the phase-canceling sandwich of the
-[finite proof](finite-resources.md#3-local-circuits-and-chargeable-operations).
+$b^2\le bZ$. Below the fixed threshold use the
+[fixed-size Fourier bases](finite-resources.md#3-local-circuits-and-chargeable-operations)
+controlled on the retained size. The constants depend only on $M$.
+The [controlled rotations](../compiler/exterior-resources.md#probability-rotations-and-synthesis)
+preserve relative phases between size sectors.
 
 ## 6. An explicit contraction and error budget
 
@@ -458,7 +453,7 @@ Use static per-band run caps for this comparison. They allow a cell
 to have fewer particle wires than the largest ambient degree.
 
 The [angle counter](../../../experiments/slab_crossover.py) uses
-the direct paper's padded $K_a$, the next power of two at least
+a padded capacity $K_a$, the next power of two at least
 $\lceil\sqrt{2a}\rceil+1$. Define
 $$
  A(n)=\sum_{a=2}^n (2\lceil\sqrt a\rceil+1)(a-1+K_a-1),\quad

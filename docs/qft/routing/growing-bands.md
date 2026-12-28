@@ -127,10 +127,8 @@ primitive tolerance is implicit.
 * Below $2M$ use adjacent actions for permutations and an explicit
   polynomial one-box algorithm for a full transform. One may loop
   over all actual sizes at this base alone. At a fixed size use
-  the [streaming induction](../../../subcubic-qft-theorem.tex) with padded
-  row arrays, polynomial-cost interlacing, and phase-correct
-  controlled rotations. A polynomial implementation also follows
-  from the [degree-one exterior compiler](../compiler/exterior-compiler.md).
+  the [one-box grid](../hexagon/grid.tex) with padded row arrays
+  and [degree-one exterior circuits](../compiler/exterior-compiler.md).
   The size-dependent loop contributes at most $2M$ and preserves
   the real convention across the sectors. An arbitrary synthesis
   of a unitary of dimension $(2M)!$ would invalidate this estimate.

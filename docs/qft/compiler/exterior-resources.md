@@ -342,7 +342,7 @@ on the enable. A controlled Hadamard can alternatively be
 implemented by conjugating a controlled Pauli with a fixed
 Clifford+T change of axis.
 
-As in the [direct-induction paper](../../../paper.tex), use
+Use
 [van Melkebeek and Watson, Theorem 4.3 and §4.3](https://theoryofcomputing.org/articles/v008a001/v008a001.pdf#page=26)
 with the inverse-closed algebraic single-qubit Clifford+T set.
 For a single qubit the emitted word length grows by a factor

@@ -1,9 +1,7 @@
 # Branching matrices in the Young QFT
 
-The [direct-induction proof](../paper.tex) bypasses local A-matrix synthesis.
-The [streaming proof](../subcubic-qft-theorem.tex) uses coherent overlap
-encoding. Both approaches benefit from a small independent reference for
-branching amplitudes.
+The [exterior transform](qft/hexagon/grid.tex) uses weighted Cauchy matrices.
+The one-box case gives an independent check on their entries and signs.
 
 ## Reference calculation
 
@@ -60,7 +58,7 @@ staircase. All four fail. This rules out relying on closure under that split.
 
 ## Coherent overlap encoding
 
-The streaming argument uses [balanced overlap encoding](../NEW_METHODS.md#10-general-balanced-overlap-encoding-why-the-total-can-be-near-linear)
+The one-box calculation uses [balanced overlap encoding](../NEW_METHODS.md#10-general-balanced-overlap-encoding-why-the-total-can-be-near-linear)
 for input-dependent preparation and uncomputation.
 [Dense checks](../experiments/coherent_overlap_encoding.py) test the identity.
 [Interval arithmetic](../experiments/certified_multipole.py) checks the

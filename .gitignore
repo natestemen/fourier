@@ -4,6 +4,6 @@ __pycache__/
 .pytest_cache/
 /data/plots/
 /output/pdf/*
-!/output/pdf/paper.pdf
+!/output/pdf/young-qft-hexagon.pdf
 /tmp/pdfs/paper-review/
 /tmp/pdfs/*.pdf

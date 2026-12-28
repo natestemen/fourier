@@ -1,9 +1,11 @@
 # Lower bounds from inversion in the Young Fourier basis
 
 Research note, 15 December 2026. All logs are base two. Write
-$w=\lceil\log(n+1)\rceil$ and $N=nw$. Use [the paper's encoding](../../../paper.tex#L296)
-and clean operator-norm error. The input is a list of binary transversal
-tags. The output has two separate row words and a common shape.
+$w=\lceil\log(n+1)\rceil$ and $N=nw$. Encode the input by
+binary transversal tags $i_j\in[j]$ and the output by two separate
+tableau row words and a common shape. Measure the operator norm of
+the isometry error on legal inputs, including all work registers
+with ideal final value zero.
 Count two-qubit gates $G$, allowing arbitrary one-qubit gates for free,
 arbitrary static input and output layouts, and any number of clean
 ancillas. Circuits are unitary. In the approximate rows below the error
@@ -31,7 +33,7 @@ to exponentially small error.
 ## 1. Inversion costs two transforms
 
 Write $X_j(g)$ for the one-based rank of $g(j)$ among $g(1),\ldots,g(j)$.
-This is exactly the paper's tag $i_j$. Peeling off $t_{g(n)}^{(n)}$
+This equals the transversal tag $i_j$. Peeling off $t_{g(n)}^{(n)}$
 deletes the final value and standardizes the others in order, so the
 claim follows by induction. The digits range independently over $[j]$.
 

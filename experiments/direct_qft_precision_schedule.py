@@ -1,4 +1,4 @@
-"""Integer-only precision witnesses for the direct-induction theorem.
+"""Integer-only precision parameters for the direct circuit benchmarks.
 
 This is an arithmetic reference, not a reversible-gate compiler. Unlike the
 bounded small-instance gate prototype, its constants and guarded Horner steps

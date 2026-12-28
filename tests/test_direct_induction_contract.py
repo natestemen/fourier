@@ -1,4 +1,4 @@
-"""Reversible contracts for the standalone direct-induction theorem.
+"""Reversible contracts for the direct circuit used in comparisons.
 
 These finite checks do not compile a gate-efficient circuit.  In particular,
 the dictionaries model basis states, never an assumed coherent lookup oracle.

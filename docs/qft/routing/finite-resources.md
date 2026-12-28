@@ -56,7 +56,7 @@ error the logarithmic powers combine to 61 and 60, respectively.
 The proof uses a different slab count from the original proposal.
 The original $J=t^{30}$ gives powers 64 in place of 54 with a sufficiently
 large fixed cutoff. Neither choice gives a useful estimate of the
-practical crossover with the [direct-induction construction](../../../paper.tex).
+practical crossover in the [finite comparison](../compiler/seed-walk-cost.md).
 
 ## 2. Which exact map is compiled?
 
@@ -139,7 +139,7 @@ uses $D=T+\lceil\log_2(1/\xi)\rceil$ up to a constant factor.
 | Ribbon with total interval cap $c$ | $O((1+c)D^7)$ | $O((1+c)D^5)$ |
 | Signed conversion with length cap $h\ge1$, interval cap $c$ | $O(h(1+c)D^7)$ | $O((1+h+c)D^6)$ |
 | One uniform factorial digit or adjacent Young generator | $O(D^6)$ | $O(D^6)$ |
-| One direct Fourier circuit of public bounded size $d\ge1$ | $O(d^{5/2}D^5)$ | $O(dD^3)$ |
+| Fourier base at fixed size $1\le d\le b_0$ | $O_{b_0}(D^5)$ | $O_{b_0}(D^5)$ |
 
 The first three rows follow from the [coordinate and phase circuits](../induction/local-circuits.md).
 The [finite exterior proof](../compiler/exterior-resources.md) computes
@@ -165,11 +165,17 @@ the public words uses the finite-precision single-qubit construction
 of [van Melkebeek and Watson, §4](https://theoryofcomputing.org/articles/v008a001/v008a001.pdf#page=26),
 as detailed in the exterior proof.
 
-The last row uses the [direct theorem](../../../paper.tex) at a
-channel target $\xi$, which even gives clean error at most $\xi/2$.
-This includes its own exact promise reflections and precision schedule.
-Only bounded bases use this row. In particular the exponent $5/2$
-never enters the recursive child sum.
+For the last row use the [fixed-size bases](../hexagon/bounds.tex).
+For each $d\le b_0$, complete the real Fourier isometry on legal
+coordinates to an orthogonal matrix on the padded registers. Its
+specified entries are algebraic, so Gram–Schmidt completion and
+Givens elimination give a fixed list of two-level rotations and signs
+with algebraic coefficients. The list length depends only on $b_0$.
+Compute each angle classically to $O_{b_0}(D)$ bits and use the
+[controlled rotation circuit](../compiler/exterior-resources.md#probability-rotations-and-synthesis).
+Dividing $\xi$ among the rotations costs only a constant number of
+extra bits for fixed $b_0$. Reversible basis permutations and exact
+controlled signs preserve the chosen Fourier convention.
 
 ## 4. A public schedule with fixed constants
 
@@ -198,21 +204,12 @@ will absorb a constant in the recurrence. Use the following bases.
   and offsets by the [rank implementation](carrier-resources.md#4-additive-gate-and-space-charges).
   For $Z=N^{3/10}b^{1/5}$, the short-interval test gives $b^2\le bZ$.
   In the fixed base range $b^2=O_{b_0}(bZ)$ too.
-* At $b\le b_0$ the direct sum for $F(b)$ may loop over its at most
-  $b$ nonempty sizes. Convert the active permutation to the paper's
-  transversal digits, apply that size's direct circuit, and convert
-  its output into the stated coordinates. Use the [rank conversion](../../../NEW_METHODS.md#146-an-actual-peripheral-improvement-near-linear-permutation-encoding)
-  and erase fixed padding against the retained size. Implement each
-  branch with the exact size predicate computed once. Controlled
-  Boolean gates, $T$ and Hadamard have constant-size exact templates.
-  Compute the conjunction for $T$, and conjugate a controlled $Z$
-  by a Clifford-conjugated $T$ implementing a projective $y$ rotation
-  through $\pi/4$ for Hadamard. Include all signs as controlled phases.
-  Only the selected circuit acts, with no relative phase freedom.
-  Allocate a slot for each nonempty size, reusing scratch serially.
-  This costs $O(b^{7/2}D^5)=O_{b_0}(b^{3/2}D^5)$ gates and
-  $O(bD^3)$ qubits. At a known root size one branch suffices.
-  The empty input has an exact circuit, without a child call.
+* At $b\le b_0$ apply the Fourier bases of §3 in sequence, each
+  controlled on equality of the retained size with its public index.
+  Undo each equality test after use. The empty input sees the identity.
+  There are at most $b_0$ slots, with scratch reused serially.
+  For $b\ge1$ this costs $O_{b_0}(b^{3/2}D^5)$ gates and
+  $O_{b_0}(D^5)$ qubits.
 
 For larger frames the [transfer count](carrier-resources.md#3-transfer-multiplicities)
 bounds the number of calls **to each of** $P_N$ and $F$ from a panel

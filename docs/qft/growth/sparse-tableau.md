@@ -182,7 +182,7 @@ initial charges and name counts obtained by sorting the trial list.
   on name and offset. Add to (4) the charges of the successful
   left events, evaluated at those right targets. Evaluate the
   right half, also passing the left boundary success bit.
-* For the simultaneous sums use the [dyadic potential calculation](../../../subcubic-qft-theorem.tex).
+* For the simultaneous sums use the [dyadic potential calculation](../compiler/exterior-resources.md#3-integer-moments-for-the-residue-masses).
   Group each pair at the coarsest dyadic scale with box separation
   at least two. Each target box sees a constant number of source
   boxes there. Sorted signed moments of logarithmic degree suffice

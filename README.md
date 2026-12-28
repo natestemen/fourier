@@ -9,8 +9,7 @@ many elementary gates it takes to do this coherently and erase the workspace.
 
 | Scope | Gate count | Where to start |
 | --- | --- | --- |
-| Standalone paper, all inputs | $O(n^{5/2}\Lambda^5)$ | [Direct induction proof](paper.tex) · [PDF](output/pdf/paper.pdf) |
-| Batched schedule without slabs, research draft | $O(n^{3/2}\Lambda^7)$ | [Manuscript](docs/qft/hexagon/main.tex) · [Staircase cut and recursion](docs/qft/routing/slab-free.md) · [Finite comparison](docs/qft/compiler/seed-walk-cost.md) |
+| Batched Young QFT, all inputs | $O(n^{3/2}\Lambda^7)$ | [Paper (PDF)](output/pdf/young-qft-hexagon.pdf) · [Source](docs/qft/hexagon/main.tex) · [Staircase cut and recursion](docs/qft/routing/slab-free.md) |
 | Earlier batched theorem draft, all inputs | $O(n^{3/2}T^{54}\Lambda^7)$ | [Finite-gate bound](docs/qft/routing/finite-resources.md) · [Recurrence](docs/qft/routing/three-halves.md) |
 | Polylogarithmic displacement or residual size | Proposed quasilinear bounds | [Bounded displacement](docs/qft/growth/bandwidth.md) · [Small residual diagrams](docs/qft/growth/core.md) |
 
@@ -69,7 +68,7 @@ The [gate, space and diamond-error bounds](lean/Fourier/GridCompiled.lean)
 remain conditional on constructing the local circuit segments and
 proving their total cost.
 
-The proposed three-halves construction batches insertions into a grid.
+The three-halves construction batches insertions into a grid.
 It makes short permutations cheaper by canceling a shared prefix of an
 auxiliary transform. The [revised recursive cost](docs/qft/routing/slab-free.md#6-an-explicit-contraction-and-error-budget)
 counts simultaneous changes of tableau index by decreasing band size.
@@ -81,14 +80,12 @@ eliminates computed particle rotations, and
 [projected inverse induction](docs/qft/compiler/packed-children.md)
 reduces amplification when a child has a prescribed tableau.
 
-The [logical resource guide](docs/qft/compiler/qft-resources.md) compares
-small compiled circuits with two direct-induction schedules.
-The [per-degree table](data/qft_resources.csv) reports qubits, Toffolis
-and CNOTs through $n=10{,}000$ at channel error $10^{-6}$, including
-the cost of recomputing intermediate results to reduce workspace.
+The [exterior compiler](docs/qft/compiler/exterior-compiler.md) implements
+one local operation of the grid construction. The [logical resource guide](docs/qft/compiler/qft-resources.md)
+gives finite circuit counts for comparison.
 
 At channel error $10^{-6}$ the [one-grid Clifford+T estimate](docs/qft/compiler/seed-walk-cost.md)
-first falls below the direct generator rotations alone at a sampled
+first falls below the cost of the reference circuit’s generator rotations alone at a sampled
 $n=22{,}500$ when both compilers can look up axial angles. With the
 earlier CORDIC generators, the corresponding samples are $6{,}000$
 with standard Toffolis and $7{,}500$ with phase cancellation. These
@@ -100,24 +97,6 @@ remain open.
 $3/2$ on all inputs remains open.** The [rounded rectangle reduction](docs/qft/routing/rounded-target.md)
 specifies a sufficient next step.
 
-## Paper and implementation
-
-In [*A subcubic quantum Fourier transform for the symmetric group*](output/pdf/paper.pdf),
-Nate Stemen (IonQ) gives the direct-induction argument with $O(n\Lambda^3)$
-live qubits. The [technical predecessor](simple-qft-theorem.tex) and the
-[earlier streaming proof](subcubic-qft-theorem.tex) are available separately.
-
-The [complete $S_3$ prototype](data/full_qft_gate_S3_b9_c9.json) uses
-29,545,004 Clifford+T gates and 76,019 logical qubits. Its measured clean
-operator error is 0.005074. It uses bounded precision. The newer
-[exterior compiler](docs/qft/compiler/exterior-compiler.md) implements
-one local operation of the grid construction.
-
-The [source audit](data/paper_source_audit.json) and [internal reviews](data/paper_review_audit.json)
-record AI-assisted checks and access limitations. Independent peer review,
-priority assessment and author confirmation of funding and competing
-interests remain outstanding.
-
 ## Run the checks
 
 Use Python 3.13 and [uv](https://docs.astral.sh/uv/). The lockfile
@@ -127,11 +106,10 @@ to the revision used for the branching checks.
 ```sh
 uv sync --locked
 uv run --locked python -m pytest -q
-latexmk -pdf -outdir=output/pdf paper.tex
+python3 docs/qft/hexagon/build.py
 ```
 
-The last command rebuilds the direct-induction paper and requires TeX.
-The [batched paper](docs/qft/hexagon/submission.md) has a separate build.
+The last command uses pdfLaTeX to rebuild the [paper and Hexagon source archive](docs/qft/hexagon/submission.md).
 The [QFT guide](docs/qft/README.md#checks) lists focused test commands.
 The [Lean build and axiom audit](lean/README.md#build-and-inspect) run
 separately with Lake.
@@ -146,7 +124,7 @@ For a script that calls it, use `uv run --with 'bqskit[ext]' python script.py`.
   proof, numerical checks or compiled circuit. The [induction notes](NEW_METHODS.md)
   give the derivations and precision audits.
 - [Branching matrices](docs/a-matrices.md) covers the reference constructors,
-  exact parity split and coherent overlap encoding used in the streaming proof.
+  exact parity split and coherent overlap encoding for one-box crossings.
 - [Alternative QFT reductions](docs/qft/alternatives.md) covers crossed
   recoupling, spin, matching and lower bounds.
 - [Graph-isomorphism measurements](docs/graph-isomorphism.md) tracks the

@@ -14,23 +14,20 @@
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\F}{\mathcal F}
-\title{Is the $5/2$ exponent optimal?\\Lower bounds and their exact scope}
+\title{Gate lower bounds for restricted Young Fourier circuits}
 \author{Fourier decomposition project: research proof draft}
 \date{22 October 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove an $\Omega(n^{5/2})$ gate lower bound for two explicitly restricted
-architectures underlying the project's $\widetilde O(n^{5/2})$ symmetric-group
-QFT constructions. The first uses separately implemented, fresh-input local
-interlacing transforms; its local obstruction holds even at a small constant
-error, for every sufficiently large diagram size. The second uses separately
+We prove an $\Omega(n^{5/2})$ gate lower bound for two restricted
+architectures. The first implements a fresh local interlacing transform
+at each step. The local obstruction holds at small constant error for
+every sufficiently large diagram size. The second uses separately
 implemented normalized-column blocks and bounded odd-polynomial amplification.
-Neither result proves optimality for unrestricted QFT circuits. For those,
-we give an elementary $\Omega(n\log n)$ bound and identify the missing
-composition step. All coherent preprocessing and cleanup are charged.
-These are research derivations with exact finite checks and internal audits,
-not externally reviewed theorems or a claim of priority.
+For unrestricted circuits we give an elementary $\Omega(n\log n)$ bound
+and identify the missing composition step. All coherent preprocessing
+and cleanup are charged.
 \end{abstract}
 
 \section{Model and the distinction that matters}
@@ -210,7 +207,7 @@ or persistent shape-dependent cache. All preprocessing is inside the
 module. Gates of different modules are not shared, fused, or cancelled.
 \end{definition}
 
-\begin{theorem}[Restricted $5/2$ optimality]\label{thm:stream}
+\begin{theorem}[Fresh interlacing modules]\label{thm:stream}
 Every circuit in this architecture uses $\Omega(n^{5/2})$ elementary
 gates. More precisely, summing the integer lower bound
 \eqref{eq:localcount} gives
@@ -229,14 +226,11 @@ $\sum_{N<n}(n-N)\sqrt N=(4/15)n^{5/2}+O(n^{3/2})$.
 Different modules may have different witness shapes. This is legitimate
 because each fixed module has a full-promise correctness contract; we do
 not claim that one tableau path encounters all witnesses simultaneously.
-The theorem matches the existing near-linear-core implementation's
-$\widetilde O(n^{5/2})$ exponent, including coherent coefficient computation.
-It does not apply once its explicit interface assumptions are removed.
 
 \section{A second restricted obstruction: direct-column amplification}
 
-Consider the alternative induction construction at size $M$. Its unitary
-induction matrix is $F$. Normalized column preparation retains the input
+Let $F$ be the unitary induction matrix at size $M$.
+Normalized column preparation retains the input
 tag $i\in\{1,\ldots,M\}$, and a fixed normalized tag-erasure bra has
 coefficients $v_i$. Allow per-column attenuation $|c_i|\le1$.
 
@@ -266,7 +260,7 @@ QSVT construction \cite{QSVT}; it is not a query bound for every circuit
 that knows the explicit matrix $F$.
 
 \begin{lemma}[Physical cost of the prescribed normalized-column block]
-Let $M\ge2$. Use the construction's fixed row-word tableau encoding, and
+Let $M\ge2$. Use a fixed row-word tableau encoding, and
 let $W_M$ be its coherent full-promise module for all valid incoming shapes
 $\lambda\vdash M-1$, including $(M-1)$. Its prescribed action on a basis
 source $(\lambda,i,P)$ has tableau factor $F_\lambda\ket{i,P}$ in every
@@ -399,21 +393,15 @@ an $n^{5/2}$ size lower bound for $S_n$.
 
 \section{Verification and conclusion}
 
-Exact-rational reference checks live in
-\texttt{constant\_error\_local\_probe.py} and
-\texttt{modular\_lower\_bound\_probe.py}; they verify family sizes,
-corner residues, padding, disjoint Frobenius blocks, and integer accounting.
-\texttt{amplification\_lower\_bound\_probe.py} checks the one-row induction
-matrix and the amplification accounting. The uniform arguments above,
-not finite numerical checks, are the proofs. The upper construction is
-documented separately in \texttt{subcubic-qft-theorem.tex} and the research
-log. The rigorous conclusion of this audit is:
-\[
- \boxed{\begin{gathered}
- \text{$5/2$ is optimal for the stated modular architectures;}\\
- \text{unrestricted optimality is not proved.}
- \end{gathered}}
-\]
+The programs \texttt{constant\_error\_local\_probe.py} and
+\texttt{modular\_lower\_bound\_probe.py} check the family sizes,
+corner residues, padding, disjoint Frobenius blocks and integer
+accounting with rational arithmetic. The one-row induction matrix
+and amplification counts are checked in
+\texttt{amplification\_lower\_bound\_probe.py}.
+
+The $\Omega(n^{5/2})$ estimates depend on the module interfaces.
+They give no such bound for a circuit that batches insertions.
 
 \begin{thebibliography}{9}
 \bibitem{Bernstein} H. Queff\'elec and R. Zarouf,

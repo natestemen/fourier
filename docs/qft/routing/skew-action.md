@@ -53,7 +53,7 @@ The following are the costing assumptions for this reduction.
   A prefix of a valid skew order stays inside its endpoint. Thus the
   endpoint bound also holds during skew preparation and its inverse.
   The individual interlacing operations use the near-linear bound of
-  [the streaming draft](../../../subcubic-qft-theorem.tex). In particular a
+  [the one-box overlap calculation](../../../NEW_METHODS.md#10-general-balanced-overlap-encoding-why-the-total-can-be-near-linear). In particular a
   claim only for a fixed orientation of the tile would be insufficient.
 * Interchanging two neighboring opposite-sign runs in a signed
   chain implements the corresponding **group block permutation** on

@@ -2,7 +2,7 @@
 
 Research note, 15 December 2026. All logarithms are base two.
 Write $N=n\lceil\log(n+1)\rceil$. Use the [transversal tags, separate
-tableau words and clean isometry error](../../../paper.tex#L296) of the paper.
+tableau words and clean isometry error](routing-lower.md) of the inversion argument.
 Count two-qubit gates $G$ with arbitrary connectivity, arbitrary
 one-qubit gates and any number of initially clean work qubits.
 

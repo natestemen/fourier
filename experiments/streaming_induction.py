@@ -53,17 +53,8 @@ At the output, a=mu\lambda and q_m=mu\tilde-lambda, so a=q_m iff
 lambda=tilde-lambda.  This proves the inverse branch test without consulting
 discarded history, and linearity covers arbitrary coherent superpositions.
 
-Use the same public capacity floor(sqrt(n)) for all prefixes within an
-order-n induction, not an input-dependent allocation.  Compact updates,
-row/index conversion, and a near-linear A each cost Õ(sqrt(n)); n levels
-therefore cost Õ(n^(3/2)).  Even naive expanded/compact endpoint conversions
-costing O(n sqrt(n)) at OUTER boundaries preserve this bound.  Summing the
-outer inductions gives Õ(n^(5/2)) gates and Õ(n) qubits including the path.
-Local A error epsilon/O(n^2) suffices for total error epsilon by telescoping.
-This is a conditional circuit construction: the dense A/reference operations
-here do not establish the efficient A implementation or its bit-precision
-bound, and Python branches are controls on a fixed schedule, not adaptive
-classical access to a quantum state.
+The prefix register uses floor(sqrt(n)) arm and leg slots throughout.
+The dense reference tests the amplitudes and the inverse on small inputs.
 """
 
 from __future__ import annotations
@@ -202,7 +193,7 @@ def streaming_resource_skeleton(n: int) -> StreamingResources:
     Per outer m use D=floor(sqrt(m)) arm/leg slots and K=2D+1 corner
     slots.  Every one of m inner stages scans O(K) words (up to polylogs).
     Naive endpoint expansion/conversion also costs O(m K) only once at that
-    outer boundary.  These sums are bounded by O(n^(5/2)), not O(n^3).
+    outer boundary.
     """
     if n < 0:
         raise ValueError("n must be nonnegative")

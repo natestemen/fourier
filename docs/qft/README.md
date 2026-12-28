@@ -18,26 +18,14 @@ gives the revised proof, including the gate and workspace bounds.
 The [Hexagon submission notes](hexagon/submission.md) explain how to build
 the PDF and source archive.
 
-The [direct-induction paper](../../paper.tex) gives a proof with
-exponent $5/2$. The earlier [finite-gate theorem draft](routing/finite-resources.md)
-develops the [three-halves recurrence](routing/three-halves.md) with explicit
-precision and memory bounds. For $T=2+\lceil\log_2(n+1)\rceil$ and
-$\Lambda=T+\lceil\log_2(1/\epsilon)\rceil$ it gives
-$O(n^{3/2}T^{54}\Lambda^7)$ gates and $O(nT^{54}\Lambda^6)$ live qubits
-at diamond-norm error $\epsilon$. This is an analytic argument with
-large constants. Independent review and end-to-end synthesis remain open.
+For $T=2+\lceil\log_2(n+1)\rceil$ and
+$\Lambda=T+\lceil\log_2(1/\epsilon)\rceil$, the [paper](../../output/pdf/young-qft-hexagon.pdf)
+gives $O(n^{3/2}\Lambda^7)$ gates and $O(n\Lambda^6)$ live qubits
+at diamond-norm error at most $\epsilon$. The earlier
+[finite-gate draft](routing/finite-resources.md) treats the
+[recursive slab construction](routing/three-halves.md).
 
-For small circuit sizes, see [compact synthesis through degree five](compiler/compact-qft-resources.md)
-and the [nine-bit gate prototype](compiler/prototype-resources.md).
-The [resource guide](compiler/qft-resources.md) compares these with
-two direct schedules at a common channel-error target. The
-[per-degree CSV](../../data/qft_resources.csv) combines the
-[logical CNOT and Toffoli counts](compiler/direct-overhead.md) with
-[peak qubit budgets](compiler/direct-workspace.md) for every degree
-through 10,000 and selected larger sizes.
-
-The newer [schedule without slabs](routing/slab-free.md) proposes
-$O(n^{3/2}\Lambda^7)$ gates and $O(n\Lambda^6)$ live qubits.
+The current proof uses a [schedule without slabs](routing/slab-free.md).
 It changes all grid bands at one staircase cut. The proof prices
 the recursive calls by band size and gives reversible routing for
 the resulting variable schedules. This revision is outside the Lean
@@ -46,9 +34,12 @@ reduces amplification rounds. The [finite-size sweep](routing/slab-free.md#7-fin
 compares selected rotation counts. The
 [adjacent-box launch](compiler/adjacent-boxes.md) replaces balancing
 with two moment fields and a rank sampler. The
-[direct Clifford+$T$ counter](compiler/direct-clifford-cost.md)
-prices a separate direct-induction implementation with a shared phase
-gradient. The [latest grid comparison](compiler/seed-walk-cost.md)
+[resource guide](compiler/qft-resources.md) collects the
+[small circuits](compiler/compact-qft-resources.md), [nine-bit prototype](compiler/prototype-resources.md),
+[gate](compiler/direct-overhead.md) and [workspace](compiler/direct-workspace.md)
+estimates, and the [Clifford+$T$ counter](compiler/direct-clifford-cost.md)
+used for comparison.
+The [latest grid comparison](compiler/seed-walk-cost.md)
 at channel error $10^{-6}$ first separates at $n=22{,}500$ with
 axial lookups available to both algorithms. Keeping the normalized
 CORDIC generators gives a first sampled advantage at $6{,}000$

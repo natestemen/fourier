@@ -1,8 +1,8 @@
-# A finite upper bound for direct induction
+# Clifford+$T$ baseline for the grid comparisons
 
-The [counter](../../../experiments/direct_clifford_cost.py) prices a variant
-of the [direct construction](../../../simple-qft-theorem.tex). It takes a
-one-line permutation to the two tableau row words and padded endpoint
+The [counter](../../../experiments/direct_clifford_cost.py) prices the
+reference circuit in the [one-grid comparison](seed-walk-cost.md).
+It takes a one-line permutation to the two tableau row words and padded endpoint
 partition. The error parameter is a channel bound. Count one gate per
 single-qubit Clifford, $T,T^\dagger$ or CNOT. The exact [CCX
 word](../../../experiments/finite_gate_lowering.py) costs 15 including
@@ -178,10 +178,13 @@ In particular no appeal is made to validity inferred from a zero tag
 alone on the unrestricted physical space. The tests are the full
 projectors **on the two invariant spaces**. An arbitrary extension
 elsewhere suffices. Each iterate uses the sign in
-$-W R_I W^\dagger R_J$. The image-projector argument of the direct
-paper now applies between these spaces. A column error $\eta$ on
-$I$ suffices for clean amplified error $(4r+1)\eta$. No approximation
-bound on arbitrary active-ordinal inputs is required. For a later
+$-W R_I W^\dagger R_J$. If the two restricted isometries on $I$ differ
+by at most $\eta$ in operator norm, their range projectors differ by
+at most $2\eta$ by the triangle inequality. The corresponding
+reflections differ by at most $4\eta$. Telescoping the initial
+preparation and $r$ reflections gives clean error $(4r+1)\eta$.
+No approximation bound on arbitrary active-ordinal inputs is required.
+For a later
 stage, telescope at its ideal valid input. The initial gradient
 replacement argument is applied around the whole computation.
 
@@ -235,7 +238,7 @@ The following details explain the linear and quadratic allowances.
   erasure. The $(K-1)$ angular computations use distinct input wires
   and remain live from before the first column until after the last.
   The tag tree has $D-1$ public nodes, followed by one public attenuation.
-* Use the direct paper's bounded factors $0<a/d<1$ for active corners.
+* Use the [bounded factors](../../../experiments/direct_induction_precision.py) $0<a/d<1$ for active corners.
   Disabled updates use $1/1$ and inactive leaves start at zero.
   Two ordered differences, a denominator guard, validity flags and
   muxes fit $300s$ in one direction. Modular subtraction of signed
@@ -340,10 +343,12 @@ $$
  p=2+\lceil\log_2(256(n+K_n+1)/\eta)\rceil .
 $$
 
-Every active rounded mass remains positive by the direct paper's
-bounded-product lemma. The resulting state error is bounded by
+Each active mass is at least $(2n)^{-2}$ before rounding.
+The $K_n-1$ multiplications by factors at most one lose at most
+$(K_n-1)2^{-b}\le (2n)^{-2}/2$ in total, preserving positivity.
+The resulting state error is bounded by
 $\sqrt{2K_n(K_n-1)2^{-b}}<\eta/8$. The public tag and attenuation
-angles use the direct paper's elementary series to error at most
+angles use [elementary series](exterior-resources.md#probability-rotations-and-synthesis) to error at most
 $2^{-p}$ in the physical rotation angle, then nearest-grid rounding.
 The flag's zero amplitude is $\sqrt m\sin(\pi/(4r+2))$.
 Including the half-angle factor, every rotation has operator error

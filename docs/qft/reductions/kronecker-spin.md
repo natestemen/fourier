@@ -217,7 +217,7 @@ $$
 $$
 Mask blocked moves and zero sites exactly. For the rest the two
 sums of log distances with self terms omitted cost
-$\widetilde O(p)$ by the [dyadic log-potential construction](../../../subcubic-qft-theorem.tex).
+$\widetilde O(p)$ by the [dyadic log-potential construction](../compiler/exterior-resources.md#3-integer-moments-for-the-residue-masses).
 Concretely, group pairs at the coarsest dyadic scale with box
 separation at least two. Each box has a constant number of
 interacting boxes at each scale. Taylor expansion about their

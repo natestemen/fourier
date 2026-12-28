@@ -294,12 +294,12 @@ $$
   public breadth-first order. A zero parent selects the identity
   and a single positive child uses an exact endpoint gate. Give
   each node error $\eta$ in operator norm. For positive children
-  use the mass-ratio angle algorithm of the
-  [direct-induction proof](../../../paper.tex) with
-  $p=\lceil\log_2(16/\eta)\rceil$ target bits and
-  $q=p+\lceil\log_2(p+2)\rceil+12$ working bits. Its half-angle
-  error is below $2^{-p}$. Synthesizing each of at most $q+2$
-  binary angle contributions to error $\eta/(4(q+2))$ suffices.
+  use the [integer probability rotation](../compiler/exterior-angle-compiler.md)
+  with the left and parent masses as inputs and
+  $p=\lceil\log_2(4/\eta)\rceil$ precision bits. The arithmetic
+  contributes at most $1.5\cdot2^{-p}\le\eta/2$ in operator norm.
+  Give each of the $p+1$ public increments synthesis error
+  $\eta/(2(p+1))$.
   The controlled rotation uses a synthesized half rotation and
   its actual adjoint with the controlled-X pair, allocating half
   the contribution tolerance to each word. Projective phases
@@ -332,8 +332,8 @@ the actual output can have small leakage.
 All final masses and tree sums have $O(L)$ bits. The moment circuit
 uses $O(L^2)$-bit intermediate words, $O((c+1)L^7)$ gates and
 $O((c+1)L^5)$ live qubits by its word-operation and word-width bounds.
-The $O(c+1)$ rotations each use $O(L^3)$ reversible arithmetic
-and $O(L^5)$ finite gates by the paper's synthesis estimate. The
+The $O(c+1)$ rotations each use $O(L^2)$ reversible arithmetic
+gates and $O(L^5)$ gates including [synthesis](../compiler/exterior-resources.md#probability-rotations-and-synthesis). The
 lookup and update use $O((c+1)L^3)$ gates. The same temporary wires
 serve at every deletion, with permanent storage only for the
 original list and the output word. A final sort of the $h$ slots

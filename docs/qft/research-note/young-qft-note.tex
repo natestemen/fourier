@@ -32,19 +32,10 @@ where $d_\lambda=\dim\rho_\lambda$ and both standard tableaux $P,Q$ of
 shape $\lambda$ are part of the output. We'll suppress logarithms in
 $n/\epsilon$ until the end.
 
-The induction step $S_{m-1}\subset S_m$ uses $j=g(m)$ to select a coset
-representative. At the end of the step the register holding $j$ is still
-there, possibly entangled with the output. Projecting it onto
-$m^{-1/2}\sum_{j=1}^m\ket j$ would erase it with probability $1/m$.
-Rajakumar et al.\ use $\Theta(\sqrt m)$ rounds of oblivious amplitude
-amplification, each costing $\softO(m)$ gates. Summing over $m$ gives
-$\softO(n^{5/2})$.
-
-Suppose for a moment that we could erase $j$ for free. We'd still have
-$m-1$ controlled adjacent transpositions at step $m$, or $\binom n2$
-in all. This suggests inserting several letters at once. And since
-replacing $g$ by $g^{-1}$ just interchanges $P$ and $Q$, why limit
-ourselves to one side?
+Inserting one letter at a time can take $m-1$ adjacent transpositions
+at step $m$, or $\binom n2$ in all. This suggests inserting several
+letters at once. Since replacing $g$ by $g^{-1}$ just interchanges
+$P$ and $Q$, we can group the letters on both sides.
 
 \paragraph{The square case.}
 Take $b$ rows and $b$ columns of the permutation matrix of $g$. Suppose

@@ -37,7 +37,7 @@ def _launches(n):
 def direct_angles(n):
     """Young generator and weight-tree angle counts for the direct QFT.
 
-    For each level m >= 2 the paper calls the column (or its inverse)
+    For each level m >= 2 the comparison circuit calls the column (or its inverse)
     2 ceil(sqrt(m)) + 1 times. Each column schedules m-1 generators
     and K_m-1 branching nodes. Grouping by squares and by powers of two
     avoids a loop over all levels.

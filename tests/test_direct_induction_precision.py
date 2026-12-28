@@ -75,8 +75,7 @@ def test_directed_rounding_has_linear_exact_error(merged, bits):
     try:
         audit = branch_approximation(addable, removable, bits)
     except ArithmeticError:
-        # Very low precision is permitted to erase every leaf; the theorem's
-        # public positivity budget explicitly excludes this case.
+        # Below the public precision threshold every leaf can round to zero.
         assert sum(int(weight * (1 << bits)) for weight in exact) == 0
         return
 

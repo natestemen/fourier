@@ -266,7 +266,7 @@ performed numerically.
 
 Decompose time prefixes into dyadic intervals. Each event occurs
 once per depth, each query requests at most one interval per
-depth. Within an interval use the [dyadic log-potential method](../../../subcubic-qft-theorem.tex)
+depth. Within an interval use the [dyadic log-potential method](../compiler/exterior-resources.md#3-integer-moments-for-the-residue-masses)
 on the line of contents, with signed moments and the interval
 identifier in the sort key. As in [the compact polar calculation](../reductions/kronecker-spin.md#4-the-polar-operation-fits-the-gate-budget),
 the separated box pairs have constant multiplicity per scale and

@@ -18,8 +18,8 @@ The [counter](../../../experiments/shared_table_cost.py) combines
 literal gate counts with constructive ceilings. Several control
 budgets below are deliberately loose and require review. No complete
 large circuit has been emitted. This is a comparison of a **single
-static grid with direct children** against one implementation of the
-direct $5/2$ algorithm. The finite table builder is quadratic in the
+static grid with direct children** against the
+[reference circuit](direct-clifford-cost.md). The finite table builder is quadratic in the
 mode capacity. The static frontier, fixed scans and direct children
 also have different asymptotics from the recursive
 [three-halves schedule](../routing/slab-free.md). The comparison

@@ -211,9 +211,9 @@ only the first row of each equal-length run of the smaller shape can
 grow, including a possible new row. Thus the strip is a union of
 $O(\sqrt N)$ content intervals. Transpose for vertical strips.
 Counts for the alternating sign are lengths of clipped intervals.
-The [interlacing implementation](../../../subcubic-qft-theorem.tex) gives
+The [residue calculation](../compiler/exterior-resources.md#3-integer-moments-for-the-residue-masses) gives
 $\widetilde O(\sqrt N)$ gates per letter, or
-$\widetilde O(N^{3/2})$ per strip under that draft's arithmetic model.
+$\widetilde O(N^{3/2})$ per strip.
 This is too expensive for short strips. For pairs the main result is
 the exact fusion law, not an improved gate count.
 
@@ -221,8 +221,8 @@ To expand the final skew vector, prepare the last-box distribution
 above and recurse after deleting that box. Its probabilities are the
 residues of $\prod_{d\in T}(1+\sigma/(z-d))$ divided by $\sigma |T|$
 for the remaining strip $T$. Each consecutive chain telescopes to
-two endpoints. The signed log potential calculation in the interlacing
-draft makes all nonzero weights available in $\widetilde O(\sqrt N)$
+two endpoints. The same log potential calculation
+makes all nonzero weights available in $\widetilde O(\sqrt N)$
 per deletion. Clamp forbidden choices by exact masks and include the
 last-box sign. The update reverses from the selected box. This costs
 $\widetilde O(k\sqrt N)$ and leaves only the known inner shape to erase.
