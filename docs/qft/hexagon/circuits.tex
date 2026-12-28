@@ -164,7 +164,11 @@ descriptors for distance-one singletons, and one for the star.
 Let $J$ be the least power of two at least $4d+3$. Unused descriptors,
 including the star when absent, give misses. Thus the descriptor
 capacity and the number of amplification steps are public.
-At each descriptor a box has at most one partner on either side.
+For a dyadic descriptor use the same signed difference of box
+indices (the $x$ index minus the $y$ index) in both launches.
+Both check that the parent boxes are neighbors, as in
+Section~\ref{sec:masses}. An offset alone could select the same pair
+at two widths. Each box has at most one partner per descriptor.
 For a matched rectangle $B\times C$ write
 \[
  a^2=\sum_{x\in B}\alpha_x^2,\qquad b^2=\sum_{y\in C}\beta_y^2,\qquad
@@ -267,9 +271,11 @@ Uncompute the table once after all the walks.
 There are $O(L)$ launch layers per walk and $O(L)$ levels per launch.
 Even if each join includes all $O(K(d+1))$ nonempty prefix records
 of $O(L)$ bits, it costs $O(KL^4)$ gates by
-Section~\ref{sec:primitives}. The rotations cost $O(KL^5)$ gates
-per level, including the flag step with its squared amplitude
-computed to $O(L)$ bits. The signed tests fit the same bound.
+Section~\ref{sec:primitives}. Each level uses at most one two-way
+rotation per particle. The $O(L^5)$ gates per rotation include
+computing the angle and synthesizing its $O(L)$ binary rotations.
+The flag step, including its squared amplitude to $O(L)$ bits,
+and the sign tests fit the same $O(KL^5)$ bound per level.
 Only $O(KL^2)$ table bits are retained. Each level releases its
 scratch, and the $O(KL^6)$ work qubits for table construction
 can be reused. Including permutation preparation and reversal gives
@@ -283,7 +289,7 @@ error, by the slack above. In general a clipped probability error
 $\delta$ changes a two-way rotation by $O(\sqrt\delta)$ in norm.
 Compute the public $z$ by a convergent sine series with $O(L)$ guard
 bits as needed. The fixed-point errors are thus at most
-$2^{-c_1L}$ per elementary rotation for any prescribed constant $c_1$
+$2^{-c_1L}$ per two-way rotation for any prescribed constant $c_1$
 by increasing the constants in the precision. For a launch these
 bounds hold in operator norm on its input space by direct sum over
 the retained source and table. If each local launch isometry has
@@ -293,7 +299,7 @@ therefore has error at most $4v\xi$ on the whole signal space.
 The first launch and final inverse cost at most $v\xi$ each, the
 latter evaluated on the ideal image. Telescoping gives
 $(8t+2)v\xi$ for the walks. Since $t=O(L)$ and each launch uses
-$O(L)$ rotations per particle, the precision above suffices for
+$O(L)$ two-way rotations per particle, the precision above suffices for
 total error $\eta$ including both changes of permutation basis.
 Section~\ref{sec:cost} gives the common precision for the circuit.
 \end{proof}
@@ -333,11 +339,14 @@ With Proposition~\ref{prop:exterior} this costs $O(CD^7)$ gates
 per cell and $O(CD^6)$ temporary qubits when $L=O(D)$.
 
 \paragraph{Ribbon exchanges.}
-Sort the two strips by content. A gap separates components and the
-steps between straight segments recover all changes of direction.
-Store this geometry independently of the old division into strips.
-The endpoints and the selected subset in Proposition~\ref{prop:ribbon}
-reconstruct that division, so it can be erased. All phases there are
+Sort the two strips by content. A gap separates components. Within
+a component, coalesce consecutive steps in the same direction, even
+across the old division into strips. Keep the starting box and the
+lengths and directions of the resulting segments. This geometry and
+the selected subset in Proposition~\ref{prop:ribbon} recover the
+division. Erase the input lists, their occupied record counts and
+the sorting history before applying the exterior power. Only the
+capacities of the two lists are fixed in advance. All phases there are
 counts between unions of integer intervals. Split at the two sets of
 endpoints and use prefix counts, with $\binom l2$ strict pairs within
 an overlap of length $l$. A component contains at least one straight
@@ -359,14 +368,24 @@ Telescoping gives probability
   \frac{b_i-a_i+1}{m}\prod_{j\ne i}\frac{b_i-a_j+1}{b_i-b_j}.
 \]
 This is the square-case residue at $b_i$ with zeros $a_j-1$, divided
-by $m$. Compute the masses as in Section~\ref{sec:masses} and prepare
-the choice by a binary tree of rotations, with a linear number of
-nodes in the record capacity. Apply the phase
-$\sigma^{\#\{p:p>q\}}$ in the original contents. The emitted box
-determines the choice and can be inserted back into the shortened
-list to recover the preceding list. Hence each deletion is clean
-and uses $O(CD^7)$ gates. Exhausting the list gives the normalized
-word. Its unordered boxes recover the original strip. The adjoint
-compresses the word on the signed subspace. These operations also
-apply to the active subsequence of a run after the shuffle of
-Section~\ref{sec:primitives} has been removed.
+by $m$. Build one table of masses as in Section~\ref{sec:masses}
+and sum them up a binary tree on the interval records. Visit the
+$O(C)$ nodes in a fixed order, controlling each rotation on the
+prefix already chosen. Apply the phase $\sigma^{\#\{p:p>q\}}$ in
+the original contents and write the chosen box to the output.
+Reverse the table computation while the strip is intact. The
+box identifies the chosen endpoint, so clear the choice and
+shorten the strip. Inserting the box back recovers the preceding
+list. The table costs $O(CD^6)$ gates, and each tree node costs
+$O(D^5)$. Thus $O(CD^6)$ gates and as many temporary qubits
+suffice for a clean deletion.
+
+After removing the shuffle of Section~\ref{sec:primitives}, a run of
+full length $h$ may have fewer than $h$ old boxes. Visit output slots
+$j=h,h-1,\ldots,1$, deleting into slot $j$ exactly when the current
+count is $j$. Erase this test from the occupancy bit of the output
+slot. The new count alone would be ambiguous. This gives the
+normalized word in the first slots, with the rest blank. The
+unordered boxes recover the initial strip. Reuse the working list
+and scratch at each step. The adjoint compresses the word on the
+signed subspace.

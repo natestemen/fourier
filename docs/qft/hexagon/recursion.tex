@@ -220,9 +220,11 @@ in every merge. A pair of blocks meets a bounded number of times.
 There are $O_M(b)$ mixed crossings and at most three batches of
 index changes per block. Subscripts $M$ on big-O constants allow
 dependence on the fixed split. The recursive coefficients will be
-counted separately. The words are expanded before each change of
-indices, and the compressed runs between changes follow their
-identities through the exchanges.
+counted separately. Keep the runs compressed through a whole merge.
+For example, after the changes of filling in step 2, a run in $A_0$
+may meet every $B_j$. It is expanded only once, after the last such
+meeting. All bands involved in a batch of index changes are expanded
+before the batch and compressed again afterwards.
 
 For a bound on corners it suffices to consider the shapes visible
 between calls. Each child index operation preserves its endpoints.
@@ -252,10 +254,12 @@ These fixed orientations agree with all strict inversions, because
 a low key is never larger and a high key never smaller. In a collection
 a fixed extreme is simply omitted from the turns.
 
-In step 2 there are now two exceptional ties. Exchange the two low
-groups by one horizontal--horizontal operation, and the two high groups
-by one vertical--vertical operation, as described below. The other
-ties use the ordinary rule. In each extreme, split every run into
+In step 2 there are now two exceptional ties. Just after the first
+merge, each pair $A_j,B_j$ is adjacent. Exchange the two low
+groups by one horizontal--horizontal operation and the two high groups
+by one vertical--vertical operation, as described below. Omit these
+two ties from the subsequent moves of the $B_j$. The other ties
+use the ordinary rule. In each extreme, split every run into
 consecutive pieces of length at most $\cl Z$ using its known length
 in the saved filling. Each piece still transforms by its restricted
 character. Its parent order will be preserved. Expand again without
@@ -310,8 +314,9 @@ $V^\dagger$ and $V$ use the mixed cells with the $l$ virtual vertical
 strips and the $O_M(b/Z)$ real horizontal pieces. Intermediate
 shapes need not equal $\mu$.
 
-At this cut $g$ stably exchanges the two real groups $A,B$.
-Move the pending columns with their runs and apply
+At this cut $g$ stably exchanges the two real groups $A,B$ of
+lengths $d_A,d_B$. On the pending table this permutes the columns
+with their pieces and contributes the sign
 \begin{equation}\label{eq:pendingsign}
                      (-1)^{\sum_i n_{iA}n_{iB}},
 \end{equation}
@@ -319,21 +324,43 @@ where $n_{iA}$ and $n_{iB}$ count their respective hits in suffix
 strip $i$. Indeed the order of partners in each negative row changes
 by just these inversions. In a positive column the old slots followed
 by the ordered distinct partners have no further phase. The active
-part of \eqref{eq:ranks} is a stable exchange of the two active
-subsequences. Their lengths are determined by the column sums, so the
-operation is independent of a particular placement in the signed
-shuffle. Expand only these real subsequences to ordinary words and use one
-instance of Section~\ref{sec:ordinary} with the original block capacity
-$w$ and the original two side capacities. Recompress in their new
-order and apply $V$. The old suffix chain is unchanged by the middle
-action. In the two compressed encodings, \eqref{eq:cancel} reads
+part of \eqref{eq:ranks} stably exchanges the subsequences of lengths
+\[
+       d'_A=d_A-\sum_i n_{iA},\qquad d'_B=d_B-\sum_i n_{iB}.
+\]
+Likewise the active length of each real piece is its full length
+less its column sum. None of these lengths depends on the placement
+in the signed shuffle. The old suffix chain is unchanged by the
+middle action. In the two compressed encodings, \eqref{eq:cancel} reads
 \[
        V_{BA}R_{\mathrm{cut}}(g)=R_{\mathrm{out}}(g)V_{AB},
 \]
-where $R_{\mathrm{out}}(g)$ acts on the real word. Keep the endpoint
-data fixed throughout $V_{AB}^\dagger$, the cut action and $V_{BA}$,
-using a separate moving vertex. The auxiliary suffix stays compressed
-and returns to its prescribed state, including its phase. The final
+where $R_{\mathrm{out}}(g)$ acts on the real word.
+
+The order of erasure matters. After $V_{AB}^\dagger$ keep the pending
+columns in their original order. Compute the active lengths, expand
+only the active real pieces and use one instance of
+Section~\ref{sec:ordinary} with the original block capacity $w$ and
+the original two side capacities. Erase its schedules before releasing
+the saved shapes on which they depend. Scatter the output to the
+pieces in order $BA$ and recompress. Use the original columns and
+full piece lengths to clear the gather and scatter permutations
+and then the active lengths. Now apply \eqref{eq:pendingsign}, clear
+the sign computation, permute the columns and apply $V_{BA}$.
+
+Even $d'_A+d'_B$ can distinguish terms which interfere. Take
+$\kappa=(r)$, $\mu=(m+1)$ with $1\le r<m$, $l>1$ and $l\mid m$.
+Then $\lambda=(m)$ and there is one virtual box. The $d=m+1-r$
+real letters are symmetric, so group them into one horizontal run
+to compute the hit probability. Lemma~\ref{lem:one} gives $X=(-1,m)$
+and $Y=(r-1)$, so the star has squared amplitude $p=d/(m+1)$.
+The exchange fixes the real word. If the length register survives,
+the two return amplitudes $p$ and $1-p$ carry orthogonal labels
+$d-1$ and $d$. The return probability falls to $p^2+(1-p)^2$.
+
+Keep the endpoints fixed throughout these operations, using a
+separate moving vertex. The auxiliary suffix stays compressed and
+returns to its prescribed state, including its phase. The final
 unordered real boxes recover the endpoints, so both the suffix and
 the saved data can be erased.
 
@@ -355,15 +382,23 @@ by \eqref{eq:balance}. This holds for every ordering of the active
 letters, including during a change of filling.
 \end{proof}
 
-Computing the compact suffix in \eqref{eq:round} takes a scan of
-$O(\sqrt N)$ plateaus per step. The two sweeps use
-$O_M(Lb/Z)$ cells of cost $O(\sqrt N D^7)$ each, hence
-$O_M(bZD^7)$ gates by \eqref{eq:balance}. Their virtual chain has
-$O(L\sqrt N)=O(Z^2)$ records, even if the number of virtual boxes
-is much larger. The physical pieces use $O_M(b)$ records. At the
-cut the active exchange has $O_M(b)$ mixed pairs at cost $O(ZD^7)$
-each. Its index changes will be counted as children of the same
-$B_N(b)$, without a further same-sign exchange at this level.
+To build or clear the suffix in \eqref{eq:round}, scan $O(\sqrt N)$
+plateaus per step. The virtual chain occupies $O(L\sqrt N)=O(Z^2)$
+records throughout. By \eqref{eq:balance} the two sweeps, including
+vertex moves, cost
+\[
+      O_M\bigl((Lb/Z)\sqrt N\,D^7\bigr)=O_M(bZD^7).
+\]
+
+Only the real pieces are expanded to letters. Each has at most
+$\cl Z$ boxes. Its absolute intervals suffice for deletion, regardless of
+the number of corners in the ambient diagram. Thus the $O_M(b)$
+deletions and their inverses cost $O_M(bZD^6)$ gates in all.
+The physical pieces occupy $O_M(b)$ records. Within the active
+exchange, Lemma~\ref{lem:plateau} gives the same $O(Z)$ capacity
+for every run, so its $O_M(b)$ mixed pairs cost $O_M(bZD^7)$ gates.
+Its index changes count as children of the same $B_N(b)$, without
+a further same-sign exchange at this level.
 
 For the vertical tie, transpose the expanded skew word and multiply
 by the sign of its order relative to lexicographic order of the
