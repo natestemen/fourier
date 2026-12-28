@@ -91,6 +91,29 @@ def test_all_small_shapes_and_two_phase_volume():
         assert first[0, 0] + second[0, 0] <= 8*w
 
 
+def test_padding_and_conversion_are_per_region():
+    t = 10
+    w = 1 << t
+    diagonal = 0
+    for j in range(t):
+        rectangle = (w >> (j+1),) * (2 << j)
+        p = phase([rectangle], [rectangle], w, second=True)
+        cells = [step.ids for step in p.steps if not step.direction]
+        assert len(cells) <= 4*w
+        count = sum(p.rows[i].band == p.columns[k-len(p.rows)].band == j
+                    for i, k in cells)
+        assert count == w//2
+        diagonal += count
+    assert diagonal == t*w//2 > 4*w  # padding diagonal bands independently
+
+    p = phase([(w,)], [(1,)*w], w, second=True)
+    full_lengths = [run.length for run in p.rows + p.columns]
+    assert sum(full_lengths) == 2*w
+    per_meeting = sum(full_lengths[i] for step in p.steps if not step.direction
+                      for i in step.ids)
+    assert per_meeting == (t+2)*w
+
+
 def test_each_pair_of_singletons_covered_once_across_the_switch():
     images = [(7, 5, 3, 2, 1), (), (3, 2, 2, 1)]
     domains = [(4, 4, 1), (2,)*5, (1,)*7]

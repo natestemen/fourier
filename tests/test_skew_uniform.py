@@ -152,6 +152,27 @@ def test_rounded_suffix_no_virtual_prefix(base, end, width, split):
     assert missing_sign > .5
 
 
+@pytest.mark.parametrize("x", [1, 2, 5])
+def test_active_lengths_must_be_erased_before_return_sweep(x):
+    from skew_uniform import suffix_at_cut
+
+    # One nonempty virtual strip of size one. On a single row the real
+    # action is trivial and exchanging the two equal pieces swaps their hits.
+    seed = ((3*x-1,), (3*x,))
+    columns = suffix_at_cut((x,), seed, (x, x))
+    target = (seed, (2*x,))
+    amplitudes = {tuple(x-sum(side) for side in mask): states[target]
+                  for (mask, _, _), states in columns.items()}
+    assert len(columns) == len(amplitudes) == 3
+    returns = {key: amp*amplitudes[key[::-1]] for key, amp in amplitudes.items()}
+    # Different values in a surviving register are orthogonal.
+    no_hit = returns[x, x]
+    hit = returns[x-1, x] + returns[x, x-1]
+    assert (no_hit + hit)**2 == pytest.approx(1)
+    assert no_hit**2 + hit**2 == pytest.approx(5/9)
+    assert sum(a*a for a in returns.values()) == pytest.approx(1/3)
+
+
 @pytest.mark.parametrize("width", [2, 3, 4, 7, 9])
 def test_rounded_paths_and_remaining_plateaus(width):
     from skew_uniform import rounded_chain, strip

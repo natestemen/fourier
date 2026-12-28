@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 from slab_free import (CONTRACTION, FRAME_FACTOR, M, blocks, exchange, fractions, group_keys,
                        local_bits, public_keys, ranked_caps)
 from streaming_induction import partitions
+from three_halves import scales
 
 
 @pytest.mark.parametrize('extremes', [False, True])
@@ -79,6 +80,24 @@ def test_rank_and_collapsed_keys():
                     assert (w >> j)*z <= w
                 else:
                     assert max(1 << j, w >> j) < z
+
+
+@pytest.mark.parametrize("a", [71, 100, 150])
+def test_distinct_capacities_at_the_virtual_cut(a):
+    # All blocks can be single rows in the low tie. The rounded outer
+    # endpoint (3b/2) is unchanged, so all b real letters can be active.
+    b = 2**(5*a)
+    ambient, w = b*b, b//M
+    spec = scales(ambient, b)
+    z, ell = spec.target, spec.rounding
+    assert not spec.direct and public_keys(w, z)[0] == -1
+    assert (3*b//2) % ell == 0 and w % z == 0
+    pieces = M*(w//z)
+    # Here sqrt(ambient) = b. Only the virtual cells need that capacity.
+    assert ell*b == z*z
+    assert ell*pieces*b == b*z
+    assert pieces*z == b <= z*z
+    assert b*b == 2**a * (b*z)  # loss if every real slot also used sqrt(ambient)
 
 
 def test_symbolic_weights_and_precision():
