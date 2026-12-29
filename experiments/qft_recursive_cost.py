@@ -162,7 +162,7 @@ def paper_grid(node, tol, paper=True):
     return body
 
 
-def parts(node, unit, paper, root=False):
+def parts(node, unit, paper, root=False, *, include_grid=True):
     call = node.call
     b, n = call.b, call.area
     if call.op == "F":
@@ -172,8 +172,9 @@ def parts(node, unit, paper, root=False):
             yield "induction", Fee(c.total, 7*c.total+2*c.controlled_h,
                                    64*c.total+c.lookup_cx+c.controlled_h, c.bits)
         else:
-            cost = paper_grid(node, tol, paper) if paper else grid(b, node.chunks, tol)[0]
-            yield "root" if root else "inner_grid", cost
+            if include_grid:
+                cost = paper_grid(node, tol, paper) if paper else grid(b, node.chunks, tol)[0]
+                yield "root" if root else "inner_grid", cost
             if not root:
                 # Invert the extraction's rank digits, mask tails and return
                 # variable-sized one-line I/O. Erase only after the subcall.

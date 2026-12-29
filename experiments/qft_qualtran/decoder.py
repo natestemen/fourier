@@ -13,6 +13,16 @@ def flatten(rows):
     return tuple(bit for row in rows for bit in row)
 
 
+def index_ones(n):
+    """Popcount of 0 through n-1, summed by bit position."""
+    total = 0
+    for j in range(n.bit_length()):
+        half = 1 << j
+        cycles, tail = divmod(n, 2*half)
+        total += cycles*half+max(0, tail-half)
+    return total
+
+
 def fields(word, *widths):
     assert sum(widths) == len(word)
     start = 0
@@ -130,7 +140,7 @@ class Decode(BooleanBloq):
         slope_h = Profile(**{k: getattr(h, k)-getattr(base, k)-int(k == "x") for k in vars(h)})
         slope_v = Profile(**{k: getattr(v, k)-getattr(base, k) for k in vars(v)})
         return (base+(self.rows-1)*slope_h+(self.columns-1)*slope_v
-                + Profile(x=sum(i.bit_count() for i in range(self.rows))))
+                + Profile(x=index_ones(self.rows)))
 
 
 # The size of every record is fixed. When counting, trace a single

@@ -196,7 +196,7 @@ def _options(n, m):
     return tuple((B, q, _ticks(n, m, q, B)) for q in range(1, k+1) for B in range(1, 17))
 
 
-def _layout(n, m, star, retain, fixed, epsilon):
+def _layout(n, m, star, retain, fixed, epsilon, *, options=None):
     grid, c = _schedule(n, m, epsilon)
     k, d, b, s = c.mode_cap, c.bits, c.angle_bits, n.bit_length()+2
     start, turn, move, conversion, transfer = _local(n, m, epsilon)
@@ -214,7 +214,9 @@ def _layout(n, m, star, retain, fixed, epsilon):
     if fixed is not None:
         B, q = fixed
         return candidate(B, q, _ticks(n, m, q, B))
-    return min(candidate(*option) for option in _options(n, m))
+    if options is None:
+        options = _options(n, m)
+    return min(candidate(*option) for option in options)
 
 
 def grid_row(n, m, retain, fixed=None, *, epsilon=EPS):

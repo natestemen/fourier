@@ -261,3 +261,53 @@ class Grid(unittest.TestCase):
         expected = next(r for r in read("qft_qualtran/recursive.csv") if r["family"] == "full_ladder")
         actual = recursive_row(first, False)
         self.assertEqual({k: str(v) for k, v in actual.items()}, expected)
+
+
+class LargeCounts(unittest.TestCase):
+    def test_lookup_breaks(self):
+        from experiments.qft_qualtran.large_tables import breaks, pair_cost, tables
+        for n, w, e in [(128, 19, 6), (1029, 57, 7), (100_000_000, 99, 7)]:
+            edges, charges = breaks(n, w, e)
+            if n < 2000:
+                probes = range(2*n+1)
+            else:
+                # Check both sides of every reported jump at large width.
+                probes = sorted({int(x)+offset for x in edges for offset in (-1, 0) if x+offset >= 0})
+            for bound, price in zip(probes, pair_cost(list(probes), edges, charges), strict=True):
+                expected = (0 if bound < 2 else 2*bound.bit_length()+1+
+                            tables._lookup(bound, w, e)[0].ands)
+                self.assertEqual(price, expected)
+
+    def test_batched_tables(self):
+        from experiments.qft_qualtran.large_tables import star_cost, signed_cost, tables
+        for n in (3, 15, 32, 127, 1024):
+            d, b = (2*n).bit_length(), 26
+            for k in (2, min(n, 5), min(n, 17)):
+                star = StarLogs(n, k, b)
+                native, legacy = star_cost(n, k, d, b)
+                self.assertEqual(native, star.profile.products)
+                self.assertEqual(2*star.widths["logs"], star.profile.copies)
+                self.assertEqual(legacy, tables.star(n, k, d, b, retain=True).toffoli)
+                for cap in range(1, k+1):
+                    self.assertEqual(signed_cost(n, cap, k, d, b),
+                                     tables.signed(n, cap, d, b, retain=True).toffoli)
+
+    def test_compressed_clock_and_frontier(self):
+        from experiments.qft_qualtran.extend import difference_products, options, packed
+        from experiments.qft_qualtran.decoder import index_ones
+        for n, m in [(3, 2), (15, 3), (127, 10), (512, 7), (9999, 10)]:
+            k = packed._schedule(n, m, packed.EPS)[1].mode_cap
+            self.assertEqual(index_ones(n), sum(i.bit_count() for i in range(n)))
+            self.assertEqual(tuple(options(n, m, k)), packed._options(n, m))
+            for vertex in (False, True):
+                gate = Difference(k, (2*n).bit_length(), vertex)
+                self.assertEqual(difference_products(gate), gate.profile.products)
+
+    def test_new_counter_reproduces_large_archives(self):
+        from experiments.qft_qualtran.benchmark import read
+        from experiments.qft_qualtran.extend import counts
+        for row in read("qft_qualtran/recursive.csv"):
+            if row["family"] == "full_ladder" and int(row["n"]) >= 100_000:
+                actual = counts(int(row["n"]), int(row["chunks"]))
+                for key in actual.keys() & row.keys():
+                    self.assertEqual(str(actual[key]), row[key], key)

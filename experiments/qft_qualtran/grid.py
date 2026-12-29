@@ -108,7 +108,9 @@ class Tick(Schedule):
         yield "decoder", retained(Decode(s, self.n, self.n, self.q, self.moves), 1)
         yield "pending", [(PendingHit(self.hits), 1)]
         yield "frontier", [(Frontier(self.n, self.k, self.d, self.moves), 1)]
-        yield "star", retained(logs(self.n, self.k, self.b), 1)
+        star = logs(self.n, self.k, self.b)
+        # Each of the two alignment tags writes the output once.
+        yield "star", retained(star, 1, copies=2*star.widths["logs"])
         yield "walk", [(ParticleWalk(self.k, self.d, self.b), self.q)]
 
     def operations(self):
@@ -131,6 +133,10 @@ class OuterGrid(Schedule):
     def prior(self):
         return grid(self.n, self.chunks, self.tol)
 
+    @property
+    def grid_info(self):
+        return self.prior[1]
+
     @cached_property
     def layout(self):
         return packed._schedule(self.n, self.chunks, 4*self.tol)
@@ -138,7 +144,7 @@ class OuterGrid(Schedule):
     @cached_property
     def regions(self):
         g, c = self.layout
-        info = self.prior[1]
+        info = self.grid_info
         q, moves = info["block"], info["moves"]
         for_both = tuple(packed.sw.limits(g.n, g.chunks, q, moves, second)
                          for second in (False, True))
@@ -169,7 +175,7 @@ class OuterGrid(Schedule):
     def allowances(self):
         """Remaining analytical pieces. Preserve the earlier /15 only here."""
         g, c = self.layout
-        _, old = self.prior
+        old = self.grid_info
         s = g.n.bit_length()+2
         # Scalar/slice control remains conservative even though some scalar
         # gates are now also in Decode. The pending-hit tree has been replaced.

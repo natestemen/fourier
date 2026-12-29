@@ -26,7 +26,7 @@ class Schedule(Bloq):
         return NotImplemented
 
 
-def retained(oracle, count):
+def retained(oracle, count, *, copies=None):
     """Open a private tape, XOR out the fields, use them and uncopy before reversal.
 
     The reversal inside the oracle already pays for clearing all private work.
@@ -34,7 +34,7 @@ def retained(oracle, count):
     and the copied fields. It does not apply to a mutable window.
     """
     yield oracle, count
-    yield CNOT(), count*oracle.profile.copies
+    yield CNOT(), count*(oracle.profile.copies if copies is None else copies)
 
 
 @lru_cache(maxsize=4096)
