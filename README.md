@@ -102,5 +102,5 @@ and [spin representations](docs/qft/alternatives.md#spin-factorization-and-termi
   exact parity split and coherent overlap encoding for one-box crossings.
 - [Alternative QFT reductions](docs/qft/alternatives.md) covers crossed
   recoupling, spin, matching and lower bounds.
-- [Graph-isomorphism measurements](docs/graph-isomorphism.md) tracks the
+- [Graph-isomorphism measurements](gi/README.md) tracks the
   separate hidden-swap and joint-detector experiments.

@@ -52,5 +52,5 @@ remains open.
 the exact parity split, the cosine–sine counterexample and coherent overlap
 encoding. [Induction methods](NEW_METHODS.md) retains the precision
 arguments, one-box transport and permutation conversion.
-[Alternative reductions](docs/qft/alternatives.md) and [graph-isomorphism measurements](docs/graph-isomorphism.md)
+[Alternative reductions](docs/qft/alternatives.md) and [graph-isomorphism measurements](gi/README.md)
 have separate guides.

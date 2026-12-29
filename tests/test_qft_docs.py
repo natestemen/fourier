@@ -27,6 +27,7 @@ def test_research_links_resolve():
     pages = [ROOT / name for name in ("README.md", "RESULTS.md", "NEW_METHODS.md")]
     pages.append(ROOT / "lean" / "README.md")
     pages.extend((ROOT / "docs").rglob("*.md"))
+    pages.extend((ROOT / "gi").rglob("*.md"))
     broken = [
         f"{page.relative_to(ROOT)} -> {target}"
         for page in pages
