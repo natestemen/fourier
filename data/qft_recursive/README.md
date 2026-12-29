@@ -1,5 +1,9 @@
 # Full symmetric-group QFT recursion below 10,000 boxes
 
+The [fifth-power follow-up](../qft_d5/README.md) reprices the revised
+weight and lookup circuits, reproduces these packed estimates and adds
+two larger recursive comparisons. This page preserves the earlier sweep.
+
 **No tested recursive schedule beats RRZ.** At $n=9,999$ the cheapest
 schedule with both a nested Fourier grid and recursive permutation,
 gather and block-exchange calls costs **5.73 times RRZ**. Keeping

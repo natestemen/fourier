@@ -55,8 +55,8 @@ def comparison(n, rows, packed):
         # a separately optimized row chooses a different branching factor.
         winner = group["d5_short"]
         p = Policy(**{key: winner[key] for key in Policy.__dataclass_fields__})
-        paired = {name: price(n, p, paper=mode, synthesize=False)["toffoli_class"]
-                  for name, mode in zip(group, BACKENDS, strict=True)}
+        paired = {name: price(n, p, paper=True if name == "series" else name,
+                              synthesize=False)["toffoli_class"] for name in group}
         assert paired["d5_short"] == counts["d5_short"]
         if family == "deep_fixed" and packed:
             assert counts["series"] == int(packed["series"]["toffoli_class"])
