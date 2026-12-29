@@ -13,7 +13,7 @@ For $n\ge 1$ and $0<\epsilon\le 1/2$, let
 $D=2+\lceil\log_2(n+1)\rceil+\lceil\log_2(1/\epsilon)\rceil$.
 Theorem 1.1 gives the following bounds on all inputs.
 
-| Clifford+$T$ gates | Peak live qubits |
+| Clifford+T gates | Peak live qubits |
 | --- | --- |
 | $O(n^{3/2}D^7)$ | $O(nD^6)$ |
 
