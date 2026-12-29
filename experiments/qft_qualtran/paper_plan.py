@@ -72,8 +72,8 @@ def exchange(call, m):
 @lru_cache(maxsize=32768)
 def expand(call, m):
     """Return children with multiplicities, local switches, block count and exchange."""
-    if m < 4:
-        raise ValueError("the gather bisection requires M >= 4")
+    if m < 2 or (m < 4 and call.op != "F"):
+        raise ValueError("Fourier-only splits require M >= 2, other calls require M >= 4")
     op, b, n = call.op, call.b, call.area
     children = Counter()
     switches = blocks = 0
@@ -119,6 +119,8 @@ def expand(call, m):
 
 def plan(n, m=PROOF_M):
     """Topological order, invocation counts, and maximum Fourier depth."""
+    if m < 4:
+        raise ValueError("the gather bisection requires M >= 4")
     root = Call("F", n)
     seen, order = set(), []
 
