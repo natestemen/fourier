@@ -1,5 +1,9 @@
 # Hexagon submission
 
+[Hexagon 2612.10654v1](https://hexagonmath.org/2612.10654v1) is the public record for the first version of the paper.
+
+## Build the paper
+
 The [manuscript](main.tex) is split into sections for editing. From the repository root, run the [build script](build.py) with Python 3 and pdfLaTeX installed.
 
 ```sh

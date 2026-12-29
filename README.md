@@ -5,7 +5,7 @@ full quantum Fourier transform over $S_n$. At fixed error the circuit uses
 $\widetilde O(n^{3/2})$ gates. It takes a permutation in one-line notation
 to a superposition of Young diagrams with **both** tableau indices.
 
-[LaTeX source](docs/qft/hexagon/main.tex) · [Two-page overview](docs/qft/research-note/young-qft-note.tex) · [Build instructions](docs/qft/hexagon/submission.md)
+[Hexagon 2612.10654v1](https://hexagonmath.org/2612.10654v1) · [LaTeX source](docs/qft/hexagon/main.tex) · [Two-page overview](docs/qft/research-note/young-qft-note.tex) · [Build instructions](docs/qft/hexagon/submission.md)
 
 ## Gate and qubit bounds
 

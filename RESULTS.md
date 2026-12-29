@@ -2,8 +2,9 @@
 
 The [QFT guide](docs/qft/README.md) follows the two-index transform from
 branching amplitudes to circuits. The [two-page note](docs/qft/research-note/young-qft-note.tex)
-summarizes the three-halves construction. The [paper](output/pdf/young-qft-hexagon.pdf) ([source](docs/qft/hexagon/main.tex))
-gives the revised proof and accounts for routing, synthesis and workspace.
+summarizes the three-halves construction. The [Hexagon preprint](https://hexagonmath.org/2612.10654v1)
+accounts for routing, synthesis and workspace. The [PDF](output/pdf/young-qft-hexagon.pdf)
+and [LaTeX source](docs/qft/hexagon/main.tex) are also in this repository.
 
 ## Gate bounds and verification
 

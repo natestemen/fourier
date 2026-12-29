@@ -13,10 +13,10 @@ indexed access. Tildes suppress fixed powers of logarithms of size and inverse
 error.
 
 The [two-page note](research-note/young-qft-note.tex) sketches the move from
-one-letter induction to batching. The [full manuscript](hexagon/main.tex)
-gives the revised proof, including the gate and workspace bounds.
-The [Hexagon submission notes](hexagon/submission.md) explain how to build
-the PDF and source archive.
+one-letter induction to batching. The [Hexagon preprint](https://hexagonmath.org/2612.10654v1)
+gives the full proof, including the gate and workspace bounds. The
+[build instructions](hexagon/submission.md) explain how to generate the PDF
+and source archive from the [LaTeX manuscript](hexagon/main.tex).
 
 For $T=2+\lceil\log_2(n+1)\rceil$ and
 $\Lambda=T+\lceil\log_2(1/\epsilon)\rceil$, the [paper](../../output/pdf/young-qft-hexagon.pdf)
