@@ -6,6 +6,9 @@ of 40.60 trillion. RRZ's **entire transform** costs 27.33 trillion.
 The isolated grid still needs a further 21.1% reduction to reach that
 number with all descendants free.
 
+The [extended comparison](#beyond-one-million-boxes) reaches 100 million
+boxes. The choice of outer split changes which transform is cheaper there.
+
 The [Qualtran code](../../experiments/qft_qualtran/grid.py) prices
 the finite packed realization with log tables and the fused walk.
 The construction in the [updated theorem](../../docs/qft/hexagon/main.tex)
@@ -17,7 +20,7 @@ splits here give no guarantee of asymptotic scaling.
 
 Each entry is a multiple of unmodified [RRZ v1.0.0](https://github.com/joelrajakumar/QFT-for-S_n-resource-estimate/tree/v1.0.0)
 at the same $10^{-3}$ operator error target. We ran their `snqft.costs.estimate`
-at all 18 sizes and checked the exact integer denominators. The
+at all 18 original sizes and checked the exact integer denominators. The
 [outer grid](outer.csv) omits every smaller transform and action.
 The [recursive comparison](recursive.csv) keeps them. None of the 15
 sampled sizes strictly below 10,000 beats RRZ, even in the outer column.
@@ -45,6 +48,53 @@ The script checks both previous grid totals before substituting the
 new counts at each call's allocated precision. The other terms,
 including induction leaves and skew permutation work, are unchanged.
 No new layout search was used to select these results.
+
+## Beyond one million boxes
+
+We extended the full recursion with adjacent merges to 100 million boxes.
+The [main curve](extended.csv) keeps the ten chunks used at one million.
+A [second run](sensitivity.csv) uses twenty chunks at seven sizes. We
+ran RRZ v1.0.0 directly for each comparison, with the same error target.
+The points are calculated estimates. We did not fit a scaling exponent.
+
+| Boxes | Full recursion, 10 chunks / RRZ | Full recursion, 20 chunks / RRZ |
+| ---: | ---: | ---: |
+| 1,000,000 | 0.594 | 0.514 |
+| 2,000,000 | 0.559 | 0.396 |
+| 5,000,000 | 0.586 | 0.318 |
+| 10,000,000 | 0.655 | 0.288 |
+| 20,000,000 | 0.782 | 0.290 |
+| 50,000,000 | 1.048 | 0.330 |
+| 100,000,000 | 1.303 | 0.374 |
+
+At 100 million, doubling the split increases the outer grid from
+$4.01\times 10^{22}$ to $6.84\times 10^{22}$ class gates. It also
+halves the largest direct subproblems. The total direct induction
+charge falls from $1.70\times 10^{24}$ to $4.26\times 10^{23}$.
+Induction accounts for 96.9% of the ten-chunk estimate and 84.7% of
+the twenty-chunk estimate. This explains why the full cost ratio
+turns up while the isolated grid ratio continues to decrease.
+
+For ten chunks the ratio goes from 1.018 at 150,000 to 0.952 at
+175,000, and from 0.953 at 40 million to 1.006 at 45 million.
+Those observations bracket changes in ordering for that split.
+Neither an exact crossover nor an optimal split is established.
+Twenty chunks are cheaper than RRZ at all seven sampled sizes.
+
+The [extended counter](../../experiments/qft_qualtran/extend.py)
+keeps the two-way inner split and existing cutoff rules. With $m$
+outer chunks the direct Fourier cutoff is $\lfloor(n-1)/m\rfloor$.
+It evaluates all public block and rewind choices for the same clock
+objective. It sums the existing class charges, skipping generation of
+Clifford masks and gradient synthesis that cannot affect this metric.
+The [table counter](../../experiments/qft_qualtran/large_tables.py)
+groups lookup bounds with identical AND costs and reuses diagonal sums
+for the signed tables. Frontier merge and compaction ANDs are counted
+by network size. The rest of the grid uses the same Qualtran components
+and analytical allowances. Regression tests match the original full
+totals exactly at 100,000 and one million. The extended CSVs give
+`induction` as a subset of `unchanged_non_grid`, already included in
+`total_class`. All large gate totals use Python integers.
 
 ## Which gates were counted?
 
@@ -156,6 +206,8 @@ run the following.
 d=/tmp/fourier-rrz-v1-0-0
 export MPLCONFIGDIR="$d/mpl"
 "$d/.venv/bin/python" -m experiments.qft_qualtran.benchmark --verify-rrz
+"$d/.venv/bin/python" -m experiments.qft_qualtran.extend
+"$d/.venv/bin/python" -m experiments.qft_qualtran.extend --sensitivity
 "$d/.venv/bin/python" -m unittest discover -s tests -p 'test_qft_qualtran.py'
 "$d/.venv/bin/python" -m experiments.qft_qualtran.plot
 uv run python -m pytest -q tests/test_qft_qualtran_data.py
@@ -164,9 +216,10 @@ uv run python -m pytest -q tests/test_qft_qualtran_data.py
 The [plotting script](../../experiments/qft_qualtran/plot.py) needs only
 Matplotlib and the archived CSVs. It writes PNG and PDF figures to
 `data/plots/`. The main figure compares the full recursion with adjacent
-merges (`full_ladder`) against RRZ. A separate figure isolates the outer
-grid. Below 1× our estimate is cheaper. Only two sizes were sampled above
-10,000, so the dashed lines cannot locate an exact crossover.
+merges (`full_ladder`) against RRZ. Separate figures isolate the outer
+grid and compare the two splits above one million. Below 1× our estimate
+is cheaper. The extension commands also support custom sizes, for example
+`--sizes 2000000 --output /tmp/qft-2m.csv`.
 
 To repeat a subset, append `--sizes 9999 --output-dir /tmp/qft-9999`
 to the benchmark command. Omitting `--verify-rrz` uses the checked-in

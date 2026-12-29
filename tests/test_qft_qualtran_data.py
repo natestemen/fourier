@@ -57,3 +57,26 @@ def test_recursive_accounting():
         assert grids == int(row["graph_class"])+int(row["grid_allowance_class"])
         assert int(row["total_class"]) == grids+rest
         assert float(row["over_rrz"]) == int(row["total_class"])/int(row["rrz_class"])
+
+
+def test_extended_curves():
+    refs = {int(r["n"]): int(r["rrz_class"]) for r in read("qft_qualtran/outer.csv")}
+    extended = read("qft_qualtran/extended.csv")
+    sensitivity = read("qft_qualtran/sensitivity.csv")
+    assert len(extended) == 21 and len(sensitivity) == 7
+    for rows, chunks in [(extended, 10), (sensitivity, 20)]:
+        sizes = [int(r["n"]) for r in rows]
+        assert sizes == sorted(set(sizes)) and sizes[-1] == 100_000_000
+        for row in rows:
+            r = {k: int(v) for k, v in row.items() if not k.endswith("over_rrz")}
+            if chunks == 10:
+                assert r["n"] not in refs
+                refs[r["n"]] = r["rrz_class"]
+            assert r["rrz_class"] == refs[r["n"]]
+            assert r["chunks"] == chunks and r["inner_calls"] == 8*chunks
+            assert r["root"]+r["inner_grid"] == r["graph_class"]+r["grid_allowance_class"]
+            assert r["total_class"] == r["root"]+r["inner_grid"]+r["unchanged_non_grid"]
+            assert 0 < r["induction"] <= r["unchanged_non_grid"]
+            assert float(row["outer_over_rrz"]) == r["root"]/r["rrz_class"]
+            assert float(row["over_rrz"]) == r["total_class"]/r["rrz_class"]
+    assert int(extended[-1]["total_class"]) > refs[100_000_000] > int(sensitivity[-1]["total_class"])
