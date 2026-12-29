@@ -65,6 +65,16 @@ class Tape:
     def ccx(self, a, b, c):
         self._record("products", (a, b, c))
 
+    def invoke(self, oracle, *args):
+        """Self-inverse child with private scratch, also called when unwinding.
+
+        Its parent must account for the two calls in its Qualtran graph.
+        """
+        if self.ops is not None:
+            if tuple(map(len, args)) != tuple(oracle.widths.values()):
+                raise ValueError("wrong child arguments")
+            self.ops.append((oracle, args))
+
     def copy(self, a, b):
         self.tally["copies"] += 1
         if self.ops is not None:
@@ -87,7 +97,15 @@ class Tape:
         products = []
 
         def step(op, bits, undo):
-            if op == "x":
+            if isinstance(op, Bloq):
+                inputs = {name: bb.join(np.array([wires[i] for i in reversed(word)]),
+                                        dtype=QAny(len(word)))
+                          for name, word in zip(op.widths, bits, strict=True)}
+                out = bb.add_d(op, **inputs)
+                for name, word in zip(op.widths, bits, strict=True):
+                    for i, q in zip(reversed(word), bb.split(out[name]), strict=True):
+                        wires[i] = q
+            elif op == "x":
                 i, = bits
                 wires[i] = bb.add(XGate(), q=wires[i])
             elif op == "cx":

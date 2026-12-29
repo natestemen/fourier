@@ -1,4 +1,5 @@
 """Coherent signed gap logarithms for a packed Young cell, including cleanup."""
+from array import array
 from collections import Counter
 from functools import cached_property, lru_cache
 
@@ -27,15 +28,20 @@ def strategy(bound, w, e):
     return a*(1+a.bit_length())+e+cost < direct
 
 
-@lru_cache(maxsize=64)
-def _prefix(a, frac, w, odd, negative):
+@lru_cache(maxsize=16)
+def _prefix(frac, w, odd):
     """Number of physical CNOT writes for the constant masks, by table length."""
+    return array("Q", [0]), array("Q", [0])
+
+
+def popcount(bound, frac, w, odd, negative):
     mask = (1 << w)-1
-    result = [0]
-    for i in range(1 << a):
+    positive, negated = _prefix(frac, w, odd)
+    for i in range(len(positive)-1, bound+1):
         x = _log_entry(2*i+1 if odd else i, frac)
-        result.append(result[-1]+(((-x if negative else x) & mask).bit_count()))
-    return result
+        positive.append(positive[-1]+(x & mask).bit_count())
+        negated.append(negated[-1]+(-x & mask).bit_count())
+    return (negated if negative else positive)[bound+1]
 
 
 def read(c, address, bound, frac, w, odd, negative):
@@ -47,7 +53,7 @@ def read(c, address, bound, frac, w, odd, negative):
     high = gap_logs._unary(c, address[cut:])
     rows = [c.allocate(w) for _ in range(1+(bound >> cut))]
     if c.ops is None:
-        c.tally["cx"] += _prefix(bound.bit_length(), frac, w, odd, negative)[bound+1]
+        c.tally["cx"] += popcount(bound, frac, w, odd, negative)
     else:
         for i in range(bound+1):
             x = _log_entry(2*i+1 if odd else i, frac)

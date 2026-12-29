@@ -2,9 +2,10 @@
 from functools import cached_property
 
 from attrs import frozen
+from qualtran.resource_counting import QubitCount
 
 from .. import normalized_masses as nm
-from .boolean import BooleanBloq, Profile, chunks
+from .boolean import BooleanBloq, Profile, Tape, chunks
 from .frontier import Ops
 
 
@@ -132,6 +133,80 @@ class Decode(BooleanBloq):
                 + Profile(x=sum(i.bit_count() for i in range(self.rows))))
 
 
+# The size of every record is fixed. When counting, trace a single
+# representative of each loop and scale only its private operations.
+def loop(c, count):
+    if c.ops is not None or count < 2:
+        yield from range(count)
+    else:
+        before = c.profile
+        yield 0
+        after = c.profile
+        c.n += (count-1)*(after.work-before.work)
+        for key in ("x", "cx", "products", "copies", "swaps"):
+            c.tally[key] += (count-1)*(getattr(after, key)-getattr(before, key))
+
+
+@frozen
+class Span(BooleanBloq):
+    """Compute one column interval, then return the row-scan scratch."""
+    s: int
+    capacity: int
+    second: bool
+
+    @property
+    def widths(self):
+        s = self.s
+        return dict(rows=self.capacity*(2*s+1), total=s, column=2*s+1, interval=4*s)
+
+    @cached_property
+    def profile(self):
+        c = Tape()
+        self.write(c, tuple(range(2*self.s+1)), tuple(range(self.s)),
+                   tuple(range(2*self.s+1)), tuple(range(4*self.s)))
+        return c.profile
+
+    def write(self, c, rows, total, column, interval):
+        s, t = self.s, Ops(c)
+        key, blocks, active = fields(column, s, s, 1)
+        count, useful = c.allocate(s), c.allocate(s)
+        for i in loop(c, self.capacity):
+            start = (2*s+1)*i
+            band, u, live = fields(rows[start:start+2*s+1], s, s, 1)
+            if self.second:
+                lt = t.greater(band, key)
+                c.x(lt)
+            else:
+                lt = t.greater(key, band)
+            chosen = t.and2(lt, t.and2(live[0], active[0]))
+            count = t.advance(count, chosen)
+            duration = nm._mux(c, t.greater(u, blocks), blocks, u)
+            useful = nm._add(c, useful, t.mask(chosen, duration))[0]
+        a = nm._sub(c, total, count)[0] if self.second else c.allocate(s)
+        stop = nm._add(c, a, count)[0]
+        for x, y in zip(a+stop+count+useful, interval, strict=True):
+            c.copy(x, y)
+
+
+def rewind_ticks(c, gap, divisor):
+    """max(gap-1,0) // divisor by restoring division, including divisor one."""
+    t = Ops(c)
+    numerator = t.advance(gap, t.nonzero(gap), backward=True)
+    width = divisor.bit_length()+1
+    if divisor.bit_count() == 1:
+        shift = width-2
+        return numerator[shift:]+c.allocate(shift)
+    denominator = t.constant(divisor, width)
+    remainder = c.allocate(width)
+    digits = []
+    for bit in reversed(numerator):
+        trial = (bit,)+remainder[:-1]
+        diff, ge = nm._sub(c, trial, denominator)
+        remainder = nm._mux(c, ge, diff, trial)
+        digits.append(ge)
+    return tuple(reversed(digits))
+
+
 @frozen
 class Directory(BooleanBloq):
     """Compile both clock tables from two occupied lists of seed runs.
@@ -147,30 +222,43 @@ class Directory(BooleanBloq):
     moves: int
     second: bool
 
+    def __attrs_post_init__(self):
+        if (min(self.k, self.moves, self.q, self.capacity) < 1
+                or max(self.k, self.moves, self.q, self.capacity) >= 1 << self.s):
+            raise ValueError("directory dimensions do not fit")
+
+    @cached_property
+    def profile(self):
+        # The counting pass visits only the first input and output record.
+        c = Tape()
+        self.write(c, *(tuple(range(w//self.capacity)) for w in self.widths.values()))
+        return c.profile
+
     @property
     def widths(self):
         s, n = self.s, self.capacity
         return dict(h=3*s*n, v=3*s*n, horizontal=3*s*n, vertical=13*s*n)
 
+    @cached_property
+    def scan(self):
+        return Span(self.s, self.capacity, self.second)
+
+    def build_call_graph(self, ssa):
+        return {**self.profile.graph(), self.scan: 2*self.capacity}
+
+    def my_static_costs(self, cost_key):
+        if isinstance(cost_key, QubitCount):
+            temp = self.scan.profile
+            return super().my_static_costs(cost_key)+temp.work+temp.products
+        return NotImplemented
+
     def write(self, c, h, v, horizontal, vertical):
         s, n = self.s, self.capacity
         t = Ops(c)
-        # The size of every record is fixed. When counting, trace a single
-        # representative of each loop and scale only its private operations.
-        def loop(count):
-            if c.ops is not None or count < 2:
-                yield from range(count)
-            else:
-                before = c.profile
-                yield 0
-                after = c.profile
-                c.n += (count-1)*(after.work-before.work)
-                for key in ("x", "cx", "products", "copies", "swaps"):
-                    c.tally[key] += (count-1)*(getattr(after, key)-getattr(before, key))
 
         def records(data):
             result = []
-            for i in loop(n):
+            for i in loop(c, n):
                 key, start, length = fields(data[i*3*s:(i+1)*3*s], s, s, s)
                 blocks = c.allocate(s)
                 for j in range(0, self.k, self.q):
@@ -180,30 +268,19 @@ class Directory(BooleanBloq):
 
         rows, columns = records(h), records(v)
         total = c.allocate(s)
-        for i in loop(n):
+        for i in loop(c, n):
             _, addr, length, count, valid = rows[i]
             total = t.advance(total, valid)
-            for x, y in zip(count+addr+length, horizontal[3*s*i:], strict=False):
+            for x, y in zip(count+addr+length, horizontal[3*s*i:3*s*(i+1)], strict=True):
                 c.copy(x, y)
 
-        def span(col):
-            key, addr, length, blocks, active = col
-            count, useful = c.allocate(s), c.allocate(s)
-            for i in loop(n):
-                band, _, _, u, live = rows[i]
-                if self.second:
-                    lt = t.greater(band, key)
-                    c.x(lt)
-                else:
-                    lt = t.greater(key, band)
-                chosen = t.and2(lt, t.and2(live, active))
-                count = t.advance(count, chosen)
-                duration = nm._mux(c, t.greater(u, blocks), blocks, u)
-                useful = nm._add(c, useful, t.mask(chosen, duration))[0]
-            a = nm._sub(c, total, count)[0] if self.second else c.allocate(s)
-            return a, nm._add(c, a, count)[0], count, useful, blocks, addr, length
-
-        spans = [span(columns[i]) for i in loop(n)]
+        inputs = flatten(key+u+(live,) for key, _, _, u, live in rows)
+        spans = []
+        for j in loop(c, n):
+            key, addr, length, blocks, active = columns[j]
+            interval = c.allocate(4*s)
+            c.invoke(self.scan, inputs, total, key+blocks+(active,), interval)
+            spans.append((*fields(interval, s, s, s, s), blocks, addr, length))
         clock, hit = c.allocate(2*s), c.allocate(2*s)
         # Sentinel column supplies an empty successor for the last gap.
         if c.ops is not None:
@@ -214,14 +291,11 @@ class Directory(BooleanBloq):
             c.allocate(s)
             spans.append(spans[0])
         zero = c.allocate(s)
-        for j in loop(n):
+        for j in loop(c, n):
             a, stop, count, useful, blocks, addr, length = spans[j]
             next_a, _, _, next_useful, *_ = spans[j+1]
             gap = t.mask(t.nonzero(next_useful), nm._sub(c, stop, next_a)[0])
-            # Count positive multiples of B strictly below the gap.
-            extra = c.allocate(s)
-            for step in range(self.moves, n, self.moves):
-                extra = t.advance(extra, t.greater(gap, t.constant(step, s)))
+            extra = rewind_ticks(c, gap, self.moves)
             duration = nm._add(c, useful, extra)[0]
             finish = nm._add(c, clock, duration+zero)[0]
             record = a+stop+clock+finish+useful+gap+hit+blocks+addr+length
