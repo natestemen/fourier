@@ -144,3 +144,69 @@ MPLCONFIGDIR="$d/mpl" "$d/.venv/bin/python" -m experiments.qft_base_qualtran --c
 
 Omit `--check` for pricing alone. No upstream package is needed to
 run the [local tests](../../tests/test_qft_base.py) or the grid search.
+
+## Matching the grid's external registers
+
+[interface.csv](interface.csv) charges one-based one-line input and both
+tableaux in row words plus the endpoint partition. Keep the optimized
+RRZ induction above, adding the input adapter. Save the added content
+of each level as the right tableau's next entry, replacing the compressed
+corner-rank write. The first content of each tableau is the known zero
+content. Keep even the redundant native shape-update charge, and **add**
+the following prices from the [reversible emitter](../../experiments/qft_interface.py).
+
+Write $w=\operatorname{bitlength}(2v)$,
+$K=1+\lfloor(\sqrt{8v+1}-1)/2\rfloor$. Store contents offset by $v$.
+Tableau entries can use zero as blank. Corner lists each have $K$
+slots with separate validity bits, including for contents $\pm v$.
+Use separate empty target lists for each update and alternate the
+two banks.
+
+1. Suppose the new box has content $c$. From the addables $X$ delete
+   $c$. For each $c\pm1$ remove it from the removables $Y$ if present,
+   else insert it into $X$. Put $c$ in $Y$. On the disabled sector
+   simply copy both lists. Rank each valid candidate by the number
+   of smaller survivors and scatter to the corresponding slot,
+   undoing the rank work before advancing. The inverse update is
+   the same rule with $X,Y$ exchanged. Use it to erase the original
+   lists. Reverse the entire sequence from the right contents before
+   output conversion, clearing the known initial lists.
+2. For content $c_i$ let $h_i$ count occurrences of $c_i$ through
+   position $i$. Boxes on a diagonal occur in increasing row order,
+   so the row is $h_i+\max(0,-c_i)$. The inverse uses the count of
+   the current row through $i$ minus its row number. Compute into
+   fresh words and run the inverse writer backwards to clear the
+   contents. Blank entries stay blank. Count each row in the left
+   tableau to output the partition.
+
+For a single scatter, the less-than predicate uses at most $3w$
+CCXs, the live mask one and the conditional increment $w$. A rank
+equality and conditional write use at most $2w+1$ more. Reverse the
+Boolean work. There are two lists, two evaluations per update and
+two sweeps. Each list has at most $K+2$ candidates. Computing the
+candidate flags, neighboring words and their reversals costs at most
+$32w(K+2)$ per evaluation across both lists. The allowance
+$128wv(K+4)^2$ covers the sum. The row operations use two writers
+per tableau, each with at most $v(v+1)/2$ match increments and $v$
+offsets, plus $v^2$ matches for the partition. A masked match takes
+at most $6w$ CCXs with carry cleanup and an offset costs at most
+$16w$. Reserve $100wv^2+40wv$ including first entries and digit
+adjustments. This is deliberately conservative. These same two
+allowances also appear in the capacity-controlled grid children.
+
+The qubit allowance adds $4vw$ wires for the right contents, two
+outputs and partition, plus $256(K+4)(w+1)$ for alternating corner
+banks, candidate flags and one rank or row computation. Each rank
+visits the candidates serially and clears its scratch. Row counts
+use one in-place ripple, with independent output counters. The native
+peak and its unused corner-rank storage are retained in this estimate.
+At $v=1,000$ this gives 242,960 wires versus 48,432 with native
+registers. It would be misleading to pair the row-word price with
+the compact native peak.
+
+The [tests](../../tests/test_qft_interface.py) run the actual X, CX
+and CCX instructions in both directions on every partition transition
+through nine boxes and every standard tableau through eight boxes.
+They check the full register including scratch, all blank tails and
+the disabled transition. Reproduce with
+`uv run python -m experiments.qft_interface`.
