@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"experiments"))
-from matching_marks import beta_generator, hahn, orbit_analysis, orbit_key  # noqa: E402
+from matching_marks import orbit_analysis, orbit_key, pair_frame  # noqa: E402
 from pieri_stream import skew_weight  # noqa: E402
 from streaming_induction import shape_of_word  # noqa: E402
 from threshold_geometry import labels, matching_basis  # noqa: E402
@@ -57,16 +57,21 @@ def test_all_marked_orbits(k):
                                        err_msg=f"{k=}, {a=}, {b=}, {d=}")
 
 
-@pytest.mark.parametrize("a, b", product([0, 1, 7, 31], [-.5, -.23, 0., .5]))
-def test_derivative_and_dyadic_bound(a, b):
-    delta = 1.e-5
-    der = (hahn(4, a, b+delta)-hahn(4, a, b-delta))/(2*delta)
-    np.testing.assert_allclose(der @ hahn(4, a, b).T, beta_generator(4, a, b),
-                               atol=3.e-7)
-    g = beta_generator(65, a, b)
-    for i in range(66):
-        for j in range(i):
-            assert (i-j)*abs(g[i, j]) <= 3*((i+1)/(j+1))**.25
+@pytest.mark.parametrize("mag, p, n", product([0, 1, -1, 7, -31], [0, 1], range(5)))
+def test_signed_hahn_directions(mag, p, n):
+    """Recover the signed spin columns independently from the spin-one Casimir."""
+    a = abs(mag)
+    t = np.arange(n+1)
+    full, split = a+2*t, 2*(n-t)+p
+    diagonal = mag**2 + (2*split+1)*full + 2*split
+    off = 2*np.sqrt((a+t+1)*(t+1)*split*(split-1))[:-1]
+    j_squared = np.diag(diagonal) + np.diag(off, 1) + np.diag(off, -1)
+    _, columns = np.linalg.eigh(j_squared)
+    columns *= np.sign(columns[-1])  # Positive at t=n for every spin, even for odd n.
+
+    frame = pair_frame(a+2*n+p, mag)
+    np.testing.assert_allclose(frame.T, columns, rtol=0, atol=2e-12)
+    np.testing.assert_allclose(frame @ columns, np.eye(n+1), rtol=0, atol=2e-12)
 
 
 @pytest.mark.parametrize("mu, endpoint", [

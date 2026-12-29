@@ -1,9 +1,9 @@
 # A signed matching transform with marked vertices
 
-15 December 2026. Research derivation. The representation identities are
-exact. The gate bounds below are proposals in the clean, bounded-arity
-model and use the circuit results identified in §§2 and 5. The numerical
-checks test the identities, not a compiled circuit.
+15 December 2026, revised 29 December 2026. The representation identities
+are exact. The proposed gate bounds use the clean, bounded-arity model
+and the circuit results identified in §§2 and 5. The numerical checks
+cover the identities only.
 
 ## What the factorization buys
 
@@ -273,92 +273,45 @@ $$
 $$
 Its eigenpolynomials are the Hahn polynomials of degrees $y$ with
 eigenvalues $y(y+A+\beta+1)$, directly by substitution in the finite
-hypergeometric series. Since $Q_y(n)$ has sign $(-1)^y$, the positive
-endpoint gives (3). The singleton $n=0$ has matrix $(1)$.
+hypergeometric series. At $t=n$ the series reduces by Chu–Vandermonde
+to $Q_y(n)=(-1)^y(\beta+1)_y/(A+1)_y$, with rising factorials.
+Thus the factor $(-1)^y$ in (3) makes the endpoint positive for
+every spin.
 
 ## 5. Polylogarithmic half-parameter Hahn circuit
 
-The parameter range matters. The fixed-parameter statement of
-[Sethi and Bao](https://arxiv.org/abs/2612.12199) assumes both
-parameters strictly above $-1/2$. Here the first may grow and the
-second may equal the endpoint. Start at the integer matrix $H(A,0,n)$
-from [Prakash et al., Theorem 7.6](https://arxiv.org/html/2612.17727v1#S7.SS2)
-in the [coherent convention](../recoupling/hahn-circuit.md#3-the-fast-implementation-from-the-su2-preprint).
-Vary **only** $\beta$ along the interval from zero to $p-1/2$.
-
-For $H_{it}=\widehat Q_i(t;A,\beta,n)$, write $G=(\partial_\beta H)H^T$
-and $s=A+\beta$. The generator formula of
-[Sethi and Bao, §2.1](https://arxiv.org/pdf/2612.12199#page=6)
-gives, for $i>m$,
+Use Schmidhuber and Harrow's
+[Hahn transform, (5.7)–(5.8)](https://arxiv.org/pdf/2612.37677#page=53)
+with $(L,\alpha,\beta)=(n,A,p-\tfrac12)$, degree $y$ and grid point $t$.
+Their convention has $Q_y(0)=1$ and the same weight as §4,
+$w(t)=(A+1)_t(\beta+1)_{n-t}/(t!(n-t)!)$.
+Writing $h_y=\sum_{t=0}^n w(t)Q_y(t)^2$, their forward transform is
 $$
- 2(i-m)G_{im}=(-1)^{i-m}
- \frac{\sqrt{(2i+s+1)(2m+s+1)}}{i+m+s+1}
- \sqrt{\prod_{j=m}^{i-1}
- \frac{(j+A+1)(j+1)(n-j)}
-      {(j+\beta+1)(j+s+1)(n+j+s+2)}} .                         \tag{4}
+ U|y\rangle=\sum_{t=0}^n\sqrt{w(t)/h_y}\,Q_y(t)|t\rangle
+           =\sum_{t=0}^n\widehat Q_y(t;A,\beta,n)|t\rangle.    \tag{4}
 $$
-Complete by skew symmetry. All factors are regular throughout our
-closed interval. Continuity of the finite orthonormal polynomials
-extends the identity to the endpoint.
-
-For $u=0,A$ the product of $(j+u+1)/(j+u+1+\beta)$ is bounded by
-$C((i+u+1)/(m+u+1))^{1/2}$. For negative $\beta$ expand the log
-with remainder $O((j+u+1)^{-2})$ and sum, while positive $\beta$
-only decreases the product. The remaining product with $n-j$ is
-at most one. The prefactor is at most
-$C\sqrt{(m+A+1)/(i+A+1)}$. Consequently, uniformly in $A$,
+Let $P|y\rangle=(-1)^y|y\rangle$ and $R|t\rangle=(-1)^{n-t}|t\rangle$.
+Since $U$ is real with columns indexed by degree, (3) gives
 $$
-  |G_{im}| \le \frac{C}{i-m}
-                 \left(\frac{i+1}{m+1}\right)^{1/4}.           \tag{5}
+ \underbrace{B}_{\text{population to spin}}=P U^\dagger R,\qquad
+ \underbrace{B^\dagger}_{\text{spin to population}}=R U P.       \tag{5}
 $$
-Differentiation of the logarithm of the absolute value costs at most
-an additional $C\log(2N)$ by harmonic sums.
+Going from Young labels to orbits in (1) uses $R U P$, followed by
+$t_{11}=t+\max(0,-M)$. Both signs are parity gates. Retain $(-1)^n$
+in $R$ since it is a relative phase across different values of $n$.
 
-Here is an explicit polylogarithmic normalization for (4).
-
-* Group $i+1,m+1$ by their leading power of two. For equal or
-  adjacent bins, use positive shifts $h=i-m$, binned into
-  $2^r\le h<2^{r+1}$. For each $r$ take a uniform superposition of
-  these $2^r$ shifts, compute the entry times $2^r/C'$ into the
-  successful rotation amplitude, apply the shift and undo the
-  superposition. Range and bin tests zero invalid terms. The
-  amplitude is bounded by (5), so each bin costs constant
-  normalization. Retain the shift until the controls are erased,
-  and use a padded register to avoid wraparound.
-* For separated bins of widths $I,M'$ with $M'\le I/4$, the entries
-  are bounded by $C I^{-3/4}(M')^{-1/4}$. In a rectangular block,
-  prepare a uniform output index of width $I$, rotate by the entry
-  divided by this bound, and project the input index onto the
-  uniform state of width $M'$. This is a unitary block encoding
-  with the successful normalization equal to the entry bound times
-  $\sqrt{IM'}$, hence $O((M'/I)^{1/4})$. Zero invalid entries in
-  the final partial bins.
-
-Use a linear combination over the public $O(\log^2(2N))$ blocks and
-their negative adjoints. The same estimate applies to the time derivative
-up to logarithms. Products in (4) are fixed numbers of gamma ratios,
-evaluated in logs at arguments at least $1/2$. Shift an argument below
-$Cq$ up by recurrence, then use Stirling's series through $q$ terms
-with the first-omitted-term bound, for $q=O(\log(2N/\delta))$ and
-sufficiently large $C$. Intermediate logs of size $O(N\log(2N))$
-need only logarithmically many integer bits. The final entry is
-bounded, and underflow can be clipped below the chosen absolute
-tolerance. Taking per-entry error $\delta/\operatorname{poly}(N)$
-also bounds the matrix error by $\delta$.
-
-Simulate $\partial_\beta H=G H$ with the time-dependent simulation
-of [Sethi and Bao, §1.2](https://arxiv.org/pdf/2612.12199),
-using Hermitian generator $iG$ and reversing the parameter direction
-as appropriate. Both the normalization and the time-register bit
-length are polylogarithmic by the preceding estimates. This yields a
-polylogarithmic clean circuit conditional on the cited integer
-transform and simulation bounds. All registers use a common public
-cutoff, including when $A,n,p$ are coherent. No loop over values of
-the magnetic weight is needed. The phases of (3) are simple parity
-gates. The input and output both determine the populations of each
-color, so the parameters can be erased. Allocate inverse-polynomial
-fractions of the desired error to each clean primitive in §§1–5 and
-telescope against ideal intermediate states, also for the inverse.
+For $n\ge1$, [Theorem 5.10(a)](https://arxiv.org/pdf/2612.37677#page=58)
+applies in both directions. The parameters $A\ge0$ and
+$\beta=\pm\tfrac12$ are binary rationals greater than $-1$, and
+$A,\beta,n$ fit in $O(\log(2N))$ bits. Even with these inputs in
+coherent registers, the cost is $\operatorname{polylog}(2N/\delta)$
+gates and qubits for error $0<\delta<1/10$. For $n=0$ use the identity.
+[Appendix D.1](https://arxiv.org/pdf/2612.37677#page=118) gives the
+clean ancilla guarantee with a common bound across branches.
+The remaining color totals determine $A,n,p$ on either side, so
+uncompute the parameters after (5). Divide the error budget among
+the clean primitives in §§1–5 and telescope on ideal intermediate
+states in either direction.
 
 ## 6. The first multiplicity and the walk
 
@@ -514,6 +467,11 @@ full matching matrix built independently by adjoining a pair and
 applying adjacent Young generators. A separate test runs the actual
 recursive rank-one swaps of §2 on skew suffixes with nonempty bases,
 compares the transpose with §1 and checks that all internal channels
-are empty. Other checks cover (4), (5), the multiplicity channels,
-the walk response and the pair-test contraction. These are finite
-checks. They do not verify asymptotic gate counts.
+are empty.
+
+To check (4)–(5) independently, diagonalize total spin squared in the
+population basis and fix every eigenvector to be positive at $t=n$.
+Compare both directions with these signed eigenvectors for both values
+of $p$, positive, zero and negative $M$, and $0\le n\le4$. Other tests
+cover the multiplicity channels, the walk response and the pair-test
+contraction. These finite checks do not verify asymptotic gate counts.

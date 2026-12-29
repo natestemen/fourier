@@ -55,8 +55,8 @@ def peel(shape, suffix):
     return state
 
 
-def hahn(n, a, b):
-    """Orthonormal Hahn functions with Q_y(0) positive. Small n only."""
+def hahn_transform(n, a, b):
+    """Schmidhuber–Harrow (5.8), with grid rows and degree columns. Small n only."""
     weights = [prod((a+j)/j for j in range(1, t+1)) *
                prod((b+j)/j for j in range(1, n-t+1)) for t in range(n+1)]
     m = np.zeros((n+1, n+1))
@@ -66,24 +66,9 @@ def hahn(n, a, b):
             for j in range(min(y, t)):
                 term *= (j-y)*(y+a+b+1+j)*(j-t)/((j+a+1)*(j-n)*(j+1))
                 f += term
-            m[y,t] = sqrt(weights[t])*f
-        m[y] /= np.linalg.norm(m[y])
+            m[t,y] = sqrt(weights[t])*f
+        m[:, y] /= np.linalg.norm(m[:, y])
     return m
-
-
-def beta_generator(n, a, b):
-    """Lower triangular entries of (d_beta H) H^T, then skew-complete."""
-    s = a+b
-    z = np.zeros((n+1, n+1))
-    for m in range(n):
-        ratio = 1.
-        for i in range(m+1, n+1):
-            j = i-1
-            ratio *= ((2*j+s+3)*(j+a+1)*(j+1)*(n-j) /
-                      ((2*j+s+1)*(j+b+1)*(j+s+1)*(n+j+s+2)))
-            z[i,m] = ((-1)**(i-m)*sqrt(ratio)*(2*m+s+1) /
-                      (2*(i-m)*(i+m+s+1)))
-    return z-z.T
 
 
 @lru_cache(maxsize=None)
@@ -91,8 +76,10 @@ def pair_frame(l, mag):
     """Rows in increasing spin, columns in increasing minority-pair count."""
     a = abs(mag)
     n, p = divmod(l-a, 2)
-    h = hahn(n, a, p-.5)
-    return h * np.fromfunction(lambda y, t: (-1.)**(y+n-t), h.shape)
+    u = hahn_transform(n, a, p-.5)
+    spin_sign = (-1.)**np.arange(n+1)
+    population_sign = spin_sign[::-1]  # (-1)^(n-t), including the branch phase
+    return spin_sign[:, None] * u.T * population_sign
 
 
 def spin_step(j2, m2, bit, row):
