@@ -140,7 +140,7 @@ def exchange_parts(node, unit, paper):
     yield "virtual", logic(control)
 
 
-def paper_grid(node, tol):
+def paper_grid(node, tol, paper=True):
     """Near-linear local primitives in the two Fourier regions, without children."""
     n, m = node.call.b, node.chunks
     k, d = corner_cap(n), (2*n+2).bit_length()
@@ -150,11 +150,11 @@ def paper_grid(node, tol):
     uniforms = digits(node)+4*n*n.bit_length()
     unit = tol/(cells+deletions+uniforms)
     rotation = max(16, ceil_log2(4/unit))
-    cell = local.kernel(k, d, unit, True)+local.conversion(k, d, True)
+    cell = local.kernel(k, d, unit, paper)+local.conversion(k, d, True)
     # Public variants are fixed by the region. The leaf can be a move,
     # a cell with vertex transport, or idle. Charge both at every clock step.
     events = 3*cells+4*n
-    body = events*(cell+logic(256*k*d))+deletions*local.strip_step(k, d, unit, True)
+    body = events*(cell+logic(256*k*d))+deletions*local.strip_step(k, d, unit, paper)
     body += local.uniform(uniforms, d, rotation)+extract(node, d, True)
     body += layout_fee(8*n+cells, events+deletions, k, d)
     # Boundary joins and signed shuffles on occupied records.
@@ -172,7 +172,7 @@ def parts(node, unit, paper, root=False):
             yield "induction", Fee(c.total, 7*c.total+2*c.controlled_h,
                                    64*c.total+c.lookup_cx+c.controlled_h, c.bits)
         else:
-            cost = paper_grid(node, tol) if paper else grid(b, node.chunks, tol)[0]
+            cost = paper_grid(node, tol, paper) if paper else grid(b, node.chunks, tol)[0]
             yield "root" if root else "inner_grid", cost
             if not root:
                 # Invert the extraction's rank digits, mask tails and return
@@ -205,6 +205,9 @@ def preparation(bits):
 
 def price(n, policy, *, paper=False, synthesize=True):
     """Price the complete call multiset at one common clean-operator budget."""
+    if not isinstance(paper, bool) and paper not in ("series_short", *local.d5.MODES):
+        raise ValueError("unknown recursive kernel")
+    backend = ("series" if paper else "packed") if isinstance(paper, bool) else paper
     nodes = list(tree(n, policy))
     unit = allocate(nodes)
     counts, sums = Counter(), Counter()
@@ -234,7 +237,7 @@ def price(n, policy, *, paper=False, synthesize=True):
             "active", "virtual", "index")
     metrics = ("F_split", "P_split", "G_split", "B_split", "F_leaf", "P_leaf",
                "G_leaf", "B_leaf", "switches", "ribbons", "extremes", "rectangles", "deletions")
-    return dict(n=n, kernel="series" if paper else "packed", **vars(policy),
+    return dict(n=n, kernel=backend, **vars(policy),
                 chunks=root.chunks, block=info.get("block", 0), moves=info.get("moves", 0), nodes=len(nodes),
                 fourier_chain=max(max_layers.values()), **{k: counts[k] for k in metrics},
                 **{k: sums[k] for k in keys}, tail_units=int(TAIL/unit),

@@ -6,7 +6,8 @@ routing, and space use. See data/qft_recursive/README.md for constants.
 from dataclasses import dataclass
 from functools import lru_cache
 
-from . import exterior_resources, qft_table_tradeoff as tabs, qft_walk_tradeoff as walk
+from . import exterior_resources, qft_d5_cost as d5, qft_table_tradeoff as tabs
+from . import qft_walk_tradeoff as walk
 from .direct_qft_precision_schedule import ceil_log2
 from .qft_recursive_plan import ceil_div
 
@@ -83,6 +84,8 @@ def action_controls(call, terminal, paper):
 def generator(area, precision, paper):
     """One adjacent Young reflection, including its rank test and inverse work."""
     d = (2*area+2).bit_length()
+    if paper == "d5_atan":
+        return logic(d5.rotation_work(2*d+4, precision, precision+4, True)+32*d, precision+4)
     if paper:
         # Two roots and vectoring CORDIC on a guarded squared gap.
         return logic(48*(2*d+2*precision+16)**2, precision)
@@ -110,7 +113,7 @@ def _moments(k, d, p):
 
 
 @lru_cache(maxsize=8192)
-def series(k, d, tolerance, deletion):
+def series(k, d, tolerance, deletion, short=False):
     """Paper kernel, both star and square geometries, including mass erasure."""
     spec = exterior_resources.precision(k, d, tolerance)
     p, b = spec.order, spec.angle_bits
@@ -119,6 +122,8 @@ def series(k, d, tolerance, deletion):
     # Probability arithmetic, two roots, CORDIC, controlled gradient add.
     rotation = 64*(2*w+2*kick+16)**2
     mass = _moments(k, d, p)
+    if short:
+        mass += d5.exp_short(k, d, p, spec.mass_bits)-d5.exp_legacy(k, p)
     if deletion:
         return logic(mass+2*k*(rotation+64*w), kick)
     # Every label prefix query is batched across all k particle slots.
@@ -160,6 +165,14 @@ def finite_kernel(k, d, tolerance, deletion):
 
 
 def kernel(k, d, tol, paper, deletion=False):
+    if paper == "series_short":
+        return series(k, d, tol, deletion, short=True)
+    if paper in d5.MODES:
+        parts = d5.components(k, d, tol, deletion, paper, join)
+        body = logic(parts.gates, parts.kick)
+        if not deletion:
+            body += uniform(2*k*k.bit_length(), d, parts.kick)
+        return body
     return (series if paper else finite_kernel)(k, d, tol, deletion)
 
 
