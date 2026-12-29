@@ -137,8 +137,8 @@ If the cost of $P_N(b)$ were proportional to $b\sqrt N$, even $M$
 calls of width $b/M$ would use up the whole budget. The estimate we
 will prove simultaneously with the Fourier bound is
 \begin{equation}\label{eq:short}
-     P_N(b)=O(N^{3/10}b^{6/5}D^7)
-       =O\bigl(b\sqrt N\,(b/N)^{1/5}D^7\bigr)
+     P_N(b)=O(N^{3/10}b^{6/5}D^5)
+       =O\bigl(b\sqrt N\,(b/N)^{1/5}D^5\bigr)
 \end{equation}
 in gates. What matters is the exponent of $b$ at \emph{fixed} $N$.
 
@@ -175,8 +175,8 @@ within the selected color. Every switch and child control is erased
 from $g$. The two widths are $\cl{b/2},\fl{b/2}$, and two gathers
 are used. Computing and erasing the controls costs $O(bD^4)$ gates
 by the doubling procedure. The $O(b)$ input and output switches
-also apply controlled adjacent Young generators. Each costs $O(D^5)$
-gates by Section~\ref{sec:primitives}, giving $O(bD^5)$ local gates
+also apply controlled adjacent Young generators. Each costs $O(D^3)$
+gates by Section~\ref{sec:primitives}, giving $O(bD^4)$ local gates
 in all. The inverse has the same cost.
 
 For a gather split at $a=2\fl{b/4}$. Recursive gathers give
@@ -387,16 +387,16 @@ plateaus per step. The virtual chain occupies $O(L\sqrt N)=O(Z^2)$
 records throughout. By \eqref{eq:balance} the two sweeps, including
 vertex moves, cost
 \[
-      O_M\bigl((Lb/Z)\sqrt N\,D^7\bigr)=O_M(bZD^7).
+      O_M\bigl((Lb/Z)\sqrt N\,D^5\bigr)=O_M(bZD^5).
 \]
 
 Only the real pieces are expanded to letters. Each has at most
 $\cl Z$ boxes. Its absolute intervals suffice for deletion, regardless of
 the number of corners in the ambient diagram. Thus the $O_M(b)$
-deletions and their inverses cost $O_M(bZD^6)$ gates in all.
+deletions and their inverses cost $O_M(bZD^5)$ gates in all.
 The physical pieces occupy $O_M(b)$ records. Within the active
 exchange, Lemma~\ref{lem:plateau} gives the same $O(Z)$ capacity
-for every run, so its $O_M(b)$ mixed pairs cost $O_M(bZD^7)$ gates.
+for every run, so its $O_M(b)$ mixed pairs cost $O_M(bZD^5)$ gates.
 Its index changes count as children of the same $B_N(b)$, without
 a further same-sign exchange at this level.
 

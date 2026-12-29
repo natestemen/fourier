@@ -40,8 +40,8 @@
 
 \begin{abstract}
 We give a circuit for the quantum Fourier transform over $S_n$ in
-Young's orthogonal basis using $O(n^{3/2}\log^7(n/\epsilon))$
-Clifford+$T$ gates and $O(n\log^6(n/\epsilon))$ qubits at diamond
+Young's orthogonal basis using $O(n^{3/2}\log^5(n/\epsilon))$
+Clifford+$T$ gates and $O(n\log^5(n/\epsilon))$ qubits at diamond
 norm error $\epsilon$. For fixed error, this reduces the gate exponent
 from $5/2$ to $3/2$. The earlier circuit of Rajakumar, Rathore, and
 Zhou has a sharper space bound of $(3/2)n\log_2 n+O(n)$ qubits.
@@ -87,8 +87,8 @@ Let $n\ge1$, $0<\eps\le1/2$, and
 $D=2+\cl{\log_2(n+1)}+\cl{\log_2(1/\eps)}$.
 There is a uniform circuit for \eqref{eq:fourier} with
 \[
-  O(n^{3/2}D^7)\ \text{Clifford+$T$ gates}
-  \qquad\text{and}\qquad O(nD^6)\ \text{live qubits}.
+  O(n^{3/2}D^5)\ \text{Clifford+$T$ gates}
+  \qquad\text{and}\qquad O(nD^5)\ \text{live qubits}.
 \]
 On the valid input subspace its isometry, including all work registers,
 is within $\eps/2$ in operator norm of the ideal isometry with clean
@@ -123,7 +123,7 @@ Beals, optimized~\cite[Thm.~1.1]{bgo}
 Rajakumar--Rathore--Zhou~\cite[Thm.~1.1]{rrz}
  & $\softO(n^{5/2})$ & $\tfrac32 n\log_2 n+O(n)$\\
 This work, Theorem~\ref{thm:main}
- & $O(n^{3/2}\log^7 n)$ & $O(n\log^6 n)$\\
+ & $O(n^{3/2}\log^5 n)$ & $O(n\log^5 n)$\\
 \bottomrule
 \end{tabular*}
 \caption{Upper bounds for the full $S_n$ Fourier transform at fixed
@@ -153,7 +153,7 @@ Section~\ref{sec:precision}. Bruinsma, Grinko, and Ozols use diamond
 norm directly~\cite[\S6]{bgo}.
 
 Compared with~\cite{rrz} at fixed error, we save a factor of $n$ up
-to logarithms in the gate bound and lose a factor of $\log^5 n$ in
+to logarithms in the gate bound and lose a factor of $\log^4 n$ in
 the qubit bound. Encoding the input alone requires
 $\cl{\log_2(n!)}=n\log_2 n-O(n)$ qubits. These bounds give little
 guidance about a crossover in practice. The proof in

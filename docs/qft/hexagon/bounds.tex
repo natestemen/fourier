@@ -26,7 +26,7 @@ signed shuffles by Section~\ref{sec:primitives}. The table and
 outside matching still determine the partner ranks and counts.
 Clear these before mixing any incident bit. The outside matching
 is unchanged.
-The joins and shuffles cost $O_M(bD^6)$ gates over the whole region.
+The joins and shuffles cost $O_M(bD^4)$ gates over the whole region.
 
 Likewise convert once at each end of an ordinary merge. Each
 conversion uses at most $b$ full-length slots per side. The slot
@@ -130,19 +130,20 @@ For a controlled $T$, apply $T$ to the computed conjunction and
 uncompute it. A controlled CNOT is a Toffoli. For a controlled
 Hadamard conjugate a controlled $Z$ by a rotation about $Y$ through
 $\pi/4$, obtained up to a cancelling phase by Clifford conjugation
-of $T$. Thus a leaf costs $O(CD^7)$ gates and $O(CD^6)$ scratch
+of $T$. Thus a leaf costs $O(CD^5)$ gates and $O(CD^5)$ scratch
 qubits even when the selected operation is in superposition.
-For a conversion the gate count per leaf is $O(CD^6)$.
+This includes a conversion leaf with one strip deletion.
 
 Including the final incomplete group gives at most $e+m$ leaves.
 By Lemma~\ref{lem:routing}, with $k=O(C)$, the cost including the
 descriptions and bank is bounded by
 \[
 \begin{aligned}
- &O\bigl((s+e)CD^7+(s+ek)D^5\bigr) &&\text{gates},\\
- &O\bigl(sD^4+eD+CD^6\bigr) &&\text{live qubits}.
+ &O\bigl((s+e)CD^5\bigr) &&\text{gates},\\
+ &O\bigl(sD^4+eD+CD^5\bigr) &&\text{live qubits}.
 \end{aligned}
 \]
+Here $s+ek=O((s+e)C)$, so routing fits the leaf budget.
 Take $s,e$ to be public multiples of $b$ depending only on $M$.
 Keep the bank and the descriptions across groups.
 Expanding all $ek$ requests at once could exceed
@@ -165,9 +166,11 @@ shapes. Empty choices execute the same schedule.
 
 At each rank in \eqref{eq:rankcost}, a bounded number of scans through
 the parent word suffices to gather the interval and calculate the
-parameters in \eqref{eq:ranks}. Including the uniform digits of
-the extraction costs $O_M(bD^6)$ gates per rank. There are
-$O(1+\log b)$ ranks per batch, hence $O_M(bD^7)$ additional gates.
+parameters in \eqref{eq:ranks}. Sorted joins and interval expansion
+cost $O_M(bD^4)$ gates per rank. The $O_M(b)$ uniform digits of
+the extraction fit the same bound by Section~\ref{sec:primitives}.
+There are $O(1+\log b)$ ranks per batch, hence $O_M(bD^5)$
+additional gates.
 Uncompute the controls after use from the saved data or the
 transported matching. Release the temporary
 arrays at each rank before proceeding to the next. In particular the
@@ -183,17 +186,20 @@ as children.
 \toprule
 \text{Operation}&\text{Gates}&\text{Live qubits}\\
 \midrule
- F(b)&O_M(b^{3/2}D^7)&O_M(bD^6)\\
- B_N(b)&O_M(bZD^7)&O_M(Z^2D^6)\\
- G_N(b),\ P_N(b)\text{ bisections}&O(bD^6)&O(bD^6)\\
+ F(b)&O_M(b^{3/2}D^5)&O_M(bD^5)\\
+ B_N(b)&O_M(bZD^5)&O_M(Z^2D^5)\\
+ G_N(b),\ P_N(b)\text{ bisections}&O(bD^4)&O(bD^4)\\
 \bottomrule
 \end{array}
 \]
-The bisection allowance includes the $O(bD^5)$ gates for the switches
-and their controls. The ordinary phases reuse their scratch, giving
-$O_M(bD^6)$ live qubits since $C=O(b)$. In a virtual sweep the
+For ordinary regions the preceding event bound uses $C=O(\sqrt b)$
+in $F$ and $C=O(Z)$ in $B_N$. For the exceptional sweeps use
+$L\sqrt N=Z^2$ in Section~\ref{sec:virtual}. The bisection allowance
+includes the $O(bD^4)$ gates for the switches and their controls.
+The ordinary phases reuse their scratch, giving
+$O_M(bD^5)$ live qubits since $C=O(b)$. In a virtual sweep the
 compact chain and the moving vertex use $O_M(Z^2D)$ bits.
-The $O(\sqrt N D^6)$ scratch of one cell fits since
+The $O(\sqrt N D^5)$ scratch of one cell fits since
 $\sqrt N\le L\sqrt N=Z^2$. Below the direct cutoff
 $b^2\le bZ\le Z^2$, so even the full switch history of a direct
 adjacent sort fits.
@@ -302,19 +308,19 @@ of the two isometric channels on an arbitrary input and tracing out work costs
 at most twice this error in diamond norm.
 
 Every local gate count in the table is at most a fixed constant
-times its weight times $D^7$. Summation gives the gate bound. Siblings
+times its weight times $D^5$. Summation gives the gate bound. Siblings
 reuse workspace. A waiting parent keeps its current word, saved
 indices and controls, and any compact suffix and pending table.
 It needs neither a previous child's scratch nor the histories of
 earlier ranks. At width $b$ the memory of a waiting parent or current
-call is bounded by $c_M(2n)^{3/5}b^{2/5}D^6$ for a common constant
+call is bounded by $c_M(2n)^{3/5}b^{2/5}D^5$ for a common constant
 $c_M$, since $N\le2n$ and $Z^2=N^{3/5}b^{2/5}$. The longest chain
 at one width is $F,P,G$. Each strict decrease takes the width to at
 most $0.51$ times its previous value. Thus along any live path the
 qubit count is at most
 \[
-       3c_M 2^{3/5} nD^6 \sum_{j\ge0} 0.51^{2j/5}
-                    <21c_M nD^6 .
+       3c_M 2^{3/5} nD^5 \sum_{j\ge0} 0.51^{2j/5}
+                    <21c_M nD^5 .
 \]
 
 Finally the generator takes $n$ and $\cl{\log_2(1/\eps)}$ as
@@ -324,13 +330,9 @@ counts the slots for $R$ without expanding their rotation circuits
 or descending into children. The second emits the circuits, visiting
 each child in turn. Cutoffs and rounded capacities are determined
 by comparisons of fixed integer powers. Synthesis of the public
-binary angles takes polynomial time in $D$ per word \cite{sk}.
-In the finite-precision
-recursion of~\cite[\S4.3, pp.~38--40]{mw}, five recursive calls
-emit gates and one computes an approximation without emitting gates.
-Since the number of correct bits grows by a factor $3/2$ up to an
-additive constant, the word length for $p$ bits is
-$O(p^{\log_{3/2}5})=O(p^4)$ as used in Section~\ref{sec:primitives}.
+binary angles takes polynomial time in $D$ per word
+by Theorem~1.1 of~\cite{kuperberg}. The required matrix entries
+are computable to that precision by the sine and cosine series.
 The classical time to emit the circuit with wire indices is
 $n^{3/2}\poly(D)$.
 \end{proof}

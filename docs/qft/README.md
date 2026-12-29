@@ -14,14 +14,16 @@ error.
 
 The [two-page note](research-note/young-qft-note.tex) sketches the move from
 one-letter induction to batching. The [Hexagon preprint](https://hexagonmath.org/2612.10654v1)
-gives the full proof, including the gate and workspace bounds. The
+records the first version of the proof. The
 [build instructions](hexagon/submission.md) explain how to generate the PDF
 and source archive from the [LaTeX manuscript](hexagon/main.tex).
 
 For $T=2+\lceil\log_2(n+1)\rceil$ and
 $\Lambda=T+\lceil\log_2(1/\epsilon)\rceil$, the [paper](../../output/pdf/young-qft-hexagon.pdf)
-gives $O(n^{3/2}\Lambda^7)$ gates and $O(n\Lambda^6)$ live qubits
-at diamond-norm error at most $\epsilon$. The earlier
+gives $O(n^{3/2}\Lambda^5)$ gates and $O(n\Lambda^5)$ live qubits
+at diamond-norm error at most $\epsilon$. The revised
+[exterior circuit](hexagon/circuits.tex) sorts before computing moments,
+uses short divisors and reads one prefix depth at a time. The earlier
 [finite-gate draft](routing/finite-resources.md) treats the
 [recursive slab construction](routing/three-halves.md).
 

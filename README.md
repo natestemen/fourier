@@ -15,7 +15,10 @@ Theorem 1.1 gives the following bounds on all inputs.
 
 | Clifford+T gates | Peak live qubits |
 | --- | --- |
-| $O(n^{3/2}D^7)$ | $O(nD^6)$ |
+| $O(n^{3/2}D^5)$ | $O(nD^5)$ |
+
+The revised [exterior circuit](docs/qft/hexagon/circuits.tex) sharpens
+the logarithmic factors in [version 1](https://hexagonmath.org/2612.10654v1).
 
 The count includes coherent data access and workspace cleanup.
 The circuit achieves diamond-norm error at most
