@@ -57,6 +57,7 @@ class Policy:
     b_base: int
     inner_split: int = 0
     plain_factor: int = 0
+    adjacent_merges: bool = False
 
     def __post_init__(self):
         if self.inner_split < 0 or self.inner_split == 1 or self.plain_factor < 0:
@@ -101,6 +102,13 @@ class Exchange:
     # Number of real pieces across both sides for each present extreme.
     pieces: tuple[int, ...]
     active: Merge
+    adjacent: bool = False
+
+    @property
+    def ladder(self):
+        """Per merge construction, one rectangle per block pair and direction."""
+        m = self.ordinary.blocks
+        return m*(m-1)*self.width**2 if self.adjacent else 0
 
     @property
     def rectangles(self):
@@ -222,6 +230,9 @@ def expand(call, policy):
         edges[Call("B", (b+1)//2, n, a//2)] += 1
     elif op == "B" and b > policy.b_base and b >= policy.b_split and b**8 > n**3:
         ex = exchange(call, policy.b_split, policy.plain_factor)
+        if policy.adjacent_merges:
+            ex = replace(ex, adjacent=True)
+            switches = ex.ladder*(1+len(ex.pieces))
         # Active words use the ordinary construction once. They do not
         # re-enter the general same-width exchange.
         for merge, copies in ((ex.ordinary, 1), (ex.active, len(ex.pieces))):
@@ -377,3 +388,16 @@ def virtual_cut(lengths, hits, left):
         raise ValueError("too many hits")
     inversions = sum(sum(row[:left])*sum(row[left:]) for row in hits)
     return active, (-1)**inversions, tuple(row[left:]+row[:left] for row in hits)
+
+
+def merge_ladder(a, b, exceptional=()):
+    """Adjacent Young slots for two sorted lists. Separate the exceptional ties.
+
+    A and B are the per-letter keys, including duplicates. Between the
+    two layers the exceptional groups must be exchanged separately.
+    """
+    if sorted(a) != list(a) or sorted(b) != list(b):
+        raise ValueError("need sorted keys")
+    for first in (True, False):
+        yield tuple(i+j for j, y in enumerate(b) for i, x in reversed(list(enumerate(a)))
+                    if ((x > y) if first else (x < y or (x == y and x not in exceptional))))
