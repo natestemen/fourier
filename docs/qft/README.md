@@ -39,7 +39,14 @@ with two moment fields and a rank sampler. The
 [gate](compiler/direct-overhead.md) and [workspace](compiler/direct-workspace.md)
 estimates, and the [Clifford+$T$ counter](compiler/direct-clifford-cost.md)
 used for comparison.
-The [latest grid comparison](compiler/seed-walk-cost.md)
+The [updated RRZ comparison](../../data/qft_optimized/README.md)
+prices an optimized induction base on two register layouts and
+exchange grids with routing, boundary and cleanup allowances.
+The [finite recursion screen](compiler/recursion-screen.md) tests additional
+Fourier levels against RRZ. The [signed table updates](compiler/table-tradeoff.md)
+and [particle walk estimates](compiler/walk-tradeoff.md) reprice the
+most expensive local operations in the [saved layouts](../../data/qft_comparison/README.md).
+The [original grid comparison](compiler/seed-walk-cost.md)
 at channel error $10^{-6}$ first separates at $n=22{,}500$ with
 axial lookups available to both algorithms. Keeping the normalized
 CORDIC generators gives a first sampled advantage at $6{,}000$
