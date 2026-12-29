@@ -24,10 +24,16 @@ The [local exterior compiler](docs/qft/compiler/exterior-compiler.md)
 implements finite-word arithmetic. The [gate-level checks](data/exterior_compile_audit.json)
 cover small instances.
 
-The [one-grid comparison](docs/qft/compiler/seed-walk-cost.md) first beats
-the direct generator rotations at a sampled $n=22{,}500$ at channel error
-$10^{-6}$ with axial lookup on both sides. The [table](data/seed_walk_cost.csv)
-uses direct children. Compiling the entire recursive circuit remains open.
+The [finite resource comparisons](data/qft_comparison/README.md) use two
+baselines. The grid's partial Toffoli count exceeds the whole-transform
+count [reported by Rajakumar, Rathore and Zhou](data/qft_comparison/published.csv)
+at all five sampled sizes through $n=10^6$. Against the
+[repository's direct circuit](docs/qft/compiler/seed-walk-cost.md), the
+[first sampled size](data/seed_walk_cost.csv) where the grid budget falls
+below the direct generator rotations is $n=22{,}500$ at channel error
+$10^{-6}$ with axial lookup on both sides.
+Both comparisons use one grid. Compiling the entire recursive circuit
+remains open.
 
 ## Directions that could change the bound
 
