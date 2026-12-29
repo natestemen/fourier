@@ -34,7 +34,7 @@ def test_gather_exchange_sides_and_inversions():
         assert node.switches+sum(plan.direct_switches(c)*m for c, m in node.children) == len(word)
         if n > 3:
             exchange, = (c for c, _ in node.children if c.op == "B")
-            assert (exchange.left, exchange.b) == (n//4, (n+1)//2)
+            assert (exchange.left, exchange.b) == ((n+1)//4, (n+1)//2)
 
 
 def test_ranked_fourier_and_action_counts_match_grid():
@@ -88,3 +88,51 @@ def test_direct_threshold_equality_and_adjoint_multiplicity():
     assert {n.call.op for n in seen if not n.terminal} == set("FPGB")
     with pytest.raises(ValueError):
         plan.Call("B", 10, 19, 5)
+
+
+def test_streamed_strips_match_priced_pairs_and_restore_block_order():
+    for b, split in ((22, 2), (50, 2), (107, 3), (300, 5), (1000, 6), (96, 16)):
+        c = plan.Call("B", b, 4*b, b//2)
+        exchange = plan.exchange(c, split)
+        for merge in (exchange.active, exchange.ordinary):
+            a, n = merge.left, merge.blocks
+            bands = merge.bands
+            w = len(bands)
+            assert merge.slots >= exchange.width
+            order = [(i, j) for i in range(n) for j in range(w)]
+            counts = Counter()
+            for i, x, y in plan.merge_word(merge):
+                assert order[i:i+2] == [x, y]
+                order[i:i+2] = [y, x]
+                low, high = sorted((x[1], y[1]))
+                h, _, length, _ = bands[low]
+                _, v, _, height = bands[high]
+                if h*v:
+                    counts[min(merge.cap, length)+min(merge.cap, height)] += h*v
+                elif low == high:
+                    # Equal extreme keys are a single group exchange, or blank.
+                    assert x[0] < a <= y[0]
+            assert order == [(i, j) for i in (*range(a, n), *range(a)) for j in range(w)]
+            prices = Counter()
+            for k, mult in merge.pairs():
+                prices[k] += mult
+            assert counts == prices
+            assert sum(counts.values()) == merge.ribbons
+        plain = plan.exchange(c, split, plain_factor=3)
+        assert not plain.pieces and plain.ordinary.ribbons == exchange.active.ribbons
+
+
+def test_virtual_columns_sign_and_length_are_invertible():
+    from itertools import product
+    lengths = (2, 3, 2, 2, 3)
+    for bits in product(range(2), repeat=10):
+        hits = (bits[:5], bits[5:])
+        active, sign, out = plan.virtual_cut(lengths, hits, 2)
+        assert sum(active)+sum(bits) == sum(lengths)
+        partners = [[i for i in (2, 3, 4, 0, 1) if line[i]] for line in hits]
+        inv = sum(i > j for line in partners for pos, i in enumerate(line) for j in line[pos+1:])
+        assert sign == (-1)**inv
+        adjoint = plan.virtual_cut(lengths[2:]+lengths[:2], out, 3)
+        assert adjoint == (active[2:]+active[:2], sign, hits)
+    with pytest.raises(ValueError):
+        plan.virtual_cut((0, 1), ((1, 1),), 1)
