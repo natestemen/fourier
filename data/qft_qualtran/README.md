@@ -157,8 +157,16 @@ d=/tmp/fourier-rrz-v1-0-0
 export MPLCONFIGDIR="$d/mpl"
 "$d/.venv/bin/python" -m experiments.qft_qualtran.benchmark --verify-rrz
 "$d/.venv/bin/python" -m unittest discover -s tests -p 'test_qft_qualtran.py'
+"$d/.venv/bin/python" -m experiments.qft_qualtran.plot
 uv run python -m pytest -q tests/test_qft_qualtran_data.py
 ~~~
+
+The [plotting script](../../experiments/qft_qualtran/plot.py) needs only
+Matplotlib and the archived CSVs. It writes PNG and PDF figures to
+`data/plots/`. The main figure compares the full recursion with adjacent
+merges (`full_ladder`) against RRZ. A separate figure isolates the outer
+grid. Below 1× our estimate is cheaper. Only two sizes were sampled above
+10,000, so the dashed lines cannot locate an exact crossover.
 
 To repeat a subset, append `--sizes 9999 --output-dir /tmp/qft-9999`
 to the benchmark command. Omitting `--verify-rrz` uses the checked-in
