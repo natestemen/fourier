@@ -36,8 +36,14 @@ def run(b, *args):
     wires.extend([0]*c.profile.work)
 
     def apply(ops):
-        for _, bits in ops:
-            wires[bits[-1]] ^= int(all(wires[i] for i in bits[:-1]))
+        for op, bits in ops:
+            if isinstance(op, str):
+                wires[bits[-1]] ^= int(all(wires[i] for i in bits[:-1]))
+            else:
+                values = [pack([wires[i] for i in word], 1) for word in bits]
+                for word, value in zip(bits, run(op, *values), strict=True):
+                    for j, i in enumerate(word):
+                        wires[i] = value >> j & 1
 
     apply(c.ops)
     for gate, bits in c.middle:
@@ -108,7 +114,7 @@ class Oracles(unittest.TestCase):
             return pack([x for i, r in enumerate(items) for x in (r.band, i+1, r.length)], s)
 
         for second in (True, False):
-            for q, moves in [(1, 1), (2, 2), (3, 1)]:
+            for q, moves in [(1, 1), (2, 2), (3, 1), (1, 3), (1, 4), (2, 6)]:
                 args = images, domains, 6, q, moves, second
                 ref = packed_pulses.program(*args)
                 rows, cols = ref.rows, ref.columns
@@ -132,6 +138,11 @@ class Oracles(unittest.TestCase):
 
 
 class Particle(unittest.TestCase):
+    def test_native_particle(self):
+        from experiments.qft_qualtran.walk import ColumnCDF, Correction
+        check_decomposition(self, ColumnCDF(2, 3, 16), 34, 0, 1, 3, 0, 1, 0, 0)
+        check_decomposition(self, Correction(2, 3, 16), 2, 3, 0, 0, 0, 4, 0, 1, 0, 0)
+
     def test_selection(self):
         from experiments.qft_qualtran.walk import ReadWord, RankSelect
         load = ReadWord(3, 2)
@@ -195,3 +206,58 @@ class Particle(unittest.TestCase):
         if importlib.util.find_spec("snqft"):
             from snqft.costs import toffoli_class as reference
             self.assertEqual(toffoli_class(gates(p)), reference(gates(p)))
+
+
+class Grid(unittest.TestCase):
+    def test_sort_and_adapters(self):
+        from experiments.qft_qualtran.boundary import SortedCopy, ScanStep, MatchTransfer
+        check_decomposition(self, SortedCopy(4, 2), 0b00101101, 1)
+        check_decomposition(self, SortedCopy(4, 2, True), 0b00101101, 1)
+        for values in ([1], [4, 1], [9, 4, 5, 2, 3, 1, 4, 6], list(reversed(range(16)))):
+            for compact in (False, True):
+                b = SortedCopy(len(values), 4, compact)
+                dirty = 47 % (1 << b.widths["result"])
+                self.assertEqual(run(b, pack(values, 4), dirty)[-1], pack(sorted(values), 4) ^ dirty)
+        step = ScanStep(5)
+        self.assertEqual(run(step, 6, 1, 7, 0)[-1], 13)
+        self.assertEqual(run(step, 6, 0, 7, 0)[-1], 7)
+        for live in (0, 1):
+            for key in (1, 2):
+                self.assertEqual(run(MatchTransfer(2), key, 1, live, 93, 7)[-1],
+                                 7 ^ (93 if live and key == 1 else 0))
+
+    def test_pending(self):
+        from experiments.qft_qualtran.boundary import PendingHit
+        for n in range(1, 12):
+            b = PendingHit(n)
+            for i in range(n):
+                self.assertEqual(run(b, i, 1, 1 << i, 0)[2:], (0, 1))
+                self.assertEqual(run(b, i, 0, 1 << i, 0)[2:], (1 << i, 0))
+                self.assertEqual(run(b, i, 1, 0, 1)[2:], (1 << i, 0))
+
+    def test_grid_cost(self):
+        from experiments.qft_qualtran.grid import OuterGrid, gates, toffoli_class
+        from qualtran.resource_counting import QubitCount
+        gate = OuterGrid(100, 2)
+        gc = gates(gate)
+        parts = gate.breakdown()
+        self.assertEqual(sum(parts.values()), toffoli_class(gc))
+        self.assertEqual(gc.and_bloq, gc.measurement)
+        self.assertEqual(parts["walk"], 461240634)
+        self.assertEqual(parts["pending"], sum((2*t.hits-1)*n for _, t, n in gate.regions))
+        self.assertEqual(sum(gate.allowances().values())+toffoli_class(gc), gate.total())
+        with self.assertRaises(NotImplementedError):
+            get_cost_value(gate, QubitCount())
+
+    def test_archived_rows(self):
+        from experiments.qft_qualtran.benchmark import read, recursive_row, outer_row
+        from experiments.qft_qualtran.grid import OuterGrid
+        def row(name):
+            return next(read(name))
+        ref = row("qft_qualtran/outer.csv")
+        actual = outer_row(OuterGrid(100, 2), int(ref["rrz_class"]), False)
+        self.assertEqual({k: str(v) for k, v in actual.items()}, ref)
+        first = next(r for r in read("qft_recursive/detail.csv") if r["family"] == "full_ladder")
+        expected = next(r for r in read("qft_qualtran/recursive.csv") if r["family"] == "full_ladder")
+        actual = recursive_row(first, False)
+        self.assertEqual({k: str(v) for k, v in actual.items()}, expected)
