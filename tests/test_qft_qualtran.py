@@ -129,3 +129,69 @@ class Oracles(unittest.TestCase):
                     out = run(gate, tick, h, v, 0)[-1]
                     self.assertEqual(unpack(out, gate.command_widths), expected)
                 self.assertEqual(run(gate, table.ticks, h, v, 0)[-1], 0)
+
+
+class Particle(unittest.TestCase):
+    def test_selection(self):
+        from experiments.qft_qualtran.walk import ReadWord, RankSelect
+        load = ReadWord(3, 2)
+        check_decomposition(self, load, 1, 0b111001, 3)
+        for i in range(4):
+            self.assertEqual(run(load, i, 0b111001, 0)[2], (1, 2, 3, 0)[i])
+        sel = RankSelect(3)
+        ends = pack([1, 1, 5], 8)
+        check_decomposition(self, sel, 4, ends, 1, 1, 0)
+        for i in range(9):
+            self.assertEqual(run(sel, i, ends, 1, 0, 0)[-2:], (2 if 0 < i < 5 else 0, i >= 5))
+            self.assertEqual(run(sel, i, ends, 0, 2, 1)[-2:], (2, 1))
+
+    def test_proposal_and_correction(self):
+        from experiments.qft_qualtran.walk import ColumnCDF, Correction, walk
+        k, d, b = 4, 4, 16
+        x, y = [4, 6, 8], [5, 7]
+        logs = gap_logs.logs(6, 3, d, b, x, y, 3)
+        w = b+(4*d+4).bit_length()
+        cfg = walk.plan(k, d)
+        L = cfg.proposal_bits
+        _, groups, R = walk._widths(cfg, b)
+        for col, yl in zip(y+[None], list(logs[3:])+[0]):
+            rows = walk.proposal(cfg, b, x, logs[:3], col, yl)
+            result = run(ColumnCDF(k, d, b), pack(x, d), pack(logs[:3], w), 7, col or 0,
+                         yl, col is None, 0, 0)
+            ends = [sum(r.width for r in rows[:i]) for i in range(1, k+1)]
+            self.assertEqual(result[-2:], (pack([r.power for r in rows], L.bit_length()),
+                                           pack(ends, L+1)))
+            for xi, xl, row in zip(x, logs, rows):
+                gap = abs(row.signed_gap)
+                numerator = walk.up._root(1 << (64*R+row.sigma), 6) << row.leading
+                limits = [(numerator+gap-1)//gap, walk._constant(k, cfg.rounds, R)]
+                limits += [walk._group_word(row.delta >> (4*i) & 15, 4*i-b-1, R)
+                           for i in range(groups)]
+                inputs = (xi, col or 0, xl, yl, col is None, row.power)
+                oracle = Correction(k, d, b)
+                success = pack([v-1 for v in limits], R)
+                self.assertEqual(run(oracle, *inputs, success, 1, 0, 0)[-2:],
+                                 (0, row.signed_gap < 0))
+                for j, bound in enumerate(limits):
+                    if bound < 1 << R:
+                        coins = bound << (j*R)
+                        self.assertEqual(run(oracle, *inputs, coins, 1, 0, 0)[-2], 1)
+                        self.assertEqual(run(oracle, *inputs, coins, 0, 1, 1)[-2:], (1, 1))
+
+
+    def test_fused_graph(self):
+        from experiments.qft_qualtran.particle import ParticleWalk, OffsetControls, walk
+        from experiments.qft_qualtran.resources import gates, toffoli_class
+        from experiments.qft_qualtran.walk import ColumnCDF, RankSelect
+        mask = OffsetControls(6)
+        self.assertEqual(run(mask, 13, 3, 1, 0, 0)[-2:], (13, 7))
+        self.assertEqual(run(mask, 13, 3, 0, 0, 0)[-2:], (0, 0))
+        p = ParticleWalk(3, 4, 16)
+        calls = p.build_call_graph(None)
+        t = walk.plan(3, 4).rounds
+        self.assertEqual(calls[ColumnCDF(3, 4, 16)], t+1)
+        self.assertEqual(calls[RankSelect(3)], 2*t+1)
+        self.assertEqual(gates(p).measurement, gates(p).and_bloq)
+        if importlib.util.find_spec("snqft"):
+            from snqft.costs import toffoli_class as reference
+            self.assertEqual(toffoli_class(gates(p)), reference(gates(p)))
