@@ -195,7 +195,12 @@ def parts(node, unit, paper, root=False):
 @lru_cache(maxsize=256)
 def preparation(bits):
     gate, cx = packed.gradient_counts(bits, packed.EPS)
-    return Fee(0, gate.t_count, cx, bits)
+    # Grid synthesis can return different certified words on different
+    # runs. Quote a stable per-wire allowance, checked after synthesis.
+    reserve = 256*(bits+2)
+    if gate.t_count > reserve:
+        raise ArithmeticError("certified gradient exceeded its T allowance")
+    return Fee(0, reserve, cx, bits)
 
 
 def price(n, policy, *, paper=False, synthesize=True):

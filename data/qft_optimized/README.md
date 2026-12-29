@@ -58,8 +58,9 @@ nearest-neighbor routing.
   public axial tables used **inside** the grid. The more economical
   native and row-word variants above are separate alternatives.
   The best nested candidate did not improve the best one-grid layout.
-  Direct Young actions are used throughout. The separate asymptotic
-  recursion for arbitrary skew permutation actions is still unpriced.
+  Direct Young actions are used throughout this earlier comparison.
+  The [recursive follow-up](../qft_recursive/README.md) prices arbitrary
+  skew permutation actions, both exceptional exchanges and nested grids.
 
 ## Workspace and remaining costs
 
