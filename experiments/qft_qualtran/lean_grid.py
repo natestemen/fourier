@@ -135,14 +135,14 @@ class LeanGrid(Schedule):
         for _, gate, copies in self.components():
             yield gate, copies
 
-    def parts(self):
+    def parts(self, *, star_counter=star_cost):
         """Fast integer traversal with native checks available via gates()."""
         parts = Counter()
         for name, gate, count in self.components():
             if isinstance(gate, geo.LeanGeometry):
                 amount = geo.geometry_cost(gate.n, gate.k, gate.d, gate.b)
             elif isinstance(gate, LeanStar):
-                amount = star_cost(gate.n, gate.k, (2*gate.n).bit_length(), gate.b)
+                amount = star_counter(gate.n, gate.k, (2*gate.n).bit_length(), gate.b)
             elif isinstance(gate, LeanWalk):
                 amount = walk_cost(gate.k, gate.d, gate.b)
             else:

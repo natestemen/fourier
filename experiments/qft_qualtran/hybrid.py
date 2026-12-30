@@ -148,7 +148,9 @@ class HybridCall(Schedule):
             # Skew intervals have no small standard-tableau prefix guarantee.
             # Keep the full ambient gap range. Retain the read over the kick.
             read = AxialRead(n-1, bits+3)
-            for gate, count in retained(read, node.switches):
+            # Each angle bit is copied once. Avoid enumerating the entire
+            # Clifford lookup mask just to recover this width in class sums.
+            for gate, count in retained(read, node.switches, copies=read.bits):
                 yield "young", gate, count
             d = (2*n+2).bit_length()
             fee = 12*d+4*(bits+2)+24
