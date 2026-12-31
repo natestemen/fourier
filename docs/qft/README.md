@@ -41,6 +41,23 @@ follow-ups. These are research notes and component experiments.
 * [Wreath products](routing/wreath.md) apply the improved Young
   circuit to coherent products of smaller symmetric groups.
 
+### What can we recover from the earlier algorithms?
+
+The [research map](origins.md) compares the full circuit costs
+and suggests two ways to restart.
+
+* The [subgroup tower](routing/origins-tower.md) and
+  [modern induction circuits](routing/origins-modern.md) separate
+  the cost of moving a letter from that of erasing its address.
+  [One phase of the cyclic digits](routing/origins-major.md)
+  suffices on a hybrid register. Its [pair spectrum](routing/origins-pairs.md)
+  has order $n^{1/3}$ rows on the uniform input.
+* The [mixed Schur singlet](routing/origins-duality.md) provides
+  an orthonormal physical encoding of permutation contractions.
+  [Two copies and an alternating sign](routing/origins-square.md)
+  realize both outcomes of a run of square exchanges with fixed
+  fresh partners. The general exchange is open.
+
 ### How much of the transform must a circuit get right?
 
 The [reference tableau criterion](routing/frame-anchor.md) starts

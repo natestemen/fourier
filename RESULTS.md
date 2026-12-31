@@ -382,6 +382,15 @@ still leak constant probability.
 
 ## Directions that could change the bound
 
+- The [review of earlier QFT algorithms](docs/qft/origins.md)
+  gives two alternative targets. The [cyclic tower](docs/qft/routing/origins-major.md)
+  reduces the full transform to a fixed matching phase on the
+  hybrid code. The [singlet construction](docs/qft/routing/origins-duality.md)
+  proposes a quasilinear physical encoder at a chosen rank
+  $O_\delta(n^{1+\delta})$ for fixed $\delta>0$. Joining two
+  such encoders gives a [batched circuit](docs/qft/routing/origins-square.md)
+  for both outcomes of square exchanges with fixed fresh partners.
+  The phase circuit and general path readout remain open.
 - [A quasilinear last transfer](docs/qft/routing/color-spherical.md)
   handles growing $t$ and growing rank when the old rows are equal.
   The [physical implementation](docs/qft/routing/color-harmonic.md)
