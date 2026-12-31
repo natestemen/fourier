@@ -35,7 +35,7 @@ def _check(circuit, pairs):
     assert a == planes(dst)
 
 
-def test_all_updates_with_an_idle_sector():
+def _all_updates_with_an_idle_sector(update, budget, workspace):
     n = 9
     k, w = (isqrt(8*n+1)+1)//2, (2*n).bit_length()
     c = Circuit()
@@ -50,7 +50,7 @@ def test_all_updates_with_an_idle_sector():
 
     old, new = (array(), array()), (array(), array())
     box, enable = c.allocate(w), c.allocate(1)
-    interface.update(c, *old, box, enable[0], *new)
+    update(c, *old, box, enable[0], *new)
     pairs = []
     for a in range(n):
         for shape in probe.partitions(a):
@@ -61,8 +61,17 @@ def test_all_updates_with_an_idle_sector():
                 pairs.append((encode(old, shape) | fields, encode(new, mu) | fields))
     _check(c, pairs)
     _check(c.inverse(), [(b, a) for a, b in pairs])
-    assert 2*n*c.gate_counts["ccx"] <= interface.costs(n)[0]
-    assert c.qubit_count <= 256*(k+4)*(w+1)
+    assert 2*n*c.gate_counts["ccx"] <= budget(n)
+    assert c.qubit_count <= workspace*(k+4)*(w+1)
+
+
+def test_all_updates_with_an_idle_sector():
+    _all_updates_with_an_idle_sector(interface.update, lambda n: interface.costs(n)[0], 256)
+
+
+def test_shift_update():
+    from experiments import qft_corner_shift
+    _all_updates_with_an_idle_sector(qft_corner_shift.update, qft_corner_shift.cost, 512)
 
 
 def test_row_erasure_and_endpoint():

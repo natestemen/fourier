@@ -27,11 +27,321 @@ uses short divisors and reads one prefix depth at a time. The earlier
 [finite-gate draft](routing/finite-resources.md) treats the
 [recursive slab construction](routing/three-halves.md).
 
+The [recent literature review](recent-transforms.md) leads to three
+follow-ups. These are research notes and component experiments.
+
+* [Three logarithms](compiler/three-logs.md) proposes
+  $O(n^{3/2}\Lambda^3)$ gates and $O(n\Lambda+\Lambda^2)$ qubits.
+  The [compressed tree](compiler/compressed-masses.md) computes all
+  residues and the [prefix launch](compiler/prefix-launch.md) handles
+  all box widths with one cumulative table per list.
+* [Phase lookups and sorted corner edits](../../data/qft_phase/README.md)
+  lower the finite logical Toffoli estimates at all five sampled sizes,
+  including the option with the original Grow workspace schedule.
+* [Wreath products](routing/wreath.md) apply the improved Young
+  circuit to coherent products of smaller symmetric groups.
+
+### How much of the transform must a circuit get right?
+
+The [reference tableau criterion](routing/frame-anchor.md) starts
+with a trial that displays one tableau and may leave arbitrary work.
+Give the second index the maximally mixed state and test how much
+of each coherence with row reading survives. If this matrix is
+positive with least eigenvalue $\alpha$ on every shape, two polar
+transformations give the unrestricted clean QFT for
+$\widetilde O((A+n)/\alpha^2)$ gates, where $A$ is the trial cost.
+The proof builds the controlled Young actions it needs from the
+same trial. A fast trial with this property remains open.
+
+Three perspectives help locate the missing step.
+
+* The [entanglement test](routing/frame-resource.md) isolates the
+  transfer of a hidden index between two physical permutations.
+  Nonnegligible purity for each shape suffices for this exchange.
+  It leaves the choice of tableau basis open.
+  [Simultaneous row and column masks](routing/sign-grid.md)
+  give a target with purity one for every shape.
+* The [scattering identity](routing/frame-geometric.md) gives a
+  candidate on permutations alone. Its first evolution couples
+  $\sum_i i\,w(i)$ to the sum of swaps. A second changes the
+  spacing of value labels. The [balanced scattering tree](routing/frame-tree.md)
+  replaces both evolutions by one family of merges on ordinary
+  permutation lists. Its swaps all have unit coefficients. The cost
+  of a whole merge is open. [Small symmetric residual rotations](routing/frame-anchor.md#6-a-target-for-the-scattering-circuit)
+  of the full tree are correctable.
+  [Padding with four auxiliary positions](routing/frame-packets.md)
+  restricts all large merges to children with first row and column
+  at most three fifths of their size. The value prefixes inside a
+  merge can still be arbitrary. See also
+  [sampling exchanges on square packets](routing/merge-square-sample.md).
+* [Partial matchings](routing/frame-algebraic.md) give an alternative
+  recursion. At zero ordinary letters one operation extracts both
+  first-row masks and leaves a smaller permutation. A large ordinary
+  set makes the rank conversion cheaper but retains a full transform
+  on the marked letters.
+
+### Which scattering gates would suffice?
+
+The [two-axis tree](routing/merge-fusion.md) balances the position
+and value splits simultaneously. At each cell a single hit count
+couples to the sum of all swaps. The sum of cell sizes is at most
+$n\lceil\log_2 n\rceil^2$. A fast implementation on arbitrary
+permutations would give both indices in rotated bases. The
+[basis correction](routing/merge-gauge.md) needs only maximal-shape
+embeddings for a public family of diagrams. It also gives a separate
+sufficient condition using constant accuracy on one copy of a
+two-list merge. Both routes have open steps.
+
+The [cancellation identity](routing/merge-telescope.md) gives a second
+choice of gates for the whole grid. Consistent rotations on internal
+copy spaces cancel, even for varying masks. In particular the
+signed classical arrows suffice in the compact network if the
+corresponding physical operation can be implemented on permutations.
+The physical operation still contains the ordinary inverse crossing
+and the change into and out of coupled coordinates.
+
+* [A single balanced cell](routing/merge-exchange.md) must implement
+  hidden left-index exchange on equal-shape direct sums by conjugating
+  a physical half swap. Even a weaker scalar test would give exchange.
+  [Averaging the grid](routing/merge-average.md) gives separate
+  sufficient tests for RSK and exchange with arbitrary arrow phases.
+* [Comparing four physical grids](routing/merge-copy-transport.md)
+  tests whether the copy bases can be made consistent at every size.
+  A rotation at the first two-dimensional copy already evades the
+  individual shape tests. A [speed bound](routing/merge-copy-transport.md#7-a-speed-limit-for-equivariant-transport-on-permutations)
+  rules out direct normalized evolution with the specified symmetries.
+* [A fixed parity test](routing/frame-bridge.md)
+  with one standard index suffices for the unrestricted QFT even
+  with error averaged on the other index. The [hit Hamiltonian](routing/ferrers-hits.md)
+  implements its mathematical action using logarithmic-length paths
+  of color changes. Four follow-ups address the cost of these paths.
+  * [One collective row](routing/ferrers-star.md) uses a spin sweep
+    and a symmetric list with at most two particles in one spatial mode.
+  * [A coherent sweep](routing/ferrers-batch.md) combines all the
+    rotations for one box through a triangular solve, then recovers
+    the starting label by interval refinement.
+  * [The whole cut](routing/ferrers-sum.md) gives proposed quasilinear
+    circuits for the optimally normalized count, one edge lookup and
+    the singleton phase in hybrid coordinates.
+  * [Limits on repeated calls](routing/ferrers-norm.md) show why
+    this still leaves balanced parity open. Almost half the boxes
+    must move even from the trivial shape. A direct phase works in
+    the sector where the display transforms by sign within each cut.
+* [A two-channel obstruction](routing/merge-pulse-bound.md) costs
+  $\Omega(\sqrt m)$ alternating rounds in a sector-preserving model.
+  The same sector admits a proposed quasilinear physical circuit.
+  [Long rows and columns](routing/merge-long-row.md) extend that
+  circuit to a whole family with growing LR multiplicities.
+* [A rectangular spectator](routing/merge-limit.md) allows an arbitrary
+  marked permutation on the fully matched orbit. The sign case includes
+  balanced cuts. Another regime uses only physical rewiring and a polar.
+  A wide implicit rectangle brings back the unrestricted QFT.
+* [Signed flow on partial matchings](routing/merge-flow.md)
+  implements the replacement for **all hits** with a sign spectator
+  of size $p$ and $k$ unrestricted marks. Its proposed physical
+  cost is quasilinear when $p\ge k^2$. An
+  [expansion in local moves](routing/merge-local-flow.md) improves
+  this to $p\ge k^{5/3}$ by canceling disjoint supports.
+  [Parallel source rotations](routing/merge-collective.md) with
+  coherent collision repair improve it further to $p\ge k^{4/3}$.
+* At **$p=k$**, [deleting a subset with a shared buffer](routing/merge-fixed.md)
+  gives a proposed quasilinear physical circuit for any fixed
+  number of input holes, with arbitrary marked types and output
+  ranks. It combines the [first-row case](routing/merge-holes.md)
+  and the [one-hole calculation](routing/merge-angular.md) using
+  interpolation. A [separate truncation](routing/merge-completion.md)
+  allows polylogarithmically many holes if one marked first row
+  is at most $k(1-1/\operatorname{polylog} k)$ after the twist.
+  See the larger ranges below for arbitrary ranks at balance.
+* [Joint transport](routing/merge-joint-transport.md) gives a
+  proposed **quasilinear signed replacement for every marked
+  type and every rank at $p=k$**. The
+  [reverse spin frame](routing/merge-spin-frame.md)
+  implements row-dependent angles. A
+  [permutation derivative](routing/merge-cocycle.md)
+  aligns all the exchanges while a
+  [filtered rotation](routing/merge-dressing.md)
+  corrects the amplitudes. The construction also applies at
+  $p\ge k$, with physical conversion costing $\widetilde O(p+k)$.
+  The signed spectator is fixed. General ordinary margins and
+  unrestricted Fourier synthesis remain open.
+* With the same square on both ordinary margins, the
+  [colored square model](routing/merge-square-frame.md) gives a
+  proposed quasilinear replacement in compressed coordinates for
+  every rank at side $q\ge Ck$. The [fully matched input](routing/merge-square-flow.md)
+  allows $q\ge8k$. At side two the [square incidence formula](routing/merge-square-algebra.md)
+  handles marked shapes with at most two rows.
+* The [symmetric reservoir](routing/merge-reservoir.md)
+  and a [short final interval](routing/merge-cone.md) give a
+  proposed **quasilinear physical circuit** for the signed
+  spectator at $p=k$ whenever
+  $\max(h,k-\alpha_1,k-\beta_1)\ge\delta k$ for inverse
+  polylogarithmic $\delta$. Here $h$ counts input holes and
+  the marked shapes are taken after the parity twist.
+  One circuit covers the span, including the equal rectangles
+  with extensive brackets. At $p\ge(1+\delta)k$ it covers
+  all marked types and ranks. The complementary balanced corner
+  has few holes and two nearly full marked rows.
+  [First-row extraction on both axes](routing/merge-peel-wide.md)
+  reduces this corner to a smaller tail matching. A
+  [collective correction of the output](routing/merge-exit.md)
+  gives a proposed quasilinear circuit when all three counts
+  are at most a small constant times $k^{4/5}$, and on
+  additional unbalanced ranges. An
+  [interval symmetry estimate](routing/merge-tableau.md)
+  also handles small tails below several long rows.
+* [Fusing the projections](routing/merge-determinant.md) gives
+  an exact determinant for every signed replacement amplitude
+  at specified marked types, including all ranks at balance.
+  One entry can sum exponentially many intermediate shapes.
+  [Interpolating the whole unitary](routing/merge-subsets.md)
+  reaches quasilinear gates on physical permutations at $p=k$
+  with polylogarithmically many input holes and arbitrary types.
+* The [derivative of the determinant](routing/merge-product.md)
+  and a [sweep through source batches](routing/merge-sweep.md)
+  give a proposed quasilinear physical circuit at $p=k$ on
+  **all ranks** when the post-twist target first row has length
+  $\widetilde O(\sqrt k)$. This gives small normalized Frobenius
+  error on the whole partial matching space. The
+  [width and hole tradeoff](routing/merge-tradeoff.md) extends
+  the physical bound to $(h+1)w=\widetilde O(k)$ on coherent
+  inputs, where $h$ counts holes and $w$ is the marked width.
+  [Two matrix logarithms](routing/merge-logarithm.md) isolate
+  the large part of the generator through width $k/2$ on both
+  axes. A [collision echo](routing/merge-echo.md) and
+  [blank-source construction](routing/merge-vacuum.md) propose
+  a physical cost of $\widetilde O(k\exp(O(\sqrt{\log k})))$
+  by [tracking the order](routing/merge-auxiliary.md#7-keeping-track-of-the-order)
+  when **either** marked row has an inverse
+  polylogarithmic relative gap to full width. With **no marked
+  restrictions**, [batching the swaps](routing/merge-batch-shift.md)
+  in the [one-spectator shift](routing/merge-shift.md) and
+  stopping the collective circuit short of balance give a
+  proposed $\widetilde O(k^{2-\zeta})$ physical bound for some
+  $\zeta>0$. The saving has not been optimized.
+* An [auxiliary target](routing/merge-auxiliary.md) gives a
+  proposed **quasilinear** physical circuit at $p=k$ for
+  every fixed $\tau>0$ when the width and height of one
+  specified marked diagram are both at most $k^{1-\tau}$.
+  This includes all ranks and both carriers. The order estimates
+  extend this to $k\exp(-c\log k/\log\log k)$ for fixed $c>0$.
+  The
+  [two nested sweeps](routing/merge-cascade.md) propose
+  quasilinear cost at all ranks through width $\widetilde O(k^{3/5})$
+  when height is $\widetilde O(k^2/w^2)$ on that axis.
+  [Sparse Pieri induction](routing/merge-broad.md) gives a
+  separate quasilinear route for at most $\widetilde O(k^{1/5})$
+  occupied edges. [First-row extraction](routing/merge-peel.md)
+  gives another range for almost all holes with narrow
+  internal diagrams and little excess marked width.
+  A separate [order doubling argument](routing/merge-brackets.md)
+  improves the earlier commutator construction.
+* [Rectangular margins](routing/merge-hahn.md) give an exterior
+  power for the full scattering problem. The one-particle circuit
+  uses an ordinary Hahn transform and a deformed transform with a
+  bandwidth bound independent of the number of channels. The fast
+  many-particle bound assumes compact subset coordinates.
+* [The first repeated coupling](routing/merge-algebra.md) has
+  ten channels for four copies of $(2,1)$. The endpoint spectrum
+  rules out a single two-particle lift on five sites at generic
+  coupling, even up to an arbitrary common change of basis.
+  The [two-column test](routing/merge-probe.md) gives a constant
+  large-coupling gap even with separate rotations in the degenerate
+  incoming blocks at each end.
+* [Six local changes of basis](routing/merge-six.md) factor the
+  general scattering matrix into ordinary and Hecke crossed
+  transforms and rotations on individual LR spaces. At large
+  coupling a signed classical permutation replaces the Hecke
+  transform. For four rectangles with one extra box each, the
+  [two-mark rule](routing/merge-crystal.md) implements that
+  permutation by scans. The [marked circuit](routing/merge-marked.md)
+  gives a proposed $\widetilde O(p(p+r))$ bound on compact
+  channels, including the ten-channel example.
+* With [two arbitrary added diagrams](routing/merge-diagrams.md)
+  and the other two margins rectangular, the classical part
+  determines the total shape and routes the two copies independently.
+  [Continuous height and skew transport](marks/mark-continuation.md)
+  remove the factorial copy calculation for the ordinary crossing
+  in a specified new basis. The
+  [growing-diagram scattering circuit](routing/merge-marked-growth.md)
+  proposes $\widetilde O(\operatorname{poly}(k+1)p(p+r+k))$
+  gates for compact inputs, with $k$ boxes on each of the two
+  modified margins. The [horizontal case](routing/merge-strip-quantum.md)
+  also has an independent scalar phase calculation.
+* [One box on a third margin](routing/merge-third.md) can split
+  the total shape by incoming copy. A single subsequence calculation
+  predicts the destination at all sizes, including an arbitrary
+  strip coming from one row.
+  This holds for unbounded multiplicities. The cost of their
+  quantum basis changes remains open.
+* [The full horizontal third margin](routing/merge-strip.md)
+  uses one insertion row in each direction even when the strip
+  occupies arbitrarily many rows. The [edge proof](routing/merge-strip-edge.md)
+  identifies both LR copies, and a [second proof](routing/merge-seam.md)
+  checks the diagonal directly using the LR inequalities.
+* [Four horizontal margins](routing/merge-four.md) admit
+  $\widetilde O(p)$ gates on compressed row lengths. A shared
+  correction handles the simultaneous changes on both axes,
+  including unequal strip lengths.
+* [Beyond the strip](routing/merge-stack.md), a symmetric
+  Burge growth diagram predicts both copies in small tests.
+  An explicit counterexample breaks the intermediate equality
+  used in the horizontal proof.
+* [The Cartan loading test](routing/merge-cartan.md) shows how
+  exponentially many copies enter even a multiplicity-one final
+  shape. A physical Bell state gives a rectangular reference.
+  Recursion by padding each child to its enclosing rectangle
+  has a separate obstruction.
+* [One symmetric or alternating child](routing/merge-charge.md)
+  gives an exact factorization on the original two-list tree.
+  At large coupling only an ordinary signed strip transform remains
+  to be accelerated when the first shape is unrestricted and
+  already in Young coordinates.
+
+### Quasilinear results on invariant inputs
+
+The [character circuit](routing/word-roof.md) uses oscillator
+shears to propose a quasilinear normalized character transform.
+The [one-point extension](routing/word-mark.md) allows arbitrary
+inputs invariant under conjugation by $S_{n-1}$, including
+superpositions over all lengths of the distinguished cycle.
+Two inward sweeps use sparse occupations. They take
+$\widetilde O(\sqrt n)$ gates before amplification, which keeps
+the whole bound quasilinear. Both circuits give the two standard
+indices under the [paired tableau proposal](growth/sparse-tableau.md).
+The [many-point reduction](routing/word-mark.md#6-a-sufficient-many-point-case-with-no-closed-cycles)
+specifies a remaining case that would give the unrestricted result.
+
+The [window decoder](routing/mark-erase.md) brings the one-point
+matrix itself down to $\widetilde O(\sqrt n)$ including erasure.
+The [many-point circuit](routing/mark-growth.md) then gives a
+quasilinear bound with $O(\sqrt n)$ marks if the paths from all
+but the first use $O(\sqrt n)$ ordinary points in total. The
+successor permutation is arbitrary. With the
+[ordinary labels first](routing/mark-order.md), a specific family
+with linearly many marks and gaps of just zero and one suffices
+for unrestricted $S_n$. The present merge schedule costs quadratic
+gates at that scale. The [simultaneous currents](routing/mark-current.md)
+give quasilinear evolutions on a larger space. Recovering the
+constrained dynamics and both tableau indices remains open.
+
 The current proof uses a [schedule without slabs](routing/slab-free.md).
 It changes all grid bands at one staircase cut. The proof prices
 the recursive calls by band size and gives reversible routing for
-the resulting variable schedules. This revision is outside the Lean
-verification. An optional [balanced exterior walk](compiler/balanced-boxes.md)
+the resulting variable schedules. [Lean](../../lean/README.md#current-manuscript)
+checks the recurrence, the compressed Fourier identity, and the
+ideal exchange on the Young registers. The [circuit proofs](../../lean/README.md#compressed-fourier-and-exchange)
+cover the exterior walk, signed crossings on independent diagram
+lists and the cost of moving a cached diagram across a rectangle.
+The [regional theorem](../../lean/Fourier/StaircaseEndRegion.lean)
+combines streaming endpoint queries and crossings on one bank.
+[Each saved file](../../lean/Fourier/StaircaseFourierScanFiles.lean)
+has a gate bound given bounded joint conversions. The
+[routing proof](../../lean/Fourier/StaircaseFourierDispatch.lean)
+checks the action and cost of a common schedule when supplied.
+Constructing that schedule, the remaining boundary operations and
+the uniform generator [remains open](../../lean/README.md#what-is-still-conditional).
+An optional [balanced exterior walk](compiler/balanced-boxes.md)
 reduces amplification rounds. The [finite-size sweep](routing/slab-free.md#7-finite-sizes)
 compares selected rotation counts. The
 [adjacent-box launch](compiler/adjacent-boxes.md) replaces balancing
@@ -163,6 +473,103 @@ target under the other [elongated-band assumptions](routing/skinny-bands.md).
 The [local access calculation](routing/skinny-bands.md#1-scales) uses
 per-block hit counts. Rescanning the entire matching table at each crossing
 would exceed the claimed access budget.
+
+[Collective highest-weight resets](routing/collective-reset.md) give a
+subcubic way to read the terminal shape on a closed grid. Four closed
+transforms suffice for an open rectangle. A
+[two-pass preparation](routing/seed-split.md) saves a power on the last
+strip and leaves a coherent change of the old boundary state open.
+The [subset register lower bound](routing/seed-cell-obstruction.md)
+explains a limitation of the direct inverse sweep. A separate
+[physical Bell state construction](routing/physical-bell.md) addresses
+reversing a representation leg.
+The [rounded seed reduction](routing/rounded-seed.md) uses this
+construction to round both endpoints of a short path. It gives a
+conditional saving for paths made of localized segments.
+For a rectangle, a [Bell pair on the missing boxes](routing/rectangle-residual.md)
+also gives a [bound in terms of added area](routing/rectangle-mass.md).
+The [joint recursion](routing/joint-seed.md) treats arbitrary paths
+with a growing number of endpoint plateaus, using just one recursive
+call per level. The [determinant reduction](routing/determinant-seed.md)
+gives endpoints differing by a full rectangle. The two
+[path-dependent phases cancel](routing/joint-seed.md#6-a-sufficient-fast-circuit-on-the-paths-alone),
+leaving a sufficient transform on the paths alone. A
+[split into occupied and empty sites](routing/joint-seed.md#8-full-plateau-count-with-nearly-full-and-nearly-empty-columns)
+saves a power at the full plateau count when the carrier columns
+are close enough to full or empty. The general case remains open.
+
+[Joining two passes](routing/pass-fusion.md) removes a block of
+rows and combines the remaining H strips before converting them.
+[Closure near a reference shape](routing/mixed-closure.md) handles
+the mixed path, including a family with balanced columns and
+unequal plateau heights. A [sparse pass](routing/sparse-pass.md)
+saves a power when the horizontal carrier is thin enough.
+For the equal-height staircase, [hit counts](routing/hit-expectation.md)
+limit how quickly a fixed reference can reduce the area.
+The [multiplicity rank](routing/balanced-rank.md) also limits
+adaptive splitting into separately priced path segments.
+
+The [colored matching kernel](routing/color-kernel.md) uses both
+tail actions to reduce the entire descent to one normalized map on
+copies. [Content operators](routing/colored-jm.md) give an alternative
+formula for a prescribed set of hits. [Reading a cut](routing/color-spectral.md)
+and reflecting about the valid image are possible under the Bell
+and reset hypotheses. The [color multiplicities](routing/color-rank.md)
+remain large and [projecting independent squares](routing/color-overlap.md)
+has exponentially small overlap on the balanced family.
+
+For the paired LR version, [two polar factors](routing/color-polar.md)
+give the whole isometry directly. The equal-count block has
+[full rank](routing/color-tree.md) but condition number
+$\exp(\Theta(m\log k))$ even on the balanced carrier. A
+[collective rotation](routing/color-pulse.md) instead extracts one
+color with its exact normalization. For [two matched rectangular
+carriers](routing/color-hahn.md) an exterior Hahn transform gives
+a fast circuit from compact labels. A fast circuit on the general
+input copies is open.
+
+The [rectangle pair filters](routing/color-tiles.md) apply to
+arbitrary determinant endpoints, including overlapping tiles.
+[Two independent squares](routing/color-pair.md) admit a reduction
+for every V type to a scalar spherical function, with a continuous
+coordinate change still open. A [four-site probability test](routing/color-braid.md)
+excludes one natural way of chaining local unitary completions.
+The [rotating-frame construction](routing/color-flag.md#4-a-fixed-gate-at-each-band-by-rotating-the-tail)
+keeps a quantum memory. Its fixed normalized gate (13) is a
+synthesis target. For one fresh letter and distinct row lengths,
+[erasing its position](routing/color-flag.md#erasing-one-marked-position)
+implements the final count transfer in $\widetilde O(q^{7/4})$
+gates.
+
+For growing $t$ and a growing number of destinations, the
+[many-destination spin formula](routing/color-spherical.md)
+solves the last transfer (15) with one old plateau.
+The [harmonic construction](routing/color-harmonic.md) gives
+$\widetilde O(qt)$ gates in physical words, including an arbitrary
+slot index, and a [direct signed seed](routing/color-harmonic.md#5-consuming-the-actual-column-reading-path)
+in quasilinear cost including the old array. For many different
+old row lengths, [symmetric powers and their duals](routing/color-symmetric.md)
+also admit a quasilinear last count transfer. Both constructions
+leave general multiplicity mixing open. [Two old plateaus](routing/color-mixing.md)
+already give orthogonal inputs whose separately normalized raw
+outputs have overlap tending to one.
+
+For unrestricted $S_n$ a [different reduction](routing/color-quasilinear.md)
+preserves the exponent down to one. It carries signed words up a
+balanced tree and reads the tableau only at the root. A signed
+word reset and the embedding for one shape with logarithmically
+many bands remain open.
+
+The [pure reset reduction](routing/word-super.md) confines mixed
+signs to the root under two one-sign gate bounds. A different
+[collective transfer](routing/word-bath.md) pads two rectangular
+arms and gives a logarithmic number of mixed evolutions under a
+single explicit Hamiltonian. Its gate cost remains open. The
+[two involutions](routing/word-roof.md#6-a-different-pair-of-targets-for-the-full-transform)
+give a route using a permutation-register exchange and one fixed
+matching. A [volume lower bound](routing/word-alternate.md)
+excludes quasilinear schedules for a restricted class of normalized
+permutation Hamiltonians, leaving unrestricted circuits open.
 
 Using the [complement](routing/open-window.md) and [open rounding](routing/open-round.md),
 the [compressed virtual sweep](routing/grid-fuse.md) gives a proposed
@@ -410,6 +817,7 @@ circuit integration open to review.
   [output](marks/box-output.md), [hooks](marks/box-hook.md),
   [walk](marks/box-walk.md), [balanced rectangles](marks/box-balanced.md).
 - **Track copies.** [Mark transport](marks/mark-transport.md),
+  [continuous height](marks/mark-continuation.md),
   [companion](marks/mark-companion.md), [strip Gram matrix](marks/strip-gram.md).
 
 ### Which other operations would suffice?
@@ -478,6 +886,16 @@ circuit integration open to review.
   [two-sided sign test](reductions/hecke-sign.md),
   [arbitrary bases within each shape](reductions/hecke-shapes.md),
   [finite motion bound](reductions/hecke-motion.md).
-- **Limits and error models.** [Routing lower bounds](reductions/routing-lower.md),
+- **Limits and error models.** [Young light cones and depth](reductions/young-cones.md),
+  [all-size constant-error lower bound and lookup reduction](reductions/young-lookup.md),
+  [compression by sparse parities](reductions/young-hash.md),
+  [all-size lower bound for the exact transform](reductions/young-batch.md),
+  [signed matching tensors](reductions/young-matching.md),
+  [simultaneous reads of fixed tables](reductions/young-static.md),
+  [constant-error translation reduction](reductions/young-translate.md),
+  [two-qubit gate counts](reductions/young-flow.md),
+  [bounds on size intervals](reductions/young-predictor.md),
+  [T and Hadamard counts](reductions/young-parities.md),
+  [routing lower bounds](reductions/routing-lower.md),
   [robust routing](reductions/robust-routing.md),
   [averaged error](reductions/average-upgrade.md).

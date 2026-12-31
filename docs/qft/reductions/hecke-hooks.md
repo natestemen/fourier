@@ -15,8 +15,10 @@ at $a=b=1$ and every shape of polylogarithmic Durfee size with
 $a=b$ set to that cap. The bound is uniform over real $t$ given
 its clipped value to logarithmic precision as specified in §5.
 It works on superpositions of both tableau indices and shapes.
-It gives a promised transform. It does not project a general
-permutation onto this subspace or settle the unrestricted QFT.
+The [range flag argument](../routing/merge-pulse-bound.md#4-from-promised-encoders-to-a-unitary-on-all-permutations)
+also implements a coherent test of this sector on arbitrary inputs
+using the inverse encoder and its adjoint. The transform itself has
+a promise, and the unrestricted quasilinear QFT remains open.
 
 The key identity is simple to implement. In the
 [ordinary signed induction stream](../induction/batched-induction.md#the-local-rule)

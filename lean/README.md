@@ -1,5 +1,190 @@
 # Lean verification of the Young QFT
 
+## Current manuscript
+
+The goal for [Theorem 1.1](../docs/qft/hexagon/main.tex) is
+[`Staircase.MainTheorem`](Fourier/StaircaseTheorem.lean).
+**The proof is conditional.** The current reduction is
+[`Staircase.Physical.main`](Fourier/StaircaseFourierCompiler.lean).
+Given one finite [program](Fourier/StaircaseMachine.lean), a common
+resource bound and the prescribed local witnesses for its calls,
+Lean derives the theorem for every size and precision. This specializes
+[the earlier reduction](Fourier/StaircaseReduction.lean) by deriving the
+recursive expansions from permutation, Fourier and exchange circuits.
+The [remaining hypotheses](#what-is-still-conditional) include substantive
+parts of the construction.
+
+For $n\ge 1$, $0<\epsilon\le 1/2$, write $p=\lceil\log_2(1/\epsilon)\rceil$
+and $D=2+\lceil\log_2(n+1)\rceil+p$. The conclusion gives one emitted
+Clifford+$T$ circuit with $O(n^{3/2}D^7)$ gates and $O(nD^6)$ qubits,
+generated in $n^{3/2}\operatorname{poly}(D)$ time. The program receives
+only $n,p$. [Fixed registers](Fourier/StaircaseFixed.lean) encode a
+one-line permutation and the two tableaux. For both directions the
+operator error on clean inputs is at most $\epsilon/2$ and the diamond
+error after discarding scratch is at most $\epsilon$.
+
+The following parts of the proof are checked.
+
+* [Public child lists](Fourier/StaircaseWeightSchedule.lean) determine
+  the induction order. [Resource accounting](Fourier/StaircaseCharges.lean)
+  uses the $39/40$ contraction, charges each inverse occurrence and
+  takes the maximum over sibling reservations. The [precision bound](Fourier/StaircasePrecision.lean)
+  allows $16000 n^{3/2}$ calls. [Substitution](Fourier/StaircaseBody.lean)
+  preserves the order of the actual emitted gates.
+* The [staircase cut](Fourier/StaircaseWeightRegions.lean) has a signed
+  promise on each side of the pivot. The [local pivot](Fourier/StaircaseWeightLocal.lean)
+  and [run signs](Fourier/StaircaseWeightRuns.lean) identify the actions
+  on physical intervals. [Routing](Fourier/StaircaseRoutingBody.lean)
+  accepts a certified schedule and a bound for each event on its input.
+* The [permutation circuit](Fourier/StaircaseBisectProgram.lean)
+  computes and erases the control bits for the whole Beneš network.
+  The [source bound](Fourier/StaircaseBisectCore.lean) is
+  $2+14Cb\,\mathrm{sizeBits}(n)^5$ Boolean instructions for width $b$,
+  given [array lookup and comparison](Fourier/StaircaseBisectDoubling.lean)
+  at rate $C$. The [switch count](Fourier/StaircaseBisectLength.lean)
+  includes inverse operations and the small exchanges expanded in place.
+  The [controlled tableau switches](Fourier/StaircaseSwitchTableau.lean)
+  take a one-qubit synthesis routine as a parameter.
+* The [direct exchange](Fourier/StaircaseDirectLeaf.lean) handles two
+  public lengths $x,y$ and a coherent enable wire in either direction.
+  Its $xy$ switches share a single scratch allocation. The [gate and
+  qubit estimates](Fourier/StaircaseDirectCost.lean) cover both leaf
+  tests, $b^8\le N^3$ and $b<2^{70}$, for $b=x+y$. This step still
+  requires the classical run, its time bound and the endpoint encodings.
+
+### Compressed Fourier and exchange
+
+* [`Sweep.band_fourier`](Fourier/StaircaseSweepBandFourier.lean) proves
+  the ideal Fourier identity for $n\le b$ and $2^{70}\le b$, with one
+  operation per band pair and a blank saved file at the end. The
+  [count](Fourier/StaircaseSweepCount.lean) and [padded schedule](Fourier/StaircaseSweepRate.lean)
+  bound the number of cells and the charge for each packet. The
+  [physical region theorem](Fourier/StaircaseSweepRegionCircuit.lean)
+  sums errors and lengths over the actual list of meetings, given
+  shared implementations and the final permutation of addresses.
+* [Strip expansion](Fourier/StaircaseStripTableau.lean) writes signed
+  contents in tableau order. The [box circuit](Fourier/StaircaseStripBoxBridge.lean)
+  converts them to one-based coordinates and clears the content tape.
+  Its inverse compresses the tableau superposition. Both use a supplied
+  table of upper-shape corners. The [bounds](Fourier/StaircaseStripBoxRates.lean)
+  include the table, arithmetic and scratch. [Recursive slots](Fourier/StaircaseStripBoxSlot.lean)
+  require the endpoint images and the generator trace.
+* The [exterior circuit](Fourier/StaircaseCauchyDynamic.lean) takes a
+  retained coordinate and rank record. Its fixed gate list includes
+  mass-table construction, both particle launches, amplification and
+  reversal of temporary computations. The [square case](Fourier/StaircaseCauchySquare.lean)
+  adds an unoccupied mode and bounds the leakage after translation.
+  [Both kinds](Fourier/StaircaseCauchyMixed.lean) may occur in one
+  superposition. These circuit results take a one-qubit synthesis
+  routine as a parameter.
+* [`Port.Lists.action`](Fourier/StaircasePortListAction.lean)
+  starts from an occupation mask, one orientation bit and two
+  independent lists of column heights and multiplicities. The
+  [common refinement](Fourier/StaircaseCauchyRunJob.lean),
+  [corner coordinates](Fourier/StaircaseCauchyGeometry.lean),
+  [phase tables](Fourier/StaircaseCauchyParity.lean) and
+  [seed conversion](Fourier/StaircasePortPlace.lean) are computed
+  and erased inside one public word. The error includes every
+  temporary register. With capacity $K$ and local precision $D$,
+  the [crossing](Fourier/StaircasePortListCost.lean) takes
+  $O(KD^7)$ gates and $O(KD^5)$ wires for a fixed synthesis routine.
+* A [moving sweep](Fourier/StaircaseSweepMobile.lean) keeps one
+  diagram in the processor bank. It makes exactly $2rq$ edge moves
+  for $rq$ crossings, including the return to the public vertex.
+  [The error proof](Fourier/StaircaseSweepMobileError.lean) works
+  on arbitrary superpositions. The [cache update](Fourier/StaircaseCauchyMoveStrip.lean)
+  uses signed row intervals in both directions. Both
+  [horizontal](Fourier/StaircaseCauchyMoveHorizontal.lean) and
+  [vertical](Fourier/StaircaseCauchyMoveVertical.lean) strips admit
+  short interval lists. On a [single tape](Fourier/StaircasePortCache.lean)
+  with both signed edge descriptions present, writing the next
+  diagram and clearing the previous one together cost at most
+  $40000KD^3$ gates and $700KD^3$ qubits. The two diagram banks
+  exchange roles and both edge descriptions remain unchanged. A
+  [canonical encoding](Fourier/StaircasePortCanonical.lean) works
+  for every bounded diagram at both the edge and the crossing.
+* [Endpoint scans](Fourier/StaircaseEndFinal.lean) compute the strip
+  queries from a moving diagram and clear the temporary data. The
+  [shared circuit](Fourier/StaircaseEndTogether.lean) uses one list of
+  sampling, lookup and movement instructions across all exterior labels,
+  given joint controls for six deterministic conversions. The
+  [outside encoding](Fourier/StaircaseMeetingRequested.lean) reduces
+  the changes of singleton addresses to three box conversions, an
+  exterior address list and generic array operations. The final
+  [relisting](Fourier/StaircaseMeetingRelist.lean) costs zero gates.
+* The [signed region](Fourier/StaircaseEndRegion.lean) uses one bank
+  for all meetings. The [per-file construction](Fourier/StaircaseFourierScanFiles.lean)
+  checks the actual lists and bounds their lengths. At local width $b$,
+  each cell costs $O(\sqrt b D^7)$ and each [occurrence of a letter](Fourier/StaircaseEndPrice.lean)
+  costs $O(\sqrt b D^6)$. The latter saves the factor of $D$ needed
+  when a letter recurs at several ranks. With [the stated bounds](Fourier/StaircaseFourierScanPrice.lean)
+  on scratch and joint controls, [summing over the rectangles](Fourier/StaircaseFourierPrice.lean)
+  gives $O(b^{3/2}D^7)$ gates and the shared bank uses $O(bD^6)$
+  qubits. This is a bound on each file's list before public routing.
+* The [routing circuit](Fourier/StaircaseFourierResidentRun.lean)
+  moves records while the processor stays in place and may be
+  entangled with them. The [schedule bound](Fourier/StaircaseFourierTimer.lean)
+  includes padding, both gathers and cleanup. [Instruction matching](Fourier/StaircaseFourierStream.lean)
+  reduces the comparison with a file's list to the action of one gate
+  or an idle block on encoded basis states. Given such a schedule,
+  [`Dispatch.correct`](Fourier/StaircaseFourierDispatch.lean) gives
+  one word on the superposition of all files. Its error bound has no
+  factor counting the files.
+* The [index-change circuit](Fourier/StaircaseFourierIndexPair.lean)
+  prepares and unprepares factorial digits around the child calls
+  and a reversible change of labels. For a [single band save](Fourier/StaircaseFourierSaveBand.lean),
+  Lean verifies the isometry at each partial file, proves the next
+  destination is blank on the supported branches and identifies the
+  result of swapping in the extracted tableau index. The physical
+  layout of the whole sequence remains open.
+  The [rank budget](Fourier/StaircaseFourierIndexBudget.lean)
+  counts both preparations and every child. The [output identity](Fourier/StaircaseFourierOutput.lean)
+  restores the blank file after both tableau actions.
+  [Forward and inverse requests](Fourier/StaircaseFourierRequest.lean)
+  combine two scheduled regions, three sequences of index changes
+  and the two final permutations, given the matching layouts and
+  machine traces.
+* The [large exchange](Fourier/StaircaseActiveExpansion.lean) uses
+  an inverse rectangular walk, a secondary stage, pending signs and
+  swaps, and a forward walk. The [active-cell compiler](Fourier/StaircaseActiveCompiler.lean)
+  reduces each conversion to bounded array primitives. The
+  [reduced-length controls](Fourier/StaircaseActiveControlCost.lean)
+  count the active entries before the secondary stage and erase the
+  results afterward. Their [placement](Fourier/StaircaseActiveInset.lean)
+  and [incremental budget](Fourier/StaircaseFourierCount.lean) include
+  the extra wires and avoid charging retained parent data twice.
+
+### What is still conditional
+
+The generic contracts include rotation synthesis, unsigned word
+arithmetic, sorting and batched lookup. They are explicit parameters.
+The following work remains even when these primitives are granted.
+
+1. Supply the three local box conversions and the address computation
+   in [`Outside.Requested`](Fourier/StaircaseMeetingRequested.lean).
+   Construct the profile formats and the six jointly controlled words
+   in [`Region.Data`](Fourier/StaircaseEndShared.lean). Separate
+   existence proofs for individual labels give no cost bound for a
+   single circuit on all of them. The auxiliary tableaux in
+   [`Tile.roots`](Fourier/StaircaseSweepCompressed.lean) and
+   [`Packet.reference`](Fourier/OpenProduct.lean) still use arbitrary
+   choices. A generator needs explicit choices.
+2. Build the public tree, event lists and limits in
+   [`Dispatch`](Fourier/StaircaseFourierDispatch.lean) and show that
+   its processor words implement the file lists. Instantiate the
+   [Fourier device](Fourier/StaircaseFourierDevice.lean) with compatible
+   save, pivot, restore and permutation layouts. Each recursive call
+   must have the required physical input and output images.
+3. Finish the ordinary primary and secondary exchange fragments and
+   their boundary encodings. The [exchange request](Fourier/StaircaseFourierExchange.lean)
+   needs the chronological execution of the resulting region.
+4. Supply bounded-width leaves and one finite emitter for all calls,
+   including the gate emission traces, termination and generation
+   time. The [axiom audit](Audit.lean) verifies the dependencies of the
+   implications. It does not establish existence of these inputs.
+
+## Exact transform and earlier grid construction
+
 **The exact mathematical transform is verified for every size.**
 [`Fourier.Young.fourier`](Fourier/Canonical.lean) constructs the full
 two-index Fourier equivalence over $S_n$, with inversion and Parseval.
@@ -69,7 +254,7 @@ non-base width and two bisections. Use `lake env lean Audit.lean` to repeat
 the audit. The audit detects unfinished proofs. It does not validate that
 the mathematical definitions model the intended circuit.
 
-## What the main theorem says
+## The earlier slab theorem
 
 Set $p=\lceil\log_2(1/\epsilon)\rceil$, $T=2+\lceil\log_2(n+1)\rceil$
 and $\Lambda=T+p$ for $0<\epsilon\le1/2$. Fix a finite reference register.
@@ -138,8 +323,8 @@ $$
 These are loose bounds. The direct cutoff is $2^{4096}$.
 They refer to the original recursive slab schedule. The later
 [staircase schedule](../docs/qft/routing/slab-free.md) changes the
-child list, weights and routing. Its improved logarithmic bound
-has not been formalized here.
+child list, weights and routing. Its [separate proof](#current-manuscript)
+uses the improved logarithmic bound.
 
 * [Layout](Fourier/Layout.lean) proves the floor, ceiling and packing
   inequalities for every width above the cutoff. [Contraction](Fourier/Contraction.lean)

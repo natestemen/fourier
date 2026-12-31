@@ -24,9 +24,12 @@ Either the number of rows or the number of columns can be linear in
 $n$, and both can be linear in the same diagram.
 
 This is a **promised-subspace** result. A computational permutation
-generally has weight outside that subspace. In particular it provides
-neither an implementation of the hook projector on arbitrary inputs
-nor a quasilinear unrestricted QFT. The choice covering all diagrams
+generally has weight outside that subspace. One can still flag
+the hook sector on arbitrary inputs by conjugating the valid-label
+and clean-work test by the inverse encoder, as in the
+[range flag argument](../routing/merge-pulse-bound.md#4-from-promised-encoders-to-a-unitary-on-all-permutations).
+The transform on the remaining component is open at this cost.
+The choice covering all diagrams
 has $D=\Theta(\sqrt n)$ and the displayed bound is then quadratic.
 
 There is a quantitative obstacle to simply discarding the other

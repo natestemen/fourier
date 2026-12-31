@@ -1,6 +1,7 @@
 from collections import Counter
 from itertools import permutations
 from math import comb
+from random import Random
 
 import pytest
 
@@ -19,8 +20,25 @@ def _apply(n, word):
 def test_odd_and_even_switch_controls():
     for n in range(2, 8):
         for perm in permutations(range(n)):
+            assert plan.benes(perm, compact=True) == plan.benes(perm)
             order = _apply(n, plan.action_word(perm))
             assert [order[i] for i in perm] == list(range(n))
+
+
+def test_compact_orbits_large_mixed_and_odd_dummy():
+    rng = Random(283)
+    for n in (63, 256, 1025, 4096):
+        rank = rng.sample(range(n), n)
+        assert plan._contract_minima(list(range(1, n)) + [0], rank) == [0] * n
+        jump = list(range(n))
+        jump[1:n//2] = rng.sample(jump[1:n//2], n//2 - 1)
+        actual = plan._contract_minima(jump, rank)
+        assert all(actual[i] == actual[j] for i, j in enumerate(jump))
+        for i in range(n):
+            if jump[i] == i:
+                assert actual[i] == rank[i]
+        perm = rng.sample(range(n), n)
+        assert plan.benes(perm, compact=True) == plan.benes(perm)
 
 
 def test_gather_exchange_sides_and_inversions():

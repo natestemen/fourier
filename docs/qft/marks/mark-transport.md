@@ -11,6 +11,11 @@ $$
 The two diagrams can differ. Both incoming and outgoing couplings
 may have multiplicities.
 
+**Update.** [Continuous height and skew transport](mark-continuation.md)
+replace §6's dense pivots by a different copy convention with
+polynomial dependence on $k$ at fixed margins. The older real
+convention and its cost are retained below for comparison.
+
 **Circuit claim.** In the real copy convention below the cost is
 $$
  \boxed{\displaystyle

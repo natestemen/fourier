@@ -24,6 +24,27 @@ import Fourier.RibbonCuts
 import Fourier.RibbonInverse
 import Fourier.RibbonPadded
 import Fourier.SecondaryAudit
+import Fourier.StaircaseActiveControlSeed
+import Fourier.StaircaseDirectLeaf
+import Fourier.StaircaseEndRegion
+import Fourier.StaircaseExchangeRibbonAssembly
+import Fourier.StaircaseExchangeSocketIntervals
+import Fourier.StaircaseFourierCompiler
+import Fourier.StaircaseFourierCount
+import Fourier.StaircaseFourierFitted
+import Fourier.StaircaseFourierSaveBand
+import Fourier.StaircaseFourierScanner
+import Fourier.StaircaseFourierStream
+import Fourier.StaircaseMeetingPartners
+import Fourier.StaircaseMeetingRequested
+import Fourier.StaircasePortCanonical
+import Fourier.StaircaseProfileLocalMenus
+import Fourier.StaircaseRoutingBody
+import Fourier.StaircaseStripBoxSlot
+import Fourier.StaircaseSweepBandFourier
+import Fourier.StaircaseSweepColumns
+import Fourier.StaircaseSweepCount
+import Fourier.StaircaseSweepMobileRegion
 import Fourier.TagErasure
 import Fourier.WindowError
 
@@ -31,6 +52,20 @@ import Fourier.WindowError
 The exact two-index Young transform is `Fourier.Young.fourier`.
 `Fourier.Young.Grid.Column.run_eq` realizes it by a network of singleton
 crossings using only box contents for the local amplitudes.
+
+The current manuscript's goal is `Fourier.Staircase.MainTheorem`.
+`Fourier.Staircase.Physical.main` reduces it to a single finite program
+with timed local calls for permutations, Fourier transforms and large
+exchanges. Its hypotheses are still open. The recursion uses ranked
+dyadic bands, two full-width output actions and no slab factor.
+The ideal compressed identity is `Fourier.Staircase.Sweep.band_fourier`.
+`Fourier.Staircase.Profile.EdgeScan.Region.signed` builds the signed
+sweep from endpoint conversions, shared controls and primitive
+operations. `Fourier.Staircase.Transform.Timed.Dispatch.correct`
+checks the common routed word given a legal schedule of these meetings.
+`Fourier.Staircase.Exchange.OpenRun.Padding.Active.Rect.child_expansion`
+charges an exchange with a retained parent register, given ordinary
+fragments, the boundary data and timed emission of its circuit words.
 
 `Fourier.Young.Cut.sweep_sum` evaluates the singleton sweeps on signed
 assignments. `Fourier.DiagramWindow.PhysicalStream.recover` recovers the

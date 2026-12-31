@@ -20,11 +20,36 @@ Theorem 1.1 gives the following bounds on all inputs.
 The revised [exterior circuit](docs/qft/hexagon/circuits.tex) sharpens
 the logarithmic factors in [version 1](https://hexagonmath.org/2612.10654v1).
 
+A separate [research note](docs/qft/compiler/three-logs.md) proposes
+$O(n^{3/2}D^3)$ gates and $O(nD+D^2)$ live qubits for the same transform.
+It uses a compressed multipole tree and cumulative mass lookups.
+These estimates are outside the manuscript and its Lean checks.
+The [literature review](docs/qft/recent-transforms.md) also covers
+[finite circuit savings](data/qft_phase/README.md) and the
+[wreath product extension](docs/qft/routing/wreath.md).
+
 The count includes coherent data access and workspace cleanup.
 The circuit achieves diamond-norm error at most
-$\epsilon$ in the analytic argument. Its packed routing and revised
-cost recurrence have not been verified in Lean. The [QFT guide](docs/qft/README.md) maps the proof,
+$\epsilon$ in the analytic argument. Lean checks the [revised recurrence
+and error budget](lean/Fourier/StaircaseCharges.lean) and reduces the
+[current theorem](lean/README.md#current-manuscript) to constructing
+and pricing the local circuits with one uniform generator. The
+[per-file Fourier lists](lean/Fourier/StaircaseFourierScanFiles.lean)
+and [active exchange](lean/Fourier/StaircaseActiveExpansion.lean)
+now have conditional circuit bounds. The [remaining work](lean/README.md#what-is-still-conditional)
+includes the shared schedule, boundary conversions and generator.
+The [QFT guide](docs/qft/README.md) maps the proof,
 the compiler, the checks and the open problems.
+
+### Lower bounds
+
+For one-line inputs and separately stored tableaux, the research notes give
+arbitrary-depth lower bounds of $\Omega(n\log n\,(\log\log n)^c)$ at
+[fixed error](docs/qft/reductions/young-lookup.md) and
+$\Omega(n(\log n)^{1+c'})$ for the [exact transform](docs/qft/reductions/young-batch.md),
+for some $c,c'>0$ and all sufficiently large $n$. These proofs have not been
+formalized in Lean. See the [finite bounds at $n=10{,}000$](docs/qft/reductions/young-parities.md)
+for a concrete comparison.
 
 ## How the circuit works
 

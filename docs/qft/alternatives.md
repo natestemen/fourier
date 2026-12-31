@@ -418,6 +418,41 @@ None of the general factorizations is a compiled fast circuit.
 
 ## How much routing does the transform require?
 
+For the exact transform with binary one-line inputs and separate
+tableaux, [a reduction to data movement](reductions/young-batch.md)
+gives an unconditional $\Omega(n(\log n)^{1+c})$ two-qubit bound
+at arbitrary depth for **all sufficiently large sizes**. Here $c>0$
+is an absolute constant. The proof uses [signed inverse checks](reductions/young-matching.md)
+and a [bound for simultaneous reads](reductions/young-static.md).
+It extends to clean error at most $2^{-K n\log n}$ for sufficiently
+large absolute $K$, with a possible change of exponent.
+
+At fixed clean error below $\sqrt{2-\sqrt2}$, [two inversions with
+fixed wiring](reductions/young-lookup.md) give an unconditional
+$\Omega(n\log n\,(\log\log n)^c)$ two-qubit lower bound at every
+sufficiently large size, for an absolute $c>0$. Packing several
+lists into each word and [compressing their labels](reductions/young-hash.md)
+allows all the necessary predictor widths at the same $n$.
+At error at most $1/4$, the [interval argument](reductions/young-predictor.md)
+gives the stronger $\Omega(n(\log n)^{1+c'})$ for some $c'>0$
+on infinitely many intervals.
+
+For the manuscript's one-line inputs and two binary box-coordinate
+lists, put $N=n\lceil\log_2(n+1)\rceil$. At clean isometry error
+at most $1/4$, the [hook construction](reductions/young-cones.md)
+forces nearly every input bit to reach nearly every bit of the
+left tableau. At two-qubit depth $d\le\log_2 N+s$ this requires
+at least $(1-o(1))N\log_2 N/2^s$ two-qubit gates. At **arbitrary
+depth**, [counting how many distinct strings one qubit can
+convey](reductions/young-flow.md) gives $(5-o(1))N$ two-qubit gates
+with arbitrary connectivity and free one-qubit gates. The
+[parity argument](reductions/young-parities.md) separately gives
+$5N-O(n)$ T gates even with free Clifford gates. The
+[tests](../../tests/test_young_lower_bounds.py) check the two regular
+actions, tableau variations and a phase witness in an induced
+representation of $S_9$.
+
+The next results use a different input encoding, by transversal tags.
 The [inversion and lower-bound note](reductions/routing-lower.md) gives a
 conditional $\Omega(n\log^{3/2}n)$ two-qubit gate bound for **exact**
 Young transforms under variable-count Weak #ETH. The reduction realizes
@@ -437,6 +472,6 @@ circuit cut that balances the input bits has size $\Omega(n\log n)$
 unconditionally. With $N=n\lceil\log_2(n+1)\rceil$
 this forces $\Omega(N^2)$ gates on a line and $\Omega(N^{3/2})$ on a
 square grid, even with arbitrary layouts. Beating $\Omega(N)$ for
-unrestricted approximate circuits remains open. The
+unrestricted approximate circuits with transversal inputs remains open. The
 [small-instance checks](../../tests/test_routing_lower.py) cover inversion,
 the shifts, cleanup and the masked decoder.

@@ -269,7 +269,47 @@ def tree(n, policy):
         yield node, counts[call]
 
 
-def benes(permutation):
+def _contract_minima(jump, rank):
+    """Minimum rank on each directed cycle, by shrinking the vertex bank.
+
+    See docs/qft/compiler/three-logs.md for the reversible schedule. The
+    Python evaluator uses ordinary indexing for the batched joins.
+    """
+    n = len(jump)
+    moving = [i for i in range(n) if i != jump[i]]
+    if not moving:
+        return list(rank)
+    groups = [[] for _ in range(2 * n.bit_length())]
+    for i in moving:
+        # Coordinate of a differing bit and its value here: adjacent
+        # vertices cannot have the same pair.
+        bit = (i ^ jump[i]).bit_length() - 1
+        groups[2 * bit + ((i >> bit) & 1)].append(i)
+    pred = [0] * n
+    for i, j in enumerate(jump):
+        pred[j] = i
+    remove = [False] * n
+    for group in groups:
+        for i in group:
+            remove[i] = not (remove[pred[i]] or remove[jump[i]])
+
+    keep = [i for i in moving if not remove[i]]
+    assert 0 < len(keep) <= 2 * n // 3
+    index = {i: k for k, i in enumerate(keep)}
+    links, values = [], []
+    for i in keep:
+        j = jump[i]
+        links.append(index[jump[j] if remove[j] else j])
+        values.append(min(rank[i], rank[j]) if remove[j] else rank[i])
+    result = list(rank)
+    for i, value in zip(keep, _contract_minima(links, values), strict=True):
+        result[i] = value
+        if remove[jump[i]]:
+            result[jump[i]] = value
+    return result
+
+
+def benes(permutation, *, compact=False):
     """Executable edge-color control algorithm, old slot -> new slot, zero-based."""
     n = len(permutation)
     if n < 2 or sorted(permutation) != list(range(n)):
@@ -280,9 +320,12 @@ def benes(permutation):
         inv[j] = i
     jump = [inv[j ^ 1] ^ 1 for j in g]
     rank = [i+1 if i < n else 0 for i in range(len(g))]
-    for _ in range(n.bit_length()):
-        rank = [min(v, rank[j]) for v, j in zip(rank, jump)]
-        jump = [jump[j] for j in jump]
+    if compact:
+        rank = _contract_minima(jump, rank)
+    else:
+        for _ in range(n.bit_length()):
+            rank = [min(v, rank[j]) for v, j in zip(rank, jump)]
+            jump = [jump[j] for j in jump]
     upper = [v > rank[i ^ 1] for i, v in enumerate(rank)]
     before = tuple(not upper[i] for i in range(0, n-1, 2))
     after = tuple(not upper[inv[i]] for i in range(0, n-1, 2))
